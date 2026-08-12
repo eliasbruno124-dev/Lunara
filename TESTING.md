@@ -34,17 +34,26 @@ Suite unter anderem ab:
 1. Setup-Status und einmalige Bootstrap-Sperre
 2. generische Loginfehler sowie Refresh-Rotation und Replay-Widerruf
 3. Tracker, Einmal-Einladung, Partner und Rollenprüfung
-4. Fremdhaushalts-IDOR bei Perioden, Sync und eigenen Symptomen
+4. Fremdhaushalts-IDOR bei Perioden, Pull-/Push-Sync und eigenen Symptomen
 5. Perioden, deterministische Prognose und Partnerfreigaben
 6. Verschlüsselung einer Notiz im Datenbankzustand
 7. Tipp-/Care-Filter ohne Rückschluss auf gesperrte Symptome
-8. JSON-Export, Importvorschau und Duplikaterkennung
+8. JSON-Export, Importvorschau und Erkennung bereits vorhandener aktiver
+   Datensätze
 9. Soft Delete, Offline-Sync-Idempotenz und Versionskonflikt
 10. strikte Sync-Payloads und Recovery einer abgelaufenen
     In-Progress-Reservation
 
 Eine Test-Suite ist nicht dasselbe wie ein Testfall; Jest berichtet die genaue
 Anzahl bei jedem Lauf.
+
+Gezielte Unit-/E2E-Regressionen decken unter anderem strikte Sync-Payloads,
+Recovery einer abgelaufenen Idempotenz-Reservation, Haushaltsisolation im
+Pull-/Push-Sync, Create-ID-Payloadkonflikte, die serverseitige
+Einladungslaufzeit-Policy, CSV-Formelschutz, den gültigen Einsatz der
+Tracker-IANA-Zeitzone und die fail-closed Partnerphase ab. Der Importtest erkennt
+Duplikate gegen den vorhandenen aktiven Datenbestand; Duplikate innerhalb eines
+einzelnen neuen Import-Payloads sind damit nicht abgedeckt.
 
 ## Android
 
@@ -100,7 +109,7 @@ Git erzeugten echten `.env` und gemäß `DEPLOYMENT.md` verwendet.
 ## Gateway und Betrieb
 
 Die beiden additiven Infrastrukturhelfer besitzen einen read-only
-`--check-only`-Modus. Vor jeder Live-Änderung werden damit Zielcontainer,
+`--check`-Modus. Vor jeder Live-Änderung werden damit Zielcontainer,
 Versionen, Schema und Namenskonflikte geprüft. Der öffentliche Gatewaytest liest
 die Zugangsdaten aus einer lokalen Datei, ohne sie in Prozessargumente oder
 Ausgabe zu schreiben:

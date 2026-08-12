@@ -20,11 +20,14 @@ verwendet werden.
   Freigaben, Care Preferences, mindestens 50 zweisprachige Tipps und Check-ins
 - verschlüsselte Freitextnotizen, Soft Deletes, Cursor-Sync, optimistische
   Versionskonflikte und idempotente Offline-Mutationen
-- JSON-/CSV-/passwortverschlüsselter Export sowie validierter
-  JSON-Import mit Vorschau und Duplikaterkennung
+- JSON-/CSV-Export und ein per AES-256-GCM passwortgeschütztes
+  `.lunarabackup`-JSON-Format; kein ZIP-Container
+- feldvalidierter JSON-Import mit Vorschau und Erkennung bereits vorhandener
+  aktiver Perioden und Tageslogs
 - native Compose-App mit deutschem/englischem Onboarding,
   Authentik-Header-Login, SQLCipher/Keystore, Room, WorkManager,
-  rollenabhängigen Ansichten, Kalender, Verlauf, Freigaben und `FLAG_SECURE`
+  rollenabhängigen Ansichten, Basis-Tageslog, Kalender, Verlauf, Freigaben und
+  `FLAG_SECURE`
 - gehärtete Multi-Stage-Container, PostgreSQL 18, Backup-/Restore-/Update- und
   Admin-Skripte sowie additive Authentik-/Pangolin-Konfiguration
 - versionierte OpenAPI-Spezifikation und daraus erzeugter Kotlin-Referenzclient;
