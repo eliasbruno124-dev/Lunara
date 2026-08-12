@@ -41,6 +41,10 @@ Die installierbare Produktions-Debug-APK liegt unter:
 artifacts/lunara-debug.apk
 ```
 
+Für berechtigte GitHub-Benutzer steht sie außerdem im privaten
+[`v1.0.0-Release`](https://github.com/eliasbruno124-dev/Lunara/releases/tag/v1.0.0)
+als direkter Download bereit.
+
 Sie erzwingt HTTPS und verwendet standardmäßig
 `https://lunara.3li361.de/`. Vor der Installation den Hash prüfen:
 
