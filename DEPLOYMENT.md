@@ -122,8 +122,8 @@ Das Ergebnis entspricht folgender Provider-Konfiguration:
 
 Für Browser-Anmeldung und Header-Auth wird dieselbe Domain verwendet:
 `https://lunara.3li361.de`. Es gibt absichtlich keine ungeschützte zweite
-Subdomain. Die beiden vollständigen, geheimen Header-Auth-URLs liegen nur lokal
-auf dem Server, mit Modus `0600`; ihr Inhalt darf weder in Git noch in
+Subdomain. Das Skript erzeugt standardmäßig `gateway-a.url` und `gateway-b.url`.
+Alle Dateien haben Modus `0600`; ihr Inhalt darf weder in Git noch in
 Dokumentation, Chat oder QR-Codes übernommen werden.
 
 Lege anschließend genau die Lunara-Ressource in Pangolin an. Das Skript prüft
@@ -248,12 +248,14 @@ Passwörter gehören weder in Cloudflare-Regeln noch in DNS-Werte.
 7. Bootstrap-Token nach erfolgreichem Setup in der Live-Konfiguration durch einen
    neuen Zufallswert ersetzen; serverseitig bleibt Bootstrap dennoch gesperrt.
 
-Der Bootstrap-Token ist ausschließlich der einmalige Besitznachweis für einen
-noch leeren Server. Er verhindert, dass eine fremde Person den ersten Haushalt
-anlegt. Nach dem ersten erfolgreichen Setup setzt der Server den Bootstrap-
-Status dauerhaft auf abgeschlossen; für Login, Einladung und normalen Betrieb
-wird der Token nicht mehr verwendet. Er darf nicht entfernt, in die APK
-eingebaut oder über Chat, QR-Code beziehungsweise GitHub verteilt werden.
+Der Bootstrap-Token ist ausschließlich der Besitznachweis für einen vollständig
+leeren Server. Er verhindert, dass eine fremde Person den ersten Haushalt
+anlegt. Sobald mindestens ein Konto existiert, ist Bootstrap serverseitig
+gesperrt; für Login, Einladung und normalen Betrieb wird der Token nicht mehr
+verwendet. Wird der gesamte Haushalt einschließlich aller Konten bewusst
+gelöscht, ist der Server wieder leer und Bootstrap öffnet sich absichtlich mit
+dem dann konfigurierten Token. Der Token darf deshalb nicht entfernt, in die
+APK eingebaut oder über Chat, QR-Code beziehungsweise GitHub verteilt werden.
 
 ## 7. Backup, Restore und Updates
 
