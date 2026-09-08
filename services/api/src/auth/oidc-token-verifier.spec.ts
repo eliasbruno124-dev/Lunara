@@ -60,6 +60,54 @@ describe('verifyOidcAccessToken', () => {
     });
   });
 
+  it('accepts strict display hints only with the signed profile scope', async () => {
+    await expect(
+      verifyOidcAccessToken(
+        await token({
+          scope: 'openid profile offline_access',
+          name: 'Alex Example',
+          preferred_username: 'Alex',
+          email: 'not-used@example.test',
+        }),
+        configuration,
+        publicKey,
+        now,
+      ),
+    ).resolves.toMatchObject({
+      issuer: configuration.issuer,
+      subject: 'authentik-user-id-123',
+      displayName: 'Alex Example',
+      preferredUsername: 'Alex',
+    });
+  });
+
+  it.each([
+    ['scope is absent', { name: 'Alex', preferred_username: 'alex' }],
+    ['name has controls', { scope: 'profile', name: 'Alex\u0000', preferred_username: 'alex' }],
+    ['username has an unsafe shape', { scope: 'profile', name: 'Alex', preferred_username: '../alex' }],
+    ['claims have wrong types', { scope: 'profile', name: ['Alex'], preferred_username: { value: 'alex' } }],
+  ])('does not trust unusable profile hints when %s', async (_name, overrides) => {
+    const result = await verifyOidcAccessToken(
+      await token(overrides),
+      configuration,
+      publicKey,
+      now,
+    );
+    if (_name === 'scope is absent') {
+      expect(result).not.toHaveProperty('displayName');
+      expect(result).not.toHaveProperty('preferredUsername');
+    } else if (_name === 'name has controls') {
+      expect(result).not.toHaveProperty('displayName');
+      expect(result.preferredUsername).toBe('alex');
+    } else if (_name === 'username has an unsafe shape') {
+      expect(result.displayName).toBe('Alex');
+      expect(result).not.toHaveProperty('preferredUsername');
+    } else {
+      expect(result).not.toHaveProperty('displayName');
+      expect(result).not.toHaveProperty('preferredUsername');
+    }
+  });
+
   it.each([
     ['wrong issuer', { iss: 'https://attacker.example/' }],
     ['wrong audience', { aud: 'another-client' }],
