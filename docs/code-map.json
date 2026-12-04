@@ -88,8 +88,8 @@
     {
       "path": "AGENTS.md",
       "role": "Documentation or project configuration",
-      "bytes": 820,
-      "sha256": "240c58768594ae7a0b772162dffd3862b729f8f6c175f75ccb2c752631eb3bb1",
+      "bytes": 767,
+      "sha256": "05dbe761511c3d982a7d975783eb294c0c376da4f163c49a53f20e617c0baedb",
       "lines": 14,
       "symbols": []
     },
@@ -74308,8 +74308,8 @@
     {
       "path": "docs/CODE_GUIDE.md",
       "role": "Documentation or project configuration",
-      "bytes": 6731,
-      "sha256": "b95e73aef30b2c7568be1888384fd6d3bea331ea4be2fdad3b2c0a03a004f600",
+      "bytes": 6795,
+      "sha256": "963a0cdef02c86c4cb7adc5203191feeac3ac2f6dd2023f436841f6bbc6d5ee6",
       "lines": 46,
       "symbols": []
     },
