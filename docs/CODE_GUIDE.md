@@ -1,6 +1,6 @@
 # Lunara change guide
 
-Start with [CODE_MAP.md](CODE_MAP.md). It contains every non-ignored repository file, generated source hashes, syntax declarations and verified links for the main flows. The map is a navigation aid; it does not claim to resolve runtime calls or prove behavior.
+Search [CODE_MAP.md](CODE_MAP.md) for the file or declaration you need; it is too large to read whole. It contains every non-ignored repository file, generated source hashes, syntax declarations and verified links for the main flows. The map is a navigation aid; it does not claim to resolve runtime calls or prove behavior.
 
 ## Where to change behavior
 
