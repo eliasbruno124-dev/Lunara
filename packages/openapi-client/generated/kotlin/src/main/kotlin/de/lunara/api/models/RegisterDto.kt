@@ -54,7 +54,7 @@ data class RegisterDto (
     val username: kotlin.String,
 
     @Json(name = "preferredLanguage")
-    val preferredLanguage: RegisterDto.PreferredLanguage? = PreferredLanguage.DE
+    val preferredLanguage: RegisterDto.PreferredLanguage? = PreferredLanguage.EN
 
 ) {
 

@@ -271,24 +271,13 @@ function addResponseContracts(document) {
         tip: nullable(ref('TipResponse')),
       },
     },
-    CheckInResponse: objectSchema({
-      id: uuidSchema(),
-      householdId: uuidSchema(),
-      senderUserId: uuidSchema(),
-      recipientUserId: uuidSchema(),
-      prompt: stringSchema(),
-      response: nullable(stringSchema()),
-      status: { type: 'string', enum: ['PENDING', 'ANSWERED', 'EXPIRED', 'DISMISSED'] },
-      createdAt: dateTimeSchema(),
-      expiresAt: dateTimeSchema(),
-      answeredAt: nullable(dateTimeSchema()),
-    }),
     PartnerDashboardResponse: {
       type: 'object',
       additionalProperties: true,
       required: ['sharingPaused'],
       properties: {
         sharingPaused: booleanSchema(),
+        checkInsEnabled: booleanSchema(),
         calendarAccess: objectSchema({ periodDates: booleanSchema(), fertileWindow: booleanSchema() }),
         prediction: nullable(ref('PartnerPredictionResponse')),
         phase: nullable(stringSchema()),
@@ -334,9 +323,6 @@ function addResponseContracts(document) {
   response(document, 'get', '/api/v1/sync', 200, ref('SyncResponse'));
   response(document, 'post', '/api/v1/sync', 201, ref('SyncResponse'));
   response(document, 'get', '/api/v1/tips/today', 200, ref('TodayTipResponse'));
-  response(document, 'get', '/api/v1/check-ins', 200, arrayOf('CheckInResponse'));
-  response(document, 'post', '/api/v1/check-ins', 201, ref('CheckInResponse'));
-  response(document, 'post', '/api/v1/check-ins/{id}/respond', 201, ref('CheckInResponse'));
 
   for (const item of Object.values(document.paths)) {
     for (const operation of Object.values(item)) {

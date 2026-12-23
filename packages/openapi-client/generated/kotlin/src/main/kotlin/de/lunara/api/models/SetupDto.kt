@@ -64,7 +64,7 @@ data class SetupDto (
     val householdName: kotlin.String? = null,
 
     @Json(name = "preferredLanguage")
-    val preferredLanguage: SetupDto.PreferredLanguage? = PreferredLanguage.DE
+    val preferredLanguage: SetupDto.PreferredLanguage? = PreferredLanguage.EN
 
 ) {
 

@@ -36,6 +36,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param sharingPaused
  * @param calendarAccess
+ * @param checkInsEnabled
  * @param periodDates
  * @param phase
  * @param prediction
@@ -50,6 +51,9 @@ data class PartnerDashboardResponse (
 
     @Json(name = "calendarAccess")
     val calendarAccess: PartnerDashboardResponseCalendarAccess? = null,
+
+    @Json(name = "checkInsEnabled")
+    val checkInsEnabled: kotlin.Boolean? = null,
 
     @Json(name = "periodDates")
     val periodDates: kotlin.collections.List<PeriodResponse>? = null,

@@ -32,18 +32,16 @@ import com.squareup.moshi.JsonClass
  *
  * @param answeredAt
  * @param createdAt
+ * @param direction
  * @param expiresAt
- * @param householdId
  * @param id
  * @param prompt
- * @param recipientUserId
  * @param response
- * @param senderUserId
  * @param status
  */
 
 
-data class CheckInResponse (
+data class CheckInDto (
 
     @Json(name = "answeredAt")
     val answeredAt: java.time.OffsetDateTime?,
@@ -51,11 +49,11 @@ data class CheckInResponse (
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
+    @Json(name = "direction")
+    val direction: CheckInDto.Direction,
+
     @Json(name = "expiresAt")
     val expiresAt: java.time.OffsetDateTime,
-
-    @Json(name = "householdId")
-    val householdId: java.util.UUID,
 
     @Json(name = "id")
     val id: java.util.UUID,
@@ -63,20 +61,24 @@ data class CheckInResponse (
     @Json(name = "prompt")
     val prompt: kotlin.String,
 
-    @Json(name = "recipientUserId")
-    val recipientUserId: java.util.UUID,
-
     @Json(name = "response")
     val response: kotlin.String?,
 
-    @Json(name = "senderUserId")
-    val senderUserId: java.util.UUID,
-
     @Json(name = "status")
-    val status: CheckInResponse.Status
+    val status: CheckInDto.Status
 
 ) {
 
+    /**
+     *
+     *
+     * Values: SENT,RECEIVED
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Direction(val value: kotlin.String) {
+        @Json(name = "SENT") SENT("SENT"),
+        @Json(name = "RECEIVED") RECEIVED("RECEIVED");
+    }
     /**
      *
      *

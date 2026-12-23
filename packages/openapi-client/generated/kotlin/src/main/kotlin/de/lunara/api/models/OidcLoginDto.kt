@@ -57,7 +57,7 @@ data class OidcLoginDto (
 
     /* Used only when this exact external identity is provisioned for the first time */
     @Json(name = "preferredLanguage")
-    val preferredLanguage: OidcLoginDto.PreferredLanguage? = PreferredLanguage.DE
+    val preferredLanguage: OidcLoginDto.PreferredLanguage? = PreferredLanguage.EN
 
 ) {
 

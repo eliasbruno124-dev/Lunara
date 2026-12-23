@@ -58,7 +58,7 @@ data class JoinHouseholdDto (
     val username: kotlin.String,
 
     @Json(name = "preferredLanguage")
-    val preferredLanguage: JoinHouseholdDto.PreferredLanguage? = PreferredLanguage.DE
+    val preferredLanguage: JoinHouseholdDto.PreferredLanguage? = PreferredLanguage.EN
 
 ) {
 

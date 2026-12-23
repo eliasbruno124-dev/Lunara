@@ -30,14 +30,15 @@ import com.squareup.moshi.JsonClass
 /**
  *
  *
- * @param prompt
+ * @param prompt Omitted: the server asks how to help, in the recipient’s language.
  */
 
 
 data class CreateCheckInDto (
 
+    /* Omitted: the server asks how to help, in the recipient’s language. */
     @Json(name = "prompt")
-    val prompt: kotlin.String? = "Wie kann ich dich gerade unterstützen?"
+    val prompt: kotlin.String? = null
 
 ) {
 

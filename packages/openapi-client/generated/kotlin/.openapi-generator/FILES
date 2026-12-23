@@ -19,7 +19,6 @@ src/main/kotlin/de/lunara/api/apis/MetaApi.kt
 src/main/kotlin/de/lunara/api/apis/PartnerApi.kt
 src/main/kotlin/de/lunara/api/apis/PartnerTipsApi.kt
 src/main/kotlin/de/lunara/api/apis/PeriodsApi.kt
-src/main/kotlin/de/lunara/api/apis/RealtimeApi.kt
 src/main/kotlin/de/lunara/api/apis/SharingApi.kt
 src/main/kotlin/de/lunara/api/apis/SymptomsApi.kt
 src/main/kotlin/de/lunara/api/apis/SyncApi.kt
@@ -41,7 +40,7 @@ src/main/kotlin/de/lunara/api/models/AcceptInvitationDto.kt
 src/main/kotlin/de/lunara/api/models/AuthResponse.kt
 src/main/kotlin/de/lunara/api/models/AuthUserResponse.kt
 src/main/kotlin/de/lunara/api/models/ChangePasswordDto.kt
-src/main/kotlin/de/lunara/api/models/CheckInResponse.kt
+src/main/kotlin/de/lunara/api/models/CheckInDto.kt
 src/main/kotlin/de/lunara/api/models/CreateCheckInDto.kt
 src/main/kotlin/de/lunara/api/models/CreateCustomSymptomDto.kt
 src/main/kotlin/de/lunara/api/models/CreateDailyLogDto.kt
