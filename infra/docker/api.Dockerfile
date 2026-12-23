@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS base
+FROM node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS base
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends openssl ca-certificates
 
@@ -27,8 +27,8 @@ COPY services/api/prisma ./services/api/prisma
 RUN npm ci --omit=dev \
     && npm run prisma:generate --workspace=@lunara/api
 
-FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587 AS runtime
-LABEL org.opencontainers.image.version="1.6.1-node-24.21.0"
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS runtime
+LABEL org.opencontainers.image.version="1.6.1-node-24.24.0"
 ENV NODE_ENV=production \
     APP_VERSION=1.6.1 \
     PORT=3000
