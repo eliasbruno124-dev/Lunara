@@ -9,6 +9,7 @@ import {
   assertCurrentTrackerMembership,
   lockUserPeriods,
 } from '../common/database/database-coordination.js';
+import { refused } from '../common/refusals.js';
 import { AuthenticatedUser } from '../common/types/authenticated-user.js';
 import { PredictionService } from '../prediction/prediction.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -34,7 +35,6 @@ export class PeriodsService {
     const periods = await this.prisma.periodEvent.findMany({
       where: { userId, deletedAt: null },
       orderBy: { startDate: 'desc' },
-      take: 100,
     });
     return periods.map((period) => this.serialize(period));
   }
@@ -98,12 +98,10 @@ export class PeriodsService {
       return this.serialize(period);
     } catch (error) {
       if (this.isUniqueConstraintError(error)) {
-        throw new ConflictException(
-          'An active period entry already exists for this date',
-        );
+        throw this.sameStart();
       }
       if (isPeriodOverlapConstraintError(error)) {
-        throw new ConflictException(PERIOD_OVERLAP_MESSAGE);
+        throw this.overlap();
       }
       throw error;
     }
@@ -121,14 +119,8 @@ export class PeriodsService {
       const current = await tx.periodEvent.findFirst({
         where: { id, userId: user.userId, deletedAt: null },
       });
-      if (!current) throw new NotFoundException('Period entry not found');
-      if (current.version !== dto.version) {
-        throw new ConflictException({
-          message: 'Period entry was changed on another device',
-          expectedVersion: dto.version,
-          currentVersion: current.version,
-        });
-      }
+      if (!current) throw this.gone();
+      if (current.version !== dto.version) throw this.changed(current.version);
 
       const startDate = dto.startDate ?? this.localDate(current.startDate);
       const endDate =
@@ -156,13 +148,7 @@ export class PeriodsService {
           version: { increment: 1 },
         },
       });
-      if (result.count !== 1) {
-        throw new ConflictException({
-          message: 'Period entry was changed on another device',
-          expectedVersion: dto.version,
-          currentVersion: current.version,
-        });
-      }
+      if (result.count !== 1) throw this.changed(current.version);
       const entity = await tx.periodEvent.findUniqueOrThrow({ where: { id } });
       await tx.syncChange.create({
         data: {
@@ -185,12 +171,10 @@ export class PeriodsService {
       return this.serialize(updated);
     } catch (error) {
       if (this.isUniqueConstraintError(error)) {
-        throw new ConflictException(
-          'An active period entry already exists for this date',
-        );
+        throw this.sameStart();
       }
       if (isPeriodOverlapConstraintError(error)) {
-        throw new ConflictException(PERIOD_OVERLAP_MESSAGE);
+        throw this.overlap();
       }
       throw error;
     }
@@ -212,10 +196,12 @@ export class PeriodsService {
       if (result.count !== 1) {
         const existing = await tx.periodEvent.findFirst({
           where: { id, userId: user.userId },
-          select: { id: true },
+          select: { deletedAt: true, version: true },
         });
-        if (!existing) throw new NotFoundException('Period entry not found');
-        throw new ConflictException('Period entry was changed on another device');
+        if (!existing) throw this.gone();
+        // Two devices deleted the same entry. Both have what they wanted.
+        if (existing.deletedAt) return;
+        throw this.changed(existing.version);
       }
       await tx.syncChange.create({
         data: {
@@ -271,7 +257,10 @@ export class PeriodsService {
     if (!profile) throw new NotFoundException('Cycle profile not found');
     const today = this.todayInTimezone(profile.timezone);
     if (startDate > today || (endDate !== null && endDate !== undefined && endDate > today)) {
-      throw new BadRequestException('Period dates must not be in the future');
+      throw refused.badRequest({
+        reason: 'FUTURE_DATE',
+        message: 'Period dates must not be in the future',
+      });
     }
   }
 
@@ -318,9 +307,14 @@ export class PeriodsService {
     userId: string,
     dto: CreatePeriodDto,
   ): void {
-    if (!this.matchesCreateRequest(period, userId, dto)) {
-      throw new ConflictException('Client identifier is already in use');
-    }
+    if (period.deletedAt === null && this.matchesCreateRequest(period, userId, dto)) return;
+    const message = 'Client identifier is already in use';
+    if (period.userId !== userId) throw new ConflictException(message);
+    throw refused.conflict(
+      period.deletedAt
+        ? { reason: 'DELETED', message }
+        : { reason: 'CHANGED', message, currentVersion: period.version },
+    );
   }
 
   private async assertNoOverlap(
@@ -350,12 +344,25 @@ export class PeriodsService {
       select: { startDate: true },
     });
     if (!overlap) return;
-    if (this.localDate(overlap.startDate) === startDate) {
-      throw new ConflictException(
-        'An active period entry already exists for this date',
-      );
-    }
-    throw new ConflictException(PERIOD_OVERLAP_MESSAGE);
+    throw this.localDate(overlap.startDate) === startDate ? this.sameStart() : this.overlap();
+  }
+
+  private changed(currentVersion: number) {
+    const message = 'Period entry was changed on another device';
+    return refused.conflict({ reason: 'CHANGED', message, currentVersion });
+  }
+
+  private gone() {
+    return refused.notFound({ reason: 'DELETED', message: 'Period entry not found' });
+  }
+
+  private sameStart() {
+    const message = 'An active period entry already exists for this date';
+    return refused.conflict({ reason: 'SAME_DATE', message });
+  }
+
+  private overlap() {
+    return refused.conflict({ reason: 'OVERLAP', message: PERIOD_OVERLAP_MESSAGE });
   }
 
   private isUniqueConstraintError(

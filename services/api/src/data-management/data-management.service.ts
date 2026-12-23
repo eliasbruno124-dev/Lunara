@@ -320,15 +320,16 @@ export class DataManagementService {
           },
         });
       } else {
+        // Their part of the security log goes with them. The entry that says
+        // so belongs to the other person and names nobody.
+        await tx.user.delete({ where: { id: user.userId } });
         await tx.auditEvent.create({
           data: {
             householdId: user.householdId,
-            actorUserId: user.userId,
             type: AuditEventType.ACCOUNT_DELETED,
             metadata: { householdDeleted: false },
           },
         });
-        await tx.user.delete({ where: { id: user.userId } });
       }
     });
   }

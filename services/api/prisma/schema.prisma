@@ -277,7 +277,9 @@ model DailyLog {
 
   user                     User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, localDate])
+  // A partial unique index in migration 20261222200000 allows one active log
+  // per user/localDate and lets the date be logged again after a deletion.
+  @@index([userId, localDate])
   @@index([userId, updatedAt])
 }
 
@@ -422,7 +424,7 @@ model AuditEvent {
   createdAt      DateTime       @default(now())
 
   household      Household?     @relation(fields: [householdId], references: [id], onDelete: Cascade)
-  actor          User?          @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  actor          User?          @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: Cascade)
 
   @@index([householdId, createdAt])
   @@index([actorUserId, createdAt])
@@ -469,8 +471,9 @@ model CheckIn {
   householdId     String        @db.Uuid
   senderUserId    String        @db.Uuid
   recipientUserId String        @db.Uuid
-  prompt          String        @db.VarChar(240)
-  response        String?       @db.VarChar(500)
+  // Both texts are encrypted with a purpose-bound key.
+  prompt          String
+  response        String?
   status          CheckInStatus @default(PENDING)
   createdAt       DateTime      @default(now())
   expiresAt       DateTime

@@ -212,7 +212,7 @@ describe('OidcService.login', () => {
     const profiledIdentity = {
       ...verifiedIdentity,
       displayName: 'Alex',
-      preferredUsername: 'mia',
+      preferredUsername: 'alex',
     };
     const invitation = {
       id: '77777777-7777-4777-8777-777777777777',

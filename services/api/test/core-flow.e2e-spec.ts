@@ -902,11 +902,13 @@ describe('Lunara core flow (real PostgreSQL)', () => {
       .set('Authorization', `Bearer ${trackerAccess}`)
       .send({ customUnhelpfulActions: ['Frag nach einer Wärmflasche.'] })
       .expect(200);
+    // The list of unhelpful things only sorts out built-in tips. A wish counts
+    // until the tracker switches it off.
     await request(app.getHttpServer())
       .get('/api/v1/tips/today')
       .set('Authorization', `Bearer ${partnerAccess}`)
       .expect(200)
-      .expect(({ body }) => expect(body.tip).toBeNull());
+      .expect(({ body }) => expect(body.tip.id).toBe(symptomTipId));
     await request(app.getHttpServer())
       .delete(`/api/v1/tips/custom/${symptomTipId}`)
       .set('Authorization', `Bearer ${trackerAccess}`)

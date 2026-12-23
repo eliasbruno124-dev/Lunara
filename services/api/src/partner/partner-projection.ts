@@ -12,6 +12,7 @@ export interface PartnerSharingSettings {
   shareSymptoms: boolean;
   shareNotes: boolean;
   shareFertileWindow: boolean;
+  checkInsEnabled: boolean;
   sharingPaused: boolean;
   privateDate: Date | null;
 }
@@ -34,12 +35,19 @@ export interface PartnerProjectionInput {
   today: string;
 }
 
+/**
+ * The partner only learns that there is no forecast. The actual reason can be
+ * a pregnancy, contraception or menopause and is nobody else's business.
+ */
+export const PARTNER_UNAVAILABLE_REASON = 'UNAVAILABLE';
+
 export function projectPartnerDashboard(input: PartnerProjectionInput) {
   const { settings } = input;
   const privateToday = settings.privateDate?.toISOString().slice(0, 10) === input.today;
   if (settings.sharingPaused) {
     return {
       sharingPaused: true,
+      checkInsEnabled: false,
       calendarAccess: { periodDates: false, fertileWindow: false },
       prediction: null,
       phase: null,
@@ -73,7 +81,10 @@ export function projectPartnerDashboard(input: PartnerProjectionInput) {
           ? input.prediction.basedOnCycleCount
           : undefined,
         variationDays: settings.sharePrediction ? input.prediction.variationDays : undefined,
-        reason: settings.sharePrediction ? input.prediction.reason : undefined,
+        reason:
+          settings.sharePrediction && input.prediction.available === false
+            ? PARTNER_UNAVAILABLE_REASON
+            : undefined,
         fertileWindowFrom: settings.shareFertileWindow && !privateToday
           ? supportedFertility ? input.prediction.fertileWindowFrom : null
           : undefined,
@@ -105,6 +116,7 @@ export function projectPartnerDashboard(input: PartnerProjectionInput) {
 
   return {
     sharingPaused: false,
+    checkInsEnabled: settings.checkInsEnabled,
     // Disclose only effective access, not the underlying private-day choice or
     // whether any health record exists. Older clients can ignore this metadata.
     calendarAccess: {

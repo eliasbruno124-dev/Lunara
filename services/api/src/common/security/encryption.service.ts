@@ -2,6 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from 'node:crypto';
 
+/** How every text starts that was encrypted for one purpose. */
+export const PURPOSE_BOUND_PREFIX = 'v2p.';
+
 @Injectable()
 export class EncryptionService {
   private readonly key: Buffer;
@@ -37,12 +40,12 @@ export class EncryptionService {
   /** Credentials must not be decryptable through the legacy health-note path. */
   encryptForPurpose(value: string, purpose: string): string {
     const context = this.purposeContext(purpose);
-    const key = createHmac('sha256', this.key).update(context).digest();
+    const key = this.purposeKey(context);
     const iv = randomBytes(12);
     const cipher = createCipheriv('aes-256-gcm', key, iv);
     cipher.setAAD(context);
     const ciphertext = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
-    return `v2p.${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${cipher.getAuthTag().toString('base64url')}`;
+    return `${PURPOSE_BOUND_PREFIX}${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${cipher.getAuthTag().toString('base64url')}`;
   }
 
   decryptForPurpose(value: string, purpose: string): string {
@@ -52,7 +55,7 @@ export class EncryptionService {
       throw new Error('Unsupported purpose-bound encrypted value');
     }
     const context = this.purposeContext(purpose);
-    const key = createHmac('sha256', this.key).update(context).digest();
+    const key = this.purposeKey(context);
     const iv = Buffer.from(ivValue, 'base64url');
     const tag = Buffer.from(tagValue, 'base64url');
     if (iv.length !== 12 || tag.length !== 16) throw new Error('Invalid encrypted value');
@@ -63,6 +66,16 @@ export class EncryptionService {
       decipher.update(Buffer.from(ciphertextValue, 'base64url')),
       decipher.final(),
     ]).toString('utf8');
+  }
+
+  /** Recognizes a text again. Without the key nobody can check a guess against it. */
+  fingerprint(value: string, purpose: string): string {
+    const key = this.purposeKey(this.purposeContext(purpose));
+    return createHmac('sha256', key).update(value, 'utf8').digest('hex');
+  }
+
+  private purposeKey(context: Buffer): Buffer {
+    return createHmac('sha256', this.key).update(context).digest();
   }
 
   private purposeContext(purpose: string): Buffer {

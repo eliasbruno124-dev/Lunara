@@ -121,12 +121,11 @@ if [ "${1:-}" = "node" ] && [ -s "$SECRETS_DIR/bootstrap_token" ] \
         if (!meta.setupRequired) return;
         console.error(`
 ========================================================================
-  Lunara setup code (only needed once, for the very first account):
+  Lunara setup code, needed once for the first account:
 
       ${process.env.BOOTSTRAP_TOKEN}
 
-  Open ${process.env.PUBLIC_BASE_URL || "your Lunara address"}, choose "My own server"
-  and create your account.
+  Open ${process.env.PUBLIC_BASE_URL || "your Lunara address"} and enter it there.
 ========================================================================
 `);
       })

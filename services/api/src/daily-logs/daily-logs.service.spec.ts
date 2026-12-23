@@ -1,4 +1,4 @@
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, HttpException } from '@nestjs/common';
 import { PreferredLanguage, UserRole } from '@prisma/client';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
@@ -256,6 +256,130 @@ describe('DailyLogsService client identifier idempotency', () => {
       }),
     ).resolves.toEqual(expect.objectContaining({ id, mood: null }));
     expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+  });
+
+  it('removes the content together with the entry and keeps only an empty row', async () => {
+    const id = 'bf3bc5a9-8850-4aec-89e6-8c9644b15732';
+    const tx = {
+      $queryRaw: jest.fn().mockResolvedValue([]),
+      membership: {
+        findUnique: jest.fn().mockResolvedValue({
+          userId: tracker.userId,
+          householdId: tracker.householdId,
+          role: UserRole.TRACKER,
+        }),
+      },
+      dailyLog: {
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        findUniqueOrThrow: jest.fn().mockResolvedValue({ id, version: 3 }),
+      },
+      syncChange: { create: jest.fn().mockResolvedValue({}) },
+    };
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+    };
+    const service = new DailyLogsService(prisma as never, {} as never);
+
+    await service.remove(tracker, id, 2);
+
+    expect(tx.dailyLog.updateMany).toHaveBeenCalledWith({
+      where: { id, userId: tracker.userId, version: 2, deletedAt: null },
+      data: {
+        flowLevel: null,
+        painLevel: null,
+        mood: null,
+        energy: null,
+        sleepQuality: null,
+        bodyTemperature: null,
+        ovulationTestResult: null,
+        customSymptoms: [],
+        encryptedNote: null,
+        deletedAt: expect.any(Date) as unknown,
+        version: { increment: 1 },
+      },
+    });
+    expect(tx.syncChange.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ entityId: id, operation: 'DELETE', entityVersion: 3 }) as unknown,
+    });
+  });
+
+  it.each([
+    ['accepts the deletion of an entry that another device has deleted', { deletedAt: new Date() }, null],
+    ['refuses to delete an entry that another device has changed', { deletedAt: null }, 409],
+  ])('%s', async (_, existing, status) => {
+    const tx = {
+      membership: {
+        findUnique: jest.fn().mockResolvedValue({
+          userId: tracker.userId,
+          householdId: tracker.householdId,
+          role: UserRole.TRACKER,
+        }),
+      },
+      $queryRaw: jest.fn().mockResolvedValue([]),
+      dailyLog: {
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+        findFirst: jest.fn().mockResolvedValue(existing),
+      },
+      syncChange: { create: jest.fn() },
+    };
+    const prisma = {
+      $transaction: jest.fn((operation: (client: typeof tx) => Promise<void>) => operation(tx)),
+    };
+    const service = new DailyLogsService(prisma as never, {} as never);
+
+    const outcome: unknown = await service
+      .remove(tracker, 'bf3bc5a9-8850-4aec-89e6-8c9644b15732', 2)
+      .then(() => null, (error: HttpException) => error.getStatus());
+
+    expect(outcome).toBe(status);
+    expect(tx.syncChange.create).not.toHaveBeenCalled();
+  });
+
+  it('ignores a deleted entry when the same day is logged again', async () => {
+    const tx = {
+      $queryRaw: jest.fn().mockResolvedValue([]),
+      membership: {
+        findUnique: jest.fn().mockResolvedValue({
+          userId: tracker.userId,
+          householdId: tracker.householdId,
+          role: UserRole.TRACKER,
+        }),
+      },
+      dailyLog: {
+        findUnique: jest.fn().mockResolvedValue(null),
+        findFirst: jest.fn().mockResolvedValue(null),
+        create: jest.fn().mockImplementation(({ data }: { data: object }) => ({
+          flowLevel: null, painLevel: null, energy: null, sleepQuality: null,
+          bodyTemperature: null, ovulationTestResult: null, createdAt: new Date(),
+          updatedAt: new Date(), deletedAt: null, version: 1, ...data,
+        })),
+      },
+      syncChange: { create: jest.fn().mockResolvedValue({}) },
+    };
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+    };
+    const service = new DailyLogsService(prisma as never, {} as never);
+
+    await service.create(tracker, {
+      id: 'bf3bc5a9-8850-4aec-89e6-8c9644b15732',
+      localDate: '2026-08-10',
+      painLevel: 2,
+    });
+
+    expect(tx.dailyLog.findFirst).toHaveBeenCalledWith({
+      where: {
+        userId: tracker.userId,
+        localDate: new Date('2026-08-10T00:00:00.000Z'),
+        deletedAt: null,
+      },
+      select: { id: true },
+    });
+    expect(tx.dailyLog.create).toHaveBeenCalledTimes(1);
   });
 
   it('accepts and preserves explicit nulls for nullable scalar DTO fields', async () => {

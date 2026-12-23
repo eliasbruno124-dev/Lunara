@@ -47,8 +47,8 @@ describe('validateEnvironment', () => {
     expect(() =>
       validateEnvironment({ ...valid, PUBLIC_BASE_URL: 'http://lunara.example.test' }),
     ).toThrow('HTTPS');
-    expect(() => validateEnvironment({ ...valid, NTPY_ENABLED: 'yes' })).toThrow(
-      'NTPY_ENABLED must be true or false',
+    expect(() => validateEnvironment({ ...valid, REGISTRATION_ENABLED: 'yes' })).toThrow(
+      'REGISTRATION_ENABLED must be true or false',
     );
   });
 

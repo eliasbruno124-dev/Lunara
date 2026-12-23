@@ -27,6 +27,18 @@ describe('purpose-separated encryption', () => {
     expect(() => encryption.decryptForPurpose(note.replace(/^v1\./u, 'v2p.'), purpose)).toThrow();
   });
 
+  it('recognizes a text only with the same key and for the same purpose', () => {
+    const other = new EncryptionService({
+      getOrThrow: () => Buffer.alloc(32, 8).toString('base64'),
+    } as unknown as ConfigService);
+    const fingerprint = encryption.fingerprint('synthetic note', purpose);
+    expect(fingerprint).toMatch(/^[0-9a-f]{64}$/u);
+    expect(encryption.fingerprint('synthetic note', purpose)).toBe(fingerprint);
+    expect(encryption.fingerprint('synthetic note.', purpose)).not.toBe(fingerprint);
+    expect(encryption.fingerprint('synthetic note', 'other-purpose')).not.toBe(fingerprint);
+    expect(other.fingerprint('synthetic note', purpose)).not.toBe(fingerprint);
+  });
+
   it('rejects tampered tags, unsupported framing and malformed purpose', () => {
     const value = encryption.encryptForPurpose('test', purpose);
     const parts = value.split('.');

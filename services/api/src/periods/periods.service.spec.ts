@@ -1,4 +1,4 @@
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, HttpException } from '@nestjs/common';
 import {
   PeriodSource,
   PreferredLanguage,
@@ -408,6 +408,35 @@ describe('PeriodsService period mutation safety', () => {
       'An active period entry already exists for this date',
     );
     expect((error as Error).message).not.toContain(current.id);
+    expect(predictions.recalculateAndCache).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['accepts the deletion of an entry that another device has deleted', { deletedAt: new Date() }, null],
+    ['refuses to delete an entry that another device has changed', { deletedAt: null }, 409],
+    ['does not know an entry of somebody else', null, 404],
+  ])('%s', async (_, existing, status) => {
+    const transaction = {
+      $queryRaw: jest.fn().mockResolvedValue([{ locked: true }]),
+      membership: currentTrackerMembership(),
+      periodEvent: {
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+        findFirst: jest.fn().mockResolvedValue(existing),
+      },
+      syncChange: { create: jest.fn() },
+    };
+    const prisma = {
+      $transaction: jest.fn((operation: (tx: typeof transaction) => Promise<void>) => operation(transaction)),
+    };
+    const predictions = { recalculateAndCache: jest.fn() };
+    const service = new PeriodsService(prisma as never, predictions as never);
+
+    const outcome: unknown = await service
+      .remove(tracker, 'bb533a3c-8bf2-48bb-9674-cd944a8038eb', 2)
+      .then(() => null, (error: HttpException) => error.getStatus());
+
+    expect(outcome).toBe(status);
+    expect(transaction.syncChange.create).not.toHaveBeenCalled();
     expect(predictions.recalculateAndCache).not.toHaveBeenCalled();
   });
 });

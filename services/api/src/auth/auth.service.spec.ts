@@ -777,7 +777,7 @@ describe('AuthService.register', () => {
       select: { bootstrappedAt: true },
     });
     expect(tx.household.create).toHaveBeenCalledWith({
-      data: { name: 'Private Beziehung' },
+      data: { name: 'Private relationship' },
     });
     expect(tx.membership.create).toHaveBeenCalledWith({
       data: { householdId, userId, role: UserRole.TRACKER },

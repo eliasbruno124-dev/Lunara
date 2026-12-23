@@ -1,6 +1,7 @@
 import { Controller, Get, Header } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { PACKAGE_VERSION } from '../common/app-version.js';
 import { isServerBootstrapped } from '../common/database/database-coordination.js';
 import { Public } from '../common/decorators/public.decorator.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -64,7 +65,7 @@ export class MetaController {
     const oidcPrimary = oidcEnabled && gatewayMode === 'authentik';
     return {
       name: this.config.get<string>('lunara.appName', 'Lunara'),
-      version: this.config.get<string>('lunara.appVersion', '1.1.0'),
+      version: this.config.get<string>('lunara.appVersion', PACKAGE_VERSION),
       apiVersion: 'v1',
       gatewayMode,
       setupRequired: !bootstrapped,

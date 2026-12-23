@@ -4,7 +4,8 @@ export interface PredefinedSymptom {
   labelEn: string;
 }
 
-export const PREDEFINED_SYMPTOMS: readonly PredefinedSymptom[] = Object.freeze([
+/** Daily logs store either the key or one of the labels, so all three stay stable. */
+export const PREDEFINED_SYMPTOMS = [
   { key: 'CRAMPS', labelDe: 'Krämpfe', labelEn: 'Cramps' },
   { key: 'HEADACHE', labelDe: 'Kopfschmerzen', labelEn: 'Headache' },
   { key: 'BACK_PAIN', labelDe: 'Rückenschmerzen', labelEn: 'Back pain' },
@@ -17,4 +18,6 @@ export const PREDEFINED_SYMPTOMS: readonly PredefinedSymptom[] = Object.freeze([
   { key: 'STRESS', labelDe: 'Stress', labelEn: 'Stress' },
   { key: 'GOOD_MOOD', labelDe: 'Gute Stimmung', labelEn: 'Good mood' },
   { key: 'HIGH_ENERGY', labelDe: 'Hohe Energie', labelEn: 'High energy' },
-]);
+] as const satisfies readonly PredefinedSymptom[];
+
+export type SymptomKey = (typeof PREDEFINED_SYMPTOMS)[number]['key'];

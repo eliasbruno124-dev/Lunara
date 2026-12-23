@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { DailyLog, Prisma, SyncOperation } from '@prisma/client';
 import { assertCurrentTrackerMembership } from '../common/database/database-coordination.js';
+import { refused } from '../common/refusals.js';
 import { AuthenticatedUser } from '../common/types/authenticated-user.js';
 import { EncryptionService } from '../common/security/encryption.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -47,25 +48,29 @@ export class DailyLogsService {
       const existing = await tx.dailyLog.findUnique({ where: { id: dto.id } });
       if (existing) {
         if (
-          existing.userId !== user.userId ||
-          !this.matchesCreateRequest(existing, dto)
+          existing.userId === user.userId &&
+          existing.deletedAt === null &&
+          this.matchesCreateRequest(existing, dto)
         ) {
-          throw new ConflictException(
-            'Client identifier is in use for another daily log payload',
-          );
+          return existing;
         }
-        return existing;
+        const message = 'Client identifier is in use for another daily log payload';
+        if (existing.userId !== user.userId) throw new ConflictException(message);
+        throw this.overtaken(existing, message);
       }
-      const sameDate = await tx.dailyLog.findUnique({
+      const sameDate = await tx.dailyLog.findFirst({
         where: {
-          userId_localDate: {
-            userId: user.userId,
-            localDate: this.parseDate(dto.localDate),
-          },
+          userId: user.userId,
+          localDate: this.parseDate(dto.localDate),
+          deletedAt: null,
         },
+        select: { id: true },
       });
       if (sameDate) {
-        throw new ConflictException('A daily log already exists for this date');
+        throw refused.conflict({
+          reason: 'SAME_DATE',
+          message: 'A daily log already exists for this date',
+        });
       }
       const created = await tx.dailyLog.create({ data: this.createData(user.userId, dto) });
       await this.recordChange(tx, user, created, SyncOperation.UPSERT);
@@ -103,7 +108,9 @@ export class DailyLogsService {
           version: { increment: 1 },
         },
       });
-      if (result.count !== 1) throw new ConflictException('Daily log changed on another device');
+      if (result.count !== 1) {
+        throw this.overtaken(await this.currentState(tx, user, id));
+      }
       const log = await tx.dailyLog.findUniqueOrThrow({ where: { id } });
       await this.recordChange(tx, user, log, SyncOperation.UPSERT);
       return log;
@@ -122,11 +129,33 @@ export class DailyLogsService {
   ): Promise<void> {
     const operation = async (tx: Prisma.TransactionClient): Promise<void> => {
       await assertCurrentTrackerMembership(tx, user);
+      // Other devices only need to learn that the entry is gone, so its content
+      // is removed right away. The empty row follows after the retention period.
       const result = await tx.dailyLog.updateMany({
         where: { id, userId: user.userId, version, deletedAt: null },
-        data: { deletedAt: new Date(), version: { increment: 1 } },
+        data: {
+          flowLevel: null,
+          painLevel: null,
+          mood: null,
+          energy: null,
+          sleepQuality: null,
+          bodyTemperature: null,
+          ovulationTestResult: null,
+          customSymptoms: [],
+          encryptedNote: null,
+          deletedAt: new Date(),
+          version: { increment: 1 },
+        },
       });
-      if (result.count !== 1) throw new ConflictException('Daily log changed or no longer exists');
+      if (result.count !== 1) {
+        const existing = await this.currentState(tx, user, id);
+        if (!existing) {
+          throw refused.notFound({ reason: 'DELETED', message: 'Daily log not found' });
+        }
+        // Two devices deleted the same entry. Both have what they wanted.
+        if (existing.deletedAt) return;
+        throw this.overtaken(existing);
+      }
       const log = await tx.dailyLog.findUniqueOrThrow({ where: { id } });
       await this.recordChange(tx, user, log, SyncOperation.DELETE);
     };
@@ -135,6 +164,25 @@ export class DailyLogsService {
     } else {
       await this.prisma.$transaction(operation);
     }
+  }
+
+  private currentState(tx: Prisma.TransactionClient, user: AuthenticatedUser, id: string) {
+    return tx.dailyLog.findFirst({
+      where: { id, userId: user.userId },
+      select: { deletedAt: true, version: true },
+    });
+  }
+
+  /** Another device was faster. */
+  private overtaken(
+    current: Pick<DailyLog, 'deletedAt' | 'version'> | null,
+    message = 'Daily log changed on another device',
+  ) {
+    return refused.conflict(
+      current && !current.deletedAt
+        ? { reason: 'CHANGED', message, currentVersion: current.version }
+        : { reason: 'DELETED', message },
+    );
   }
 
   async findOwned(userId: string, id: string): Promise<DailyLog> {

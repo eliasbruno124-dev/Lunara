@@ -47,8 +47,8 @@ export class PartnerService {
         take: 6,
         select: { startDate: true, endDate: true },
       }),
-      this.prisma.dailyLog.findUnique({
-        where: { userId_localDate: { userId: tracker.userId, localDate: todayDate } },
+      this.prisma.dailyLog.findFirst({
+        where: { userId: tracker.userId, localDate: todayDate, deletedAt: null },
       }),
     ]);
     if (!settings) throw new NotFoundException('Sharing settings not found');
@@ -90,7 +90,7 @@ export class PartnerService {
         startDate: period.startDate.toISOString().slice(0, 10),
         endDate: period.endDate?.toISOString().slice(0, 10) ?? null,
       })),
-      todayLog: todayLog && !todayLog.deletedAt
+      todayLog: todayLog
         ? {
             localDate: today,
             flowLevel: todayLog.flowLevel,

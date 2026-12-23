@@ -1,9 +1,15 @@
-import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma, UserRole } from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { lockUserPeriods } from '../common/database/database-coordination.js';
+import { EncryptionService } from '../common/security/encryption.service.js';
 import { AuthenticatedUser } from '../common/types/authenticated-user.js';
 import { DailyLogsService } from '../daily-logs/daily-logs.service.js';
 import { CreateDailyLogDto, UpdateDailyLogDto } from '../daily-logs/daily-logs.dto.js';
@@ -18,6 +24,15 @@ import {
   SyncMutationOperationDto,
   SyncRequestDto,
 } from './sync.dto.js';
+import {
+  AppliedMutation,
+  parseReceipt,
+  receiptFor,
+  SYNC_RECEIPT_PATH,
+  SyncResult,
+} from './sync-receipt.js';
+
+const REQUEST_PURPOSE = 'sync-request';
 
 @Injectable()
 export class SyncService {
@@ -27,26 +42,26 @@ export class SyncService {
     private readonly logs: DailyLogsService,
     private readonly partner: PartnerService,
     private readonly predictions: PredictionService,
+    private readonly encryption: EncryptionService,
   ) {}
 
-  async pull(user: AuthenticatedUser, cursorValue = '0') {
-    const cursor = this.parseCursor(cursorValue);
+  /** @param overtaken entries whose changes the device may have skipped, see `push` */
+  async pull(user: AuthenticatedUser, cursorValue = '0', overtaken: string[] = []) {
+    const requested = this.parseCursor(cursorValue);
     if (user.role === UserRole.PARTNER) {
-      const latest = await this.prisma.syncChange.findFirst({
-        where: { householdId: user.householdId, cursor: { gt: cursor } },
-        orderBy: { cursor: 'desc' },
-        select: { cursor: true },
-      });
       return {
-        cursor: (latest?.cursor ?? cursor).toString(),
+        // The current one would tell when something was recorded, even if none
+        // of it is shared.
+        cursor: requested.toString(),
         hasMore: false,
         changes: [],
         partnerDashboard: await this.partner.dashboard(user),
       };
     }
 
+    const cursor = await this.readingPosition(user, requested, overtaken);
     const changes = await this.prisma.syncChange.findMany({
-      where: { householdId: user.householdId, ownerUserId: user.userId, cursor: { gt: cursor } },
+      where: { ...this.changesOf(user), cursor: { gt: cursor } },
       orderBy: { cursor: 'asc' },
       take: 501,
     });
@@ -70,23 +85,67 @@ export class SyncService {
   }
 
   async push(user: AuthenticatedUser, request: SyncRequestDto) {
-    const results = [];
+    const results: SyncResult[] = [];
+    const overtaken: string[] = [];
     for (const mutation of request.mutations) {
-      results.push(await this.applyIdempotently(user, mutation));
+      const result = await this.applyIdempotently(user, mutation);
+      results.push(result);
+      if (mutation.operation === SyncMutationOperationDto.UPSERT && !('entity' in result)) {
+        overtaken.push(result.id);
+      }
     }
     return {
       results,
-      ...(await this.pull(user, request.cursor ?? '0')),
+      ...(await this.pull(user, request.cursor ?? '0', overtaken)),
     };
+  }
+
+  /**
+   * Usually a device continues at its cursor. There are two exceptions.
+   *
+   * While its own change to an entry waits, a device skips what others did to
+   * that entry, and its cursor moves on. If its change then turns out to have
+   * been applied long ago and to be overtaken, it has to see the rest again.
+   *
+   * After an older backup has been restored, the cursor lies beyond the newest
+   * change. The device would miss everything up to there, so it starts over.
+   */
+  private async readingPosition(
+    user: AuthenticatedUser,
+    requested: bigint,
+    overtaken: string[],
+  ): Promise<bigint> {
+    if (requested === 0n) return requested;
+    const known = await this.prisma.syncChange.findFirst({
+      where: { ...this.changesOf(user), cursor: { gte: requested } },
+      select: { cursor: true },
+    });
+    if (!known) return 0n;
+    if (overtaken.length === 0) return requested;
+
+    const latest = await this.prisma.syncChange.groupBy({
+      by: ['entityId'],
+      where: { ...this.changesOf(user), entityId: { in: overtaken } },
+      _max: { cursor: true },
+    });
+    return latest.reduce((position, { _max: { cursor } }) => (
+      cursor !== null && cursor <= position ? cursor - 1n : position
+    ), requested);
+  }
+
+  private changesOf(user: AuthenticatedUser) {
+    return { householdId: user.householdId, ownerUserId: user.userId };
   }
 
   private async applyIdempotently(
     user: AuthenticatedUser,
     mutation: SyncMutationDto,
-  ): Promise<Prisma.JsonObject> {
-    const requestHash = createHash('sha256')
-      .update(this.stableJson(mutation))
-      .digest('hex');
+  ): Promise<SyncResult> {
+    const request = this.stableJson(mutation);
+    const requestHash = this.encryption.fingerprint(request, REQUEST_PURPOSE);
+    // Servers before 1.7.0 stored a hash without a key. Their receipts expire
+    // 30 days after the update, then this comparison can go.
+    const olderHash = createHash('sha256').update(request).digest('hex');
     return this.prisma.$transaction(async (tx) => {
       const now = new Date();
       const reserved = await tx.idempotencyKey.createMany({
@@ -95,7 +154,7 @@ export class SyncService {
           householdId: user.householdId,
           key: mutation.clientMutationId,
           method: 'POST',
-          path: '/api/v1/sync',
+          path: SYNC_RECEIPT_PATH,
           requestHash,
           responseStatus: 102,
           responseBody: { pending: true },
@@ -114,7 +173,7 @@ export class SyncService {
           },
         });
         const matchesCurrentRequest =
-          stored.requestHash === requestHash &&
+          [requestHash, olderHash].includes(stored.requestHash) &&
           stored.householdId === user.householdId;
         const isExpired = stored.expiresAt <= now;
 
@@ -125,7 +184,7 @@ export class SyncService {
             );
           }
           if (stored.responseStatus !== 102) {
-            return stored.responseBody as Prisma.JsonObject;
+            return this.replay(tx, user, mutation, stored.responseBody);
           }
 
           // Versions before 1.0.7 could commit an entity and leave a pending
@@ -143,7 +202,7 @@ export class SyncService {
               user.userId,
               user.householdId,
               mutation.clientMutationId,
-              requestHash,
+              stored.requestHash,
               recovered,
             );
             return recovered;
@@ -169,7 +228,7 @@ export class SyncService {
               user.userId,
               user.householdId,
               mutation.clientMutationId,
-              requestHash,
+              stored.requestHash,
               recovered,
             );
             return recovered;
@@ -188,7 +247,7 @@ export class SyncService {
           data: {
             householdId: user.householdId,
             method: 'POST',
-            path: '/api/v1/sync',
+            path: SYNC_RECEIPT_PATH,
             requestHash,
             responseStatus: 102,
             createdAt: now,
@@ -212,66 +271,107 @@ export class SyncService {
         requestHash,
         response,
       );
-      return response as unknown as Prisma.JsonObject;
+      return response;
     });
+  }
+
+  /**
+   * Answers a repeated mutation. The entry is included only while it is still
+   * what this mutation made of it. The Android app 1.6.1 takes over nothing but
+   * its version. With a later one it would take its own content for the current
+   * one and overwrite what the other device has recorded.
+   */
+  private async replay(
+    tx: Prisma.TransactionClient,
+    user: AuthenticatedUser,
+    mutation: SyncMutationDto,
+    stored: Prisma.JsonValue,
+  ): Promise<SyncResult> {
+    const receipt = parseReceipt(stored);
+    if (!receipt) {
+      throw new ConflictException('The result of this mutation is no longer readable');
+    }
+    const { clientMutationId, entityType, id } = receipt;
+    const entity = receipt.deleted ? null : await this.currentEntry(tx, user, entityType, id);
+    if (!entity) return { clientMutationId, entityType, id, deleted: true };
+    const { payload } = mutation;
+    const produced = 'version' in payload ? this.requiredNumber(payload, 'version') + 1 : 1;
+    return entity.version === produced
+      ? { clientMutationId, entityType, entity }
+      : { clientMutationId, entityType, id };
+  }
+
+  private async currentEntry(
+    tx: Prisma.TransactionClient,
+    user: AuthenticatedUser,
+    entityType: SyncEntityTypeDto,
+    id: string,
+  ) {
+    const where = { id, userId: user.userId, deletedAt: null };
+    if (entityType === SyncEntityTypeDto.PERIOD) {
+      const period = await tx.periodEvent.findFirst({ where });
+      return period && this.periods.serialize(period);
+    }
+    const log = await tx.dailyLog.findFirst({ where });
+    return log && this.logs.serialize(log);
   }
 
   private async applyMutation(
     tx: Prisma.TransactionClient,
     user: AuthenticatedUser,
     mutation: SyncMutationDto,
-  ) {
-    const payload = mutation.payload;
+  ): Promise<AppliedMutation> {
+    const { clientMutationId, entityType, operation, payload } = mutation;
     const id = this.requiredUuid(payload, 'id');
-    if (mutation.entityType === SyncEntityTypeDto.PERIOD) {
-      if (mutation.operation === SyncMutationOperationDto.DELETE) {
-        await this.periods.remove(
-          user,
-          id,
-          this.requiredNumber(payload, 'version'),
-          tx,
-        );
-        return { clientMutationId: mutation.clientMutationId, entityType: mutation.entityType, id, deleted: true };
+    const isPeriod = entityType === SyncEntityTypeDto.PERIOD;
+    if (operation === SyncMutationOperationDto.DELETE) {
+      const version = this.requiredNumber(payload, 'version');
+      try {
+        await (isPeriod ? this.periods : this.logs).remove(user, id, version, tx);
+      } catch (error) {
+        // The clean-up may have removed the last trace of an entry before a
+        // device that was offline for weeks deletes it as well.
+        if (!(error instanceof NotFoundException)) throw error;
       }
-      if ('version' in payload) {
-        const updatePayload = Object.fromEntries(
-          Object.entries(payload).filter(([key]) => key !== 'id'),
-        );
-        const dto = await this.validatedPayload(UpdatePeriodDto, updatePayload);
-        const result = await this.periods.update(user, id, dto, tx);
-        return { clientMutationId: mutation.clientMutationId, entityType: mutation.entityType, entity: result };
-      }
-      const dto = await this.validatedPayload(CreatePeriodDto, payload);
-      const result = await this.periods.create(user, dto, tx);
-      return { clientMutationId: mutation.clientMutationId, entityType: mutation.entityType, entity: result };
+      return { clientMutationId, entityType, id, deleted: true };
     }
-    if (mutation.entityType === SyncEntityTypeDto.DAILY_LOG) {
-      if (mutation.operation === SyncMutationOperationDto.DELETE) {
-        await this.logs.remove(
-          user,
-          id,
-          this.requiredNumber(payload, 'version'),
-          tx,
-        );
-        return { clientMutationId: mutation.clientMutationId, entityType: mutation.entityType, id, deleted: true };
-      }
-      if ('version' in payload) {
-        const dto = await this.validatedPayload(UpdateDailyLogDto, payload);
-        const result = await this.logs.update(user, id, dto, tx);
-        return { clientMutationId: mutation.clientMutationId, entityType: mutation.entityType, entity: result };
-      }
-      const dto = await this.validatedPayload(CreateDailyLogDto, payload);
-      const result = await this.logs.create(user, dto, tx);
-      return { clientMutationId: mutation.clientMutationId, entityType: mutation.entityType, entity: result };
+    const entity = isPeriod
+      ? await this.savePeriod(tx, user, id, payload)
+      : await this.saveDailyLog(tx, user, id, payload);
+    return { clientMutationId, entityType, entity };
+  }
+
+  private async savePeriod(
+    tx: Prisma.TransactionClient,
+    user: AuthenticatedUser,
+    id: string,
+    payload: Record<string, unknown>,
+  ) {
+    if (!('version' in payload)) {
+      return this.periods.create(user, await this.validatedPayload(CreatePeriodDto, payload), tx);
     }
-    throw new BadRequestException('Unsupported sync entity type');
+    const changes = Object.fromEntries(
+      Object.entries(payload).filter(([key]) => key !== 'id'),
+    );
+    return this.periods.update(user, id, await this.validatedPayload(UpdatePeriodDto, changes), tx);
+  }
+
+  private async saveDailyLog(
+    tx: Prisma.TransactionClient,
+    user: AuthenticatedUser,
+    id: string,
+    payload: Record<string, unknown>,
+  ) {
+    return 'version' in payload
+      ? this.logs.update(user, id, await this.validatedPayload(UpdateDailyLogDto, payload), tx)
+      : this.logs.create(user, await this.validatedPayload(CreateDailyLogDto, payload), tx);
   }
 
   private async recoverCommittedMutation(
     tx: Prisma.TransactionClient,
     user: AuthenticatedUser,
     mutation: SyncMutationDto,
-  ): Promise<Prisma.JsonObject | null> {
+  ): Promise<AppliedMutation | null> {
     const payload = mutation.payload;
     const id = this.requiredUuid(payload, 'id');
     if (mutation.entityType === SyncEntityTypeDto.PERIOD) {
@@ -337,7 +437,7 @@ export class SyncService {
           clientMutationId: mutation.clientMutationId,
           entityType: mutation.entityType,
           entity: this.periods.serialize(period),
-        } as unknown as Prisma.JsonObject;
+        };
       }
 
       const dto = await this.validatedPayload(CreatePeriodDto, payload);
@@ -361,7 +461,7 @@ export class SyncService {
         clientMutationId: mutation.clientMutationId,
         entityType: mutation.entityType,
         entity: this.periods.serialize(period),
-      } as unknown as Prisma.JsonObject;
+      };
     }
 
     if (mutation.entityType === SyncEntityTypeDto.DAILY_LOG) {
@@ -415,7 +515,7 @@ export class SyncService {
           clientMutationId: mutation.clientMutationId,
           entityType: mutation.entityType,
           entity: this.logs.serialize(log),
-        } as unknown as Prisma.JsonObject;
+        };
       }
 
       const dto = await this.validatedPayload(CreateDailyLogDto, payload);
@@ -438,7 +538,7 @@ export class SyncService {
         clientMutationId: mutation.clientMutationId,
         entityType: mutation.entityType,
         entity: this.logs.serialize(log),
-      } as unknown as Prisma.JsonObject;
+      };
     }
     return null;
   }
@@ -471,7 +571,7 @@ export class SyncService {
     householdId: string,
     key: string,
     requestHash: string,
-    response: object,
+    response: AppliedMutation,
   ): Promise<void> {
     const completed = await tx.idempotencyKey.updateMany({
       where: {
@@ -483,7 +583,7 @@ export class SyncService {
       },
       data: {
         responseStatus: 200,
-        responseBody: response as Prisma.InputJsonValue,
+        responseBody: { ...receiptFor(response) },
         expiresAt: new Date(Date.now() + 30 * 86_400_000),
       },
     });

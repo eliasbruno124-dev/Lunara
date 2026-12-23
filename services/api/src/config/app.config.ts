@@ -1,3 +1,5 @@
+import { PACKAGE_VERSION } from '../common/app-version.js';
+
 export interface LunaraConfig {
   appName: string;
   appVersion: string;
@@ -46,7 +48,7 @@ const defaultOidcDiscoveryUrl = (issuer: string): string =>
 export const appConfig = (): { lunara: LunaraConfig } => ({
   lunara: {
     appName: process.env.APP_NAME?.trim() || 'Lunara',
-    appVersion: process.env.APP_VERSION?.trim() || '1.1.4',
+    appVersion: process.env.APP_VERSION?.trim() || PACKAGE_VERSION,
     gatewayMode: gatewayModeValue(process.env.GATEWAY_MODE),
     publicBaseUrl: process.env.PUBLIC_BASE_URL?.trim() || 'http://localhost:3000',
     registrationEnabled: booleanValue(process.env.REGISTRATION_ENABLED),
@@ -173,7 +175,7 @@ export function validateEnvironment(
   positiveInteger('OIDC_MAX_TOKEN_AGE_SECONDS', 3_600, 60, 86_400);
   positiveInteger('OIDC_CLOCK_TOLERANCE_SECONDS', 30, 0, 120);
 
-  for (const key of ['REGISTRATION_ENABLED', 'NTPY_ENABLED', 'OPENAPI_ENABLED', 'OPENAPI_TRUST_AUTHENTIK', 'OIDC_ENABLED', 'ANDROID_APP_LINK_ENABLED']) {
+  for (const key of ['REGISTRATION_ENABLED', 'OPENAPI_ENABLED', 'OPENAPI_TRUST_AUTHENTIK', 'OIDC_ENABLED', 'ANDROID_APP_LINK_ENABLED']) {
     const raw = environment[key];
     if (raw !== undefined && (typeof raw !== 'string' || !['true', 'false'].includes(raw.toLowerCase()))) {
       throw new Error(`${key} must be true or false`);

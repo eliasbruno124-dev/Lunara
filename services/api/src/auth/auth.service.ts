@@ -59,7 +59,7 @@ const DUMMY_PASSWORD_HASH =
 const PASSWORD_CHANGE_FORBIDDEN_MESSAGE =
   'Password change could not be authorized';
 
-const REFRESH_REPLAY_PATH = '/api/v1/auth/refresh';
+export const REFRESH_REPLAY_PATH = '/api/v1/auth/refresh';
 const REFRESH_REPLAY_TTL_MS = 30 * 86_400_000;
 const REFRESH_REPLAY_PURPOSE = 'auth-refresh-replay-v1';
 
@@ -941,9 +941,9 @@ export class AuthService {
   }
 
   private householdName(preferredLanguage?: PreferredLanguage): string {
-    return preferredLanguage === PreferredLanguage.EN
-      ? 'Private relationship'
-      : 'Private Beziehung';
+    return preferredLanguage === PreferredLanguage.DE
+      ? 'Private Beziehung'
+      : 'Private relationship';
   }
 
   private async recordPasswordChangeFailure(

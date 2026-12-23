@@ -28,7 +28,7 @@ describe('PartnerService household isolation', () => {
         periodEvent: { findMany: jest.fn().mockResolvedValue([
           { startDate: new Date('2026-03-26T00:00:00Z'), endDate: null },
         ]) },
-        dailyLog: { findUnique: jest.fn().mockResolvedValue(null) },
+        dailyLog: { findFirst: jest.fn().mockResolvedValue(null) },
       };
       const predictions = { calculateForUser: jest.fn().mockResolvedValue({
         available: false, confidence: 'UNAVAILABLE', reason,
@@ -59,8 +59,7 @@ describe('PartnerService household isolation', () => {
       sharingSettings: { findUnique: sharingFindUnique },
       periodEvent: { findMany: jest.fn().mockResolvedValue([]) },
       dailyLog: {
-        findUnique: jest.fn().mockResolvedValue({
-          deletedAt: null,
+        findFirst: jest.fn().mockResolvedValue({
           flowLevel: null,
           painLevel: null,
           mood: null,

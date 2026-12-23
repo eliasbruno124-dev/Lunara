@@ -1,12 +1,14 @@
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { PeriodSource, PreferredLanguage, UserRole } from '@prisma/client';
 import { createHash } from 'node:crypto';
+import { EncryptionService } from '../common/security/encryption.service.js';
 import { AuthenticatedUser } from '../common/types/authenticated-user.js';
 import {
   SyncEntityTypeDto,
   SyncMutationDto,
   SyncMutationOperationDto,
 } from './sync.dto.js';
+import { SyncResult } from './sync-receipt.js';
 import { SyncService } from './sync.service.js';
 
 const tracker: AuthenticatedUser = {
@@ -20,8 +22,87 @@ const tracker: AuthenticatedUser = {
   preferredLanguage: PreferredLanguage.DE,
 };
 
+const partner: AuthenticatedUser = { ...tracker, userId: 'partner-id', role: UserRole.PARTNER };
+
 const periodId = '64237264-8026-4f1e-8b0e-f426974037e0';
 const mutationId = '4ddc0c67-eb3c-4496-8710-df0270e11443';
+const encryption = new EncryptionService({
+  getOrThrow: () => Buffer.alloc(32, 7).toString('base64'),
+} as never);
+
+describe('SyncService reading position', () => {
+  const change = (cursor: bigint, entityId = periodId) => ({
+    cursor,
+    entityType: 'PeriodEvent',
+    entityId,
+    operation: 'UPSERT',
+    entityVersion: 1,
+    occurredAt: new Date('2026-07-05T12:00:00.000Z'),
+  });
+  const setUp = (known: object | null, newest: bigint | null = null) => {
+    const prisma = {
+      syncChange: {
+        findFirst: jest.fn().mockResolvedValue(known),
+        findMany: jest.fn().mockResolvedValue([change(12n)]),
+        groupBy: jest.fn().mockResolvedValue([{ entityId: periodId, _max: { cursor: newest } }]),
+      },
+      periodEvent: { findFirst: jest.fn().mockResolvedValue(storedPeriod(1, null)) },
+    };
+    const readFrom = () => (
+      prisma.syncChange.findMany.mock.calls as Array<[{ where: { cursor: { gt: bigint } } }]>
+    )[0]?.[0].where.cursor.gt;
+    return { prisma, readFrom, service: syncService(prisma) };
+  };
+
+  it('continues where the device has stopped', async () => {
+    const { service, prisma, readFrom } = setUp({ cursor: 9n });
+    await expect(service.pull(tracker, '9')).resolves.toMatchObject({ cursor: '12' });
+    expect(readFrom()).toBe(9n);
+    expect(prisma.syncChange.findFirst).toHaveBeenCalledWith({
+      where: {
+        householdId: tracker.householdId,
+        ownerUserId: tracker.userId,
+        cursor: { gte: 9n },
+      },
+      select: { cursor: true },
+    });
+    expect(prisma.syncChange.groupBy).not.toHaveBeenCalled();
+  });
+
+  it('starts over when an older backup has been restored', async () => {
+    const { service, readFrom } = setUp(null);
+    await expect(service.pull(tracker, '500')).resolves.toMatchObject({ cursor: '12' });
+    expect(readFrom()).toBe(0n);
+  });
+
+  it.each([
+    ['skipped', 7n, 6n],
+    ['not seen yet', 15n, 9n],
+  ])('sends the state of an overtaken entry again that the device has %s', async (_, newest, from) => {
+    const { service, readFrom } = setUp({ cursor: 9n }, newest);
+    await service.pull(tracker, '9', [periodId]);
+    expect(readFrom()).toBe(from);
+  });
+
+  it('does not tell a partner that something was recorded', async () => {
+    const findFirst = jest.fn();
+    const dashboard = { sharingPaused: true };
+    const service = syncService(
+      { syncChange: { findFirst } },
+      {},
+      {},
+      {},
+      { dashboard: jest.fn().mockResolvedValue(dashboard) },
+    );
+    await expect(service.pull(partner, '3')).resolves.toEqual({
+      cursor: '3',
+      hasMore: false,
+      changes: [],
+      partnerDashboard: dashboard,
+    });
+    expect(findFirst).not.toHaveBeenCalled();
+  });
+});
 
 describe('SyncService atomic mutation receipts', () => {
   it('pulls an old unconfirmed period as raw null without changing version, timestamp or owner scope', async () => {
@@ -89,26 +170,17 @@ describe('SyncService atomic mutation receipts', () => {
     );
   });
 
-  it('returns the stored success after the HTTP response was lost without applying twice', async () => {
-    const mutation = periodCreateMutation();
-    const response = {
+  it('stores a reference to the entry and none of its content', async () => {
+    const mutation: SyncMutationDto = {
       clientMutationId: mutationId,
-      entityType: SyncEntityTypeDto.PERIOD,
-      entity: { id: periodId, version: 1 },
+      entityType: SyncEntityTypeDto.DAILY_LOG,
+      operation: SyncMutationOperationDto.UPSERT,
+      payload: { id: periodId, localDate: '2026-08-15', painLevel: 7, note: 'private words' },
     };
     const tx = {
       idempotencyKey: {
-        createMany: jest.fn().mockResolvedValue({ count: 0 }),
-        findUniqueOrThrow: jest.fn().mockResolvedValue({
-          id: 'receipt-id',
-          userId: tracker.userId,
-          householdId: tracker.householdId,
-          requestHash: requestHash(mutation),
-          responseStatus: 200,
-          responseBody: response,
-          expiresAt: new Date(Date.now() + 60_000),
-        }),
-        updateMany: jest.fn(),
+        createMany: jest.fn().mockResolvedValue({ count: 1 }),
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
     };
     const prisma = {
@@ -116,12 +188,235 @@ describe('SyncService atomic mutation receipts', () => {
         (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
       ),
     };
-    const periods = { create: jest.fn() };
+    const entity = { id: periodId, painLevel: 7, note: 'private words', version: 1 };
+    const logs = { create: jest.fn().mockResolvedValue(entity) };
+    const service = syncService(prisma, {}, logs);
+
+    await expect(invokeApply(service, mutation)).resolves.toMatchObject({ entity });
+    const [completed] = tx.idempotencyKey.updateMany.mock.calls[0] as [
+      { data: { responseBody: unknown } },
+    ];
+    expect(completed.data.responseBody).toEqual({
+      clientMutationId: mutationId,
+      entityType: SyncEntityTypeDto.DAILY_LOG,
+      id: periodId,
+      deleted: false,
+    });
+  });
+
+  it('answers a retry with the entry without applying the mutation twice', async () => {
+    const mutation = periodCreateMutation();
+    const period = storedPeriod(1, null);
+    const tx = completedTransaction(
+      mutation,
+      {
+        clientMutationId: mutationId,
+        entityType: SyncEntityTypeDto.PERIOD,
+        id: periodId,
+        deleted: false,
+      },
+      { periodEvent: { findFirst: jest.fn().mockResolvedValue(period) } },
+    );
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+    };
+    const periods = {
+      create: jest.fn(),
+      serialize: jest.fn().mockReturnValue({ id: periodId, version: 1 }),
+    };
     const service = syncService(prisma, periods);
 
-    await expect(invokeApply(service, mutation)).resolves.toEqual(response);
+    await expect(invokeApply(service, mutation)).resolves.toEqual({
+      clientMutationId: mutationId,
+      entityType: SyncEntityTypeDto.PERIOD,
+      entity: { id: periodId, version: 1 },
+    });
+    expect(tx.periodEvent.findFirst).toHaveBeenCalledWith({
+      where: { id: periodId, userId: tracker.userId, deletedAt: null },
+    });
+    expect(periods.serialize).toHaveBeenCalledWith(period);
     expect(periods.create).not.toHaveBeenCalled();
     expect(tx.idempotencyKey.updateMany).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['created', undefined, 2],
+    ['changed', 4, 6],
+  ])('hands out no later version of an entry it had %s before', async (_, version, current) => {
+    const mutation = periodCreateMutation();
+    if (version) mutation.payload.version = version;
+    const tx = completedTransaction(
+      mutation,
+      {
+        clientMutationId: mutationId,
+        entityType: SyncEntityTypeDto.PERIOD,
+        id: periodId,
+        deleted: false,
+      },
+      { periodEvent: { findFirst: jest.fn().mockResolvedValue(storedPeriod(current, null)) } },
+    );
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+      syncChange: {
+        findFirst: jest.fn().mockResolvedValue({ cursor: 9n }),
+        groupBy: jest.fn().mockResolvedValue([{ entityId: periodId, _max: { cursor: 8n } }]),
+        findMany: jest.fn().mockResolvedValue([]),
+      },
+    };
+    const service = syncService(prisma, {
+      serialize: jest.fn().mockReturnValue({ id: periodId, version: current }),
+    });
+
+    const answer = await service.push(tracker, { cursor: '9', mutations: [mutation] });
+    expect(answer.results).toEqual([
+      { clientMutationId: mutationId, entityType: SyncEntityTypeDto.PERIOD, id: periodId },
+    ]);
+    // The later version follows as a change, together with its content.
+    expect(prisma.syncChange.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ entityId: { in: [periodId] } }) as unknown,
+      }),
+    );
+    expect(prisma.syncChange.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ cursor: { gt: 7n } }) as unknown,
+      }),
+    );
+  });
+
+  it.each([SyncEntityTypeDto.PERIOD, SyncEntityTypeDto.DAILY_LOG])(
+    'takes the deletion of a %s that the clean-up has removed for done',
+    async (entityType) => {
+      const tx = {
+        idempotencyKey: {
+          createMany: jest.fn().mockResolvedValue({ count: 1 }),
+          updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        },
+      };
+      const prisma = {
+        $transaction: jest.fn(
+          (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+        ),
+      };
+      const remove = jest.fn().mockRejectedValueOnce(new NotFoundException());
+      const service = syncService(prisma, { remove }, { remove });
+      const mutation: SyncMutationDto = {
+        clientMutationId: mutationId,
+        entityType,
+        operation: SyncMutationOperationDto.DELETE,
+        payload: { id: periodId, version: 2 },
+      };
+
+      await expect(invokeApply(service, mutation)).resolves.toEqual({
+        clientMutationId: mutationId,
+        entityType,
+        id: periodId,
+        deleted: true,
+      });
+      expect(remove).toHaveBeenCalledWith(tracker, periodId, 2, tx);
+
+      remove.mockRejectedValueOnce(new ConflictException());
+      await expect(invokeApply(service, mutation)).rejects.toBeInstanceOf(ConflictException);
+    },
+  );
+
+  it('recognizes a request by a fingerprint that needs the master key', async () => {
+    const mutation = periodCreateMutation();
+    const receipt = {
+      clientMutationId: mutationId,
+      entityType: SyncEntityTypeDto.PERIOD,
+      id: periodId,
+      deleted: false,
+    };
+    const tx = completedTransaction(mutation, receipt, {
+      periodEvent: { findFirst: jest.fn().mockResolvedValue(storedPeriod(1, null)) },
+    });
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+    };
+    const service = syncService(prisma, {
+      serialize: jest.fn().mockReturnValue({ id: periodId, version: 1 }),
+    });
+    const stored = (hash: string) => tx.idempotencyKey.findUniqueOrThrow.mockResolvedValue({
+      householdId: tracker.householdId,
+      requestHash: hash,
+      responseStatus: 200,
+      responseBody: receipt,
+      expiresAt: new Date(Date.now() + 60_000),
+    });
+
+    stored(requestHash(mutation));
+    await expect(invokeApply(service, mutation)).resolves.toMatchObject({ entity: { version: 1 } });
+    const [reserved] = tx.idempotencyKey.createMany.mock.calls[0] as [{ data: { requestHash: string } }];
+    expect(reserved.data.requestHash).toBe(requestHash(mutation));
+    expect(reserved.data.requestHash).not.toBe(olderHash(mutation));
+
+    // A phone may repeat a request it sent before the update.
+    stored(olderHash(mutation));
+    await expect(invokeApply(service, mutation)).resolves.toMatchObject({ entity: { version: 1 } });
+
+    stored('0'.repeat(64));
+    await expect(invokeApply(service, mutation)).rejects.toThrow('already used for another mutation');
+  });
+
+  it('answers a retry with a deletion when another device has removed the entry', async () => {
+    const mutation = periodCreateMutation();
+    const tx = completedTransaction(
+      mutation,
+      {
+        clientMutationId: mutationId,
+        entityType: SyncEntityTypeDto.PERIOD,
+        id: periodId,
+        deleted: false,
+      },
+      { periodEvent: { findFirst: jest.fn().mockResolvedValue(null) } },
+    );
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+    };
+    const service = syncService(prisma, { create: jest.fn() });
+
+    await expect(invokeApply(service, mutation)).resolves.toEqual({
+      clientMutationId: mutationId,
+      entityType: SyncEntityTypeDto.PERIOD,
+      id: periodId,
+      deleted: true,
+    });
+  });
+
+  it('still understands the receipts of older servers', async () => {
+    const mutation = periodCreateMutation();
+    const tx = completedTransaction(
+      mutation,
+      {
+        clientMutationId: mutationId,
+        entityType: SyncEntityTypeDto.PERIOD,
+        entity: { id: periodId, version: 1 },
+      },
+      { periodEvent: { findFirst: jest.fn().mockResolvedValue(storedPeriod(1, null)) } },
+    );
+    const prisma = {
+      $transaction: jest.fn(
+        (operation: (client: typeof tx) => Promise<unknown>) => operation(tx),
+      ),
+    };
+    const periods = {
+      create: jest.fn(),
+      serialize: jest.fn().mockReturnValue({ id: periodId, version: 1 }),
+    };
+
+    await expect(
+      invokeApply(syncService(prisma, periods), mutation),
+    ).resolves.toMatchObject({ entity: { id: periodId, version: 1 } });
+    expect(periods.create).not.toHaveBeenCalled();
   });
 
   it('reclaims an expired pending key that belonged to another request', async () => {
@@ -262,7 +557,7 @@ describe('SyncService atomic mutation receipts', () => {
       id: 'expired-legacy-id',
       userId: tracker.userId,
       householdId: tracker.householdId,
-      requestHash: requestHash(mutation),
+      requestHash: olderHash(mutation),
       responseStatus: 102,
       responseBody: { pending: true },
       expiresAt: new Date(Date.now() - 60_000),
@@ -288,6 +583,7 @@ describe('SyncService atomic mutation receipts', () => {
     expect(tx.idempotencyKey.updateMany).toHaveBeenCalledTimes(1);
     expect(tx.idempotencyKey.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
+        where: expect.objectContaining({ requestHash: olderHash(mutation) }) as unknown,
         data: expect.objectContaining({ responseStatus: 200 }) as unknown,
       }),
     );
@@ -630,26 +926,28 @@ function syncService(
   periods: object = {},
   logs: object = {},
   predictions: object = {},
+  partnerView: object = {},
 ): SyncService {
   return new SyncService(
     prisma as never,
     periods as never,
     logs as never,
-    {} as never,
+    partnerView as never,
     predictions as never,
+    encryption,
   );
 }
 
 function invokeApply(
   service: SyncService,
   mutation: SyncMutationDto,
-): Promise<Record<string, unknown>> {
+): Promise<SyncResult> {
   return (
     service as unknown as {
       applyIdempotently(
         user: AuthenticatedUser,
         value: SyncMutationDto,
-      ): Promise<Record<string, unknown>>;
+      ): Promise<SyncResult>;
     }
   ).applyIdempotently(tracker, mutation);
 }
@@ -696,7 +994,7 @@ function legacyPendingTransaction<T extends Record<string, unknown>>(
         id: 'legacy-pending-id',
         userId: tracker.userId,
         householdId: tracker.householdId,
-        requestHash: requestHash(mutation),
+        requestHash: olderHash(mutation),
         responseStatus: 102,
         responseBody: { pending: true },
         expiresAt: new Date(Date.now() + 60_000),
@@ -706,7 +1004,35 @@ function legacyPendingTransaction<T extends Record<string, unknown>>(
   };
 }
 
+function completedTransaction<T extends Record<string, unknown>>(
+  mutation: SyncMutationDto,
+  responseBody: Record<string, unknown>,
+  entities: T,
+) {
+  return {
+    ...entities,
+    idempotencyKey: {
+      createMany: jest.fn().mockResolvedValue({ count: 0 }),
+      findUniqueOrThrow: jest.fn().mockResolvedValue({
+        id: 'receipt-id',
+        userId: tracker.userId,
+        householdId: tracker.householdId,
+        requestHash: requestHash(mutation),
+        responseStatus: 200,
+        responseBody,
+        expiresAt: new Date(Date.now() + 60_000),
+      }),
+      updateMany: jest.fn(),
+    },
+  };
+}
+
 function requestHash(mutation: SyncMutationDto): string {
+  return encryption.fingerprint(stableJson(mutation), 'sync-request');
+}
+
+/** How servers before 1.7.0 recognized a request. */
+function olderHash(mutation: SyncMutationDto): string {
   return createHash('sha256').update(stableJson(mutation)).digest('hex');
 }
 

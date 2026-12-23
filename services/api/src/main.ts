@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import type { NextFunction, Request, Response } from 'express';
 import type { Express } from 'express';
 import { AppModule } from './app.module.js';
+import { PACKAGE_VERSION } from './common/app-version.js';
 import { installWebApp } from './web/web-app.js';
 import { installInvitationLanding } from './web/invitation-landing.js';
 
@@ -134,7 +135,7 @@ async function bootstrap(): Promise<void> {
       app,
       new DocumentBuilder()
         .setTitle(process.env.APP_NAME || 'Lunara')
-        .setVersion(process.env.APP_VERSION || '1.1.0')
+        .setVersion(process.env.APP_VERSION?.trim() || PACKAGE_VERSION)
         .addBearerAuth()
         .addApiKey({ type: 'apiKey', in: 'header', name: 'X-Lunara-Authorization' }, 'gatewayBearer')
         .build(),

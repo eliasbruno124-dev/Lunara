@@ -594,8 +594,7 @@ export class HouseholdService {
         profile.lutealLengthOptional !== null ||
         profile.fertilityPredictionEnabled ||
         profile.predictionPaused ||
-        profile.specialMode !== SpecialMode.NONE ||
-        profile.timezone !== 'Europe/Berlin')
+        profile.specialMode !== SpecialMode.NONE)
     ) {
       return true;
     }

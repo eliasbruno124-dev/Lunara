@@ -12,6 +12,7 @@ const allPrivate = {
   shareSymptoms: false,
   shareNotes: false,
   shareFertileWindow: false,
+  checkInsEnabled: true,
   sharingPaused: false,
   privateDate: null,
 };
@@ -136,9 +137,42 @@ describe('projectPartnerDashboard', () => {
     expect(result.calendarAccess).toEqual({ periodDates: false, fertileWindow: true });
   });
 
+  it.each([
+    'SPECIAL_MODE',
+    'PREDICTION_PAUSED',
+    'INSUFFICIENT_DATA',
+    'STALE_HISTORY',
+    'UNRELIABLE_DATA',
+  ])('does not tell the partner why there is no forecast (%s)', (reason) => {
+    const result = projectPartnerDashboard({
+      settings: allPrivate,
+      prediction: { available: false, confidence: 'UNAVAILABLE', reason },
+      phase: null,
+      periodDates: [],
+      todayLog: null,
+      today: '2026-08-12',
+    });
+    expect(result.prediction).toEqual({
+      available: false,
+      confidence: 'UNAVAILABLE',
+      reason: 'UNAVAILABLE',
+    });
+  });
+
+  it('tells the partner whether questions are welcome', () => {
+    const project = (settings: Partial<typeof allPrivate>) =>
+      projectPartnerDashboard({
+        settings: { ...allPrivate, ...settings },
+        prediction: null, phase: null, periodDates: [], todayLog: null, today: '2026-08-12',
+      }).checkInsEnabled;
+    expect(project({})).toBe(true);
+    expect(project({ checkInsEnabled: false })).toBe(false);
+    expect(project({ checkInsEnabled: false, sharingPaused: true })).toBe(false);
+  });
+
   it('stops all projections while sharing is paused', () => {
     const result = projectPartnerDashboard({
-      settings: { ...allPrivate, sharingPaused: true, sharePain: true },
+      settings: { ...allPrivate, sharingPaused: true, sharePain: true, checkInsEnabled: true },
       prediction: { predictedStartFrom: '2026-09-18' },
       phase: null,
       periodDates: [],
@@ -150,6 +184,7 @@ describe('projectPartnerDashboard', () => {
     });
     expect(result).toEqual({
       sharingPaused: true,
+      checkInsEnabled: false,
       calendarAccess: { periodDates: false, fertileWindow: false },
       prediction: null,
       phase: null,

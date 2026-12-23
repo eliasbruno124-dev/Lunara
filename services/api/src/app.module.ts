@@ -21,8 +21,8 @@ import { SyncModule } from './sync/sync.module.js';
 import { CheckInsModule } from './check-ins/check-ins.module.js';
 import { TipsModule } from './tips/tips.module.js';
 import { DataManagementModule } from './data-management/data-management.module.js';
-import { RealtimeModule } from './realtime/realtime.module.js';
 import { SymptomsModule } from './symptoms/symptoms.module.js';
+import { RetentionModule } from './retention/retention.module.js';
 
 @Module({
   imports: [
@@ -47,8 +47,8 @@ import { SymptomsModule } from './symptoms/symptoms.module.js';
     CheckInsModule,
     TipsModule,
     DataManagementModule,
-    RealtimeModule,
     SymptomsModule,
+    RetentionModule,
   ],
   controllers: [HealthController, MetaController, AssetLinksController],
   providers: [
