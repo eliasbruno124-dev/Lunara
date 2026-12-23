@@ -1,69 +1,113 @@
-# Lunara Journal · Design from 1.2 onward
+# Design
 
-## Direction
+What the screens of Lunara follow, for everybody who changes one. The Android app and
+the web app show the same screens with the same words, and use the same colors and sizes
+under the same names.
 
-A calm, distinctive journal interface rather than a collection of equally
-weighted dashboard cards. Warm ivory, deep teal, sage, and a restrained
-coral accent. Serif headings and clear sans-serif type for data, inputs,
-and actions. Only local system fonts, with no font CDNs or downloaded
-design assets.
+## Screens
 
-Android tokens are in `BrandTokens.kt` and `LunaraTheme.kt`. Web tokens are
-at the start of `apps/web/src/styles.css`. Light and dark themes each have
-complete color roles. The vector mark consists of open arcs and an accent dot.
-It represents neither ovulation nor measured progress through a cycle.
+Every screen answers one question. The answer is the largest text on it, and what
+explains it follows below.
 
-## Information hierarchy
+| Screen | Question | Order |
+| --- | --- | --- |
+| Today | Where am I in my cycle? | Cycle day, the strip, the button for the start or end of a period, the forecast, the last cycles |
+| Today, for a partner | What has been shared with me? | Cycle day, the strip, what was shared today, the forecast, the tip, a question |
+| Calendar | On which days? | One month, the selected day, the legend |
+| History | How regular is it? | Usual length of cycle and period, then every cycle as a bar to scale |
+| Settings | Where do I change this? | A list of pages, one topic each |
 
-| View | Primary content | Secondary / on request |
-|---|---|---|
-| Today · Tracker | Date range, start/end period, log today | Explanation of uncertainty, last sync, recent entries |
-| Today · Partner | Connection, only the shared outlook and phase | Tip, check-in, and last sync below |
-| Calendar | Swipeable months and tappable date ranges | Recording guidance, legend, and safety notices |
-| History | Recorded lengths, clear summary statistics | Individually editable records |
-| Settings | Named categories | The controls that belong to each category |
+Sections are separated by space and a thin line. There are no cards, shadows or
+gradients, and at most one filled button is visible at a time. Everything else that can
+be tapped is an outlined button or an underlined link.
 
-The prediction continues to show an estimated start rather than an exact
-date. Its uncertainty is not hidden by a chart that appears precise.
-Explanations are available under “Details.” Fertility notices remain
-visible directly beside the optional estimate.
+## Colors
 
-## Support
+The interface is dark ink on plain paper. Red and blue are reserved for data: red is
+bleeding, blue is the estimate of the fertile days. No button, link or heading uses
+them, so a colored area always carries information.
 
-A tip is not a headline about a person's state. The card separates context
-from a concrete action. “Why this tip?” explains the permitted basis for
-selection. “An idea for today” remains an offer rather than an instruction.
-Source links for background information open the browser only on request.
-Personal wishes take priority over the catalog. There is no runtime
-generation or claim of professional or clinical validation. Editorial
-standards and limitations are in [TIP_QUALITY.md](TIP_QUALITY.md).
+| Name | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `paper` | `#ffffff` | `#10191c` | background |
+| `raised` | `#ffffff` | `#172327` | dialogs and text fields |
+| `well` | `#eff2f2` | `#1d2a2f` | quiet areas, for example the rest of a cycle |
+| `line` | `#dbe1e2` | `#2a393e` | lines between sections |
+| `edge` | `#839196` | `#5f737b` | borders of controls |
+| `ink` | `#12242a` | `#e8eeee` | text, filled buttons |
+| `ink-soft` | `#4a5c63` | `#aebdc1` | explanations |
+| `ink-faint` | `#66767c` | `#8b9ca1` | labels beside a chart |
+| `period` | `#b3203c` | `#e5536f` | bleeding |
+| `period-soft` | `#ecc3ca` | `#6a3040` | a period with an assumed end |
+| `fertile` | `#2b6cb0` | `#5b9be6` | fertile days, estimated |
+| `alert` | `#9a3412` | `#f5a27a` | errors and actions that delete something |
 
-## Interaction and boundaries
+The values are in `apps/web/src/styles/tokens.css` and
+`apps/android/app/src/main/java/de/lunara/app/ui/theme/LunaraColors.kt`. Tests compare
+both files. They also check the contrast in both themes: at least 4.5:1 for text and
+3:1 for marks and the borders of controls.
 
-- Accounts, signing, the offline queue, authentication, and sharing are unchanged.
-- Android settings have an explicit way back. System Back returns from
-  a category to the overview.
-- Flexible text and button heights. Calendar height accommodates larger text.
-- Calendar status is also described through symbols and TalkBack.
-- PWA settings use native expandable sections. Month buttons complement
-  swiping and keyboard interaction.
-- No external image, font, tracking, or animation services.
+## Marks for days
 
-Visual checks use synthetic accounts and data exclusively.
-An emulator/browser test does not replace testing on every manufacturer's
-device or a complete independent accessibility audit.
+A day looks the same in the strip, the calendar, the history and the legend.
 
-## Actual views
+| Mark | Meaning |
+| --- | --- |
+| filled red | recorded bleeding |
+| pale red | a period without a recorded end; five days are assumed |
+| hatched red | the range in which the next period is expected to start |
+| hatched blue | estimated fertile days |
 
-From Compose instrumentation or browser checks, using synthetic data
-exclusively. These are not rendered product mockups.
+Hatching always means "estimated". Whether something was recorded or calculated can
+therefore be seen without color, on a printed page and with any kind of color vision.
+Screen readers get the same information in words.
 
-<img src="screenshots/android-tracker-light.png" width="260" alt="Android home screen with estimated start and period action in the light journal design">
-<img src="screenshots/android-tracker-dark.png" width="260" alt="The same Android home screen in the dark theme">
-<img src="screenshots/web-settings.png" width="260" alt="Grouped settings in the mobile web app">
+An estimate is always a range. No screen reduces it to a single day, and every forecast
+says how many cycles it rests on. If there is none, the screen names the reason and what
+would change it.
 
-Partner view from 1.2.1 onward shows the shared outlook first, followed by the tip.
-The second image shows the screen scrolled farther down.
+## Type
 
-<img src="screenshots/android-partner-forecast-121.png" width="260" alt="Android partner view with the shared prediction before the tip">
-<img src="screenshots/android-partner-tip-121.png" width="260" alt="Tip card below, with brief context and an idea for today">
+Schibsted Grotesk, with five sizes and three weights. The font is part of both apps, so
+nothing is loaded from a font service. All sizes follow the text size of the browser or
+of Android, and digits in columns have the same width.
+
+| Size | Used for |
+| --- | --- |
+| 38 (48 on a wide screen) | the title, once per screen |
+| 26 | the number or date a section is about |
+| 19 | a smaller value, a heading in a dialog |
+| 16 | text, labels and buttons |
+| 14 | dates below a chart, notes |
+
+## Words
+
+- A button says what it does: "Save", "Period ends today".
+- An error says what is wrong and what helps. It shows no codes.
+- An estimate is called an estimate. No sentence explains how somebody feels by the
+  phase of a cycle.
+- The same thing has the same name on every screen.
+- German uses "du" and avoids gendered words. English is written for readers in several
+  countries, so dates name the month.
+- No exclamation marks, no praise, no emoji.
+
+The texts are in `apps/web/src/i18n/{de,en}.ts` and in `res/values/strings.xml` (German)
+and `res/values-en/strings.xml` of the Android app. A test compares the ones that both
+apps share. Tips have rules of their own, see [TIP_QUALITY.md](TIP_QUALITY.md).
+
+## Behavior
+
+- A change is visible at once, with a way to take it back. Only what cannot be taken back
+  asks beforehand.
+- While something loads or the server is away, the last known state stays on the screen,
+  with a note about its age. A screen says that there are no entries only if there really
+  are none.
+- Controls are at least 48 pixels high. Everything works with a keyboard, a screen reader
+  and text at 200 percent, on a screen from 320 pixels in width.
+- Transitions take 120 milliseconds and disappear if the system asks for less motion.
+
+## The mark
+
+Two open arcs and a dot. It shows neither a phase of the moon nor progress through a
+cycle. The files `lunara.svg` and `lunara-maskable.svg` in `apps/web/public/icons` are the
+source of the PNG files, which `npm run icons:generate --workspace @lunara/web` creates.

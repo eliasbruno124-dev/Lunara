@@ -1,183 +1,225 @@
 # Privacy
 
-Lunara contains no advertising, telemetry, external usage analytics,
-marketing SDKs, or Firebase or Google Play Services requirement. Data
-processing by an external reverse proxy, Authentik, DNS/CDN provider,
-Google Play, the operating system, or a file service chosen by the user
-is outside the Lunara application code and must be documented separately
-by the respective operator.
+Lunara has no advertising, no telemetry and no usage analytics. The apps contain
+no marketing SDK and need neither Firebase nor Google Play Services. There is no
+central Lunara server: entries stay on your device or go to a server that you, or
+somebody you know, runs.
 
-## Operating modes and storage locations
+This document describes what the software does. A reverse proxy, Authentik, a DNS
+or CDN provider, the app store, the operating system and the place where you keep
+a backup file follow their own rules. Whoever runs a Lunara server should
+describe those for the people who use it.
 
-| Mode | Primary storage | Network transfer |
+## Where entries are kept
+
+| You use | Entries are kept | What leaves the device |
 | --- | --- | --- |
-| Local-only Android | SQLCipher database and Keystore-protected settings on one device | No core data transfer; only a backup file provider explicitly chosen by the user |
-| Self-hosted Android | Encrypted local cache plus your own Lunara instance | HTTPS to the configured domain |
-| Local-only PWA | Passphrase-encrypted vault in origin-bound IndexedDB | No core data transfer |
-| Self-hosted PWA | Origin-bound offline cache plus your own Lunara instance | HTTPS to the same origin and optionally to the configured OIDC endpoints |
+| Android without an account | in an encrypted database on the phone | Nothing. A backup file goes where you save it |
+| Android with a server | on the server, with an encrypted copy on the phone | Requests to your server over HTTPS |
+| The web app without an account | in the browser, encrypted with your passphrase | Nothing |
+| The web app with a server | on the server, with a copy in the browser | Requests to your server over HTTPS, and to its Authentik sign-in page if it has one |
 
-## Local-only mode on Android
+Some tips name their source, and the settings link to the source code and to a
+donation page. These pages open in your browser once you tap them. Lunara loads
+nothing from them before that.
 
-Local-only mode requires neither an account nor a server. It stores periods,
-daily logs, the local prediction basis, profile settings, and notification
-settings exclusively on the device. The database is encrypted with SQLCipher,
-and keys and other secrets are bound to Android Keystore.
+## Without an account
 
-Automatic Android cloud backup and system-managed device-to-device transfer
-are completely disabled. In particular, Lunara does not automatically upload
-health data to a Google account.
+### On Android
 
-To transfer data to another device voluntarily, the user can create a
-passphrase-encrypted `.lunara` file. The Android system file picker shows all
-providers installed by the user, potentially including local folders, USB,
-Nextcloud, or Google Drive. Lunara receives access only to the specific file
-selected, integrates no Google SDK, and knows no provider credentials.
-The provider may process the encrypted file under its own terms.
+Periods, daily logs and settings are in a database encrypted with SQLCipher. The
+Android Keystore protects its key, and the key cannot leave the phone. Cloud
+backup and device transfer are switched off for Lunara, so Android copies nothing
+to a Google account.
 
-The backup passphrase is not stored and cannot be recovered. After strict
-validation, import replaces the existing local-only data. An import journal
-completes interrupted settings restoration at the next startup. Before wiping
-the old device, check the date range, daily logs, and settings on the new device.
+To move to another phone, save a backup in the settings. It is a file named
+`lunara-<date>.lunarabackup`, encrypted with a passphrase you choose. Android's
+file picker offers every storage location on the phone, for example a folder, a
+USB stick, Nextcloud or Google Drive. Lunara gets access to the file you pick and
+to nothing else there. The provider cannot read the contents, but handles the
+file under its own terms.
 
-## Data stored in self-hosted mode
+The passphrase is not stored anywhere. Without it nobody can open the file.
+Restoring a backup replaces what is on the phone, and finishes at the next start
+if the app is stopped halfway. Check periods, daily logs and settings on the new
+phone before you erase the old one.
 
-Depending on use, the server stores:
+### In the browser
 
-- **Account:** Username, display name, language, disabled state,
-  device sessions, and server-side role;
-- **Internal relationship boundary:** UUID tenant, memberships, invitations,
-  sharing settings, and care preferences;
-- **Health:** Period start/end as local calendar dates, daily logs,
-  flow level, pain, mood, energy, sleep, temperature, ovulation test markers,
-  symptoms, and optional notes;
-- **Derived data:** Prediction window, statistics, explanation, and, only
-  after opting in, the roughly estimated fertile window;
-- **Support:** Tip feedback, personal tips, and time-limited check-ins;
-- **Security:** Sign-in, failed sign-in, new device, session/invitation
-  revocation, OIDC linking, sharing changes, export, and account deletion.
+The browser keeps one encrypted container with everything in it. Its key is
+derived from your passphrase, and neither of them is stored. The container locks
+when you switch to another tab, when the page is reloaded and after 15 minutes
+without input. Only while you choose a file it stays open, for five minutes at
+most. If you delete the browser's site data, the container is gone.
+Backup files work here as well and can be exchanged with the Android app.
 
-Audit events contain no health values or note contents. Free-text notes
-are encrypted with the server master key before writing. Data, dates,
-roles, and other structured metadata are stored in PostgreSQL without
-application-level encryption. In version 1, check-in text is likewise not
-additionally encrypted with the master key.
+## With a server
 
-An instance can accommodate multiple couples. Each public tracker registration
-creates a new server-isolated relationship boundary. A partner joins exclusively
-through a single-use code with a separate account. Internally, the technical
-entity is named `Household`, but this is neither a mandatory visible concept
-nor a shared sign-in.
+### What the server stores
 
-## Authentik/OIDC
+- Account: username, display name, language, role, a hash of the password, and
+  the devices that are signed in, with their model name and the time they were
+  last used.
+- Connection: who is connected to whom, what is shared, and invitation codes as a
+  hash.
+- Cycle: start and end of each period, the daily log (flow, pain, mood, energy,
+  sleep, symptoms and a note), and cycle settings such as a pregnancy or
+  hormonal contraception. Both apps also send the time zone of the device,
+  because the server has to know what day it is there.
+- Calculated from these: the forecast, its statistics and, if switched on, the
+  estimated fertile window.
+- Between two people: wishes and preferences for tips, ratings of tips, and the
+  questions and answers of check-ins.
+- Synchronization: which entry was changed or deleted and when, but not what was
+  changed. A device that was offline for months still learns from this that an
+  entry is gone.
+- Security log: sign-ins, failed sign-ins, new devices, revoked sessions and
+  invitations, password changes, linked identity providers, changes to sharing,
+  exports and deleted accounts. It contains no entries and no IP addresses, and
+  a failed sign-in is recorded without the username.
 
-Authentik is optional. Without Authentik, Lunara uses only its own accounts.
-With Authentik, `/api/v1/meta` publishes the nonsecret OIDC configuration values
-so that the client can initiate sign-in.
+The API also has fields for body temperature and ovulation tests. The apps do not
+ask for either.
 
-After explicit linking, Lunara stores:
+### What is encrypted
 
-- The exact verified OIDC issuer;
-- The opaque subject of the Authentik identity;
-- The time of linking and last use;
-- The association with the existing Lunara user.
+Notes and check-ins are encrypted with the server's master key before they are
+written. Everything else is readable in the PostgreSQL database, including dates,
+ratings, symptoms and wishes. Whoever administers the server can read it, and can
+also get hold of the master key. Use a server that is run by somebody you trust
+with this.
 
-Lunara does not automatically adopt an email address, Authentik password,
-or profile. An OIDC access token is used only for verification and opening
-the Authentik proxy. Lunara stores no plaintext copy of it on the server.
-Authentik itself may log sign-in, IP, and security events according to
-the instance operator's configuration.
+The server writes no request log. Its log contains start-up messages, the number
+of records removed by the clean-up below, and unexpected errors. IP addresses
+stay in memory to limit the number of requests. A proxy in front of the server
+can keep its own log.
 
-`/api/v1/meta` and `/.well-known/assetlinks.json` are public in Authentik mode.
-Metadata contains product/version/compatibility information, without accounts.
-Asset links contain only the package ID and public certificate fingerprints.
+### How long it is kept
 
-## Partner sharing
+At start-up and every six hours the server deletes what is no longer needed:
 
-By default, `PARTNER` sees only the expected period window. Notes, symptoms,
-flow level, pain, mood, energy, sleep, actual period dates, phase, and
-fertility data are disabled.
+| Record | Deleted |
+| --- | --- |
+| A period you deleted | after 30 days. Until then a phone that was offline can still learn about it |
+| A daily log you deleted | its contents at once, the empty record after 30 days |
+| A check-in | 12 hours after the question, or 24 hours after the answer |
+| Receipt of a synchronized change | after 30 days. It holds the ID and type of the entry and whether it was deleted |
+| Which entry was changed, and when | together with the account |
+| Receipt of a renewed session | after 60 days at the latest |
+| A device that was signed out | after 30 days |
+| A device that is still signed in | after 30 days without use. With an identity provider it stays until it is signed out |
+| Security log | together with the account. Failed sign-ins belong to no account and are deleted after 90 days |
 
-For every partner request, the server filters based on:
+The operator can change the 30 days for devices with `REFRESH_TOKEN_TTL_DAYS`.
 
-- Currently active individual sharing permissions;
-- A global sharing pause;
-- An optional private day;
-- The personal fertility opt-in;
-- The setting for symptom-dependent tips.
+Before version 1.7.0 the receipts contained the whole entry, including the text
+of a note. The update removes this from the database. Database backups from
+before the update still contain it until the operator deletes them.
 
-Revoking sharing affects the next server response and clears the authoritative
-partner cache. It cannot recover screenshots, transcripts, or memories
-previously saved outside Lunara. Tips must not mention blocked symptoms
-or reveal them indirectly.
+In general, whatever you delete remains in the operator's backups for as long as
+those are kept.
 
-The estimated fertile window is disabled by default, requires sufficient data,
-and needs separate partner sharing permission. It does not confirm ovulation
-and must not be used for contraception.
+## Signing in with Authentik
 
-## PWA and offline storage
+Authentik is optional. After you link your account, Lunara stores the address of
+the identity provider, your identifier there, and when you linked and last used
+it. Name, email address and password are not taken over, and Lunara does not link
+accounts because names or addresses match. The provider's access token is checked
+and not stored on the server. Authentik keeps its own log of sign-ins, IP
+addresses and security events.
 
-The PWA stores periods, offline mutations, sync cursors, and session state
-in origin-bound IndexedDB. Refresh and access tokens are wrapped with Web
-Crypto. In local-only mode, the entire vault is sealed with AES-256-GCM
-and a key derived from the unstored local-only passphrase. It must be
-unlocked again after a page restart.
+Three addresses work without signing in. `/api/v1/meta` returns the product name,
+the version and the ways to sign in, `/.well-known/assetlinks.json` the app's ID
+and public certificate fingerprint, and `/invite` is a static page that opens an
+invitation. None of them contains account data.
 
-In self-hosted mode, synchronized health data can be stored as an ordinary
-origin-bound offline cache. This server cache has no additional passphrase
-encryption. Users should use a personal, locked browser profile and sign
-out of the PWA on shared devices.
+## What a partner sees
 
-Screenshot protection and browser notifications currently cannot run in
-the PWA. Corresponding imported settings are retained in the encrypted vault
-and shown as not applicable in the browser. The local-only vault locks when
-the page is hidden, on `pagehide`, and no later than 15 minutes of inactivity.
-The passphrase is then required again.
+Once somebody is connected, the partner sees when the next period is expected to
+start, gets tips and can ask a check-in question. Recorded periods, the cycle
+phase, flow, pain, mood, energy, sleep, symptoms, notes and the fertile window are
+off until you switch each of them on.
 
-Account identity changes or logout clear account-bound caches and mutation
-queues. The service worker does not cache API, health, ready, or OpenAPI responses.
+The server applies these switches to every request:
 
-## Notifications
+- If you switch something off or pause sharing, it is missing from the next
+  response, and the partner's device deletes its copy with that response. What
+  somebody has already read or photographed cannot be taken back.
+- While sharing is paused, nobody can ask or answer a question, and questions
+  that are still open are hidden on both sides.
+- The daily log is shared for the current day only.
+- If there is no forecast, the partner learns only that. The reason, for example
+  a pregnancy, is not passed on.
+- Tips take a symptom into account only if you share symptoms and also allow tips
+  based on them.
+- The fertile window has to be switched on for yourself before it can be shared.
+  It is a rough estimate, does not confirm ovulation and is not contraception.
 
-Android reminders are disabled by default on each device and run locally
-through WorkManager. There is no Firebase connection. Configurable options
-include the estimated period window, the roughly estimated fertile window,
-tracker logging, partner tips, preferred time, quiet hours, and maximum daily
-frequency. Lock-screen text is neutral by default.
+## Copies on your devices
 
-Partner notifications require a current response filtered by sharing permissions
-on the server. Without a current connection, no old sensitive partner
-notifications are generated. Android may delay WorkManager tasks for
-power-saving reasons.
+### The Android app
 
-## Export, import, and deletion
+The copy is in the same kind of encrypted database as without an account. Signing
+out, erasing the app's data or changing the server deletes entries, waiting
+changes, settings, cookies, tokens and notifications, and replaces the encryption
+key. Changes that have not reached the server are lost with it. The app tells you
+beforehand if there are any.
 
-The server API supports JSON, period CSV, daily log CSV, and an AES-256-GCM
-password-protected JSON export. Server import validates Lunara JSON, provides
-a preview, and detects duplicates. A visual generic CSV mapping wizard and
-complete import undo are not yet implemented.
+Screenshots and the preview in the list of recent apps are blocked until you
+allow them in the settings.
 
-The native local-only feature uses the separate portable `.lunara` format
-and is available directly in Android Settings. After confirmation, it replaces
-the local-only data on the device. Server accounts are not imported by this process.
+### The web app
 
-The account deletion API requires renewed personal confirmation, revokes
-sessions, and deletes the affected internal tenant according to the role.
-The complete Android interface for server-side export, import, and account
-deletion is not yet finished. Server backups may contain deleted data until
-the retention period set by the instance operator expires.
+With a server, the copy in the browser is not encrypted. The sign-in tokens are,
+with a key that the browser does not hand out. Use the web app in a browser
+profile that nobody else can open, and sign out on a shared computer.
+
+Signing out deletes the copy and all waiting changes. If the server ends the
+session, the copy is deleted too, and only changes that never arrived stay. They
+are sent once the same account signs in again, and deleted if somebody else does.
+
+The service worker stores the program files of the app and no response of the
+server. A web page can neither block screenshots nor, in this app, send
+notifications.
+
+## Reminders
+
+Reminders are off until you switch them on, and Android creates them on the phone.
+They can announce the expected period, the fertile window, the daily log and, for
+a partner, the tip of the day. You set the time, quiet hours and the largest
+number per day. The notification says nothing about the cycle unless you allow it.
+
+A partner's phone asks the server before it shows a reminder. Without an answer
+there is no reminder, so nothing appears that is no longer shared. Android can
+deliver reminders late to save power.
+
+## Export and deletion
+
+Both apps save the periods as a CSV or JSON file and read such files. These files
+are not encrypted. Without an account, a complete encrypted backup is available as
+well.
+
+The server's API also exports the periods, the daily logs, the cycle settings, the
+sharing choices and the preferences for tips of the person who tracks, as JSON or as
+an encrypted file. Wishes, own symptoms, ratings of tips, questions, devices and the
+security log are not part of it, and there is no export for a partner.
+
+It deletes an account after the password, or a fresh sign-in with the identity
+provider, has been checked. All entries and settings are deleted with the account.
+What remains is one line in the security log saying that an account was deleted,
+without naming it. While a partner is connected, the account that tracks the cycle can
+only be deleted after the partner's account. The apps have no button for these two
+functions yet.
 
 ## Responsibilities
 
-- The app publisher is responsible for the APK/AAB, bundled SDKs, store
-  information, and update channel.
-- The self-hosting operator is responsible for server location, domain,
-  TLS, Authentik/proxy logs, backups, retention, and administrative access.
-- The person tracking their cycle determines partner sharing permissions.
-- The partner may use only the projection shared by the server.
-- A voluntarily chosen backup file provider is responsible for its own
-  processing of the encrypted file.
+- Whoever publishes the app is responsible for the package, the libraries in it,
+  the details in the app store and the updates.
+- Whoever runs a server is responsible for its location, domain and TLS, the logs
+  of Authentik and the proxy, backups and how long they are kept, and for who has
+  access to it.
+- The person who tracks the cycle decides what is shared.
 
-This technical file does not replace a public privacy policy tailored to
-the specific publisher, operator, target countries, and retention periods.
-Google Play requires an anonymously accessible privacy page and an
-account deletion page.
+This is a technical description. An app in a store, or a server for other people,
+also needs a privacy policy by its publisher or operator. Google Play requires a
+public page for it and one that explains how to delete an account.

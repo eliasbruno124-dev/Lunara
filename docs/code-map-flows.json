@@ -1,97 +1,429 @@
 [
   {
-    "title": "App entry and presentation",
-    "description": "The activity hosts Compose; root state selects onboarding or the authenticated shell. Screen state and user actions are coordinated by the main view model.",
+    "title": "Android: from the start to a screen",
+    "description": "The root decides between the setup and the signed-in app. An account is put together from one part per topic, for a tracking person or a partner, with or without a server. Routes hand its state and actions to screens that know neither the database nor the server.",
     "anchors": [
-      { "path": "apps/android/app/src/main/java/de/lunara/app/MainActivity.kt", "symbol": "MainActivity", "purpose": "Android entry point and app lifecycle" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/LunaraApp.kt", "symbol": "LunaraApp", "purpose": "Root UI and account navigation" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/MainShell.kt", "symbol": "MainShell", "purpose": "Today, calendar, history/support and settings" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/MainViewModel.kt", "symbol": "MainViewModel", "purpose": "Screen state, scoped refreshes and user actions" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/theme/LunaraTheme.kt", "symbol": "LunaraTheme", "purpose": "Color roles, typography and component shape system" }
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/MainActivity.kt",
+        "symbol": "MainActivity",
+        "purpose": "Entry point, screenshot protection and language"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/LunaraApp.kt",
+        "symbol": "LunaraApp",
+        "purpose": "Setup, signed-in app or erasing"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/MainViewModel.kt",
+        "symbol": "MainViewModel",
+        "purpose": "Keeps the account while screens come and go"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/AccountFactory.kt",
+        "symbol": "AccountFactory",
+        "purpose": "Puts the parts of an account together"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/MainRoute.kt",
+        "symbol": "MainRoute",
+        "purpose": "Navigation, status line and dialogs"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/theme/LunaraColors.kt",
+        "symbol": "LunaraColors",
+        "purpose": "Colors, named by their job"
+      }
     ]
   },
   {
-    "title": "Login and persistent renewal",
-    "description": "Authentik's browser flow uses PKCE. Its gateway token and Lunara's own app session are separate credentials; both must renew without confusing temporary network faults with revoked access.",
+    "title": "Web app: from the start to a screen",
+    "description": "One object holds the parts for account, data, entries and partner. They write to one store, and Preact components draw what is in it.",
     "anchors": [
-      { "path": "apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt", "symbol": "AuthentikAuthManager", "purpose": "PKCE browser login, provider token refresh and scoped persistence" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/security/DurableSessionRenewal.kt", "symbol": "DurableSessionRenewal", "purpose": "Serialized, cancellation-safe renewal through durable commit" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt", "symbol": "SessionSecrets", "purpose": "Encrypted credentials, atomic provider state and account generation checks" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/ConnectionRepository.kt", "symbol": "refresh", "owner": "ConnectionRepository", "purpose": "Inner Lunara session rotation and failure classification" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/remote/ApiClientFactory.kt", "symbol": "ApiClientFactory", "purpose": "Origin-bound gateway and app authorization headers" },
-      { "path": "services/api/src/auth/auth.service.ts", "symbol": "refresh", "owner": "AuthService", "purpose": "Server rotation, same-family proof, expiry, replay recovery and revocation" },
-      { "path": "services/api/src/auth/oidc-token-verifier.ts", "symbol": "OidcTokenVerifier", "purpose": "Signed external identity verification and provider outage classification" }
+      {
+        "path": "apps/web/src/app/lunara.ts",
+        "symbol": "Lunara",
+        "purpose": "Puts the parts together and reacts to the browser"
+      },
+      {
+        "path": "apps/web/src/app/store.ts",
+        "symbol": "Store",
+        "purpose": "State of the whole app"
+      },
+      {
+        "path": "apps/web/src/app/server-account.ts",
+        "symbol": "ServerAccount",
+        "purpose": "Signing in and out, change of account"
+      },
+      {
+        "path": "apps/web/src/app/server-data.ts",
+        "symbol": "ServerData",
+        "purpose": "What is stored, then what the server knows"
+      },
+      {
+        "path": "apps/web/src/app/local-vault.ts",
+        "symbol": "LocalVault",
+        "purpose": "Use without an account, encrypted"
+      },
+      {
+        "path": "apps/web/src/views/app.tsx",
+        "symbol": "App",
+        "purpose": "Chooses the screen"
+      }
     ]
   },
   {
-    "title": "Offline data, synchronization and logout",
-    "description": "Room/SQLCipher retains scoped local data and queued edits. WorkManager coordinates retries; server changes and logout must not allow old requests to restore another session.",
+    "title": "Sessions and their renewal",
+    "description": "Behind Authentik the provider's token opens the proxy, and Lunara has a session of its own. Both are renewed. Only an explicit rejection ends a session, an outage is repeated with the same request ID, and an answer for an earlier sign-in is dropped.",
     "anchors": [
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/local/LunaraDatabase.kt", "symbol": "LunaraDatabase", "purpose": "Encrypted local schema and migrations" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/PeriodRepository.kt", "symbol": "PeriodRepository", "purpose": "Local journal writes and queued mutations" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/sync/SyncWorker.kt", "symbol": "SyncWorker", "purpose": "Bounded upload/download batches and retry policy" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/sync/SyncScheduler.kt", "symbol": "SyncScheduler", "purpose": "Immediate, manual and periodic background work" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/AccountRepository.kt", "symbol": "eraseLocalAccount", "owner": "AccountRepository", "purpose": "Explicit logout and local-account cleanup coordination" }
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt",
+        "symbol": "AuthentikAuthManager",
+        "purpose": "Sign-in in the browser with PKCE, provider tokens"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/security/DurableSessionRenewal.kt",
+        "symbol": "DurableSessionRenewal",
+        "purpose": "One renewal at a time, completed even if the caller is gone"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt",
+        "symbol": "SessionSecrets",
+        "purpose": "Encrypted tokens and the ID of an open renewal"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/ConnectionRepository.kt",
+        "symbol": "renew",
+        "owner": "ConnectionRepository",
+        "purpose": "Renewal of the Lunara session"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/SessionApi.kt",
+        "symbol": "SessionApi",
+        "purpose": "Requests for one account, with one renewal if the token ran out"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/remote/ApiClientFactory.kt",
+        "symbol": "ApiClientFactory",
+        "purpose": "Tokens only for the origin of the server"
+      },
+      {
+        "path": "apps/web/src/session.ts",
+        "symbol": "Session",
+        "purpose": "The same for the browser, shared between tabs"
+      },
+      {
+        "path": "services/api/src/auth/auth.service.ts",
+        "symbol": "refresh",
+        "owner": "AuthService",
+        "purpose": "Replaces the token, answers a repeated request again, detects a stolen token"
+      },
+      {
+        "path": "services/api/src/auth/oidc-token-verifier.ts",
+        "symbol": "OidcTokenVerifier",
+        "purpose": "Checks tokens of the provider, tells an outage from a rejection"
+      }
     ]
   },
   {
-    "title": "Recorded-period transfer",
-    "description": "Date-only CSV and JSON transfer is tracker-owned. File parsing precedes an explicit preview and confirmation; duplicate records are skipped, conflicting ranges reject the batch, and an account change invalidates pending file operations. Android persists the import atomically with its sync queue; the web uses its encrypted local vault or the authenticated server import.",
+    "title": "Entries, their queue and synchronization",
+    "description": "A change is stored together with its place in the queue. It is sent with an ID that makes repeating harmless and with the version it is based on. A refused change steps aside. Answers of the server never replace what still waits. Signing out deletes everything on the device.",
     "anchors": [
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/PeriodExportFormat.kt", "symbol": "PeriodExportFormat", "purpose": "Bounded date-only formats, validation and import planning" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/PeriodExportRepository.kt", "symbol": "PeriodExportRepository", "purpose": "SAF input/output and owner-bound snapshots" },
-      { "path": "apps/web/src/period-transfer.ts", "symbol": "parsePeriodFile", "purpose": "Browser CSV/JSON compatibility and validation" },
-      { "path": "apps/web/src/api.ts", "symbol": "LunaraApi", "purpose": "Authenticated server import and generation-bound retries" },
-      { "path": "services/api/src/data-management/data-management.service.ts", "symbol": "DataManagementService", "purpose": "Server export and atomic previewed import" }
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/PeriodRepository.kt",
+        "symbol": "PeriodRepository",
+        "purpose": "Entries and queue in one transaction"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/sync/SyncRun.kt",
+        "symbol": "SyncRun",
+        "purpose": "One visit to the server"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/sync/RoomSyncStore.kt",
+        "symbol": "RoomSyncStore",
+        "purpose": "What a visit reads and changes in the database"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/sync/SyncWorker.kt",
+        "symbol": "SyncWorker",
+        "purpose": "Runs in the background, decides about the next visit"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/sync/SyncScheduler.kt",
+        "symbol": "SyncScheduler",
+        "purpose": "At once, on request and regularly"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/AccountRepository.kt",
+        "symbol": "eraseLocalAccount",
+        "owner": "AccountRepository",
+        "purpose": "Signs out and deletes"
+      },
+      {
+        "path": "apps/web/src/outbox.ts",
+        "symbol": "Outbox",
+        "purpose": "The queue in the browser: order, versions, refused changes"
+      },
+      {
+        "path": "apps/web/src/sync.ts",
+        "symbol": "sendChanges",
+        "purpose": "One visit to the server from the browser"
+      },
+      {
+        "path": "services/api/src/sync/sync.service.ts",
+        "symbol": "SyncService",
+        "purpose": "Applies a change exactly once"
+      },
+      {
+        "path": "services/api/src/sync/sync-receipt.ts",
+        "symbol": "receiptFor",
+        "purpose": "What is remembered about it, without the contents"
+      }
     ]
   },
   {
-    "title": "Shared calendar appearance",
-    "description": "Android supplies the visual reference. Both clients use rose for recorded days, one dashed amber category for the whole estimated period and teal for estimated fertility, with three matching symbols and legend entries. Recorded entries take precedence. The browser displays only complete, valid prediction boundaries using the same projection as Android; this does not calculate new predictions or grant access to private data.",
+    "title": "Reading and drawing a cycle",
+    "description": "Both apps derive the same marks from periods and forecast: recorded, end assumed, period expected, fertile days estimated. A recorded day wins over an estimate. Strip, calendar, history and legend use the same marks and the same words for screen readers.",
     "anchors": [
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/theme/CalendarColors.kt", "symbol": "CalendarColors", "purpose": "Explicit light/dark semantic colors independent of decorative branding" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/CalendarDayKind.kt", "symbol": "CalendarDayKind", "purpose": "Recorded, forecast and fertility presentation priority" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/MainShell.kt", "symbol": "CalendarLegend", "purpose": "Native legend with solid and dashed category borders" },
-      { "path": "apps/web/src/calendar-presentation.ts", "symbol": "calendarPredictionBand", "purpose": "Native-equivalent validation of existing prediction boundaries" },
-      { "path": "apps/web/src/calendar.ts", "symbol": "SwipeCalendar", "purpose": "Browser calendar controls, category styling and accessible statuses" },
-      { "path": "apps/web/src/calendar.ts", "symbol": "createCalendarLegend", "purpose": "Matching browser legend and meaningful non-color labels" }
+      {
+        "path": "apps/web/src/cycle/cycle-model.ts",
+        "symbol": "dayStatusReader",
+        "purpose": "What a day is"
+      },
+      {
+        "path": "apps/web/src/cycle/cycle-model.ts",
+        "symbol": "currentCycleStrip",
+        "purpose": "The days of the current cycle"
+      },
+      {
+        "path": "apps/web/src/ui/cycle-strip.tsx",
+        "symbol": "CycleStrip",
+        "purpose": "Strip"
+      },
+      {
+        "path": "apps/web/src/ui/month-grid.tsx",
+        "symbol": "MonthGrid",
+        "purpose": "Calendar"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt",
+        "symbol": "DayReader",
+        "purpose": "What a day is"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt",
+        "symbol": "currentCycle",
+        "purpose": "The days of the current cycle"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt",
+        "symbol": "CycleStrip",
+        "purpose": "Strip"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt",
+        "symbol": "MonthGrid",
+        "purpose": "Calendar"
+      }
     ]
   },
   {
-    "title": "Prediction model and current-summary freshness",
-    "description": "API and offline engines use the same supported history and duration limits. Phase consumers use the existing prediction center and configured luteal assumption. Summary policies suppress past start windows and pending server edits without changing stored history or calendar bands; foreground midnight/resume updates are bounded. These checks prove software consistency, not clinical accuracy.",
+    "title": "Forecast",
+    "description": "Server, Android and web use the same model and the same limits. A forecast is a range for the start of the next period, or a reason why there is none. It disappears once the range has passed or while a change to the periods waits. Phases use its center and the assumed luteal length. The tests show that the three agree, not that a forecast is right.",
     "anchors": [
-      { "path": "services/api/src/prediction/prediction.algorithm.ts", "symbol": "calculatePrediction", "purpose": "Canonical cycle and duration model with uncertainty and eligibility" },
-      { "path": "services/api/src/prediction/prediction.algorithm.ts", "symbol": "estimatedOvulationDay", "purpose": "Common model center for permitted phase consumers, not a confirmed ovulation" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/prediction/LocalPredictionEngine.kt", "symbol": "LocalPredictionEngine", "purpose": "Native offline estimate" },
-      { "path": "apps/web/src/local-prediction.ts", "symbol": "calculateLocalPrediction", "purpose": "Browser offline estimate with matching duration selection and fallback bounds" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/PredictionFreshnessPolicy.kt", "symbol": "PredictionFreshnessPolicy", "purpose": "Native summary cutoff, pending changes and timezone day boundary" },
-      { "path": "apps/web/src/prediction-freshness.ts", "symbol": "predictionSummary", "purpose": "Browser current-summary classification without modifying cached data" }
+      {
+        "path": "services/api/src/prediction/prediction.algorithm.ts",
+        "symbol": "calculatePrediction",
+        "purpose": "The model"
+      },
+      {
+        "path": "services/api/src/prediction/prediction.algorithm.ts",
+        "symbol": "estimatedOvulationDay",
+        "purpose": "Center for the phases, no proof of ovulation"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/prediction/LocalPredictionEngine.kt",
+        "symbol": "LocalPredictionEngine",
+        "purpose": "The same on the phone"
+      },
+      {
+        "path": "apps/web/src/local-prediction.ts",
+        "symbol": "calculateLocalPrediction",
+        "purpose": "The same in the browser"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/Forecast.kt",
+        "symbol": "forecastOf",
+        "purpose": "What the screens say about it"
+      },
+      {
+        "path": "apps/web/src/cycle/forecast.ts",
+        "symbol": "forecastOf",
+        "purpose": "What the screens say about it"
+      },
+      {
+        "path": "apps/web/src/prediction-freshness.ts",
+        "symbol": "predictionSummary",
+        "purpose": "Current, passed or waiting for a change"
+      }
     ]
   },
   {
-    "title": "Unconfirmed five-day period bounds",
-    "description": "A missing end means five inclusive calendar days, retrospectively as well as for new records. The bound is derived, never saved as an observed end. Manual dates win; all overlap validators and the database constraint use the same bound. After day five, history/calendar editors still allow a manual correction. Raw-null exports, backups, sync and model statistics remain unchanged.",
+    "title": "Assumed end of a period",
+    "description": "Without a recorded end a period counts as five days, also in retrospect. This is derived every time and never saved as an observation. A recorded end wins. All checks for overlaps, including the constraint in the database, use the same limit.",
     "anchors": [
-      { "path": "apps/android/app/src/main/java/de/lunara/app/core/model/PeriodEndPolicy.kt", "symbol": "PeriodEndPolicy", "purpose": "Native date-only inferred bounds, active state and calendar display" },
-      { "path": "apps/web/src/period-end.ts", "symbol": "periodEndState", "purpose": "Browser active/assumed-complete state without writes" },
-      { "path": "apps/web/src/period-end.ts", "symbol": "periodRangesOverlap", "purpose": "Symmetric bounded browser import and backup validation" },
-      { "path": "services/api/src/periods/period-policy.ts", "symbol": "effectivePeriodEndDate", "purpose": "Canonical five-day bound for date-only database values" },
-      { "path": "services/api/src/periods/periods.service.ts", "symbol": "assertNoOverlap", "owner": "PeriodsService", "purpose": "Owner-scoped overlap query bounding both operands" }
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/core/model/PeriodEndPolicy.kt",
+        "symbol": "PeriodEndPolicy",
+        "purpose": "Assumed end and open periods"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/PeriodRules.kt",
+        "symbol": "periodProblem",
+        "purpose": "Checks an entry before it is saved"
+      },
+      {
+        "path": "apps/web/src/period-end.ts",
+        "symbol": "periodEndState",
+        "purpose": "Open, assumed or recorded"
+      },
+      {
+        "path": "apps/web/src/period-end.ts",
+        "symbol": "periodRangesOverlap",
+        "purpose": "Overlap for entries, imports and backups"
+      },
+      {
+        "path": "services/api/src/periods/period-policy.ts",
+        "symbol": "effectivePeriodEndDate",
+        "purpose": "The limit on the server"
+      },
+      {
+        "path": "services/api/src/periods/periods.service.ts",
+        "symbol": "assertNoOverlap",
+        "owner": "PeriodsService",
+        "purpose": "Checks the entries of one person"
+      }
     ]
   },
   {
-    "title": "Partner calendar consent and availability",
-    "description": "The server reports effective sharing permissions without disclosing whether private health records exist. Clients distinguish denied or unknown access, unavailable estimates and empty results. Forecasts remain estimates, not a contraception or ovulation confirmation.",
+    "title": "Files with periods",
+    "description": "CSV and JSON files contain dates only. The app reads a file, shows what it would add, and writes after a confirmation. Known periods are skipped, overlaps reject the file, and a change of account in between ends the import.",
     "anchors": [
-      { "path": "services/api/src/partner/partner-projection.ts", "symbol": "projectPartnerDashboard", "purpose": "Privacy-filtered response and effective calendar access flags" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/CalendarStatusPolicy.kt", "symbol": "CalendarStatusPolicy", "purpose": "Native calendar notices and read-only sharing status" },
-      { "path": "apps/web/src/partner-calendar.ts", "symbol": "visiblePartnerCalendar", "purpose": "Consent-aware browser calendar projection" },
-      { "path": "apps/web/src/fertility-presentation.ts", "symbol": "hasFertileEstimate", "purpose": "Bound historical fertility envelopes independently of other prediction permissions" },
-      { "path": "apps/web/src/fertility-presentation.ts", "symbol": "hasCurrentFertileEstimate", "purpose": "Expire current fertility summaries at their own end and during pending edits" },
-      { "path": "apps/android/app/src/main/java/de/lunara/app/data/prediction/FertilityWindowPolicy.kt", "symbol": "FertilityWindowPolicy", "purpose": "Shared native calendar, current-summary and notification safety" },
-      { "path": "services/api/src/prediction/fertility-policy.ts", "symbol": "isSupportedFertileWindow", "purpose": "Reject invalid or wider-than-current-model legacy envelopes, never clip them" },
-      { "path": "apps/web/src/apk-download.ts", "symbol": "createApkDownloadCard", "purpose": "Same-origin stable APK download in settings" }
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/PeriodExportFormat.kt",
+        "symbol": "PeriodExportFormat",
+        "purpose": "Formats, checks and comparison"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/PeriodExportRepository.kt",
+        "symbol": "PeriodExportRepository",
+        "purpose": "Reads and writes for one account"
+      },
+      {
+        "path": "apps/web/src/period-transfer.ts",
+        "symbol": "parsePeriodFile",
+        "purpose": "The same in the browser"
+      },
+      {
+        "path": "services/api/src/data-management/data-management.service.ts",
+        "symbol": "DataManagementService",
+        "purpose": "Export, import with preview, deletion of an account"
+      }
+    ]
+  },
+  {
+    "title": "What a partner sees",
+    "description": "The server builds the answer from the current consent for every field. It says which parts of the calendar are shared, and that there is no forecast, but neither why nor whether something private exists. The apps add nothing to it.",
+    "anchors": [
+      {
+        "path": "services/api/src/partner/partner-projection.ts",
+        "symbol": "projectPartnerDashboard",
+        "purpose": "Reduces an answer to what is shared"
+      },
+      {
+        "path": "services/api/src/prediction/fertility-policy.ts",
+        "symbol": "isSupportedFertileWindow",
+        "purpose": "Rejects windows wider than the model allows"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/SharedView.kt",
+        "symbol": "SharedView",
+        "purpose": "The partner's data on Android"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/data/prediction/FertilityWindowPolicy.kt",
+        "symbol": "FertilityWindowPolicy",
+        "purpose": "Current and past fertile windows"
+      },
+      {
+        "path": "apps/web/src/partner-calendar.ts",
+        "symbol": "visiblePartnerCalendar",
+        "purpose": "The partner's calendar in the browser"
+      },
+      {
+        "path": "apps/web/src/fertility-presentation.ts",
+        "symbol": "hasCurrentFertileEstimate",
+        "purpose": "Current fertile window, independent of other consent"
+      }
+    ]
+  },
+  {
+    "title": "Questions and tips",
+    "description": "A partner can ask, the other person answers in the app. Both texts are encrypted and expire. A tip is chosen by wishes first, then by shared symptoms, then by the phase, and never mentions what is not shared.",
+    "anchors": [
+      {
+        "path": "services/api/src/check-ins/check-ins.service.ts",
+        "symbol": "CheckInsService",
+        "purpose": "Asks, answers, dismisses and expires"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/Questions.kt",
+        "symbol": "Questions",
+        "purpose": "Questions on Android"
+      },
+      {
+        "path": "apps/web/src/app/companion.ts",
+        "symbol": "Companion",
+        "purpose": "Questions and tips in the browser"
+      },
+      {
+        "path": "services/api/src/tips/tip-catalog.ts",
+        "symbol": "TIP_CATALOG",
+        "purpose": "All tips with their sources"
+      },
+      {
+        "path": "services/api/src/tips/tip-filter.ts",
+        "symbol": "eligibleTips",
+        "purpose": "What may be suggested"
+      },
+      {
+        "path": "services/api/src/tips/tip-selection.ts",
+        "symbol": "selectPartnerTip",
+        "purpose": "Which one it is today"
+      }
+    ]
+  },
+  {
+    "title": "Reminders and deletion",
+    "description": "Reminders come from the phone and need a current answer of the server, for a partner without exception. The server deletes what is no longer needed at the start and every six hours. PRIVACY.md lists the periods.",
+    "anchors": [
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/notifications/NotificationPolicy.kt",
+        "symbol": "NotificationPolicy",
+        "purpose": "What there is to remind of, and when"
+      },
+      {
+        "path": "apps/android/app/src/main/java/de/lunara/app/notifications/LunaraNotificationManager.kt",
+        "symbol": "publish",
+        "owner": "LunaraNotificationManager",
+        "purpose": "What a reminder says"
+      },
+      {
+        "path": "services/api/src/retention/retention.service.ts",
+        "symbol": "purge",
+        "owner": "RetentionService",
+        "purpose": "Deletes expired records"
+      }
     ]
   }
 ]

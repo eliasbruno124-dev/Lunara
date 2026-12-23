@@ -1,307 +1,178 @@
-# Setting up Lunara
+# Using Lunara
 
-This guide describes Lunara 1.6.1. The screenshots show the real interface
-with synthetic test accounts and sample data; no private accounts, passwords
-or health data.
+This guide is for the people who use the apps: starting with or without a server,
+inviting a second person, choosing what they see, keeping a backup and moving to a new
+phone. Setting up the server is described in [INSTALL.md](INSTALL.md).
 
-Lunara starts in English on new installations. German can be selected on the
-first screen (and on Android 13+ also in the system's per-app language
-settings).
+The pictures show made-up people and entries.
 
-## 1. Just for yourself? The APK is enough
+1. [On one phone, without a server](#1-on-one-phone-without-a-server)
+2. [With your own server](#2-with-your-own-server)
+3. [Inviting a second person](#3-inviting-a-second-person)
+4. [What the second person sees](#4-what-the-second-person-sees)
+5. [Reading the calendar and the estimate](#5-reading-the-calendar-and-the-estimate)
+6. [Backup and moving to another device](#6-backup-and-moving-to-another-device)
+7. [Import and export](#7-import-and-export)
+8. [Questions](#8-questions)
 
-For local use on Android you **only need the APK from GitHub and a device with
-Android 8 or newer**. You do not need your own server, Docker, Authentik or a
-user account. The server guide is not required for this path.
+## 1. On one phone, without a server
 
-1. Open the [Lunara releases on GitHub](https://github.com/eliasbruno124-dev/Lunara/releases)
-   and download the signed `lunara-release.apk` of the release you want.
-2. Open the file on Android. If asked, allow installation from the browser or
-   file manager you used. Only install files from a source you trust.
-3. Start Lunara and choose **Only on this device**.
-4. Enter a display name and choose **Start locally**.
+You need a phone with Android 8 or newer and `lunara-release.apk` from the
+[latest release](https://github.com/eliasbruno124-dev/Lunara/releases/latest). Open the
+file. Android asks once whether the browser may install apps.
 
-<img src="screenshots/setup/01-mode-selection.png" width="330" alt="Lunara start with the separate paths Only on this device and Connect a server or partner">
+<img src="screenshots/android-start.png" width="280" align="right" alt="First page of the Android app: only on this device, on your own server, I have an invitation">
 
-The display name does not create a server account. Periods, daily logs, the
-calendar and local reminders work on the device. The database is encrypted
-with SQLCipher and an Android Keystore key. There is no partner
-synchronization in this mode.
+Then choose **Only on this device** and **Start**. Periods, the calendar, daily entries
+and reminders work without an account and without internet. What is missing is a second
+person and use on several devices.
 
-Important: uninstalling, clearing the app data or losing the device is not a
-way to change devices. Create an
-[encrypted backup](#5-backing-up-and-changing-devices) regularly.
+The entries are encrypted and exist only on this phone. If it gets lost or you delete the
+app, they are gone. A [backup](#6-backup-and-moving-to-another-device) protects you from
+that.
 
-## 2. Connecting to your own server
+The browser offers something similar: under **Use in this browser only** the web app
+encrypts everything with a passphrase and stores it in the browser. It has no daily
+entries and no reminders, and browsers delete stored data when space runs out. On a
+phone, the Android app is the better choice.
 
-You only need this section for device synchronization or sharing. If no
-Lunara server exists yet, the operator sets it up first using
-[INSTALL.md](INSTALL.md) or [DEPLOYMENT.md](../DEPLOYMENT.md). The app does not
-install a Docker stack or an Authentik server.
+<br clear="right">
 
-### Android
+## 2. With your own server
 
-1. On first start choose **Connect a server or partner**.
-2. Enter the normal HTTPS address, for example `https://lunara.example.com`.
-   Do not put passwords or tokens into the URL.
-3. Choose **Test connection**. The matching sign-in or setup path only appears
-   after a successful check.
+On Android choose **On your own server** and enter the address that also opens Lunara in
+the browser. In the browser just open it. On an iPhone, open it in Safari and choose
+**Share → Add to Home Screen**, then Lunara starts like any other app.
 
-<img src="screenshots/setup/02-server-connection.png" width="330" alt="Android setup with server URL and Test connection; example address without credentials">
+What comes next depends on the server:
 
-Which option is right afterwards:
-
-| Situation | What to do |
+| You see | It means |
 | --- | --- |
-| Completely empty server | The operator creates the first tracker account via **Set up Lunara for the first time** using the bootstrap token kept on the server. |
-| Existing account | Choose **I already have an account** and sign in with the same identity. |
-| New tracker relationship of your own | Only if registration is enabled: choose **Start a new relationship**. |
-| Received an invitation as a partner | Choose **I have an invitation** and use the personal code. |
-| Authentik is offered | Sign in with your own Authentik account in the system browser; the app receives the return via its verified app link. |
+| **Create the first account** | The server is new. The setup code is in its log, see [INSTALL.md](INSTALL.md#3-create-your-account) |
+| **Sign in** | Use your username and password |
+| **Sign in with Authentik** | The operator has connected Authentik, see [AUTHENTIK.md](AUTHENTIK.md) |
 
-A bootstrap token only belongs in the dedicated app field of your own
-instance – never in a chat, screenshot or GitHub. It is not needed for normal
-sign-in after setup.
+If somebody invited you, do not create an account of your own first. Follow the
+invitation, it leads to the right kind of account.
 
-With Authentik, do not accidentally create a new tracker profile if you want to
-open an existing profile or join as a partner. The same e-mail address or
-display name does not link accounts automatically. On a different API domain
-the operator also has to follow the
-[publisher app-link requirements](../DEPLOYMENT.md#android-the-api-domain-is-not-the-callback-host)
-of the Android build in use.
+Both apps keep a copy of the data and work offline. New entries are sent when there is a
+connection again. A line at the top of the screen says when something is still waiting or
+the server refused a change.
 
-### Web app
+Daily entries and reminders exist only in the Android app. Everything else is available
+in both.
 
-Open the same HTTPS address in the browser. An account that already exists on
-the server can sign in there. On an empty server the web app offers
-**Set up Lunara** with the setup code from the server log (see
-[INSTALL.md](INSTALL.md#3-create-your-account)).
+## 3. Inviting a second person
 
-The web app can be installed in supported browsers. On iPhone:
-**Share → Add to Home Screen**. Installing the web app and the native Android
-APK are two different things.
+The person who records the cycle opens **Settings → Partner → Create invitation** and
+passes on the link, the QR code or the code. The other person either opens the link in
+the browser or chooses **I have an invitation** in the Android app and scans the QR code.
+Then they create their own account, and both are connected.
 
-Under **Settings → App & connection** there is always the native APK download.
-It loads `/api/v1/downloads/lunara.apk` from exactly this server. With
-Authentik, the existing gateway sign-in is still required.
+An invitation works once. It stays valid until it is used or until you withdraw it on the
+same page. Its code is shown only once, a new invitation replaces the old one.
 
-<img src="screenshots/hd/06-app-and-connection.png" width="330" alt="Web settings App & connection with the native Android APK download">
+Somebody who already has an account can enter the code under **Settings → Partner →
+Accept an invitation**. That turns the account into a partner account and only works
+while it has no entries. Lunara never moves or deletes existing entries for this.
 
-The web app also has a local solo mode with a passphrase-encrypted vault.
-However, it first has to be loaded from a reachable web server. For Android
-solo use without your own infrastructure, the APK is the direct path.
+## 4. What the second person sees
 
-## 3. Connecting a partner
+<img src="screenshots/android-sharing.png" width="280" align="right" alt="Settings, Partner: switches for everything that can be shared">
 
-The tracking person and the partner use separate accounts. A shared password
-is neither needed nor intended.
+At first only the estimated start of the next period is shared. The other person also
+gets a daily tip and can ask you a short question. Everything else has its own switch under
+**Settings → Partner**: period days, the approximate phase, the fertile window and each
+part of the daily entry. Of the daily entries only the current day is shared.
 
-1. Tracking person: open **Android settings → Connect partner** or
-   **Web settings → Using Lunara together** and create an invitation.
-2. Only pass the single-use code or invitation link on to the intended person.
-   It does not contain an account password.
-3. Partner on Android: **Connect a server or partner → I have an invitation**,
-   enter or scan the code and create or use your own account. Partner on the
-   web (e.g. iPhone): choose **My own server → I have an invitation**, enter a
-   name, username, password and the code, and tap **Create account and
-   connect**. An existing account can instead enter the code under
-   **Settings → Using Lunara together** and confirm the connection.
-4. With Authentik, first confirm the intended personal access and redeem the
-   invitation with exactly that account.
+**Pause sharing** hides everything at once. The other person then only sees that sharing
+is paused.
 
-An existing empty tracker account can become a partner account after explicit
-confirmation. An account with existing health data is never silently emptied
-or moved. If a connection already exists, do not create additional accounts
-"to try things out".
+The other person can look up what is shared under **Settings → Sharing** but cannot
+change it. In the calendar, "not shared" is written out, so that nobody takes a missing
+entry for a deleted one.
 
-## 4. Choosing what to share
+Under **Settings → Wishes** you can tell Lunara what is good for you, or write down
+your own wishes. They come before all other tips.
 
-**Being connected is not the same as sharing data.** The tracking person
-decides under **Android settings → Privacy sharing** what the partner may see.
+The apps cannot end a connection yet. Pausing has the same effect for what the other
+person sees, but it keeps the place taken: nobody else can be invited as long as the
+other account exists. How an account is deleted is described in
+[PRIVACY.md](../PRIVACY.md#export-and-deletion).
 
-For the calendar, these are separate:
+<br clear="right">
 
-- **Share actual period dates**: periods that have already been recorded.
-- **Share expected date range**: the estimated next range.
-- **Share estimated fertile window**: the optional rough fertility estimate.
+## 5. Reading the calendar and the estimate
 
-<p>
-  <img src="screenshots/setup/03-tracker-sharing.png" width="330" alt="Tracker privacy sharing with separate switches for the permitted calendar details">
-  <img src="screenshots/setup/03b-tracker-fertility.png" width="330" alt="Sharing scrolled further, with the full note that the estimated fertile window is not suitable for contraception">
-</p>
+<img src="screenshots/android-calendar.png" width="280" align="right" alt="Calendar with a recorded period, the legend and the entry of the chosen day">
 
-The optional fertility estimate additionally has to be enabled on purpose
-under **Cycle & estimates**. Sharing alone does not create an estimate. There
-must be enough suitable complete cycles; special modes or insufficiently
-reliable data can prevent an estimate.
+Recorded days are filled, estimated days are hatched. If a period has no last day yet,
+Lunara assumes five days and draws the assumed ones lighter
+([details](PERIOD-ENDS.md)). The legend below the calendar explains every pattern that
+appears in the month.
 
-The partner can see the effective status but cannot change it:
+The estimate is a range, never a single day. It needs two recorded periods or your usual
+cycle length from **Settings → Cycle and estimate**. Below the dates Lunara says what
+they are based on, for example "Based on 6 cycles of 27 to 29 days". The more the cycles
+differ, the wider the range. If it would exceed four weeks, Lunara shows none and says
+why. The calculation is described in [ALGORITHM.md](../ALGORITHM.md).
 
-- Android: **Settings → Connect partner → Calendar sharing**.
-- Web: **Settings → Using Lunara together → Calendar sharing**.
+Under **Special phase** you can select a pregnancy, hormonal contraception and similar
+situations. Earlier cycles say nothing about them, so Lunara stops estimating until you
+change it back.
 
-<img src="screenshots/setup/04-partner-sharing-status.png" width="330" alt="Partner view with read-only sharing status for period dates and the fertile window">
+The fertile window is switched off at first. It is a rough estimate from the calendar.
+It does not show ovulation and does not work as contraception.
 
-"Not shared" is no indication of deleted data. Conversely, "Shared" does not
-guarantee that entries exist or that an estimate can be calculated. With older
-servers or a missing response the status can be unknown. States shown offline
-are the last saved information, not a current confirmation from the server.
+<br clear="right">
 
-A sharing pause or a private day can restrict the effective visibility. The
-partner view does not reveal hidden entries and offers no way to bypass these
-protections.
+## 6. Backup and moving to another device
 
-Lunara does not confirm ovulation. The fertile window is an uncertain calendar
-estimate and must **not be used for contraception**.
+### With a server
 
-### Calendar colours in the app and on the web
+Your entries are on the server. Install the app on the new device and sign in. The
+operator backs up the server, see
+[INSTALL.md](INSTALL.md#6-updates-backup-and-restore).
 
-- **Rose, P:** a period day that was actually recorded.
-- **Amber, ≈, dashed:** estimated period, including the possible start and
-  further days.
-- **Teal, F?:** roughly estimated fertile window.
+### Without a server
 
-Recorded days take precedence over estimates. Today is underlined; a selection
-does not override its category. The legend explains the symbols without
-relying on colour. All predictions remain estimates.
+Open **Settings → Data**, enter a passphrase twice and choose **Save backup**. Android
+asks where the file should go, for example to a USB stick or into the folder of a cloud
+app you trust. The file is encrypted. It contains periods, daily entries and settings.
 
-<img src="screenshots/hd/04-tracker-calendar-estimate.png" width="330" alt="Mobile web calendar with an estimated period and the legend for recorded and estimated days">
+Lunara does not store the passphrase and nobody can reset it. Write it down and keep it
+apart from the file.
 
-### What the estimates mean
+On the new device install Lunara, choose **Only on this device**, open the same page and
+choose **Restore backup**. It replaces everything on that device. Backups from the
+Android app also open in the web app and the other way round.
 
-Lunara compares the most recent suitable cycle lengths. Few or strongly
-varying entries produce wider ranges. The confidence shown is an internal
-classification of the data basis, not a measured hit rate. Even regularly
-recorded cycles do not guarantee a particular start day.
+### From one phone to a server
 
-The fertile window is estimated from the calendar and the configured luteal
-phase length. Temperature, LH tests and symptoms are not used to confirm
-ovulation. The window is therefore not suitable for contraception. Current
-medical recommendations distinguish calendar predictions from observing actual
-fertility signs.
+Export your periods as described below. Then choose **Delete everything on this device**
+at the bottom of the same page, sign in to the server and import the file. Save a backup
+first: daily entries are not part of the export.
 
-If the expected start range has already passed or changes have not been
-synchronized yet, the summary does not show a supposedly current prediction.
-Existing entries and calendar data are kept.
+## 7. Import and export
 
-In server mode, the tracking person's Android view uses the known profile time
-zone. The web and partner views do not know this setting yet and check the day
-boundary using the device time. When travelling across time zones, the
-"current" classification around midnight can therefore differ from the server.
-The stored period data is not shifted by this.
+Under **Settings → Data** you can save your periods as CSV or JSON and import them from a
+file, for example from another app. Lunara shows first what it would add. If an entry
+overlaps with an existing one or a date is unclear, it imports nothing until the file is
+corrected. Entries that already exist are skipped.
 
-## 5. Backing up and changing devices
+An exported file is not encrypted. It contains what you recorded, without estimates and
+daily entries. A last day that you never entered stays empty.
 
-### Android in solo mode
-
-Open **Settings → Account and security → Portable encrypted backup** and choose
-**Create backup**. Save the `.lunara` file to a safe destination of your choice
-via the system file dialog. An installed file provider such as Nextcloud,
-Google Drive or a USB drive can serve as the destination; Lunara does not need
-its own cloud account for this.
-
-Choose your own strong backup passphrase and keep it safe separately. It is not
-stored and cannot be reset. On the new device, install the APK, start local
-mode and choose **Restore backup** in the same section. The import replaces
-existing local data – back that up first if necessary.
-
-Automatic Android cloud backup does not replace this procedure. The device key
-cannot be copied to another phone together with normal app files.
-
-### Web solo mode
-
-Export an encrypted backup under **Settings → Your data**. Browser data can be
-lost when site storage is cleared or under storage pressure. Without the vault
-or backup passphrase the operator cannot restore anything.
-
-### Server operation
-
-Synchronization is not a historical backup. The operator backs up the database
-and the master key separately according to the
-[backup guide](../DEPLOYMENT.md#8-backups-and-updates) or
-[INSTALL.md](INSTALL.md#8-updates-backup-and-restore).
-
-## 6. Transferring periods as CSV/JSON
-
-Under **Android settings → Account and security → Transfer periods** or
-**Web settings → Your data → Transfer periods** you can export your own periods
-or import them from a file. The feature is meant for the tracking person, also
-in local mode. Partners cannot change anyone else's periods with it. Estimates
-are not imported as actual periods.
-
-CSV/JSON are **unencrypted health data**, not a password-protected backup. Only
-save the files to safe destinations of your choice and do not upload them to
-public tickets, chats or Git repositories. For a complete local restore, the
-[encrypted backup](#5-backing-up-and-changing-devices) remains the right path.
-
-### Exporting
-
-Explicitly confirm the note about unencrypted data, then choose **Export CSV**
-or **Export JSON**. The files contain actual entries. CSV suits spreadsheet
-programs; JSON keeps the structured representation. Another cycle app may
-require its own import format, though. Lunara does not guarantee direct import
-into every third-party app.
-
-The export contains the state currently loaded on the device, including your
-own entries that have not been synchronized yet. For the most current server
-state, synchronize or refresh first. An offline export is no proof that all
-server entries are included.
-
-### Importing
-
-1. Select a CSV or JSON file.
-2. Check the preview and possible errors. No periods have been imported yet.
-3. Only import the entries after explicit confirmation. A single invalid line
-   or overlap blocks the whole import; only identical duplicates are skipped.
-
-In web server mode the connection must be online and the existing
-synchronization queue must be processed first. This is checked again before
-the preview and the confirmation. The local web vault does not need server
-synchronization for this.
-
-Android can also import your own periods offline in server mode. The imported
-entries are stored locally and transferred as pending changes through the
-normal sync. In Android solo mode they stay exclusively local.
-
-Limits and rules:
-
-- At most **2 MiB** file size and **5,000 periods**.
-- Identical periods that already exist are skipped. Overlaps are blocked, not
-  silently merged.
-- CSV supports comma, semicolon or tab as separator, UTF-8 with or without BOM,
-  UTF-16 with BOM and correctly placed quotation marks.
-- A start date is required. The end date column is optional. Without an end
-  date the period counts as ongoing for at most five days (start day included);
-  after that Lunara assumes it ended, also for overlap checks with later
-  entries (see [PERIOD-ENDS.md](PERIOD-ENDS.md)). The stored and exported end
-  stays empty – the assumption is never saved as a recorded end.
-- Invalid data, entries in the future and an end before the start are rejected.
-- The standard format `startDate,endDate` and recognized German and English
-  column names are supported. Not every third-party export structure is
-  automatically compatible.
-- `YYYY-MM-DD`, `YYYY/MM/DD` and `DD.MM.YYYY` are unambiguous. Other spellings
-  with slashes are only accepted if day and month are unambiguous;
-  `01/04/2026` is not guessed.
-- JSON accepts the Lunara format shown below, a plain list and unencrypted
-  documents with `periods` or `data.periods`. Foreign metadata never changes
-  the account, settings or sharing.
-
-An encrypted `.lunara` backup is still opened via the backup restore with its
-passphrase, not as a CSV/JSON import.
-
-### Small synthetic examples
-
-This made-up test data only serves to explain the file format.
-
-CSV:
+For the import a file needs one line per period with the first day and, if known, the
+last day:
 
 ```csv
 startDate,endDate
 2026-01-04,2026-01-08
-2026-02-02,2026-02-06
+2026-02-02,
 ```
 
-JSON:
+The same as JSON:
 
 ```json
 {
@@ -309,45 +180,42 @@ JSON:
   "formatVersion": 1,
   "periods": [
     { "startDate": "2026-01-04", "endDate": "2026-01-08" },
-    { "startDate": "2026-02-02", "endDate": "2026-02-06" }
+    { "startDate": "2026-02-02", "endDate": null }
   ]
 }
 ```
 
-For unsupported columns or ambiguous dates, first convert a **copy** of the
-file to the unambiguous standard format and check the preview again. Keep the
-original as your own backup.
+- CSV may be separated by comma, semicolon or tab. Common German and English column names
+  are recognized.
+- JSON may also be a plain list or an object with `periods` or `data.periods`.
+- Dates are read as `2026-01-04`, `2026/01/04` or `04.01.2026`. With slashes and the
+  year at the end, such as `01/04/2026`, a date is only accepted if day and month cannot
+  be mixed up.
+- The limit is 2 MiB and 5,000 periods.
 
-## 7. Updates and frequently asked questions
+## 8. Questions
 
-### Do I have to delete the app before an update?
+### How do I update the Android app?
 
-No. Install the new signed APK over the existing installation. Uninstalling or
-clearing the app data can remove local entries and device keys. A self-signed
-APK cannot replace the existing signature.
+Install the new APK over the old one. Do not delete the app first, that would delete the
+entries on the phone. An app you built yourself cannot replace the official one, because
+its signature differs.
 
-### Why is the partner calendar empty?
+### Why does the second person see nothing?
 
-First check the connection and refresh status, then look at the two calendar
-sharing options in the partner settings. The tracking person decides on
-changes. Even with sharing enabled, entries or suitable cycles may still be
-missing. Do not "repair" this with new accounts, a reinstall or by clearing
-local data.
+First look at the line at the top, it says whether there is a connection. Then compare
+the switches under **Settings → Partner**. If a switch is on and the part is still empty,
+there is no entry or no estimate for it. Creating a new account or reinstalling the app
+does not help.
 
-### Do I stay signed in permanently?
+### Why do I have to sign in again?
 
-Lunara renews valid credentials automatically but does not promise unlimited
-sign-in. Genuinely expired or revoked provider credentials, deleted accounts or
-lost device keys can make signing in again necessary.
+Without use, a sign-in ends after 30 days. It also ends if the password was changed on
+another device or the identity provider withdrew the access. Sign in with the same
+account. Unsent entries stay on the device until then.
 
-Use the same account for **Renew sign-in**. Local entries and pending changes
-are kept this way; signing out or clearing app data is not needed. With purely
-temporary network errors, changes stay in the queue.
+### Nothing happens after signing in with Authentik on Android
 
-### Sign-in gets stuck in the browser
-
-For Authentik, the callback host built into the APK, the redirect allowed in
-the provider and the app-signing certificate must match. Your own server
-address alone does not determine the Android callback. The operator checks this
-using the [deployment guide](../DEPLOYMENT.md). Do not photograph tokens or
-password fields for troubleshooting.
+Android has to hand the result to the app. That works if the redirect address is
+registered exactly as described in [AUTHENTIK.md](AUTHENTIK.md) and Android could check
+it, which needs an internet connection during the installation.

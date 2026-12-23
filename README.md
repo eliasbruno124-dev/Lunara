@@ -1,194 +1,148 @@
 <div align="center">
 
-<img src="apps/web/public/icons/lunara-192.png" width="96" alt="Lunara logo">
+<img src="apps/web/public/icons/lunara-192.png" width="88" alt="">
 
 # Lunara
 
-**Your cycle. Your space. Shared only the way you want.**
+A period tracker for Android and the browser.<br>
+The data stays on your phone or on your own server.
 
-A private **period & cycle tracker** for one person – and, if you like, their partner.<br>
-Works **standalone on Android without any server**, or together via your own server.<br>
-No ads, no tracking, no cloud company. Your data stays with you.
-
-[![Latest release](https://img.shields.io/github/v/release/eliasbruno124-dev/Lunara?label=download)](https://github.com/eliasbruno124-dev/Lunara/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/eliasbruno124-dev/Lunara?label=release)](https://github.com/eliasbruno124-dev/Lunara/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-<img src="docs/screenshots/hd/03-tracker-today.png" width="23%" alt="Today: your expected period start">
-<img src="docs/screenshots/hd/05-tracker-calendar-recorded.png" width="23%" alt="Calendar with recorded days">
-<img src="docs/screenshots/hd/04-tracker-calendar-estimate.png" width="23%" alt="Calendar with the estimated next period">
-<img src="docs/screenshots/hd/07-partner-today.png" width="23%" alt="Your partner's view with a small idea for today">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png">
+  <img src="docs/screenshots/overview-light.png" width="820" alt="Four screens of Lunara: today with the estimated start of the next period, the calendar, the history of cycle lengths and the view of a partner with a tip for the day">
+</picture>
 
 </div>
 
-## What Lunara does for you
+You record when a period starts and ends. Lunara estimates from that when the next one
+will start, and shows a range of days together with what it is based on. If you like, a
+second person can follow along. You decide with one switch per item what they see.
 
-**For you**
-- Record your period with one tap – the calendar shows past days (**P**) and the
-  expected next period (**≈**).
-- See *when* your next period will probably start, as an honest range.
-- Decide yourself what your partner may see – at first only the expected date
-  range is shared.
+Lunara is not a medical device and not a contraceptive.
 
-**For your partner**
-- A calm view of what you chose to share: the expected time, and only if you
-  want, more.
-- A small, kind idea for everyday life – like taking over the evening routine.
-- Their own account and app, connected to you with one invitation code.
+## With or without a server
 
-> Lunara is not a medical device and must not be used for contraception.
+The Android app works by itself: no account, no server, no internet. Everything is stored
+encrypted on the phone.
 
-## Works on its own – or with your own server
+With a small server of your own, the same entries are available on several devices and in
+the browser, also on an iPhone, and you can invite a second person. One app does both, and
+you can move to a server later.
 
-**The Android app is fully standalone.** Install the APK, choose
-**Only on this device**, and you're done: no server, no account, no internet
-connection needed. Your entries are stored encrypted on your phone only.
-
-**Want to share with your partner or use several devices?** Then the same app
-connects to your own Lunara server instead. You decide when you install it –
-one app does both.
-
-| | Standalone (just me) | With your own server (together) |
+| | On one phone | With your own server |
 | --- | --- | --- |
-| **What you need** | Only the Android app – no server | A small server you control (home server, Raspberry Pi, rented server) |
-| **Effort** | 1 minute | about 10 minutes, once |
-| **Your data** | Encrypted on your phone only | On your own server |
-| **Start** | [Download the app](https://github.com/eliasbruno124-dev/Lunara/releases/latest) → *Only on this device* | Follow the 3 steps below |
+| You need | the Android app | a computer with Docker and a domain |
+| Your data | on the phone | on your server, with a copy on your devices |
+| Second person | no | yes, with their own account |
+| Start | [download the app](https://github.com/eliasbruno124-dev/Lunara/releases/latest), choose **Only on this device** | [three steps](#installing-the-server) |
 
-## Install together in 3 steps
+## What it does
 
-You need a computer with [Docker](https://docs.docker.com/engine/install/) and a
-web address (domain) that points to it, e.g. `lunara.example.com`.
+- Recording the start takes one tap. Other days and the last day can be added or
+  corrected at any time. The Android app also has a daily entry for bleeding, pain, mood,
+  energy, sleep, symptoms and a note.
+- The estimate says what it knows: "Based on 6 cycles of 27 to 29 days". If the cycles
+  differ too much for a useful range, Lunara says so instead of guessing.
+  [How it is calculated](ALGORITHM.md)
+- Sharing starts with the estimate only. Period days, phase, fertile window and each
+  part of the daily entry have their own switch, and one switch pauses everything.
+- Tips for the second person are concrete suggestions for the day, 99 in German and
+  English. Your own wishes come first. 62 tips name the source they rest on.
+  [What a tip has to meet](docs/TIP_QUALITY.md)
+- Offline, both apps keep working and send new entries later.
+- Leaving is easy: periods are exported as CSV or JSON.
 
-**1. Download the installation file into an empty folder**
+## Installing the server
 
-```bash
-mkdir lunara && cd lunara
-curl -fsSLO https://raw.githubusercontent.com/eliasbruno124-dev/Lunara/main/examples/docker-compose.yml
-```
+You need a computer with [Docker](https://docs.docker.com/engine/install/) and a domain
+that points to it. Lunara creates its passwords, keys and the HTTPS certificate itself.
 
-**2. Tell Lunara your address and start it**
+1. Download the installation file into an empty folder:
 
-```bash
-echo "LUNARA_DOMAIN=lunara.example.com" > .env
-docker compose up -d
-```
+   ```bash
+   mkdir lunara && cd lunara
+   curl -fsSLO https://raw.githubusercontent.com/eliasbruno124-dev/Lunara/main/examples/docker-compose.yml
+   ```
 
-Lunara creates all passwords and keys by itself and gets a free HTTPS
-certificate automatically. Nothing else to configure.
+2. Enter your domain and start:
 
-**3. Create your account in the browser**
+   ```bash
+   echo "LUNARA_DOMAIN=lunara.example.com" > .env
+   docker compose up -d
+   ```
 
-```bash
-docker compose logs lunara
-```
+3. Read the setup code from the log, open your domain in the browser and create the first
+   account with it:
 
-This shows a one-time **setup code**. Open your address, choose **My own server**,
-enter your name, a username, a password and the code – done.
+   ```bash
+   docker compose logs lunara
+   ```
 
-<p>
-<img src="docs/screenshots/hd/11-first-setup.png" width="30%" alt="Set up Lunara: name, username, password and setup code">
-<img src="docs/screenshots/hd/12-partner-join.png" width="30%" alt="Partner account with an invitation code">
-</p>
+The [installation guide](docs/INSTALL.md) covers each step in detail, also for Portainer,
+for an existing reverse proxy and for updates and backups. People who already use
+Authentik can [sign in with it](docs/AUTHENTIK.md).
 
-**Then invite your partner:** *Settings → Using Lunara together → Invite partner*.
-Your partner opens the same address, taps **I have an invitation** and creates
-their own account with the code.
+## Getting the apps
 
-<details>
-<summary><b>Using Portainer or an existing reverse proxy?</b></summary>
+- Android: `lunara-release.apk` from the
+  [latest release](https://github.com/eliasbruno124-dev/Lunara/releases/latest), or from
+  your own server under **Settings → About Lunara**.
+- iPhone: open your Lunara address in Safari, then **Share → Add to Home Screen**.
+- Computer: open the address in the browser. It can also be installed from there.
 
-- **Portainer** (standalone Docker): *Stacks → Add stack*, paste
-  [`docker-compose.yml`](examples/docker-compose.yml) and add the environment
-  variable `LUNARA_DOMAIN`. The setup code is in the logs of the `lunara`
-  container.
-- **Already have Traefik, Nginx Proxy Manager, Caddy …?** Download
-  [`docker-compose.proxy.yml`](examples/docker-compose.proxy.yml) and save it as
-  `docker-compose.yml` – it leaves out the built-in HTTPS and explains how to
-  connect your proxy. Everything else stays the same.
+German and English are included.
 
-</details>
+## Privacy
 
-## Optional: sign in with Authentik
-
-Already run [Authentik](https://goauthentik.io)? Create one application in
-Authentik, add two lines to `.env`, and both of you can sign in with your
-Authentik accounts – in the browser, on iPhone and in the Android app.
-Step by step with screenshots: **[docs/AUTHENTIK.md](docs/AUTHENTIK.md)**.
-
-## Get the app on your phones
-
-- **Android:** in Lunara open *Settings → App & connection → Download Android app*,
-  or get `lunara-release.apk` from the [latest release](https://github.com/eliasbruno124-dev/Lunara/releases/latest).
-- **iPhone:** open your Lunara address in Safari → *Share → Add to Home Screen*.
-- **Computer:** just use the browser – or install it via the icon in the address bar.
-
-Lunara starts in English; German is available too.
-
-## Your privacy
-
-- Your data lives on **your** phone or **your** server – never with us.
-- No ads, no analytics, no tracking, no Google services.
-- Passwords are stored as secure hashes, sensitive data is encrypted.
-- Your partner only sees what you switch on (in the Android app), and you can
-  switch it off anytime.
-
-Details: [Privacy](PRIVACY.md) · [Security](SECURITY.md)
+Lunara has no operator who receives data. There are no ads, no analytics and no Google
+services. The database on the phone is encrypted. On the server, notes and messages are
+encrypted as well, the rest of the database is readable for whoever runs the server. Which
+data is stored where and for how long is written down in [PRIVACY.md](PRIVACY.md), the
+technical protection in [SECURITY.md](SECURITY.md).
 
 ## Questions
 
-<details><summary><b>Do I really need a domain?</b></summary>
+<details><summary><b>Do I need a domain?</b></summary>
 
-For two phones that should sync from anywhere: yes, because the apps only talk
-to Lunara over HTTPS. A free subdomain from a dynamic-DNS service works fine.
-If you use Lunara alone on Android, you need nothing at all.
+Only for the server, because the apps insist on HTTPS. A free name from a dynamic DNS
+service is enough. On a single Android phone you need neither.
 </details>
 
 <details><summary><b>Does it run on a Raspberry Pi?</b></summary>
 
-Yes. The image is built for normal PCs/servers (amd64) and for ARM (arm64), e.g.
-Raspberry Pi 4 and 5.
+Yes, on a 64-bit system, for example on a Raspberry Pi 4 or 5. The image is built for amd64
+and arm64.
 </details>
 
 <details><summary><b>How do I update?</b></summary>
 
-```bash
-docker compose pull && docker compose up -d
-```
-
-Android: install the new APK over the old one – don't uninstall first.
-</details>
-
-<details><summary><b>How do I back up?</b></summary>
-
-Back up the two Docker volumes **`lunara_database`** and **`lunara_secrets`**
-together – the keys in `secrets` are needed to read the data. A ready-made
-command is in the [installation guide](docs/INSTALL.md#8-updates-backup-and-restore).
+Make a [backup](docs/INSTALL.md#6-updates-backup-and-restore), then run
+`docker compose pull && docker compose up -d` in the folder of the installation. On
+Android, install the new APK over the old one without deleting the app.
 </details>
 
 <details><summary><b>I forgot my password.</b></summary>
 
-Lunara has no e-mail address of yours, so there is no reset link. Keep your
-password in a password manager. While signed in, you can change it in the
-Android app under *Settings → Account and security*.
+Lunara knows no e-mail address of yours, so it cannot send a link. Keep the password in a
+password manager. On a phone that is still signed in, the entries can at least be exported
+under **Settings → Data**.
 </details>
 
-<details><summary><b>Is the prediction reliable?</b></summary>
+## Documentation
 
-It is an estimate from your past cycles, shown as a range with a confidence
-level – never as a fixed date. It is not suitable for contraception.
-[How it works](ALGORITHM.md)
-</details>
+- [Installing the server](docs/INSTALL.md)
+- [Using Lunara](docs/SETUP.md): inviting, sharing, backups, a new phone
+- [Signing in with Authentik](docs/AUTHENTIK.md)
+- [Running it from source](DEPLOYMENT.md), with Traefik or access control in front
+- [Changelog](CHANGELOG.md)
+- For development: [code guide](docs/CODE_GUIDE.md), [design](docs/DESIGN.md),
+  [testing](TESTING.md)
 
-## More
-
-- [Installation guide with screenshots](docs/INSTALL.md) – every step explained
-- [Using the app: sharing, backups, new phone](docs/SETUP.md)
-- [Sign in with Authentik (optional)](docs/AUTHENTIK.md)
-- [Advanced setups: Traefik, Authentik/OIDC, scripts](DEPLOYMENT.md)
-- [Changelog](CHANGELOG.md) · [Developing Lunara](docs/CODE_GUIDE.md) · [Testing](TESTING.md)
-
-Found a bug? [Open an issue](https://github.com/eliasbruno124-dev/Lunara/issues).
-Security problem? Please report it privately, see [SECURITY.md](SECURITY.md).
+Bugs and ideas belong in the [issues](https://github.com/eliasbruno124-dev/Lunara/issues).
+Please report security problems privately, see [SECURITY.md](SECURITY.md).
 
 ## License
 

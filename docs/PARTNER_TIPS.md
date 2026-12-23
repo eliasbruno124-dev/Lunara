@@ -1,197 +1,113 @@
-# Partner tips: seed data and privacy rules
+# Partner tips: selection and privacy rules
 
-Lunara's runtime source is `services/api/src/tips/tip-catalog.ts` with complete
-DE/EN copy for all 71 stable identities in `tip-editorial.ts`. There is no
-legacy-copy fallback. Internal action/preference mappings live in
-`tip-care-actions.ts`; they do not change the database or public DTO.
-`tip-sources.ts` assigns four fixed primary-source URLs to 23 built-in cards,
-using the existing nullable source field. It never attributes personal content.
-`docs/partner-tips.seed.json` is a generated
-snapshot, not a separate database seed. Its keys are the actual stable UUIDs.
-After building the API, run `node scripts/export-tip-catalog.mjs`; add `--check`
-to verify that the snapshot still matches. Built-in records are immutable from
-the user's perspective; editorial updates preserve IDs, feedback and suppression.
-See [TIP_QUALITY.md](TIP_QUALITY.md) for personal wishes, sources and limitations.
+The partner sees one tip per day and can ask for others. The server chooses it
+from fixed texts and from the wishes the tracking person wrote. It never
+generates text, and what it may take into account depends on the sharing
+switches. The standards for the texts and their sources are in
+[TIP_QUALITY.md](TIP_QUALITY.md).
 
-The tips are deliberately small, optional suggestions. They do not diagnose,
-prescribe treatment, infer emotions from a cycle phase, or replace a direct
-conversation. Follow an existing agreement for your own/shared routine jobs;
-ask before touch, personal belongings, spending or changing another person's
-plans. Do not turn every card into another question or a task for the tracker.
-Every card has short context and a concrete invitation or action. Phase-sharing
-cards include a brief educational fact; original date ideas are not presented
-as hormone-based prescriptions. Boundaries are stated where needed, without
-repeating a lecture on every card. Public Flo descriptions inspired the format,
-not copied Premium content or a claim of equivalent medical review.
-If it does not fit today, skip it. See the editorial rubric and sourced limits
-in [TIP_QUALITY.md](TIP_QUALITY.md).
+## Where things are
 
-## Seed schema
+| File in `services/api/src/tips/` | Content |
+|---|---|
+| `catalog/period.ts`, `premenstrual.ts`, `cycle.ts`, `symptoms.ts`, `everyday.ts` | The tips as records with German and English text |
+| `catalog/sources.ts` | Pages and studies behind the facts, one link per language |
+| `catalog/index.ts` | All tips in order, and the numbers that were retired |
+| `tip-catalog.ts` | Turns the records into database rows and finds the source of a stored tip |
+| `tip-filter.ts` | Decides what may be shown at all |
+| `tip-selection.ts` | Decides the order of what is left |
 
-Each item contains:
+`docs/partner-tips.seed.json` is a generated snapshot for reading, not a
+database seed. After building the API, `npm run tips:write` refreshes it and
+`npm run tips:check` compares it.
 
-- `key`: stable unique identifier used for seeding and feedback references.
-- `category`: one of `COMMUNICATION`, `PRACTICAL_HELP`, `COMFORT`,
-  `SPACE`, `FOOD_AND_DRINK`, `EMOTIONAL_SUPPORT`, `PERIOD_DAYS`,
-  `PREMENSTRUAL_ESTIMATE`, `GENERAL`, or `USER_DEFINED`.
-- `priority`: retained catalogue metadata from 0 to 100. Since 1.1.6 it does
-  not override the daily rotating selection or any eligibility rule.
-- `requiredSharedFields`: sharing switches that must all currently be true.
-- `applicablePhase`: eligible estimated or recorded phases. `ANY` means the
-  item does not use cycle phase as an input.
-- `applicableSymptoms`: symptom keys that may make the item eligible. An empty
-  array means that no symptom data is used.
-- `enabled`: global seed default.
-- `translations.de` and `translations.en`: complete `title`, `body`,
-  and `callToAction` values.
+A record holds a permanent `number`, a `category`, the two texts and, where they
+apply, a `phase`, one or more `symptoms`, the kinds of help it `offers` and a
+`source`. The number becomes the UUID of the row, so ratings and dismissals
+survive a new wording. A number is never used twice. A tip that is dropped moves
+to `RETIRED_TIP_NUMBERS`, and the server switches its row off.
 
-`USER_DEFINED` is intentionally absent from the built-in seed. It is reserved
-for text authored by the tracker and scoped to that internal relationship
-tenant.
+The server writes the catalog into the database when it is asked for a tip for the
+first time after a start. It adds what is missing and updates texts. It does not touch
+wishes, and it does not switch on a tip an administrator has disabled.
 
-## Eligibility and selection
+## What may be shown
 
-The server selects a tip from a privacy-filtered context. Current behaviour:
+`eligibleTips` applies these rules in this order. Whatever fails one of them is
+treated as if it did not exist: it is not mentioned, not counted and does not
+influence the order of the rest.
 
-1. Resolve the authenticated partner's active relationship membership. Never
-   accept a relationship/tenant or owner ID supplied by the client as
-   authorization.
-2. Read the current tracker sharing settings, private-day state, sharing pause,
-   category preferences, care preferences, and dismissed-tip feedback. Quiet
-   hours and notification frequency are enforced separately by notifications;
-   they do not prevent explicitly opening a tip in the foreground.
-3. Discard disabled tips and disabled categories.
-4. Require every value in `requiredSharedFields` to be true. A missing or
-   unknown field is false (fail closed).
-5. For a non-empty `applicableSymptoms`, require both `shareSymptoms` and
-   `allowSymptomBasedTips`, then match only against the already filtered set
-   of shared symptom keys.
-6. Apply phase matching only after its disclosure gate is satisfied:
-   `MENSTRUATION` requires the declared `sharePeriodDates` or `sharePhase`,
-   `PREMENSTRUAL_ESTIMATE` derived from the prediction requires
-   `sharePrediction`, and any other phase-specific item requires
-   `sharePhase`; `OVULATION_ESTIMATE` always needs `shareFertileWindow`.
-   The phase tag itself grants no permission, even for a custom tip that omits
-   `requiredSharedFields`. A private day excludes every dependent tip,
-   including field-only custom wishes without a phase/symptom tag.
-7. Exclude suggestions that conflict with care preferences or a custom
-   unhelpful-action rule. Prefer explicitly liked actions, but never infer a
-   preference from health data. Built-in actions are explicitly mapped; the
-   words in a warning or a broad category are not evidence of a liked action.
-   A false likes flag is unspecified, not an explicit prohibition. Free-text
-   unhelpful actions use normalized substring matching against the CTA and
-   known action aliases; this does not understand arbitrary synonyms/negations.
-8. Exclude dismissed tips. Permitted phase/symptom context forms the contextual
-   pool. Helpful feedback and explicitly liked actions form a separate preferred
-   pool, so broad care preferences cannot crowd out shared cycle context.
-   There is currently no independent partner-side per-category frequency control.
-9. Put explicitly shared personal wishes first. Rotate the permitted catalogue
-   deterministically each day, giving the contextual pool two days out of three
-   and general ideas the third day when both are available. Without contextual
-   candidates, the preferred pool receives those two slots. All remaining
-   eligible entries stay in the variant deck; with only one pool, use that pool.
-   Categories are
-   interleaved within each pool without inspecting excluded tips. A skewed
-   pool, pool boundary or personal-wish priority can still repeat a category.
-   `variant=0..100`
-   browses the eligible deck without changing feedback. Return one tip.
-10. If no data-dependent item is eligible, use a general item with empty
-    `requiredSharedFields`, `ANY`, and no symptoms. Returning no tip is also
-    valid when tips are disabled.
+1. The membership comes from the session. A relationship or owner ID sent by a
+   client grants nothing.
+2. Nothing is shown while tips are switched off or sharing is paused.
+3. Disabled tips, disabled categories and tips this person has dismissed are out.
+4. On a private day everything that uses health data is out, including wishes
+   that depend on a phase, a symptom or a sharing switch.
+5. Every switch in `requiredSharedFields` has to be on. An unknown name counts
+   as off.
+6. A phase needs its switch: the period `sharePeriodDates` or `sharePhase`, the
+   days before `sharePrediction` or `sharePhase`, the fertile window
+   `shareFertileWindow`, the two halves of the cycle `sharePhase`. Naming a phase
+   in a wish does not grant access to it.
+7. A symptom needs `shareSymptoms` and `allowSymptomBasedTips`. It is compared
+   only with the symptoms shared for today.
+8. A built-in tip is out if what it offers appears in the tracking person’s list
+   of unhelpful things. The comparison looks for the words in the call to action
+   and in the names of the offer. It does not understand other synonyms or
+   negations. A wish is never filtered this way: “No massage today” counts even
+   if massages are on that list.
 
-The stable deck uses a SHA-256 hash of the authenticated user UUID and tip
-UUID, interleaves categories, then rotates by local date. It is variety, not cryptography for an
-authorization decision. Only eligible candidates participate. A change to
-sharing or personal wishes can change the deck; ordering never grants access.
+## Which one comes first
 
-## Non-negotiable privacy behavior
+1. Wishes of the tracking person, taking turns by day.
+2. Help with a symptom shared for today. If only one tip fits, it pauses every
+   third day, so a symptom that lasts for weeks does not bring the same card
+   every morning.
+3. On two of three days a tip for the current phase. If no phase is shared, help
+   the tracking person likes or this partner has rated as helpful.
+4. On the third day a general idea, so that not everything is about the cycle.
+5. Everything else that is allowed.
 
-- A tip with a failed sharing requirement must not be returned, hinted at,
-  counted, or used to alter visible ranking.
-- Symptom matching uses only explicitly shared `customSymptoms` keys and
-  requires both `shareSymptoms` and `allowSymptomBasedTips`. Numeric pain,
-  mood, flow, energy, sleep and notes are never converted into symptom keys,
-  even when their dedicated sharing switch is enabled. A custom wish may
-  explicitly require such a sharing switch, but that is a permission condition,
-  not a classifier of the field's value. Explicitly shared fatigue is distinct
-  from the separate private energy field.
-- The API response contains the selected localized copy and safe metadata.
-  `selectionReason` is only a broad label: personal request, care preference,
-  shared symptom/context, or general idea. It includes no symptom keys, pain
-  level, log values, notes or excluded candidates. A source link is attached only
-  to the 23 mapped global cards, never inferred for user-authored or household
-  content. A source supports factual context, not the original relationship idea.
-- Copy must not interpolate a person's name, a symptom value, a severity, a
-  note, a predicted emotion, or an unshared event. Built-in copy remains static.
-- A sharing change, partner disconnect, private day, or global sharing pause
-  takes effect on the next server authorization check. A disconnected phone
-  cannot learn of a revocation immediately: previously delivered data and
-  screenshots cannot be retroactively withdrawn. The app refreshes while open
-  and uses the existing protected partner-cache policy; this is not remote erasure.
-- A private day removes all day-specific inputs. Only general, data-independent
-  tips may remain if the tracker has allowed general tips.
-- Notes are never used for built-in tip selection, even when note sharing is
-  enabled. Free text must not be classified to generate a partner tip.
-- The server, not Android UI state, enforces all gates. Direct API requests
-  receive the same filtered result.
-- Logs and audit events may record that a tip was delivered, dismissed, or
-  rated. They must not record the health-data reason for its eligibility.
+Within a group the categories alternate as long as there is a choice. The order
+of the tips differs per person (SHA-256 over the account and the tip) and moves
+on with the date. It provides variety and protects nothing: permission is
+decided before. `variant=0..100` walks through the rest of the deck without
+changing any feedback. Changed switches, wishes or ratings can change the order.
 
-## Content rules
+A care preference that is off means unknown, not unwanted. `dislikesUnsolicitedAdvice`
+is still accepted by the API for older apps and has no effect.
 
-Built-in and user-defined tips should:
+## Privacy
 
-- use gender-neutral language and avoid role or relationship stereotypes;
-- describe options, not commands directed at the tracker;
-- preserve autonomy and make declining help easy;
-- avoid diagnoses, medication suggestions and individual claims about
-  ovulation, fertility, pregnancy or emotional state; brief sourced general
-  cycle facts and appropriately conditional help-seeking information are allowed;
-- call predictions estimates and never present them as exact;
-- avoid implying that a cycle phase explains behavior;
-- remain useful when read without hidden health context.
+- Notes, pain, mood, flow, energy and sleep never select a tip, even while they
+  are shared. A wish may require one of those switches. That is a permission, not
+  an evaluation of the value.
+- The answer contains the text in the account’s language, the source and a rough
+  reason: a wish, a preference, a shared symptom, shared context or a general
+  idea. It does not name the symptom, and the phase only for a tip that builds on a
+  shared one. It says nothing about what was left out.
+- Texts contain no placeholders. No name, value, symptom or note is ever inserted.
+- A source belongs to a built-in tip only. A wish never gets one, even if its ID
+  collides with a built-in tip. Both apps open a source only if it is an https
+  link to a host on their own list, and show it as plain text otherwise.
+- Every request checks the switches again, so a change applies from the next
+  request. A phone that is offline keeps what it has already received, and nobody
+  can take back a screenshot.
+- Logs may record that a tip was delivered, dismissed or rated, never why it was
+  eligible.
 
-User-defined tips are validated for length and plain text, rendered without
-HTML, and visible only inside their relationship tenant. Android 1.1.6 supports
-creating and disabling them; the API also supports editing. They are never
-promoted into the global seed. Existing private notes are not used as wishes.
+## Wishes
 
-## Localization
+`USER_DEFINED` is reserved for text the tracking person writes. It is plain text,
+limited in length, visible only inside the relationship and never becomes part of
+the catalog. Android can create wishes and switch them off, the API can also
+change them. The app stores the same words in both language slots. It does not
+translate.
 
-The server selects the account's preferred language, with English as the product
-default (since 1.3.5) and German as the second supported language. A seed migration must fail if
-either locale or any of `title`, `body`, and `callToAction` is missing.
-Clients must not combine fields from different locales in a single tip.
-Personal wishes entered in Android preserve the author's words in both language
-slots; the app does not silently translate or paraphrase them.
+## Tests
 
-## Required tests
-
-At minimum, automated tests should prove:
-
-- every seed key is unique and every category, priority, phase, symptom, and
-  sharing-field value is valid;
-- every built-in tip has non-empty German and English fields;
-- general tips remain eligible without health sharing;
-- disabling one required field makes the dependent tip ineligible;
-- symptom tips require both `shareSymptoms` and
-  `allowSymptomBasedTips`;
-- private notes and pain/mood/flow/energy/sleep values never produce symptom
-  matches; any explicitly declared dedicated switch is required;
-- private-day and sharing-pause modes remove all data-dependent candidates;
-- changing a permission prevents a previously eligible tip from being returned
-  immediately;
-- an authenticated member cannot influence or retrieve another relationship
-  tenant's candidate set;
-- the response and structured logs contain no unshared symptom, note or severity;
-  only the documented coarse selection label is returned, not the matched value.
-- category interleaving preserves every eligible ID; inserting a disallowed
-  health candidate cannot change the displayed deck, even if it has feedback;
-- care preferences match concrete built-in actions, not incidental words:
-  liking warmth does not favour hugs, liking conversation does not favour
-  asking again after a no, and own reminders do not favour reminders to the tracker;
-- known empty-action and unsafe-claim fixtures fail the editorial tripwires,
-  and both warmth cards retain consent, cloth and personal temperature checks.
-- broad care preferences cannot crowd eligible shared context out of its slots;
-- all educational phase-sharing cards have a fixed factual source, and no
-  household or personal card inherits one even if its ID collides with a built-in.
+`tip-catalog.spec.ts` covers identities, sharing gates, wording and sources,
+`tip-filter.spec.ts` permissions and preferences, `tip-selection.spec.ts` the
+order, and `tips.service.spec.ts` seeding, languages and answers.
+`core-flow.e2e-spec.ts` runs tips, wishes and feedback against PostgreSQL. When a
+rule above changes, its test changes with it.

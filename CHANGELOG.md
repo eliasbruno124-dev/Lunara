@@ -1,5 +1,75 @@
 # Changelog
 
+## 1.7.0 (not released yet)
+
+Both apps were rebuilt and the server was reviewed. Accounts, entries, sharing choices and the prediction formula are unchanged.
+
+### New
+
+- A new design for Android and the web. Both apps show the same screens in the same words. The current cycle is a strip with one field per day, earlier cycles are bars drawn to scale. Recorded days are filled, an assumed end is paler and estimates are hatched, so nobody has to tell them apart by color.
+- The tips were rewritten. There are 99 now: 48 were reworded, 51 are new, and 23 old ones are gone. 62 link to the page or study they rest on, in the reader's language. [docs/TIP_QUALITY.md](docs/TIP_QUALITY.md) lists which source supports which statement.
+- Questions between two people work. A partner could already ask how to help, but no app ever showed the question. Now it appears on the other device, can be answered in a few taps or in own words, and disappears after a day.
+- The daily log on Android also takes past days and notes and offers common symptoms to choose from.
+- The web app has every sharing switch, lists open invitations and takes part in the questions. So far this needed Android.
+- If there is no forecast, both apps say why and what changes that.
+- Android: the language can be changed in the settings on every version, and the licenses of all libraries are in the app.
+
+### Privacy and security
+
+- The server kept copies of synchronized entries for longer than needed. The receipts that make a repeated request harmless contained the whole entry, with the text of notes in plain form, and were never deleted. They now name the entry only. The update removes the old contents, and expired records are deleted every six hours. [PRIVACY.md](PRIVACY.md) lists all periods.
+- A reminder names its reason only if you allow it. The switch for the lock screen had no effect on phones with Android's default setting.
+- A partner no longer learns why there is no forecast. The reason can be a pregnancy or contraception.
+- Pausing the sharing did not stop questions. Now nobody can ask or answer meanwhile. A partner's device also no longer learns when something is recorded.
+- Questions and answers are encrypted in the database.
+- The security log of a deleted account goes with the account, and failed sign-ins are deleted after 90 days.
+- Web: a session ended by the server left the entries readable in the browser and deleted the changes that had not been sent. Now it is the other way around.
+- Web: signing out of a server deleted a local, encrypted container in the same browser.
+- Android: the app no longer requests access to the fingerprint sensor, which it never used.
+- Android asks the keyboard not to learn from what is typed, and codes are no longer corrected. On the web, the browser's spell check is off, because Chrome and Edge have one that sends the text to Google or Microsoft.
+
+### Fixed: synchronization
+
+- If two devices wrote a daily log for the same day, Android silently replaced the one that had not been sent.
+- If the answer to a change got lost and another device changed the same entry meanwhile, Android took its own old content for the newest and overwrote the other one with the next change. The server now prevents this for 1.6.1 as well.
+- After an operator had restored a backup, devices could miss the first changes made afterwards.
+- After an outage, an open Android app could wait hours before it tried again. It now notices when the server is back.
+- One refused change held up all later ones on Android and counted as waiting forever. Both apps now show every refused entry with its reason. It can be sent again or discarded, and everything else goes on.
+- If two devices record the same first day, that is one period now. So far the second one was refused.
+- A restarting server, a rate limit or the error page of a proxy signed people out of the web app and deleted their unsent changes. On Android it could look like an invalid invitation.
+- A lost answer to a session renewal, for example during a reload, ended the session in the web app.
+- A second change to the same period could overtake or overwrite the first one.
+- Deleting something that another device had already deleted was refused.
+- East of Central Europe, a period that began today was refused as a date in the future.
+
+### Fixed: display and use
+
+- Without a connection, the partner's view called yesterday's shared day "today", and claimed that there were no entries when it had not loaded any.
+- Android rounded the average cycle length down.
+- Accounts set to German received English tips if the language had been chosen in the browser.
+- On a server with both ways to sign in, Android sent people with a Lunara password to the provider's page.
+- Android: ending a period that another device had already ended offered an undo that would have removed the other device's date.
+- Android: a reminder could rest on an outdated forecast.
+- Android: a backup written over a longer file could not be opened.
+- Android: after signing out, and at the very first start without an account, parts of the app could no longer read its database until it was restarted.
+- Web: on phones the local container locked while the file picker was open, so a backup or an import could not be chosen.
+- Web: signing out deleted changes that had not been sent, without a word. It now asks first.
+- Web: the form for a new account refused letters such as ä or é in a username.
+- Labels for screen readers, the order of the keyboard focus, contrast and the layout with large text were reworked in both apps.
+
+### For operators
+
+- Make a database backup before the update. Going back to an older version requires it.
+- Database backups from before the update can contain the text of notes in plain form. Delete them once you no longer need them.
+- The server image has Node.js 24.24 and the current Debian packages, and the source stack has PostgreSQL 18.7. They close known vulnerabilities, and the data stay as they are. If you use one of the two files from `examples/`, change `postgres:18.6-bookworm` to `postgres:18-bookworm` in your copy. From then on `docker compose pull` also brings the fixes for PostgreSQL.
+- `NTPY_ENABLED`, `NTPY_BASE_URL` and `LOG_LEVEL` never had an effect and are gone. They may stay in an existing `.env`.
+- Built from source, the server showed the version from `.env` instead of its own. `docker-compose.yml` no longer reads `APP_VERSION`.
+- `scripts/update.sh` stops the server while the database is migrated, usually for a few seconds. If the migration fails, it starts the old version again.
+- The event stream `/api/v1/events` is gone. No app used it.
+- Android backups are now named `lunara-<date>.lunarabackup`, like those of the web app. Files with the old ending `.lunara` can still be opened.
+- The Git history was rewritten with this release, because early commits contained internal notes. The published releases and images stay as they are. An existing clone no longer matches: clone again, or run `git fetch --force --tags origin` and `git reset --hard origin/main`, which drops local changes.
+- The scripts that set up Authentik and Pangolin have no built-in addresses, groups or organizations any more. They name the variable that is missing. The steps for the versions 1.0.2 and 1.0.3 are gone.
+- All guides were rewritten: [installation](docs/INSTALL.md), [use](docs/SETUP.md), [Authentik](docs/AUTHENTIK.md) and [running from source](DEPLOYMENT.md).
+
 ## 1.6.1
 
 - **Support Lunara in the browser too:** the web settings (App group) now offer the same optional PayPal link as the Android app, with the same confirmation before PayPal opens.

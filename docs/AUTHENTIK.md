@@ -1,146 +1,125 @@
-# Sign in with Authentik (optional)
+# Signing in with Authentik
 
-Already use [Authentik](https://goauthentik.io) for your other apps? Then you
-and your partner can sign in to Lunara with your Authentik account too – in the
-browser, on iPhone and in the Android app. This is **optional** – Lunara works
-perfectly with its own username and password.
+If you already run [Authentik](https://goauthentik.io) for other applications, you and
+your partner can sign in to Lunara with those accounts, in the browser and in the Android
+app. This is optional. The Lunara password keeps working.
 
-It takes about 5 minutes: create one application in Authentik, add two lines to
-Lunara's `.env`, then press one button in Lunara.
-
-> Tested with Authentik 2026.8. The screenshots show a test instance.
+You create one application in Authentik, add two lines to `.env` and connect each account
+once. The steps were tested with Authentik 2026.8, the pictures come from a test
+installation.
 
 ## 1. Create the application in Authentik
 
-Open the Authentik **Admin interface** → **Applications → Applications** and
-click **New Application**. A wizard with five steps opens.
+Open the admin interface, then *Applications → Applications → New Application*. A wizard
+with five steps opens.
 
-**Step 1 – Application:** *Application Name* `Lunara`. The *Slug* fills in
-automatically and must be `lunara`. Click **Next**.
+**Application.** Enter `Lunara` as the name. The slug has to be `lunara`.
 
-<img src="screenshots/authentik/1-application.png" width="720" alt="Authentik wizard step 1: application name Lunara, slug lunara">
+<img src="screenshots/authentik/1-application.png" width="720" alt="Authentik, step 1: application name Lunara, slug lunara">
 
-**Step 2 – Choose a Provider:** click **OAuth2/OpenID Provider**, then **Next**.
+**Choose a Provider.** Select *OAuth2/OpenID Provider*.
 
-<img src="screenshots/authentik/2-provider-type.png" width="720" alt="Authentik wizard step 2: OAuth2/OpenID Provider">
+<img src="screenshots/authentik/2-provider-type.png" width="720" alt="Authentik, step 2: OAuth2/OpenID Provider">
 
-**Step 3 – Configure Provider:** only these fields matter:
+**Configure Provider.** Only these fields matter:
 
-| Field | What to choose |
+| Field | Value |
 | --- | --- |
 | *Authorization Flow* | `default-provider-authorization-implicit-consent` |
-| *Client Type* | **Public** |
-| *Client ID* | leave as it is – **copy it**, you need it in section 2 |
-| *Grant Types* | **Authorization Code** and **Refresh token** must be ticked (they are by default) |
-| *Redirect URIs/Origins* | click **Add entry** twice, keep *Strict* for both:<br>1. `https://lunara.example.com/auth/callback` – your Lunara address + `/auth/callback` (browser, iPhone)<br>2. `https://lunara.3li361.de/auth/android-callback` – exactly like this, for the Android app (see below) |
-| *Signing Key* | `authentik Self-signed Certificate` (already selected) |
+| *Client Type* | *Public* |
+| *Client ID* | leave it as it is and copy it for section 2 |
+| *Grant Types* | *Authorization Code* and *Refresh token* are ticked |
+| *Redirect URIs/Origins* | two entries, both *Strict*:<br>`https://lunara.example.com/auth/callback` with your own Lunara address<br>`https://lunara.3li361.de/auth/android-callback` exactly like this, for the Android app |
+| *Signing Key* | `authentik Self-signed Certificate` |
 
-<img src="screenshots/authentik/3-provider.png" width="720" alt="Authentik wizard step 3: implicit consent flow, client type Public, client ID">
+<img src="screenshots/authentik/3-provider.png" width="720" alt="Authentik, step 3: implicit consent, client type Public and the client ID">
 
-<img src="screenshots/authentik/4-redirect.png" width="720" alt="Redirect URI and signing key">
+<img src="screenshots/authentik/4-redirect.png" width="720" alt="Authentik, step 3: redirect address and signing key">
 
-Still in step 3, open **Advanced protocol settings**. Under *Scopes*, type
-`offline` into *Search Available Scopes…*, click the entry
-**authentik default OAuth Mapping: OpenID 'offline_access'** and move it to the
-right with the **›** arrow. The right list now shows **4 items selected**.
-This step is important: without it, signing in with Authentik fails.
+Stay on this page and open *Advanced protocol settings*. Under *Scopes*, search for
+`offline`, select *authentik default OAuth Mapping: OpenID 'offline_access'* and move it to
+the right with the arrow. The list on the right now has four entries. Without this scope
+the sign-in fails.
 
-<img src="screenshots/authentik/5-scopes.png" width="720" alt="Scopes: offline_access added, 4 items selected">
+<img src="screenshots/authentik/5-scopes.png" width="720" alt="Authentik, step 3: the scope offline_access is among the four selected ones">
 
-**Step 4 – Configure Bindings:** nothing to do, click **Next**.
+**Configure Bindings.** Nothing to do here. Without a binding, everybody with an account in
+your Authentik may use the application. They still only get into a Lunara account that they
+have connected themselves. Add a binding if you want to limit it further.
 
-**Step 5 – Review and Submit:** check *Client Type: Public* and your redirect
-URI, then click **Create Application**.
+**Review and Submit Application.** Check the client type and the redirect addresses, then
+create the application.
 
-<img src="screenshots/authentik/6-review.png" width="720" alt="Review: Lunara, OAuth2, Public, redirect URI">
+<img src="screenshots/authentik/6-review.png" width="720" alt="Authentik, step 5: summary with OAuth2, Public and the redirect address">
 
-> Who may use Lunara is controlled in Authentik as usual: without bindings,
-> every Authentik user can sign in, but only into a Lunara account they have
-> connected themselves (see section 3). To restrict it, add a *Binding* to
-> the application in Authentik.
+## 2. Tell Lunara about it
 
-## 2. Tell Lunara about Authentik
-
-Add two lines to the `.env` file in your Lunara folder – your Authentik address
-and the client ID you copied:
+Add the address of Authentik and the client ID to `.env` in the folder of your Lunara
+installation:
 
 ```ini
 AUTHENTIK_URL=https://auth.example.com
-AUTHENTIK_CLIENT_ID=paste-the-client-id-here
+AUTHENTIK_CLIENT_ID=the-client-id-you-copied
 ```
 
-> Installed Lunara before version 1.5.0? Download the current
-> `docker-compose.yml` once more into the same folder (your `.env` stays) –
-> older files do not pass these two settings on:
-> `curl -fsSLO https://raw.githubusercontent.com/eliasbruno124-dev/Lunara/main/examples/docker-compose.yml`
-> (or `…/docker-compose.proxy.yml -o docker-compose.yml` if you use your own proxy).
-
-Then restart Lunara:
+Then restart:
 
 ```bash
 docker compose up -d
 ```
 
-**Portainer:** add the two variables to the stack's environment variables and
-click *Update the stack*.
+In Portainer, add both to the environment variables of the stack and update it.
 
-## 3. Connect your account
+If your installation is older than version 1.5.0, download the Compose file again first,
+because the old one does not pass these settings on. `.env` stays as it is:
 
-Each person does this once, while signed in to Lunara in the browser:
+```bash
+curl -fsSLO https://raw.githubusercontent.com/eliasbruno124-dev/Lunara/main/examples/docker-compose.yml
+```
 
-1. **Settings → App & connection → Connect Authentik**.
-2. Sign in at Authentik as usual – you come straight back to Lunara.
-3. Confirm with your **Lunara password** (this proves the Lunara account is
-   yours) and tap **Confirm connection**.
+With your own reverse proxy it is
+`examples/docker-compose.proxy.yml`, saved as `docker-compose.yml`.
 
-<table>
-<tr>
-<td width="50%"><img src="screenshots/authentik/7-lunara-connect.png" alt="Lunara settings: Connect Authentik"></td>
-<td width="50%"><img src="screenshots/authentik/8-lunara-confirm.png" alt="Lunara: confirm the connection with your password"></td>
-</tr>
-</table>
+## 3. Connect the accounts
 
-From now on the sign-in page also shows **Sign in with Authentik**. Your
-Lunara password keeps working as well.
+Each person does this once, in the browser or in the Android app:
 
-### In the Android app
+1. Sign in to Lunara with the Lunara password.
+2. Open **Settings → Account** and choose **Connect with Authentik**.
+3. Sign in to Authentik. It leads you back to Lunara.
+4. Enter the Lunara password again. This shows that the Lunara account is yours too.
 
-The Android app has the same functions built in:
+<img src="screenshots/web-authentik-connect.png" width="340" alt="Lunara, Settings, Account: Connect with Authentik"> <img src="screenshots/web-authentik-confirm.png" width="340" alt="Lunara asks for its own password to confirm the connection">
 
-- **Connect an existing account:** *Settings → Account and security →
-  Connect Authentik*, confirm your Lunara password, sign in at Authentik in the
-  browser – the app opens again by itself.
-- **Sign in:** on the sign-in screen choose **Sign in with Authentik**.
-- **Partner:** can redeem the invitation with Authentik in the app as well.
+From then on the first page also offers **Sign in with Authentik**.
 
-This needs the second redirect address from section 1
-(`https://lunara.3li361.de/auth/android-callback`). It is the fixed return
-address built into the official app: after signing in, Android hands the
-result directly to the Lunara app on your phone. It does **not** go to your
-server or to anyone else's – the address only serves as the app's verified
-"doorbell" (Android checks it once against the app's signing certificate).
+A new partner does not need a Lunara password at all. When they follow the invitation, they
+can choose **Join with Authentik**.
 
-Your partner first creates their account with the invitation code (see
-[INSTALL.md](INSTALL.md#4-invite-your-partner)) and then connects Authentik the
-same way.
+## The address for the Android app
 
-## Good to know
+After signing in, Android has to hand the result to the Lunara app. It only does that for an
+address it has verified, and the official app has one compiled in:
+`https://lunara.3li361.de/auth/android-callback`. It is the same for every installation.
+Android recognizes it on the phone and opens the app. The result of the sign-in is not sent
+to that host or to anybody else.
 
-- **Want to avoid the shared Android return address?** Build the APK yourself
-  with your own domain (`LUNARA_APP_LINK_HOST`), see
-  [DEPLOYMENT.md](../DEPLOYMENT.md#android-the-api-domain-is-not-the-callback-host).
-  The browser and iPhone never use it.
-- **Different slug:** if your Authentik application's slug is not `lunara`,
-  also add `AUTHENTIK_SLUG=your-slug` to `.env`.
-- **Other OIDC providers** (Keycloak, Zitadel, Pocket ID …) work too; set the
-  `OIDC_*` variables yourself as described in [DEPLOYMENT.md](../DEPLOYMENT.md).
+If you prefer an address of your own, you have to build and sign the app yourself, see
+[DEPLOYMENT.md](../DEPLOYMENT.md#the-android-app-returns-to-a-fixed-host). The browser never
+uses this address.
 
-## If something does not work
+## Other settings
 
-| Message or problem | Fix |
+If the slug in Authentik is not `lunara`, add `AUTHENTIK_SLUG=your-slug` to `.env`. How to
+use a different OpenID Connect provider is described in
+[DEPLOYMENT.md](../DEPLOYMENT.md#6-signing-in-with-authentik-or-another-provider).
+
+## When something does not work
+
+| What you see | What to do |
 | --- | --- |
-| No "Connect Authentik" in the settings | The two lines are missing in `.env`, or Lunara was not restarted (`docker compose up -d`) |
-| Authentik shows "redirect URI … not allowed" / "malformed" | Browser: the redirect URI must be exactly `https://your-lunara-address/auth/callback`. Android app: `https://lunara.3li361.de/auth/android-callback` must be entered as well |
-| Android: after signing in, the browser stays open instead of returning to the app | Update the app to the latest version and open the link again; Android verifies the app's return address once after installation (internet needed) |
-| "Sign-in with Authentik could not be completed" | In Authentik, add the scope `offline_access` (section 1, step 3) and check that *Refresh token* is ticked under *Grant Types* |
-| "That did not work. Check your password." | Use your Lunara password (not the Authentik one). An Authentik account can be connected to only one Lunara account |
+| No **Connect with Authentik** in the settings | The two lines are missing in `.env`, or Lunara was not restarted |
+| Authentik says that the redirect URI is not allowed | Compare both addresses in Authentik with the table above, character by character |
+| "The sign-in was not completed" | Add the scope `offline_access` and tick *Refresh token* under *Grant Types* |
+| "That did not work. Check the password." | Lunara asks for its own password here. An Authentik account can only be connected with one Lunara account |
+| Android stays in the browser after signing in | Android checks the address when the app is installed and needs an internet connection for it. Install the current version again, then try once more |

@@ -1,66 +1,49 @@
-# Installing Lunara on your own server
+# Installing the server
 
-This guide takes you from an empty server to Lunara running for you and your
-partner – in about 10 minutes, without creating any passwords or keys by hand.
-It applies to **Lunara 1.6.1**.
-
-All screenshots show the real interface with made-up accounts ("Mia" and
-"Jonas").
-
-> Only want to use Lunara on your own Android phone? You do **not need a
-> server**: download `lunara-release.apk` from the
-> [latest release](https://github.com/eliasbruno124-dev/Lunara/releases/latest),
-> install it and choose **Only on this device**.
-
-## Contents
+This guide leads from an empty computer to a running Lunara server with two connected
+people. For a single Android phone you do not need any of it, see
+[Using Lunara](SETUP.md#1-on-one-phone-without-a-server).
 
 1. [What you need](#1-what-you-need)
 2. [Start Lunara](#2-start-lunara)
 3. [Create your account](#3-create-your-account)
-4. [Invite your partner](#4-invite-your-partner)
-5. [Put Lunara on your phones](#5-put-lunara-on-your-phones)
-6. [Using the calendar](#6-using-the-calendar)
-7. [Existing reverse proxy or Portainer](#7-existing-reverse-proxy-or-portainer)
-8. [Updates, backup and restore](#8-updates-backup-and-restore)
-9. [How it works](#9-how-it-works)
-10. [Troubleshooting](#10-troubleshooting)
+4. [Invite the second person, set up the phones](#4-invite-the-second-person-set-up-the-phones)
+5. [An existing reverse proxy or Portainer](#5-an-existing-reverse-proxy-or-portainer)
+6. [Updates, backup and restore](#6-updates-backup-and-restore)
+7. [How the parts work together](#7-how-the-parts-work-together)
+8. [When something does not work](#8-when-something-does-not-work)
 
 ## 1. What you need
 
-| What | Why |
-| --- | --- |
-| A computer that is always on, with [Docker](https://docs.docker.com/engine/install/) | Lunara runs in it. A home server, a Raspberry Pi 4/5 or a small rented server all work |
-| About 300 MB of free memory | for Lunara and its database |
-| A web address (domain) pointing to that computer, e.g. `lunara.example.com` | the apps only talk to Lunara over HTTPS |
-| Ports 80 and 443 reachable from the internet | so Lunara can get its free HTTPS certificate |
+- A computer that is always on, with [Docker](https://docs.docker.com/engine/install/)
+  and its Compose plugin. A home server, a Raspberry Pi 4 or 5 with a 64-bit system or a
+  small rented server is enough.
+- A domain such as `lunara.example.com` that points to this computer. The apps only
+  accept encrypted connections, and the certificate is issued for a domain.
+- Ports 80 and 443, reachable from the internet. Lunara gets and renews its certificate
+  through them. If another web server already uses them, read
+  [section 5](#5-an-existing-reverse-proxy-or-portainer) first.
 
 <details>
-<summary><b>Never done this before? How to get a web address and open the ports</b></summary>
+<summary><b>Getting a domain and opening the ports</b></summary>
 
-**Rented server (VPS):** it already has a fixed address. At your domain
-provider, create an "A record" for e.g. `lunara.your-domain.com` that points to
-the server's IP address. Ports 80 and 443 are usually open already.
+A rented server already has a fixed address. At your domain provider, create an A record
+for `lunara.your-domain.com` with the IP address of the server. The ports are usually open.
 
-**At home (Raspberry Pi, home server):**
+At home the address changes from time to time, so a dynamic DNS service has to keep track
+of it:
 
-1. **Free web address:** sign up at a free dynamic-DNS service such as
-   [DuckDNS](https://www.duckdns.org) and create a name, e.g.
-   `our-lunara.duckdns.org`. Follow their short guide so the name always points
-   to your home connection (many routers can do this themselves, e.g. FRITZ!Box:
-   *Internet → Permit Access → DynDNS*).
-2. **Open the ports in your router** ("port forwarding" / "port sharing"):
-   forward **TCP 80** and **TCP 443** to the computer that runs Lunara.
-   On a FRITZ!Box: *Internet → Permit Access → Port Sharing → Add Device for
-   Sharing*, choose the computer, then add HTTPS (443) and HTTP (80).
-3. Use that name as `LUNARA_DOMAIN` in the next step.
+1. Create a name at such a service, for example
+   [DuckDNS](https://www.duckdns.org), and let your router or the computer report its
+   address there. On a FRITZ!Box this is under *Internet → Permit Access → DynDNS*.
+2. Forward TCP ports 80 and 443 in the router to the computer that runs Lunara. On a
+   FRITZ!Box: *Internet → Permit Access → Port Sharing → Add Device for Sharing*.
+3. Use the name as `LUNARA_DOMAIN` in the next section.
 
-Only Lunara's own HTTPS service is reachable this way; the database stays
-inside the server.
+Only the HTTPS service of Lunara is reachable this way. The database is not.
 </details>
 
 ## 2. Start Lunara
-
-Run these commands on your server:
 
 ```bash
 mkdir lunara && cd lunara
@@ -69,100 +52,46 @@ echo "LUNARA_DOMAIN=lunara.example.com" > .env
 docker compose up -d
 ```
 
-Replace `lunara.example.com` with your own address. That's all the
-configuration there is. On the first start Lunara:
-
-- creates its database password and encryption keys and keeps them in the
-  Docker volume `lunara_secrets`,
-- prepares its database in the volume `lunara_database`,
-- gets an HTTPS certificate for your address.
-
-After about a minute `https://lunara.example.com/health` shows `{"status":"ok"}`.
+Enter your own domain. On the first start Lunara creates its keys in the volume
+`lunara_secrets`, prepares the database in the volume `lunara_database` and requests a
+certificate. After about a minute `https://lunara.example.com/health` answers
+`{"status":"ok"}`.
 
 ## 3. Create your account
 
-The first account belongs to the person who tracks their cycle. To make sure
-only you can create it, Lunara prints a one-time **setup code**:
+<img src="screenshots/web-setup.png" width="280" align="right" alt="The form Create the first account with name, username, password and setup code">
+
+The first account belongs to the person who records their cycle. So that nobody else can
+take it, the server prints a setup code to its log:
 
 ```bash
 docker compose logs lunara
 ```
 
-Open your address in the browser, choose **My own server** and fill in the
-form: your name, a username, a password (at least 8 characters) and the setup
-code. Tap **Create account** – you are signed in.
+Open your domain in the browser. As long as there is no account, it shows the form
+**Create the first account**. Enter the code there and choose a name, a username and a
+password of at least 8 characters.
 
-<img src="screenshots/hd/11-first-setup.png" width="330" alt="Set up Lunara: name, username, password and setup code">
-
-The code works only once. Once your account exists, Lunara stops printing it.
-
-## 4. Invite your partner
-
-1. Open **Settings → Using Lunara together → Invite partner** and share the
-   invitation link or code with your partner.
-2. Your partner opens the same address, chooses **My own server** →
-   **I have an invitation**, enters a name, username, password and the code,
-   and taps **Create account and connect**. In the Android app the button is
-   called **Connect a server or partner** → **I have an invitation**.
-3. You decide what your partner sees. At first only the expected date range
-   is shared. More details (period dates, fertile window, symptoms …) can be
-   switched on one by one in the Android app under **Settings → Privacy
-   sharing**; the web app shows the current status but cannot change it yet.
-
-<table>
-<tr>
-<td width="50%"><img src="screenshots/hd/12-partner-join.png" alt="Partner account with an invitation code"></td>
-<td width="50%"><img src="screenshots/hd/07-partner-today.png" alt="Partner view: shared outlook and today's suggestion"></td>
-</tr>
-<tr>
-<td>Your partner creates their own account with the invitation code.</td>
-<td>Your partner's view: the shared outlook and a small idea for the day.</td>
-</tr>
-</table>
-
-"Not shared" never means "no entries" or "deleted" – it just means you did not
-share it.
-
-## 5. Put Lunara on your phones
-
-<img src="screenshots/hd/06-app-and-connection.png" width="300" align="right" alt="Settings, App & connection: server, version, APK download">
-
-- **Android:** in Lunara open **Settings → App & connection → Download Android
-  app (.apk)**. Open the file and allow the installation. In the app choose
-  **Connect a server or partner**, enter your address and sign in.
-- **iPhone:** open your address in Safari → **Share → Add to Home Screen**.
-  Lunara then opens like a normal app.
-- **Computer:** use the browser, or install it via the icon in the address bar.
-
-Lunara starts in English. **Deutsch** can be chosen on the first screen and in
-the web settings (Android 13+: also in the system's app-language settings).
+The code works once. Afterwards the server no longer prints it.
 
 <br clear="right">
 
-## 6. Using the calendar
+## 4. Invite the second person, set up the phones
 
-<table>
-<tr>
-<td width="33%"><img src="screenshots/hd/03-tracker-today.png" alt="Today view with the expected period start"></td>
-<td width="33%"><img src="screenshots/hd/05-tracker-calendar-recorded.png" alt="Calendar with recorded period days"></td>
-<td width="33%"><img src="screenshots/hd/04-tracker-calendar-estimate.png" alt="Calendar with an estimated period"></td>
-</tr>
-<tr>
-<td><b>Today</b> shows when your next period will probably start. <i>Record period start</i> records today.</td>
-<td><b>Recorded days</b> are pink and marked <b>P</b>. Tap a day to change start or end.</td>
-<td><b>Estimated days</b> are yellow with a dashed border and <b>≈</b>.</td>
-</tr>
-</table>
+These steps happen in the apps and are described in [Using Lunara](SETUP.md):
 
-If you only record the start, Lunara assumes the period ended after five days.
-You can correct the end at any time ([details](PERIOD-ENDS.md)).
+- [Connecting a phone or a browser](SETUP.md#2-with-your-own-server). The Android app is
+  on your server under **Settings → About Lunara → Download APK**.
+- [Inviting a second person](SETUP.md#3-inviting-a-second-person)
+- [Choosing what they see](SETUP.md#4-what-the-second-person-sees)
 
-## 7. Existing reverse proxy or Portainer
+If you use Authentik, you can also [sign in with it](AUTHENTIK.md).
 
-Already running a web server on ports 80/443 (Nginx Proxy Manager, Traefik,
-Caddy, Pangolin …)? Then use the second file, which leaves out the built-in
-HTTPS. Save it under the usual name, so every other command in this guide stays
-the same:
+## 5. An existing reverse proxy or Portainer
+
+If Traefik, Nginx Proxy Manager, Caddy or another proxy already uses ports 80 and 443,
+take the second file. It leaves out the built-in HTTPS service. Save it under the usual
+name, then all commands in this guide stay the same:
 
 ```bash
 mkdir lunara && cd lunara
@@ -171,23 +100,25 @@ echo "LUNARA_DOMAIN=lunara.example.com" > .env
 docker compose up -d
 ```
 
-Then connect your proxy – pick the one you use:
+Lunara now listens on `127.0.0.1:3000` of the computer and, for other containers, on
+`lunara:3000` in the network `lunara_web`. Put exactly one proxy in front of it. If port
+3000 is taken, add `LUNARA_PORT=3100` or another free port to `.env`.
 
 <details>
 <summary><b>Nginx Proxy Manager</b></summary>
 
-1. Let Nginx Proxy Manager reach Lunara (replace the name with the name of your
-   Nginx Proxy Manager container, see `docker ps`):
+1. Connect its container to the network. `docker ps` shows the name:
+
    ```bash
    docker network connect lunara_web nginx-proxy-manager
    ```
-2. In Nginx Proxy Manager: **Hosts → Proxy Hosts → Add Proxy Host**
-   - *Domain Names:* `lunara.example.com`
-   - *Scheme:* `http`, *Forward Hostname / IP:* `lunara`, *Forward Port:* `3000`
-   - tick *Block Common Exploits*
-3. Tab **SSL**: *Request a new SSL Certificate*, tick *Force SSL* and
-   *HTTP/2 Support*, accept the terms, **Save**.
-4. Tab **Advanced** (for instant sync between your phones), paste and save:
+
+2. Under *Hosts → Proxy Hosts* add a host with the domain, scheme `http`, host name
+   `lunara` and port `3000`.
+3. On the tab *SSL* request a certificate and tick *Force SSL*.
+4. On the tab *Advanced* add this line. Without it, changes from the other person appear
+   later:
+
    ```nginx
    proxy_buffering off;
    ```
@@ -196,13 +127,16 @@ Then connect your proxy – pick the one you use:
 <details>
 <summary><b>Traefik</b></summary>
 
-1. Connect Traefik to Lunara's network (use your Traefik container name):
+1. Connect its container to the network:
+
    ```bash
    docker network connect lunara_web traefik
    ```
-2. Add these lines to the `lunara` service in your `docker-compose.yml`
-   (adjust the entry point and certificate resolver names to your Traefik
-   setup), then run `docker compose up -d` again:
+
+2. Add these labels to the service `lunara` in `docker-compose.yml` and run
+   `docker compose up -d` again. Entry point and certificate resolver carry the names from
+   your own configuration:
+
    ```yaml
        labels:
          traefik.enable: "true"
@@ -215,10 +149,9 @@ Then connect your proxy – pick the one you use:
 </details>
 
 <details>
-<summary><b>Proxy installed directly on the server (not in Docker)</b></summary>
+<summary><b>A proxy without Docker</b></summary>
 
-Forward `https://lunara.example.com` to `http://127.0.0.1:3000`. An nginx
-example:
+Forward the domain to `http://127.0.0.1:3000`. For nginx:
 
 ```nginx
 location / {
@@ -231,43 +164,29 @@ location / {
 ```
 </details>
 
-Use exactly one proxy in front of Lunara. If port 3000 is already taken on the
-server, add `LUNARA_PORT=3100` (any free port) to `.env`.
-
 <details>
-<summary><b>Portainer</b> (standalone Docker, not Swarm)</summary>
+<summary><b>Portainer</b></summary>
 
-1. **Stacks → Add stack**, name it `lunara`.
-2. *Web editor:* paste the content of
-   [`docker-compose.yml`](../examples/docker-compose.yml) (or the proxy version).
-3. *Environment variables → Add an environment variable:*
-   name `LUNARA_DOMAIN`, value `lunara.example.com`.
-4. **Deploy the stack**.
-5. **Containers → lunara-lunara-1 → Logs** shows the setup code. Continue with
-   [step 3](#3-create-your-account).
+This works with standalone Docker, not with Swarm.
+
+1. *Stacks → Add stack*, name `lunara`.
+2. Paste [docker-compose.yml](../examples/docker-compose.yml) or
+   [docker-compose.proxy.yml](../examples/docker-compose.proxy.yml) into the web editor.
+3. Add the environment variable `LUNARA_DOMAIN` with your domain.
+4. *Deploy the stack*.
+
+The setup code is in the log of the container `lunara-lunara-1`.
 </details>
 
-**Sign in with Authentik?** Follow the step-by-step guide in
-[AUTHENTIK.md](AUTHENTIK.md) – two lines in `.env` and one button in Lunara.
+To build the image yourself, to manage the keys in your own way or to put access control
+in front of the whole server, read [DEPLOYMENT.md](../DEPLOYMENT.md).
 
-Want to manage the secrets yourself, use another OIDC provider or build the
-image from source? See [DEPLOYMENT.md](../DEPLOYMENT.md).
+## 6. Updates, backup and restore
 
-## 8. Updates, backup and restore
+### Backup
 
-**Update** (read the [release notes](https://github.com/eliasbruno124-dev/Lunara/releases) first):
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-This always takes the newest version. To stay on a specific one, add e.g.
-`LUNARA_VERSION=1.4.0` to `.env`. The database is updated automatically; going
-back to an older version is not supported, so take a backup before updating.
-
-**Backup** – the database and the keys belong together. Run in your Lunara
-folder; both files are readable only by you:
+The database and the keys belong together. Without the keys the notes in the database
+cannot be read. Run this in the folder of the installation:
 
 ```bash
 umask 077
@@ -275,67 +194,77 @@ docker compose exec -T postgres pg_dump -U lunara -Fc lunara > lunara-$(date +%F
 docker run --rm -v lunara_secrets:/s:ro alpine tar czf - -C /s . > lunara-secrets-$(date +%F).tgz
 ```
 
-Keep both files somewhere safe, e.g. on another computer. Without the keys the
-backup cannot be read.
+Keep both files on another computer. They are not encrypted.
 
-**Restore** on a new server: put the two backup files and `docker-compose.yml`
-(plus your `.env`) into a folder, then run there:
+### Update
+
+Read the [release notes](https://github.com/eliasbruno124-dev/Lunara/releases), make a
+backup, then:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+This installs the newest version. To stay on one version, add for example
+`LUNARA_VERSION=1.6.1` to `.env`. Each start adapts the database to the installed
+version. An older version cannot be trusted with it afterwards. To go back, enter the old
+version in `.env` and restore the backup from before the update.
+
+### Restore
+
+Put both files, `docker-compose.yml` and `.env` into an empty folder on the new computer.
+Then, with the names of your files:
 
 ```bash
 docker volume create lunara_secrets
 docker run --rm -v lunara_secrets:/s -v "$PWD":/b:ro alpine sh -ec '
-  tar xzf /b/lunara-secrets-2026-11-04.tgz -C /s
+  tar xzf /b/lunara-secrets-2026-12-01.tgz -C /s
   for f in postgres_password app_master_key auth_signing_key refresh_token_pepper bootstrap_token; do
-    test -s /s/$f || { echo "missing key: $f – wrong backup file?"; exit 1; }
+    test -s /s/$f || { echo "missing key: $f"; exit 1; }
   done
   chown -R 10001:10001 /s'
 docker compose up -d --wait postgres
 docker compose exec -T postgres pg_restore -U lunara -d lunara \
-    --clean --if-exists --single-transaction --exit-on-error < lunara-2026-11-04.dump \
+    --clean --if-exists --single-transaction --exit-on-error < lunara-2026-12-01.dump \
   && docker compose up -d
 ```
 
-Use your own file names instead of the dates shown. If a key is missing, stop
-there – starting without it would create new keys that cannot read the data.
+If a key is missing, stop and look for the right file. New keys cannot read the existing
+data.
 
-## 9. How it works
+## 7. How the parts work together
 
 ```text
-  Phone / browser ──HTTPS──► caddy ──► lunara ──► postgres
-                                         │
-                                  lunara_secrets (keys)
+phone, browser ── HTTPS ──> caddy ──> lunara ──> postgres
+                                        │
+                                   lunara_secrets
 ```
 
-- **init** creates the keys once and then stops. If the key volume is ever
-  incomplete, Lunara refuses to create new keys, because new keys could not
-  read your existing data.
-- **lunara** contains the server, the web app and the signed Android app.
-- **migrate** updates the database structure on every start; Lunara only starts
-  after it succeeded.
-- **postgres** is only reachable inside the installation.
-- **caddy** provides HTTPS for your address.
-
-Two roles per household: the **tracker** records their cycle, the **partner**
-only sees what the tracker shares. Estimates are calculated from past cycles
-and always shown as a range ([ALGORITHM.md](../ALGORITHM.md)). Passwords are
-stored as Argon2id hashes, sensitive data is encrypted, and there is no
-telemetry, advertising or Google service.
-
-> Lunara is **not a medical device** and **not a contraceptive method**.
-
-## 10. Troubleshooting
-
-| Problem | What to do |
+| Service | Task |
 | --- | --- |
-| `docker compose up` says `Set LUNARA_DOMAIN …` | The `.env` file with `LUNARA_DOMAIN=…` is missing in this folder |
-| No setup code in the logs | Your account already exists – just sign in. Otherwise wait a minute and run `docker compose logs lunara` again |
-| "The setup code is not correct" | Copy the code again from the logs, without spaces |
-| Browser shows a certificate error | The domain does not point to this server yet, or ports 80/443 are blocked |
-| `caddy` does not start: port 80/443 in use | Another web server runs there – use `docker-compose.proxy.yml` ([section 7](#7-existing-reverse-proxy-or-portainer)) |
-| `init` fails: "secrets volume is incomplete" | Restore `lunara_secrets` from your backup; do not delete it |
-| Sign-in: "Too Many Requests" | Too many attempts – wait one minute |
-| Android update cannot be installed | Install the new APK over the old app; self-built APKs cannot replace the official one |
+| `init` | creates the keys once. If some are missing later, it refuses to create new ones |
+| `postgres` | holds the data, reachable only for the other services |
+| `migrate` | adapts the database at every start. Lunara waits until it is done |
+| `lunara` | server, web app and the signed Android app |
+| `caddy` | HTTPS for your domain |
 
-Logs: `docker compose logs -f lunara`.
-Bugs: [GitHub issues](https://github.com/eliasbruno124-dev/Lunara/issues).
-Security problems: please report privately, see [SECURITY.md](../SECURITY.md).
+What is stored and for how long: [PRIVACY.md](../PRIVACY.md). How it is protected:
+[SECURITY.md](../SECURITY.md).
+
+## 8. When something does not work
+
+| What you see | What to do |
+| --- | --- |
+| `Set LUNARA_DOMAIN …` | The file `.env` with your domain is missing in this folder |
+| No setup code in the log | Wait a minute and look again. If an account already exists, no code is printed |
+| "The setup code is wrong" | Copy the whole code from the log, without spaces |
+| A certificate error in the browser | The domain does not point to this computer yet, or port 80 or 443 is closed |
+| `caddy` does not start, port in use | Another web server is running, see [section 5](#5-an-existing-reverse-proxy-or-portainer) |
+| `the secrets volume is incomplete` | Restore `lunara_secrets` from the backup. Do not delete the volume |
+| "Too many attempts" | Wait a minute |
+| Android refuses the update | The installed app has a different signature, for example because you built it yourself |
+
+`docker compose logs -f lunara` shows the log while you try again. If you are stuck, open
+an [issue](https://github.com/eliasbruno124-dev/Lunara/issues) and leave out codes,
+passwords and entries.

@@ -1,133 +1,96 @@
-# Running Lunara 1.3.3
+# Running Lunara from source
 
-This guide is for operators of their own instance.
-The illustrated [app setup guide](docs/SETUP.md) describes the steps on
-each device.
+Most installations do not need this page. [docs/INSTALL.md](docs/INSTALL.md) sets up a
+server with one Compose file and the published image, creates every key by itself and
+also covers an existing reverse proxy and Authentik.
 
-Reference environment: Debian 12, Docker Engine with the Compose plugin and Traefik 3.
-Lunara does not include a reverse proxy or Authentik. PostgreSQL and
-the API expose no host ports in the supplied Compose configuration;
-HTTPS terminates at the existing proxy.
+This page is for operators who build the image themselves, keep the keys in an
+environment file, run Traefik through the supplied wrapper or put access control in
+front of Lunara. The commands were written for Debian 12 with Docker Engine, the Compose
+plugin and Traefik 3.
 
-## 1. Operating mode and prerequisites
+## 1. What the stack looks like
 
-| Mode | Public route | Personal sign-in |
+| `GATEWAY_MODE` | Way to the server | Sign-in |
 | --- | --- | --- |
-| `direct` | Traefik → Lunara | Lunara username and password |
-| `authentik` | Reverse proxy → Authentik proxy → Lunara | OIDC; optionally, Lunara password sign-in deliberately kept available |
+| `direct` | Traefik → Lunara | Lunara password, optionally an OIDC provider |
+| `authentik` | Reverse proxy → Authentik proxy → Lunara | OIDC, optionally also the Lunara password |
 
-Before starting, you need:
+`docker-compose.yml` starts three services. `postgres` holds the data and is only
+reachable on the internal network. `migrate` brings the database up to date and stops.
+`api` serves the API, the web app and the APK. None of them publishes a port: HTTPS ends
+at your reverse proxy, which reaches `api` through an external Docker network.
 
-- a domain you control, such as `lunara.example.com`, with
-  a valid HTTPS certificate;
-- an existing reverse proxy and its external Docker network;
-- enough storage for images and PostgreSQL, plus a backup destination;
-- access to the source code and the matching signed release APK.
+You need a domain with a valid certificate, the reverse proxy with its network, a place
+for backups and the signed APK that belongs to the source revision you build.
 
-The stack builds the `lunara-api:1.3.3` image **locally**.
-A published GHCR image is not required.
-The API also serves the web app and the APK. The APK is copied into the
-image during the build, rather than attached through an additional host mount.
+If Portainer or another tool manages your stacks, let it do the starting and updating
+described below. Two owners of the same stack overwrite each other's configuration.
 
-The following start and update commands apply to an installation managed
-independently with Compose. If Portainer manages the stack,
-configuration, migration and redeployment must be coordinated through the
-existing management process. Do not create a second owner by running
-`compose up` alongside it or modify other stacks.
-
-## 2. Source code and Android artifact
-
-In a dedicated project directory:
+## 2. Source code and Android app
 
 ```bash
 git clone https://github.com/eliasbruno124-dev/Lunara.git
 cd Lunara
+git checkout v1.6.1
 ```
 
-Use the source revision and APK from the same release. The repository may
-require access permissions; do not put tokens in the clone URL.
-
-The Docker build requires `artifacts/lunara-release.apk`. If the source
-package does not include it, download the signed APK and `SHA256SUMS` from
-the corresponding [GitHub release](https://github.com/eliasbruno124-dev/Lunara/releases)
-and place them under `artifacts/`. Then run:
+The image contains the APK, so the build needs `artifacts/lunara-release.apk`. A release
+tag brings it along. Otherwise download the APK and `SHA256SUMS` from the same
+[release](https://github.com/eliasbruno124-dev/Lunara/releases) into `artifacts/`. Check
+it before you build:
 
 ```bash
-test -s artifacts/lunara-release.apk
 (cd artifacts && sha256sum --check --ignore-missing SHA256SUMS)
 ```
 
-Do not use a debug or unsigned APK as a user download.
-Your own Android builds must be signed with your own key; see
-[the Android callback section](#android-the-api-domain-is-not-the-callback-host).
-Private keys and keystores must stay outside the build context.
+Do not hand out a debug or unsigned APK. If you build the app yourself, sign it with
+your own key, keep the key outside the source directory and read
+[the section about the callback host](#the-android-app-returns-to-a-fixed-host) first.
 
-## 3. Configuration and secrets
+## 3. Configuration and keys
 
-> **Simple path:** the one-file installation in [docs/INSTALL.md](docs/INSTALL.md)
-> needs none of the following. Its image entrypoint
-> (`infra/docker/entrypoint.sh`) creates `POSTGRES_PASSWORD`, `APP_MASTER_KEY`,
-> `AUTH_SIGNING_KEY`, `REFRESH_TOKEN_PEPPER` and `BOOTSTRAP_TOKEN` once via the
-> `init` service in the `/secrets` volume (mode 0600, read-only for all other
-> services) and builds `DATABASE_URL` from them. Any variable you set yourself
-> – even to an empty value – takes precedence, so the manual setup below keeps
-> working unchanged. A partially filled `/secrets` volume is refused instead
-> of being regenerated.
-
-Only for a new installation without an existing `.env`:
+For a new installation:
 
 ```bash
 ./scripts/generate-secrets.sh "$(pwd)/.env"
-chmod 0600 .env
 ```
 
-The generator refuses an existing destination. It does not replace
-existing keys. Afterwards, open the file **locally** in an editor and set
-the public settings to match your server:
+The script copies [.env.example](.env.example), fills in random values for
+`POSTGRES_PASSWORD`, `APP_MASTER_KEY`, `AUTH_SIGNING_KEY`, `REFRESH_TOKEN_PEPPER` and
+`BOOTSTRAP_TOKEN` and makes the file readable for its owner only. It refuses to touch an
+existing file. Then set the public values:
 
 ```dotenv
-APP_VERSION=1.3.3
 PUBLIC_BASE_URL=https://lunara.example.com
 PUBLIC_HOST=lunara.example.com
 GATEWAY_MODE=direct
 PROXY_NETWORK=proxy
 TRAEFIK_ENTRYPOINT=websecure
 TRAEFIK_CERT_RESOLVER=letsencrypt
-OIDC_ENABLED=false
-OPENAPI_ENABLED=false
-REGISTRATION_ENABLED=false
 ```
 
-The proxy network, entry point and certificate resolver must match your
-existing Traefik setup; the names above are examples. The direct override
-is not loaded in Authentik mode.
-
-The generator creates random values for `POSTGRES_PASSWORD`,
-`APP_MASTER_KEY`, `AUTH_SIGNING_KEY`, `REFRESH_TOKEN_PEPPER` and
-`BOOTSTRAP_TOKEN`. Never use example values from `.env.example` as real
-secrets. Only the operator must be able to read this file, and it must stay
-outside Git, screenshots, tickets and chats.
-
-`APP_MASTER_KEY` consists of exactly 32 random bytes in canonical Base64.
-Back it up separately in an encrypted offline password store and
-keep it across updates. Without the same key, encrypted database fields
-from a backup cannot be read.
-
-Check the configured proxy network, for example:
+The network, the entry point and the certificate resolver are names from your Traefik
+configuration. The network has to exist, the stack does not create it:
 
 ```bash
 docker network inspect proxy >/dev/null
 ```
 
-If it is missing, set it up deliberately alongside your reverse proxy;
-the Lunara wrapper does not create an external proxy network. PostgreSQL
-stays exclusively on the internal `lunara_internal` network.
+`APP_MASTER_KEY` encrypts the notes in the database. It consists of exactly 32 random
+bytes in Base64. Store a copy away from the server, because a backup of the database
+cannot be read without it. The `.env` file stays out of Git, tickets and chats.
 
-## 4. Starting direct mode
+The one-file installation handles the same values differently: its entry point
+([infra/docker/entrypoint.sh](infra/docker/entrypoint.sh)) creates them once in the
+volume `lunara_secrets` and reads them from there. A variable that you set yourself wins,
+even if it is empty.
 
-The [scripts/compose.sh](scripts/compose.sh) wrapper reads `GATEWAY_MODE`
-from `.env`. In direct mode, it adds
-[infra/docker/docker-compose.direct.yml](infra/docker/docker-compose.direct.yml).
+## 4. Starting behind Traefik
+
+[scripts/compose.sh](scripts/compose.sh) reads `GATEWAY_MODE` from `.env`. In direct mode
+it adds [docker-compose.direct.yml](infra/docker/docker-compose.direct.yml) with the
+labels for Traefik.
 
 ```bash
 ./scripts/compose.sh config --quiet
@@ -137,241 +100,231 @@ from `.env`. In direct mode, it adds
 ./scripts/compose.sh logs --tail=100 migrate api
 ```
 
-`config --quiet` validates the configuration without printing expanded
-secrets. Inspect logs locally and redact specific sensitive values before
-sharing them. The migration service must finish successfully, and PostgreSQL
-and the API must be healthy. To check readiness:
+`config --quiet` checks the configuration without printing the keys. Afterwards `migrate`
+has exited with code 0, and `postgres` and `api` are healthy. This is the outside view:
 
 ```bash
-./scripts/compose.sh exec -T api \
-  node -e "fetch('http://127.0.0.1:3000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 curl --fail --silent --show-error https://lunara.example.com/api/v1/meta
 ```
 
-Meta must contain the expected version, `apiVersion`, `setupRequired`,
-`authenticationMethods` and `serverTime`.
-The response is public, contains no health data and is not cached.
-API documentation stays disabled by default.
+The answer names the version, the supported ways to sign in and whether the server still
+waits for its first account (`setupRequired`). It is public and contains nothing about
+the people who use the server.
 
-An alternative file-based Traefik configuration is available at
-[infra/traefik/dynamic-direct.example.yml](infra/traefik/dynamic-direct.example.yml).
-Do not route the same host twice by adding it alongside the Compose router.
+If you prefer a file over labels, use
+[dynamic-direct.example.yml](infra/traefik/dynamic-direct.example.yml). Do not configure
+the same host in both places.
 
-## 5. First account and partner
+## 5. First account
 
-1. On an empty server, Meta reports `setupRequired: true`.
-2. In Android, connect to the server address and choose **Set up Lunara for the first time**.
-   Create the first tracker account using the locally stored
-   `BOOTSTRAP_TOKEN`; enter only its value in the app field provided.
-3. After successful setup, remove the bootstrap token from the active
-   server configuration and recreate the API through the responsible
-   management process.
-4. Further tracker relationships are only possible with
-   `REGISTRATION_ENABLED=true`. Public registration does not need to stay
-   enabled for a private instance used by a couple.
-5. The person tracking their cycle creates an invitation. Their partner signs in
-   with a separate account and explicitly redeems the invitation.
-   With OIDC, the invitation can be linked to the verified Authentik identity
-   without creating a second Lunara password.
-6. The person tracking their cycle chooses the privacy sharing settings.
-   Actual period dates, the predicted window and the fertile window
-   are separate settings.
+As long as `setupRequired` is `true`, both the web app and the Android app offer the form
+**Create the first account**. The setup code is the value of `BOOTSTRAP_TOKEN` in your
+`.env`. The account belongs to the person who records their cycle; they invite the second
+person later, see [docs/SETUP.md](docs/SETUP.md#3-inviting-a-second-person).
 
-Completion of bootstrap setup is stored permanently in PostgreSQL.
-Deleting all accounts does not reopen it.
-An existing account containing health data is never silently moved to
-another relationship.
+The setup works once. Deleting all accounts does not open it again. Afterwards remove the
+code and recreate the container:
 
-## 6. Optional: Authentik
-
-### Keep gateway access and personal sign-in separate
-
-The Authentik proxy protects external access. Lunara additionally checks
-the account, role and sharing permissions. Modern clients use separate headers:
-
-```text
-Authorization: Bearer <Authentik-Access-Token>
-X-Lunara-Authorization: Bearer <Lunara-Access-Token>
+```bash
+./scripts/remove-bootstrap-token.sh
+./scripts/compose.sh up -d api
 ```
 
-These placeholders are not configuration values; never put real tokens
-in documentation or an APK. Technical Basic access remains a controlled
-compatibility option for legacy clients, rather than the new default.
+The script keeps a copy of the old `.env` next to it. Delete the copy once the server
+runs.
 
-The existing proxy contract permits exactly these anonymous paths:
+`REGISTRATION_ENABLED=true` lets more people create their own cycle profile on the same
+server. Two people who share one cycle do not need it.
 
-- `/api/v1/meta`
-- `/.well-known/assetlinks.json`
-- `/invite`
+## 6. Signing in with Authentik or another provider
 
-The exact exception is
-`^/(?:api/v1/meta|\.well-known/assetlinks\.json|invite)$`.
-Do not create a broad exception for `/`, `/api`, subpaths or the APK download.
-Invitations carry their code in the fragment
-`https://lunara.example.com/invite#invite=CODE`; the code must not become
-part of a provider redirect URL.
+The one-file installation only needs the two variables from
+[docs/AUTHENTIK.md](docs/AUTHENTIK.md). This stack passes the individual values, for an
+Authentik application with the slug `lunara` these:
 
-### Android: the API domain is not the callback host
-
-The production APK uses an HTTPS App Link fixed at build time:
-
-```text
-https://publisher-callback.example.com/auth/android-callback
+```dotenv
+OIDC_ENABLED=true
+OIDC_PROVIDER_NAME=Authentik
+OIDC_ISSUER=https://auth.example.com/application/o/lunara/
+OIDC_JWKS_URL=https://auth.example.com/application/o/lunara/jwks/
+OIDC_CLIENT_ID=<client ID>
+OIDC_AUDIENCE=<client ID>
 ```
 
-The host shown here is only an example. An already published APK keeps
-its compiled publisher host even when your API runs on another domain.
-Exactly this redirect must be registered in the OIDC provider.
-Before setup, check the actual host of the build you use in its release
-or build configuration; the
-[Gradle configuration](apps/android/app/build.gradle.kts) contains the
-source default and available build overrides.
+Register these two redirect addresses exactly:
 
-On **this callback host**, `/.well-known/assetlinks.json` must contain
-the package ID and SHA-256 fingerprint of the installed app's certificate.
-A file hosted only on a different API domain is insufficient.
+- `https://lunara.example.com/auth/callback` for the browser
+- `https://<callback host of the app>/auth/android-callback` for the Android app
 
-For your own distribution:
+Lunara is a public client: authorization code with PKCE and no client secret. It is
+tested with Authentik. Another OpenID Connect provider works if it
 
-- set `LUNARA_APP_LINK_HOST` to a host you control during the build;
-- publish the matching `assetlinks.json` there;
-- register the exact HTTPS Android redirect and
-  `https://lunara.example.com/auth/callback` for the web app.
+- issues access tokens as JWTs with an asymmetric signature, `RS256` unless
+  `OIDC_ALLOWED_ALGORITHMS` names another one,
+- writes the value of `OIDC_AUDIENCE` into `aud`, which some products only do after you
+  add a mapping for it,
+- keeps access tokens valid for no longer than an hour (`OIDC_MAX_TOKEN_AGE_SECONDS`),
+- issues refresh tokens for the scopes in `OIDC_SCOPES`.
 
-For directly distributed APKs, the release certificate applies. With Play App
-Signing, Google's app signing certificate applies, not just the upload key.
-Production does not accept custom-scheme redirects. Those redirects are
-reserved for the `local` flavor with a separate development provider.
-Fingerprints are public; the private signing key is not.
+### The Android app returns to a fixed host
 
-### Provision only for the matching existing contract
+After signing in at the provider, Android has to hand the result to the Lunara app. That
+only works through an address that Android has verified, and this address is compiled into
+the app. In the official APK it is `https://lunara.3li361.de/auth/android-callback`, no
+matter where your server runs. Android opens the app for it and sends nothing to that
+host.
 
-[scripts/configure-authentik-oidc.sh](scripts/configure-authentik-oidc.sh)
-is not a general-purpose Authentik installer. It checks an existing,
-specific Lunara proxy contract and Authentik 2026.5.3.
-Differences must first receive a technical review; do not bypass the
-preflight check by removing its security controls.
+If you distribute your own build, you need your own host:
 
-Example of a **read-only preflight check**, after adjusting all public
-names and the actual APK callback host:
+1. Set `LUNARA_APP_LINK_HOST` when you build the app
+   ([build.gradle.kts](apps/android/app/build.gradle.kts)).
+2. Publish `https://<host>/.well-known/assetlinks.json` with the package name and the
+   SHA-256 fingerprint of your signing certificate. A Lunara server does that for its own
+   address if `ANDROID_APP_LINK_ENABLED=true` and `ANDROID_APP_LINK_CERT_SHA256` are set.
+   With Play App Signing the fingerprint is that of Google's certificate.
+3. Register the redirect address with your host at the provider.
+
+Custom schemes instead of HTTPS are only accepted by the `local` build for development.
+
+### Accounts are not matched by name
+
+An existing Lunara account is never connected with a provider account because the name or
+the e-mail address is the same. The person connects them in the settings and confirms it
+with their Lunara password. A new cycle profile through the provider needs
+`REGISTRATION_ENABLED=true`, the second person needs an invitation.
+
+## 7. Access control in front of Lunara
+
+With `GATEWAY_MODE=authentik` an Authentik proxy provider sits in front of the whole
+server, and only people who are signed in there reach it. Lunara still checks the account,
+the role and what is shared. The apps send both proofs separately:
+
+```text
+Authorization: Bearer <token of Authentik>
+X-Lunara-Authorization: Bearer <token of Lunara>
+```
+
+Three addresses have to stay reachable without signing in, because the apps, Android and
+an invitation need them before anybody can sign in:
+
+```text
+^/(?:api/v1/meta|\.well-known/assetlinks\.json|invite)$
+```
+
+Do not open more than these, in particular not `/api` or the download of the APK. The
+invitation code is part of the fragment (`/invite#invite=CODE`), so the browser never
+sends it to the server or the provider.
+
+### Provisioning scripts
+
+Four scripts set up and check exactly one such environment: Pangolin 1.21.1 in front of
+Authentik 2026.5.3 with its embedded outpost. They compare what exists with what they
+expect and stop at the first difference. For any other environment create the provider by
+hand; [dynamic.example.yml](infra/traefik/dynamic.example.yml) shows the route for
+Traefik.
+
+| Script | Task |
+| --- | --- |
+| `configure-pangolin.sh` | Resource that leads to Authentik |
+| `configure-authentik.sh` | Proxy provider and the technical account for access |
+| `configure-authentik-oidc.sh` | OIDC provider for personal sign-in |
+| `verify-gateway.sh` | Checks from outside which addresses answer without signing in |
+
+The first three know `--check`, which changes nothing:
 
 ```bash
 sudo LUNARA_RUNTIME_DIR=/docker/lunara \
   LUNARA_PUBLIC_HOST=lunara.example.com \
   AUTHENTIK_PUBLIC_URL=https://auth.example.com \
-  LUNARA_AUTHENTIK_USERS=alice,bob \
-  LUNARA_ANDROID_APP_LINK_HOST=publisher-callback.example.com \
+  LUNARA_AUTHENTIK_ACCESS_GROUP=lunara-users \
   AUTHENTIK_CONTAINER=authentik-server \
   AUTHENTIK_DB_CONTAINER=postgresql \
-  /docker/lunara/scripts/configure-authentik-oidc.sh --check
+  ./scripts/configure-authentik-oidc.sh --check
 ```
 
-All listed users must already exist as active internal Authentik accounts.
-Only run the provisioner without `--check` after a successful preflight
-check, certificate verification and deliberate approval of the change.
-Also provide `LUNARA_ANDROID_APP_PACKAGE=de.lunara.app` and
-`LUNARA_ANDROID_CERT_SHA256` with the verified public fingerprint.
-The script first creates a validated database dump.
+Without `--check` it additionally needs `LUNARA_ANDROID_CERT_SHA256` with the fingerprint
+of the app's certificate. It dumps the Authentik database first, creates the provider for
+the members of the group and writes the public settings to `authentik-oidc.env`, which
+`compose.sh` reads in Authentik mode. Recreate the `api` container afterwards and sign in
+once in the browser and once in the app.
 
-It configures Authorization Code with PKCE, refresh tokens,
-`openid offline_access`, RS256, explicit consent and the permitted group.
-Public OIDC configuration values are written locally to
-`authentik-oidc.env`. With `GATEWAY_MODE=authentik`, the wrapper also loads
-this file. Then recreate the API through the responsible management
-process and test the complete browser sign-in, including the return to
-the signed Android app.
+### How long a sign-in lasts
 
-An existing Lunara account is not linked automatically on the basis of
-a matching email address or name. Linking requires another password
-verification or a targeted administrator migration with a verified issuer
-and subject. New OIDC tracker profiles require an explicit choice to register
-and enabled registration; partners need an invitation.
+The provisioned provider issues access tokens for 15 minutes and refresh tokens for 365
+days. Lunara renews an OIDC session as long as the provider confirms the same identity.
+A session with a Lunara password ends after 30 days without use
+(`REFRESH_TOKEN_TTL_DAYS`). If the provider revokes the access, the app asks for a new
+sign-in and keeps unsent entries until then.
 
-### Plan session lifetimes realistically
+## 8. The Android app from your own server
 
-The provisioner sets a lifetime of 15 minutes for access tokens and 365 days
-for renewable Authentik refresh tokens. A later configuration change does
-not retroactively extend the lifetime of credentials already issued.
+The APK in the image is served at `/api/v1/downloads/lunara.apk`. In the browser it is
+under **Settings → About Lunara → Download APK**. With access control in front, the
+download needs a sign-in there.
 
-Lunara can renew an unrevoked OIDC device session after a longer period of
-inactivity if fresh provider proof for exactly the same linked identity
-is available. Password sessions keep their limited renewal window,
-30 days by default. Provider revocation, genuinely expired provider credentials,
-account deletion and lost device keys are not network errors and
-are not bypassed.
+Replacing the file on the host changes nothing, because the APK is part of the image.
+Build a new image after every update of the app.
 
-## 7. Checking the APK download
+## 9. Backup, update, restore
 
-The APK bundled during the image build is available at the stable path:
-
-```text
-https://lunara.example.com/api/v1/downloads/lunara.apk
-```
-
-In the browser, open **Settings → App & connection → Download Android app
-(.apk)**. An installed PWA provides the same link. In Authentik mode,
-a valid gateway sign-in is required; the download is not a public proxy
-exception. The browser downloads the file directly without caching it
-as a large JavaScript blob.
-
-After every APK update, build and deploy the API image with the new
-artifact. Simply replacing a host file does not change the APK already
-included in the image. Also verify the APK version, signature and
-release checksum. GitHub releases remain a separate download option.
-
-## 8. Backups and updates
-
-The following paths assume an example installation under
-`/docker/lunara`. Replace them with your actual project directory
-and run `./scripts/update.sh` from that directory.
-
-Before configuration changes and migrations:
+The paths assume an installation in `/docker/lunara`.
 
 ```bash
-sudo LUNARA_ENV_FILE=/docker/lunara/.env \
-  /docker/lunara/scripts/backup.sh
+sudo LUNARA_ENV_FILE=/docker/lunara/.env /docker/lunara/scripts/backup.sh
 ```
 
-The archive contains a PostgreSQL custom-format dump, checksums,
-the Compose file and selected public configuration values.
-It is **not encrypted automatically**. Store health data and backups
-only at a protected, encrypted backup destination.
-Do not put inline secrets in Compose; the Compose file is included in the backup.
-The master key and other secrets are not copied from `.env` and must
-be stored securely and separately.
+This writes an archive to `/var/backups/lunara` with the database, the Compose file, the
+public settings and checksums. The archive is not encrypted and contains health data, so
+move it to an encrypted place. The keys are left out on purpose. Keep them separately.
 
-Practise restoring regularly in an isolated test instance.
-[scripts/restore.sh](scripts/restore.sh) replaces the database and requires
-`--confirm-replace-lunara-database`. A production restore is a deliberate,
-destructive maintenance operation rather than a normal update step.
-
-For an installation managed exclusively with Compose, after adopting
-the verified source revision and matching APK:
+To update, check out the new revision with its APK and run:
 
 ```bash
 sudo LUNARA_ENV_FILE=/docker/lunara/.env ./scripts/update.sh
 ```
 
-The script locks out concurrent maintenance operations, creates a backup,
-builds the image, runs migrations, replaces the API and checks readiness.
-It does not run Git pull or automatically download an APK release.
-For Portainer, use the corresponding existing update process.
+The script makes a backup, builds the image, stops the `api` container, migrates the
+database, starts the new version and waits until it is ready. If the migration fails, the
+old version starts again. The script fetches neither source code nor APK.
 
-After every change, check readiness, the Meta version, container status
-and relevant logs. With Authentik, also test sign-in and the App Link return.
-After a database migration, an older image is not automatically a safe rollback;
-the migration must be backward compatible, or a planned restore is required.
+To put a backup back:
 
-## 9. Operations and further documentation
+```bash
+sudo LUNARA_ENV_FILE=/docker/lunara/.env \
+  ./scripts/restore.sh --confirm-replace-lunara-database /var/backups/lunara/<archive>.tar.gz
+```
 
-- `/health`: process check.
-- `/ready`: also checks the database.
-- `/api/v1/meta`: public version and supported sign-in methods.
+This replaces the whole database. The script backs up the current state first, and it
+migrates the restored database to the version of the image that is built. Try it once on
+a separate installation before you need it.
 
-The API runs as UID/GID `10001:10001` with a read-only root filesystem,
-`no-new-privileges` and no Linux capabilities.
-Do not leave it privileged "for troubleshooting" or expose the database
-to the internet.
+An older version cannot be trusted with a database that a newer one has migrated. Going
+back therefore takes both, the old image and the backup from before the update. Check out
+the old revision and build it before you restore:
 
-[Security](SECURITY.md) · [Privacy](PRIVACY.md) ·
-[Code navigation](docs/CODE_GUIDE.md)
+```bash
+git checkout <old revision>
+sudo LUNARA_ENV_FILE=/docker/lunara/.env ./scripts/compose.sh build api
+```
+
+What was recorded after the backup is no longer on the server. The devices still have it,
+but do not send it again.
+
+## 10. Operation
+
+| Address | Meaning |
+| --- | --- |
+| `/health` | the process answers |
+| `/ready` | the database answers as well |
+| `/api/v1/meta` | version and ways to sign in, public |
+
+[scripts/lunara-admin.sh](scripts/lunara-admin.sh) lists accounts and invitations, ends
+all sessions of an account and disables accounts. Run it without arguments to see the
+commands. Everything that changes something asks for a confirmation with the ID.
+
+The container runs as user 10001 without Linux capabilities and with a read-only file
+system. Leave it that way when you look for an error, and do not publish the port of the
+database.
+
+What the server stores and how long is described in [PRIVACY.md](PRIVACY.md), the
+protection measures in [SECURITY.md](SECURITY.md).
