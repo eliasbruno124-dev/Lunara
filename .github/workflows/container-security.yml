@@ -9,8 +9,7 @@ on:
       - "infra/docker/api.Dockerfile"
       - ".dockerignore"
       - "docker-compose.yml"
-      - "scripts/secret-scan.sh"
-      - ".gitleaksignore"
+      - "scripts/secret-scan.mjs"
       - "package.json"
       - "package-lock.json"
       - "apps/web/**"
@@ -24,8 +23,7 @@ on:
       - "infra/docker/api.Dockerfile"
       - ".dockerignore"
       - "docker-compose.yml"
-      - "scripts/secret-scan.sh"
-      - ".gitleaksignore"
+      - "scripts/secret-scan.mjs"
       - "package.json"
       - "package-lock.json"
       - "apps/web/**"
@@ -59,6 +57,11 @@ jobs:
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
           GITLEAKS_ENABLE_SUMMARY: "false"
 
+      - name: Scan the current files for keys and random values
+        run: |
+          node scripts/secret-scan.mjs --self-test
+          node scripts/secret-scan.mjs
+
   npm-audit:
     name: npm dependency audit
     runs-on: ubuntu-latest
@@ -70,7 +73,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "24.18.0"
+          node-version: "24.24.0"
           cache: npm
           cache-dependency-path: package-lock.json
 

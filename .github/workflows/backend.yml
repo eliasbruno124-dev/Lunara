@@ -11,10 +11,25 @@ on:
       - "package-lock.json"
       - "tsconfig.json"
       - "apps/web/**"
+      # Both clients share texts, colors, symptoms and tip sources, see apps/web/src/__tests__/android.test.ts
+      - "apps/android/app/src/main/res/values*/strings.xml"
+      - "apps/android/app/src/main/java/de/lunara/app/ui/theme/LunaraColors.kt"
+      - "apps/android/app/src/main/java/de/lunara/app/ui/today/DayLog.kt"
+      - "apps/android/app/src/main/java/de/lunara/app/ui/today/TipSource.kt"
       - "services/api/**"
       - "packages/openapi-client/**"
       - "scripts/e2e.sh"
-      - "infra/docker/docker-compose.test.yml"
+      - "scripts/export-tip-catalog.mjs"
+      - "scripts/backup.sh"
+      - "scripts/compose.sh"
+      - "scripts/generate-secrets.sh"
+      - "scripts/restore.sh"
+      - "scripts/update.sh"
+      - "scripts/update-ci.sh"
+      - "docs/partner-tips.seed.json"
+      - "docker-compose.yml"
+      - "examples/**"
+      - "infra/docker/**"
   pull_request:
     branches:
       - main
@@ -26,10 +41,25 @@ on:
       - "package-lock.json"
       - "tsconfig.json"
       - "apps/web/**"
+      # Both clients share texts, colors, symptoms and tip sources, see apps/web/src/__tests__/android.test.ts
+      - "apps/android/app/src/main/res/values*/strings.xml"
+      - "apps/android/app/src/main/java/de/lunara/app/ui/theme/LunaraColors.kt"
+      - "apps/android/app/src/main/java/de/lunara/app/ui/today/DayLog.kt"
+      - "apps/android/app/src/main/java/de/lunara/app/ui/today/TipSource.kt"
       - "services/api/**"
       - "packages/openapi-client/**"
       - "scripts/e2e.sh"
-      - "infra/docker/docker-compose.test.yml"
+      - "scripts/export-tip-catalog.mjs"
+      - "scripts/backup.sh"
+      - "scripts/compose.sh"
+      - "scripts/generate-secrets.sh"
+      - "scripts/restore.sh"
+      - "scripts/update.sh"
+      - "scripts/update-ci.sh"
+      - "docs/partner-tips.seed.json"
+      - "docker-compose.yml"
+      - "examples/**"
+      - "infra/docker/**"
   workflow_dispatch:
 
 permissions:
@@ -59,7 +89,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "24.18.0"
+          node-version: "24.24.0"
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -81,6 +111,9 @@ jobs:
       - name: Build backend
         run: npm run build --workspace=@lunara/api
 
+      - name: Compare the documented tips with the catalog
+        run: npm run tips:check
+
       - name: Type-check and build installable web app
         run: npm run build --workspace=@lunara/web
 
@@ -101,7 +134,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "24.18.0"
+          node-version: "24.24.0"
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -110,3 +143,20 @@ jobs:
 
       - name: Run isolated core flow
         run: ./scripts/e2e.sh
+
+  update:
+    name: Update from the last release, ${{ matrix.way }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        way: [published, source]
+    steps:
+      - name: Check out source with all tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Update and restore
+        run: ./scripts/update-ci.sh ${{ matrix.way }}

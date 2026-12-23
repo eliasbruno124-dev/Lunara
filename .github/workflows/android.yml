@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       ui_only:
-        description: Run only the hosted device regression and screenshots
+        description: Run only the device tests, on the oldest and the newest version of Android
         required: false
         default: false
         type: boolean
@@ -65,6 +65,10 @@ jobs:
 
       - name: Run Android lint
         run: gradle -p apps/android --no-daemon lintLocalDebug lintProductionDebug
+
+      - name: Show what lint found
+        if: always()
+        run: find apps/android/app/build -name lint-results-localDebug.txt -exec cat {} +
 
       - name: Upload lint reports
         if: always()
@@ -216,9 +220,24 @@ jobs:
 
   device-validation:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.ui_only }}
-    name: Hosted device regression and visual evidence
+    name: Android ${{ matrix.android }}, ${{ matrix.run }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version the app supports and the newest one there is an emulator for.
+        android: ["8", "16"]
+        run: [everything, journeys, journeys-large-text]
+        include:
+          - android: "8"
+            api-level: 26
+          - android: "16"
+            api-level: 36
+        # Android 8 keeps no language for a single app, so everything already runs in English there.
+        exclude:
+          - android: "8"
+            run: journeys
     steps:
       - name: Check out source without retaining credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -236,27 +255,31 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - name: Install compile SDK
         run: sdkmanager --channel=3 "platforms;android-37.0" "build-tools;36.0.0"
+      # Only the local flavor may talk to a server without encryption.
       - name: Build app and instrumentation APKs
         working-directory: apps/android
-        run: ./gradlew --no-daemon --max-workers=1 assembleProductionDebug assembleProductionDebugAndroidTest
+        run: ./gradlew --no-daemon --max-workers=1 assembleLocalDebug assembleLocalDebugAndroidTest
+      - name: Build the server for the journeys
+        run: docker compose --project-name lunara-journey --file infra/docker/docker-compose.test.yml build api-test
       - name: Enable KVM on this disposable hosted runner only
         run: sudo chmod a+rw /dev/kvm
-      - name: Run all instrumented tests on API 36
+      - name: Run the device tests
         uses: reactivecircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808 # v2
         with:
-          api-level: 36
+          api-level: ${{ matrix.api-level }}
           target: default
           arch: x86_64
-          cores: 2
-          ram-size: 2048M
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
-          script: bash scripts/android-ui-ci.sh
-      - name: Keep test log and synthetic screenshots
+          script: bash scripts/android-ui-ci.sh ${{ matrix.run }}
+      - name: Keep logs and pictures, which only show made-up entries
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: android-device-validation
+          name: android-${{ matrix.android }}-${{ matrix.run }}
           path: artifacts/device-validation/
           if-no-files-found: error
           retention-days: 14
