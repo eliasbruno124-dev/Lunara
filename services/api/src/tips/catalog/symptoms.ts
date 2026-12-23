@@ -1,0 +1,351 @@
+import { TipCategory } from '@prisma/client';
+import type { BuiltInTip } from './tip.js';
+
+/** Shown on the day the symptom was shared. The text never repeats its strength. */
+export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
+  {
+    number: 60,
+    category: TipCategory.COMFORT,
+    symptoms: ['CRAMPS'],
+    offers: ['warmth'],
+    source: 'heat',
+    de: {
+      title: 'Wärme hilft vielen',
+      body: 'In einer Studie trugen Frauen mit Regelschmerzen zwölf Stunden lang ein 39 Grad warmes Pflaster. 70 Prozent wurden damit ganz schmerzfrei. Mit einem kalten Pflaster und ohne Schmerzmittel waren es 35 Prozent.',
+      action: '„Magst du eine Wärmflasche?“ Wenn ja: in ein Tuch wickeln, bringen und die Temperatur selbst prüfen lassen.',
+    },
+    en: {
+      title: 'Heat helps many people',
+      body: 'In one study, women with period pain wore a patch heated to 39 °C (102 °F) for twelve hours. 70 percent became completely pain-free, compared with 35 percent who had an unheated patch and no painkiller.',
+      action: '“Would you like a hot water bottle?” If yes: wrap it in a cloth, bring it, and let them check the temperature themselves.',
+    },
+  },
+  {
+    number: 93,
+    category: TipCategory.COMFORT,
+    symptoms: ['CRAMPS'],
+    offers: ['warmth'],
+    source: 'periodPain',
+    de: {
+      title: 'Wärme für unterwegs',
+      body: 'Wärmepflaster und Wärmegürtel können Regelschmerzen lindern. Sie halten mehrere Stunden und passen unter den Pullover, im Büro oder im Zug ist das praktischer als eine Wärmflasche.',
+      action: 'Kauf eine Packung in der Drogerie und leg sie zu den Binden. Wie lange man sie tragen darf, steht darauf.',
+    },
+    en: {
+      title: 'Heat for on the go',
+      body: 'Heat patches and belts can ease period pain. They last for hours and fit under a sweater, which makes them more practical than a hot water bottle at work or on a train.',
+      action: 'Buy a pack at the drugstore and put it with the pads. It says on the box how long they can be worn.',
+    },
+  },
+  {
+    number: 94,
+    category: TipCategory.COMFORT,
+    symptoms: ['CRAMPS'],
+    offers: ['cuddling'],
+    source: 'handHolding',
+    de: {
+      title: 'Hand halten',
+      body: 'In einem Versuch mit 22 Paaren bekamen Frauen denselben Hitzereiz am Arm. Allein bewerteten sie den Schmerz im Schnitt mit 52 von 100 Punkten. Hielt der Partner ihre Hand, waren es 25.',
+      action: 'Setz dich dazu und halte deine Hand hin. Wird sie nicht genommen, ist das auch in Ordnung.',
+    },
+    en: {
+      title: 'Holding hands',
+      body: 'In an experiment with 22 couples, women were given the same heat stimulus on the arm. Alone, they rated the pain at 52 out of 100 on average. When their partner held their hand, it was 25.',
+      action: 'Sit down and hold out your hand. If they don’t take it, that’s fine too.',
+    },
+  },
+  {
+    number: 95,
+    category: TipCategory.SPACE,
+    symptoms: ['CRAMPS'],
+    offers: ['warmth', 'space'],
+    source: 'periodPainSelfCare',
+    de: {
+      title: 'Eine halbe Stunde Badewanne',
+      body: 'Ein warmes Bad oder eine warme Dusche kann Regelschmerzen lindern. Schwieriger ist es, dabei eine halbe Stunde ungestört zu bleiben.',
+      action: 'Lass Wasser ein, leg ein Handtuch bereit und kümmere dich um alles, was klingelt oder ruft, bis die Tür wieder aufgeht.',
+    },
+    en: {
+      title: 'Half an hour in the tub',
+      body: 'A warm bath or shower can ease period pain. The harder part is staying undisturbed for half an hour.',
+      action: 'Run the bath, put out a towel, and deal with anything that rings or calls until the door opens again.',
+    },
+  },
+  {
+    number: 96,
+    category: TipCategory.COMFORT,
+    symptoms: ['CRAMPS', 'BACK_PAIN'],
+    offers: ['cuddling'],
+    source: 'periodPainSelfCare',
+    de: {
+      title: 'Zehn Minuten Rücken',
+      body: 'Regelschmerzen ziehen oft bis in den Rücken. Eine Massage an Bauch oder Rücken kann sie lindern.',
+      action: 'Biete zehn Minuten Massage an, mit warmen Händen und ohne dass daraus mehr werden muss.',
+    },
+    en: {
+      title: 'A ten-minute back rub',
+      body: 'Period pain often spreads to the back. Massaging the belly or back can ease it.',
+      action: 'Offer ten minutes of massage, with warm hands and no expectation of anything more.',
+    },
+  },
+  {
+    number: 61,
+    category: TipCategory.SPACE,
+    symptoms: ['HEADACHE'],
+    offers: ['space'],
+    source: 'migraine',
+    de: {
+      title: 'Licht aus, Ton aus',
+      body: 'Rund um den Beginn der Periode ist Migräne häufiger. In einer Studie mit 155 Frauen war das Risiko am ersten Tag mehr als doppelt so hoch wie sonst. Licht und Lärm sind dann schwer auszuhalten.',
+      action: 'Zieh die Vorhänge zu, mach den Fernseher aus und telefoniere in einem anderen Zimmer.',
+    },
+    en: {
+      title: 'Lights off, sound off',
+      body: 'Migraine is more common around the start of a period. In a study of 155 women, the risk on the first day was more than twice as high as usual. Light and noise are hard to bear then.',
+      action: 'Draw the curtains, turn off the TV, and make your calls in another room.',
+    },
+  },
+  {
+    number: 97,
+    category: TipCategory.FOOD_AND_DRINK,
+    symptoms: ['HEADACHE'],
+    source: 'headache',
+    de: {
+      title: 'Essen, auch ohne Appetit',
+      body: 'Bei Kopfschmerzen lässt man besser keine Mahlzeit aus, auch wenn der Appetit fehlt, und trinkt genug.',
+      action: 'Bring ein Glas Wasser und etwas Einfaches wie Toast oder eine Banane. Stell es hin und hol das Geschirr später ab.',
+    },
+    en: {
+      title: 'Eat, even without an appetite',
+      body: 'With a headache it’s better not to skip meals, even without an appetite, and to drink enough.',
+      action: 'Bring a glass of water and something simple like toast or a banana. Put it down and collect the dishes later.',
+    },
+  },
+  {
+    number: 65,
+    category: TipCategory.PRACTICAL_HELP,
+    symptoms: ['BACK_PAIN'],
+    offers: ['household'],
+    source: 'backPain',
+    de: {
+      title: 'Heute trägst du',
+      body: 'Bei Kreuzschmerzen hilft Bewegung meist besser als Liegen. Auf schweres Heben verzichtet man besser, solange es stark wehtut.',
+      action: '„Ich muss noch zum Supermarkt. Kommst du mit? Ich trage.“ Ein kurzer Weg zu Fuß ist für den Rücken oft angenehmer als das Sofa.',
+    },
+    en: {
+      title: 'You do the carrying today',
+      body: 'With lower back pain, moving usually helps more than lying down. Heavy lifting is best avoided while the pain is strong.',
+      action: '“I still have to go to the store. Want to walk with me? I’ll carry everything.” A short walk often feels better for the back than the couch.',
+    },
+  },
+  {
+    number: 98,
+    category: TipCategory.COMFORT,
+    symptoms: ['BACK_PAIN'],
+    offers: ['warmth'],
+    source: 'backPain',
+    de: {
+      title: 'Wärme für den Rücken',
+      body: 'Manchen tut Wärme bei Rückenschmerzen gut, etwa von einem Kirschkernkissen oder einer Wärmflasche.',
+      action: 'Mach eines warm, wickle es in ein Tuch und frag, ob es an der richtigen Stelle liegt. Ob es zu heiß ist, spürt nur, wer es am Rücken hat.',
+    },
+    en: {
+      title: 'Heat for the back',
+      body: 'Some people find heat soothing for back pain, for example from a heat pack or a hot water bottle.',
+      action: 'Warm one up, wrap it in a cloth and ask whether it’s in the right spot. Only the person wearing it can tell if it’s too hot.',
+    },
+  },
+  {
+    number: 62,
+    category: TipCategory.PRACTICAL_HELP,
+    symptoms: ['FATIGUE'],
+    offers: ['household'],
+    source: 'heavyPeriods',
+    de: {
+      title: 'Die längste Aufgabe',
+      body: 'Müdigkeit hat viele mögliche Ursachen. Kommt sie zusammen mit starken Blutungen immer wieder, kann Eisenmangel dahinterstecken. Ein Bluttest zeigt das.',
+      action: 'Such aus allem, was heute noch ansteht, das Längste heraus und erledige es ganz.',
+    },
+    en: {
+      title: 'The longest job',
+      body: 'Tiredness has many possible causes. If it keeps coming back along with heavy bleeding, iron deficiency may be behind it. A blood test can show that.',
+      action: 'Look at everything still waiting for today, pick the longest job and finish it.',
+    },
+  },
+  {
+    number: 99,
+    category: TipCategory.SPACE,
+    symptoms: ['FATIGUE'],
+    offers: ['space', 'household'],
+    de: {
+      title: 'Um neun ist Schluss',
+      body: 'Manchmal bleibt man nur aus Höflichkeit wach, weil der Film noch läuft oder Besuch da ist.',
+      action: 'Erkläre den Abend um neun für beendet, auch wenn du selbst noch munter bist. „Geh ruhig schlafen, ich mache hier noch fertig.“',
+    },
+    en: {
+      title: 'The evening ends at nine',
+      body: 'Sometimes people only stay up out of politeness, because the movie isn’t over or there are guests.',
+      action: 'Call it a night at nine, even if you’re still wide awake. “Go to bed, I’ll finish up here.”',
+    },
+  },
+  {
+    number: 63,
+    category: TipCategory.FOOD_AND_DRINK,
+    symptoms: ['NAUSEA'],
+    offers: ['household'],
+    source: 'nausea',
+    de: {
+      title: 'Heute nichts braten',
+      body: 'Bei Übelkeit helfen frische Luft und kleinere Mahlzeiten. Starke Gerüche und fettiges Essen meidet man besser.',
+      action: 'Mach das Fenster auf und koch etwas, das kaum riecht, zum Beispiel Reis oder Kartoffeln. Den Burger isst du an einem anderen Tag.',
+    },
+    en: {
+      title: 'No frying today',
+      body: 'Fresh air and smaller meals help with nausea. Strong smells and greasy food are best avoided.',
+      action: 'Open a window and cook something that hardly smells, like rice or potatoes. Have your burger another day.',
+    },
+  },
+  {
+    number: 100,
+    category: TipCategory.FOOD_AND_DRINK,
+    symptoms: ['NAUSEA'],
+    source: 'nausea',
+    de: {
+      title: 'Kalt und in kleinen Schlucken',
+      body: 'Regelmäßig ein paar Schlucke von etwas Kaltem können bei Übelkeit helfen. Auch Ingwer- oder Pfefferminztee ist einen Versuch wert.',
+      action: 'Stell ein kaltes Getränk hin und frag, ob du Tee aufsetzen sollst. Für später legst du ein paar Salzcracker in Reichweite.',
+    },
+    en: {
+      title: 'Cold, in small sips',
+      body: 'Regular sips of something cold can help with nausea. Ginger or peppermint tea is worth a try too.',
+      action: 'Put out a cold drink and ask whether you should make tea. Leave a few crackers within reach for later.',
+    },
+  },
+  {
+    number: 64,
+    category: TipCategory.EMOTIONAL_SUPPORT,
+    symptoms: ['STRESS'],
+    offers: ['household'],
+    de: {
+      title: 'Einen Termin streichen',
+      body: 'Ein voller Kalender wird von guten Worten nicht leerer.',
+      action: '„Welcher Termin diese Woche nervt dich am meisten? Den sage ich für dich ab.“ Und dann rufst du wirklich an.',
+    },
+    en: {
+      title: 'Cross one appointment off',
+      body: 'Kind words don’t make a full calendar any emptier.',
+      action: '“Which appointment this week bothers you most? I’ll cancel it for you.” And then actually make the call.',
+    },
+  },
+  {
+    number: 101,
+    category: TipCategory.FOOD_AND_DRINK,
+    symptoms: ['CRAVINGS'],
+    offers: ['snacks'],
+    source: 'pmsSelfCare',
+    de: {
+      title: 'Kein Wort über Kalorien',
+      body: 'Heißhunger gehört zu den typischen Beschwerden vor der Periode.',
+      action: 'Frag, worauf gerade Lust ist, und bring genau das mit, keine Light-Variante. Bemerkungen über Zucker lässt du weg.',
+    },
+    en: {
+      title: 'Not a word about calories',
+      body: 'Food cravings are a typical complaint before a period.',
+      action: 'Ask what they feel like and bring exactly that, not the diet version. Skip any remarks about sugar.',
+    },
+  },
+  {
+    number: 102,
+    category: TipCategory.COMFORT,
+    symptoms: ['BREAST_TENDERNESS'],
+    offers: ['cuddling'],
+    source: 'pmsSelfCare',
+    de: {
+      title: 'Von der Seite umarmen',
+      body: 'Empfindliche Brüste sind vor der Periode häufig. Eine feste Umarmung von vorn kann dann wehtun, ein Rucksackgurt auch.',
+      action: 'Wenn ihr euch umarmt, dann von der Seite. Und den Rucksack nimmst heute du.',
+    },
+    en: {
+      title: 'Hug from the side',
+      body: 'Tender breasts are common before a period. A tight hug from the front can hurt then, and so can a backpack strap.',
+      action: 'If you hug, do it from the side. And you carry the backpack today.',
+    },
+  },
+  {
+    number: 103,
+    category: TipCategory.EMOTIONAL_SUPPORT,
+    symptoms: ['SKIN_CHANGES'],
+    source: 'pmsSelfCare',
+    de: {
+      title: 'Dazu sagst du am besten nichts',
+      body: 'Unreine Haut vor der Periode ist normal. Wer sie hat, weiß das schon.',
+      action: 'Kein Kommentar, auch kein aufmunternder. Wenn du etwas Nettes sagen willst, nimm etwas, das mit Haut nichts zu tun hat.',
+    },
+    en: {
+      title: 'Best to say nothing',
+      body: 'Breakouts before a period are normal. Whoever has them already knows.',
+      action: 'No comment, not even an encouraging one. If you want to say something nice, pick something that has nothing to do with skin.',
+    },
+  },
+  {
+    number: 104,
+    category: TipCategory.COMMUNICATION,
+    symptoms: ['IRRITABILITY'],
+    de: {
+      title: 'Auf den Inhalt antworten',
+      body: 'Auch in gereiztem Ton kann jemand recht haben. Wer nur auf den Ton reagiert, hat am Ende zwei Streitpunkte.',
+      action: 'Überhör den Ton einmal und antworte auf die Sache: „Stimmt, der Müll steht noch da. Ich bringe ihn jetzt runter.“',
+    },
+    en: {
+      title: 'Answer the point',
+      body: 'Someone can be irritated and still be right. React only to the tone and you end up with two arguments.',
+      action: 'Let the tone go for once and answer the point: “You’re right, the trash is still here. I’ll take it down now.”',
+    },
+  },
+  {
+    number: 105,
+    category: TipCategory.COMMUNICATION,
+    symptoms: ['IRRITABILITY'],
+    source: 'sleepAndConflict',
+    de: {
+      title: 'Nach einer schlechten Nacht nicht streiten',
+      body: 'Nach schlechten Nächten berichten Paare von mehr Streit. Im Labor wurden sie sich am ehesten einig, wenn beide ausgeschlafen waren.',
+      action: 'Vertage es mit Uhrzeit: „Lass uns das morgen nach dem Frühstück klären.“ Fang dann selbst damit an.',
+    },
+    en: {
+      title: 'Don’t argue after a bad night',
+      body: 'Couples report more conflict after bad nights. In the lab, they were most likely to settle it when both had slept well.',
+      action: 'Postpone it with a time attached: “Let’s sort this out tomorrow after breakfast.” Then be the one who brings it up.',
+    },
+  },
+  {
+    number: 106,
+    category: TipCategory.GENERAL,
+    symptoms: ['GOOD_MOOD'],
+    de: {
+      title: 'Heute ist ein guter Tag dafür',
+      body: 'Die Stimmung ist gut, und das braucht keine Erklärung.',
+      action: 'Schlag heute etwas vor, das ihr seit Wochen aufschiebt, zum Beispiel den Film oder das Essen bei Freunden.',
+    },
+    en: {
+      title: 'A good day for it',
+      body: 'The mood is good, and that needs no explanation.',
+      action: 'Suggest something you’ve both been putting off for weeks, like that movie or dinner with friends.',
+    },
+  },
+  {
+    number: 107,
+    category: TipCategory.GENERAL,
+    symptoms: ['HIGH_ENERGY'],
+    de: {
+      title: 'Mitmachen',
+      body: 'Heute ist viel Energie da. Zu zweit habt ihr beide etwas davon.',
+      action: 'Zieh die Schuhe an und mach mit, ob es eine Radtour wird oder der Kleiderschrank. Das Kochen danach übernimmst du.',
+    },
+    en: {
+      title: 'Join in',
+      body: 'There’s plenty of energy today. Together, you’ll both get something out of it.',
+      action: 'Put your shoes on and join in, whether it’s a bike ride or sorting out the closet. You do the cooking afterwards.',
+    },
+  },
+];

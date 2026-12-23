@@ -8,7 +8,7 @@ import {
 import { AuthenticatedUser } from '../common/types/authenticated-user.js';
 import { PredictionResult } from '../prediction/prediction.algorithm.js';
 import { TipsService } from './tips.service.js';
-import { TIP_CATALOG } from './tip-catalog.js';
+import { RETIRED_TIP_IDS, TIP_CATALOG } from './tip-catalog.js';
 
 const partner: AuthenticatedUser = {
   userId: 'partner-id',
@@ -125,28 +125,50 @@ describe('TipsService privacy-aware context', () => {
     await expect(insufficient.today(partner)).resolves.toMatchObject({ tip: null });
   });
 
-  it('updates built-in text once per process while protecting household and user-defined tips', async () => {
+  it('updates built-in tips once per process and never touches a wish', async () => {
     const prisma = prismaFor([selectableTip({})], {});
     const service = new TipsService(prisma as never, { calculateForUser: jest.fn().mockResolvedValue(prediction) } as never);
     await service.today(partner);
     await service.today(partner, 1);
     expect(prisma.partnerTip.createMany).toHaveBeenCalledTimes(1);
-    expect(prisma.partnerTip.updateMany).toHaveBeenCalledTimes(71);
-    for (const [request] of prisma.partnerTip.updateMany.mock.calls as unknown as [Record<string, unknown>][]) {
-      expect(request.where).toMatchObject({ createdByUserId: null, householdId: null, category: { not: TipCategory.USER_DEFINED } });
+    const updates = (
+      prisma.partnerTip.updateMany.mock.calls as unknown as [
+        { where: Record<string, unknown>; data: Record<string, unknown> },
+      ][]
+    ).map(([update]) => update);
+    expect(updates).toHaveLength(TIP_CATALOG.length + 1);
+    for (const { where } of updates) {
+      expect(where).toMatchObject({
+        createdByUserId: null,
+        householdId: null,
+        category: { not: TipCategory.USER_DEFINED },
+      });
     }
+    // Only retired tips are switched off. Whoever disabled another one in the
+    // database keeps that decision.
+    const switching = updates.filter(({ data }) => 'enabled' in data);
+    expect(switching).toEqual([
+      expect.objectContaining({
+        where: expect.objectContaining({ id: { in: RETIRED_TIP_IDS } }) as unknown,
+        data: { enabled: false },
+      }),
+    ]);
+  });
+
+  it('accepts only variants the deck can have', async () => {
+    const service = new TipsService(prismaFor([selectableTip({})], {}) as never, { calculateForUser: jest.fn().mockResolvedValue(prediction) } as never);
     await expect(service.today(partner, 101)).rejects.toThrow('Invalid tip variant');
     await expect(service.today(partner, -1)).rejects.toThrow('Invalid tip variant');
   });
 
   it('does not turn private notes, pain, mood, energy or sleep into a shared symptom', async () => {
-    const tip = selectableTip({ ...TIP_CATALOG[59]!, applicablePhase: null });
+    const tip = selectableTip({ ...catalogTip(60) });
     const prisma = prismaFor([tip], { shareSymptoms: true, allowSymptomBasedTips: true, shareNotes: true });
-    prisma.dailyLog.findUnique.mockResolvedValue({ customSymptoms: [], notes: 'CRAMPS HEADACHE FATIGUE STRESS', painLevel: 10, mood: 'LOW', energy: 'LOW', sleep: 'POOR', deletedAt: null } as never);
+    prisma.dailyLog.findFirst.mockResolvedValue({ customSymptoms: [], notes: 'CRAMPS HEADACHE FATIGUE STRESS', painLevel: 10, mood: 'LOW', energy: 'LOW', sleep: 'POOR', deletedAt: null } as never);
     const service = new TipsService(prisma as never, { calculateForUser: jest.fn().mockResolvedValue(prediction) } as never);
     expect((await service.today(partner)).tip).toBeNull();
     // Positive control: only an explicitly shared custom-symptom key qualifies.
-    prisma.dailyLog.findUnique.mockResolvedValue({ customSymptoms: ['CRAMPS'], notes: 'DO_NOT_SERIALIZE', painLevel: 10, deletedAt: null } as never);
+    prisma.dailyLog.findFirst.mockResolvedValue({ customSymptoms: ['CRAMPS'], notes: 'DO_NOT_SERIALIZE', painLevel: 10, deletedAt: null } as never);
     const result = await service.today(partner);
     expect(result.tip?.selectionReason).toBe('SHARED_SYMPTOM');
     expect(Object.keys(result.tip!)).toEqual(['id', 'category', 'title', 'body', 'callToAction', 'applicablePhase', 'selectionReason', 'source']);
@@ -161,10 +183,10 @@ describe('TipsService privacy-aware context', () => {
   });
 
   it('revocation and private dates affect the next request, not just the next process', async () => {
-    const tip = selectableTip({ ...TIP_CATALOG[59]!, applicablePhase: null });
+    const tip = selectableTip({ ...catalogTip(60) });
     const prisma = prismaFor([tip], { shareSymptoms: true, allowSymptomBasedTips: true });
     const shared = await prisma.sharingSettings.findUnique() as SharingSettings;
-    prisma.dailyLog.findUnique.mockResolvedValue({ customSymptoms: ['CRAMPS'], deletedAt: null } as never);
+    prisma.dailyLog.findFirst.mockResolvedValue({ customSymptoms: ['CRAMPS'], deletedAt: null } as never);
     const service = new TipsService(prisma as never, { calculateForUser: jest.fn().mockResolvedValue(prediction) } as never);
     expect((await service.today(partner)).tip?.id).toBe(tip.id);
     prisma.sharingSettings.findUnique.mockResolvedValue({ ...shared, allowSymptomBasedTips: false });
@@ -187,26 +209,35 @@ describe('TipsService privacy-aware context', () => {
   });
 
   it('returns one whole locale and never assigns a health source to a personal wish', async () => {
-    const tip = selectableTip({ ...TIP_CATALOG[10]!, applicablePhase: null, category: TipCategory.USER_DEFINED, createdByUserId: 'tracker-id', householdId: 'relationship-id', titleDe: 'Eigener Wunsch', titleEn: 'Own wish', bodyEn: 'Please use my words.', callToActionEn: 'Please bring my usual tea.' });
+    const tip = selectableTip({ ...catalogTip(11), category: TipCategory.USER_DEFINED, createdByUserId: 'tracker-id', householdId: 'relationship-id', titleDe: 'Eigener Wunsch', titleEn: 'Own wish', bodyEn: 'Please use my words.', callToActionEn: 'Please bring my usual tea.' });
     const service = new TipsService(prismaFor([tip], {}) as never, { calculateForUser: jest.fn().mockResolvedValue(prediction) } as never);
     expect((await service.today({ ...partner, preferredLanguage: PreferredLanguage.EN })).tip).toMatchObject({ title: 'Own wish', body: 'Please use my words.', callToAction: 'Please bring my usual tea.', selectionReason: 'PERSONAL_REQUEST', source: null });
   });
 
   it('returns the factual phase source only after sharing allows the card, including with a liked action', async () => {
-    const tip = selectableTip({ ...TIP_CATALOG[65]! });
+    const tip = selectableTip({ ...catalogTip(66) });
     const prisma = prismaFor([tip], { sharePhase: true });
     prisma.periodEvent.findFirst.mockResolvedValue({ startDate: new Date('2026-09-13T00:00:00Z'), endDate: new Date('2026-09-17T00:00:00Z') });
-    prisma.carePreferences.findUnique.mockResolvedValue({ likesHouseholdHelp: true, customHelpfulActions: [] } as never);
+    prisma.carePreferences.findUnique.mockResolvedValue({ likesReminders: true, customHelpfulActions: [] } as never);
     const service = new TipsService(prisma as never, { calculateForUser: jest.fn().mockResolvedValue(prediction) } as never);
     expect((await service.today(partner)).tip).toMatchObject({
       id: tip.id, selectionReason: 'SHARED_CONTEXT',
-      source: { title: 'NHS: Menstrual cycle', url: 'https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/' },
+      source: {
+        title: 'NHS: Fertility in the menstrual cycle (englisch)',
+        url: 'https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/',
+      },
     });
+    const english = await service.today({ ...partner, preferredLanguage: PreferredLanguage.EN });
+    expect(english.tip?.source?.title).toBe('NHS: Fertility in the menstrual cycle');
     const shared = await prisma.sharingSettings.findUnique() as SharingSettings;
     prisma.sharingSettings.findUnique.mockResolvedValue({ ...shared, sharePhase: false });
     expect((await service.today(partner)).tip).toBeNull();
   });
 });
+
+function catalogTip(number: number) {
+  return TIP_CATALOG.find(({ id }) => Number(id.slice(-12)) === number)!;
+}
 
 function prismaFor(
   tips: ReturnType<typeof selectableTip>[],
@@ -238,7 +269,7 @@ function prismaFor(
       }),
     },
     carePreferences: { findUnique: jest.fn().mockResolvedValue(null) },
-    dailyLog: { findUnique: jest.fn().mockResolvedValue(null) },
+    dailyLog: { findFirst: jest.fn().mockResolvedValue(null) },
     periodEvent: {
       findFirst: jest.fn().mockResolvedValue({
         startDate: new Date('2026-09-01T00:00:00.000Z'),

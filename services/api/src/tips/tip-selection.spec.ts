@@ -1,137 +1,151 @@
 import { CyclePhase, TipCategory } from '@prisma/client';
+import { BUILT_IN_TIPS } from './catalog/index.js';
 import { TIP_CATALOG } from './tip-catalog.js';
-import { EDITORIAL_COPY } from './tip-editorial.js';
-import { carePreferenceScore, eligibleTips, SelectableTip, TipSelectionContext } from './tip-filter.js';
+import {
+  carePreferenceScore,
+  eligibleTips,
+  SelectableTip,
+  TipSelectionContext,
+} from './tip-filter.js';
 import { selectPartnerTip } from './tip-selection.js';
 
-const context: TipSelectionContext = { applicablePhases: [], sharedSymptoms: [], carePreferences: null };
-const candidates = TIP_CATALOG.map((tip) => ({
-  ...tip, applicablePhase: tip.applicablePhase ?? null, applicableSymptoms: tip.applicableSymptoms ?? [],
-  enabled: true, feedback: [], createdByUserId: null, householdId: null,
-  createdAt: new Date(0), updatedAt: new Date(0),
-})) as SelectableTip[];
-const sharing = { tipsEnabled: true, sharingPaused: false, disabledTipCategories: [], sharePrediction: true } as never;
+const builtIns: SelectableTip[] = TIP_CATALOG.map((tip) => ({
+  ...tip,
+  enabled: true,
+  feedback: [],
+  createdByUserId: null,
+  householdId: null,
+  createdAt: new Date(0),
+  updatedAt: new Date(0),
+}));
+const builtIn = (number: number) => builtIns[BUILT_IN_TIPS.findIndex((tip) => tip.number === number)]!;
+const wish = (id: string, text: string): SelectableTip => ({
+  ...builtIn(5),
+  id,
+  category: TipCategory.USER_DEFINED,
+  createdByUserId: 'tracker',
+  householdId: 'relationship',
+  callToActionDe: text,
+  callToActionEn: text,
+});
 
-describe('partner suggestion deck', () => {
-  it('puts explicit personal wishes ahead of catalog suggestions and preserves their exact words', () => {
-    const personal = { ...candidates[0]!, id: 'personal', category: TipCategory.USER_DEFINED, createdByUserId: 'tracker', householdId: 'pair', callToActionDe: 'Bitte bring mir meinen Lieblingstee.' };
-    for (let day = 21; day <= 24; day++) {
-      expect(selectPartnerTip([...eligibleTips(candidates, sharing, context), personal], 'p', `2026-09-${day}`, context)).toBe(personal);
-    }
-  });
-  it('keeps 71 stable unique translated IDs and updates only existing editorial slots', () => {
-    expect(TIP_CATALOG).toHaveLength(71);
-    expect(Object.keys(EDITORIAL_COPY)).toHaveLength(71);
-    expect(new Set(TIP_CATALOG.map((tip) => tip.id)).size).toBe(71);
-    expect(Object.keys(EDITORIAL_COPY).every((key) => Number(key) >= 1 && Number(key) <= 71)).toBe(true);
-    for (const tip of TIP_CATALOG) {
-      for (const field of ['titleDe', 'bodyDe', 'callToActionDe', 'titleEn', 'bodyEn', 'callToActionEn'] as const) {
-        expect(tip[field].trim().length).toBeGreaterThan(field.startsWith('title') ? 3 : 15);
-      }
-    }
-  });
+const nothing: TipSelectionContext = { applicablePhases: [], sharedSymptoms: [], carePreferences: null };
+const settings = { tipsEnabled: true, sharingPaused: false, disabledTipCategories: [] };
+const sharing = (overrides: object = {}) => ({ ...settings, ...overrides }) as never;
+const general = eligibleTips(builtIns, sharing(), nothing);
 
-  it('is deterministic and offers different suggestions without dismissal', () => {
-    const permitted = eligibleTips(candidates, sharing, context);
-    const deck = permitted.map((_, variant) => selectPartnerTip(permitted, 'p', '2026-09-21', context, variant)?.id);
-    expect(new Set(deck).size).toBe(permitted.length);
-    expect(selectPartnerTip(permitted, 'p', '2026-09-21', context)?.id).toBe(deck[0]);
-    expect(candidates.every((tip) => tip.feedback.length === 0)).toBe(true);
-  });
+const START = 20_718 * 86_400_000; // 2026-09-22, the first of three days in the rhythm of the deck
+const date = (offset: number) => new Date(START + offset * 86_400_000).toISOString().slice(0, 10);
+const pick = (tips: SelectableTip[], day = 0, context = nothing, variant = 0) =>
+  selectPartnerTip(tips, 'partner', date(day), context, variant)!;
+const days = (count: number, tips: SelectableTip[], context = nothing) =>
+  Array.from({ length: count }, (_, day) => pick(tips, day, context));
 
-  it('has no daily repeats across a full general-only pool', () => {
-    const permitted = eligibleTips(candidates, sharing, context);
-    const dates = permitted.map((_, day) => new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10));
-    expect(new Set(dates.map((date) => selectPartnerTip(permitted, 'p', date, context)?.id)).size).toBe(permitted.length);
-  });
-
-  it('selects only permitted general tips on private days and after withdrawal', () => {
-    const permitted = eligibleTips(candidates, sharing, context);
-    for (let variant = 0; variant <= 100; variant++) {
-      const tip = selectPartnerTip(permitted, 'p', '2026-09-21', context, variant)!;
-      expect(tip.applicablePhase).toBeNull();
-      expect(tip.applicableSymptoms).toEqual([]);
-      expect(tip.requiredSharedFields).toEqual([]);
-    }
+describe('daily partner tip', () => {
+  it('stays the same all day and offers everything else on request', () => {
+    const deck = general.map((_, variant) => pick(general, 0, nothing, variant));
+    expect(new Set(deck)).toEqual(new Set(general));
+    expect(pick(general)).toBe(deck[0]);
+    expect(pick(general, 0, nothing, general.length)).toBe(deck[0]);
   });
 
-  it('prioritises matching shared phase on two days of three without inferring mood', () => {
-    const selection = { ...context, applicablePhases: [CyclePhase.MENSTRUATION] };
-    const allowed = eligibleTips(candidates, { ...sharing as object, sharePeriodDates: true } as never, selection);
-    const count = [0, 1, 2].map((day) => selectPartnerTip(allowed, 'p', `2026-09-${21 + day}`, selection))
-      .filter((tip) => tip?.applicablePhase === CyclePhase.MENSTRUATION).length;
-    expect(count).toBe(2);
+  it('repeats nothing until every general tip has been shown', () => {
+    expect(new Set(days(general.length, general)).size).toBe(general.length);
   });
 
-  it('uses actual care preferences, excludes unwanted actions and respects paused sharing', () => {
-    const selection = { ...context, carePreferences: { likesHouseholdHelp: true, customUnhelpfulActions: ['Spülmaschine'], customHelpfulActions: [] } as never };
-    const allowed = eligibleTips(candidates, sharing, selection);
-    expect(allowed.some((tip) => tip.callToActionDe.includes('Spülmaschine'))).toBe(false);
-    const chosen = [0, 1, 2].map((day) => selectPartnerTip(allowed, 'p', `2026-09-${21 + day}`, selection));
-    expect(chosen.filter((tip) => tip && carePreferenceScore(tip, selection.carePreferences) > 0)).toHaveLength(2);
-    expect(eligibleTips(candidates, { ...sharing as object, sharingPaused: true } as never)).toEqual([]);
-  });
-
-  it('does not let broad liked actions crowd the shared phase out of its two contextual slots', () => {
-    const selection = { ...context, applicablePhases: [CyclePhase.MENSTRUATION], carePreferences: { likesHouseholdHelp: true, likesConversation: true, customHelpfulActions: [] } as never };
-    const allowed = eligibleTips(candidates, { ...sharing as object, sharePhase: true, sharePeriodDates: true } as never, selection);
-    for (let start = 1; start <= 25; start += 3) {
-      const chosen = [0, 1, 2].map((offset) => selectPartnerTip(allowed, 'p', `2026-09-${String(start + offset).padStart(2, '0')}`, selection));
-      expect(chosen.filter((tip) => tip?.applicablePhase === CyclePhase.MENSTRUATION)).toHaveLength(2);
-    }
-    const deck = allowed.map((_, variant) => selectPartnerTip(allowed, 'p', '2026-09-21', selection, variant)!.id);
-    expect(new Set(deck)).toEqual(new Set(allowed.map((tip) => tip.id)));
-  });
-
-  it('keeps the matching shared symptom in contextual slots when household help is liked', () => {
-    const selection = { ...context, sharedSymptoms: ['CRAMPS'], carePreferences: { likesHouseholdHelp: true, customHelpfulActions: [] } as never };
-    const allowed = eligibleTips(candidates, { ...sharing as object, shareSymptoms: true, allowSymptomBasedTips: true } as never, selection);
-    const chosen = [21, 22, 23].map((day) => selectPartnerTip(allowed, 'p', `2026-09-${day}`, selection));
-    expect(chosen.filter((tip) => tip?.applicableSymptoms.includes('CRAMPS'))).toHaveLength(2);
-    const revoked = eligibleTips(candidates, sharing, selection);
-    expect(revoked.every((tip) => !tip.applicableSymptoms.length)).toBe(true);
-  });
-
-  it('interleaves categories inside the general deck without duplicating or losing IDs', () => {
-    const balanced = [TipCategory.COMFORT, TipCategory.SPACE, TipCategory.PRACTICAL_HELP].flatMap((category) =>
-      Array.from({ length: 4 }, (_, i) => ({ ...candidates[0]!, id: `${category}-${i}`, category })),
+  it('gives people different tips on the same day', () => {
+    const chosen = ['a', 'b', 'c', 'd', 'e'].map(
+      (userId) => selectPartnerTip(general, userId, date(0), nothing)!.id,
     );
-    const deck = balanced.map((_, variant) => selectPartnerTip(balanced, 'p', '2026-09-21', context, variant)!);
-    expect(new Set(deck.map((tip) => tip.id)).size).toBe(balanced.length);
-    for (let i = 1; i < deck.length; i++) expect(deck[i]!.category).not.toBe(deck[i - 1]!.category);
+    expect(new Set(chosen).size).toBeGreaterThan(1);
   });
 
-  it('adding excluded health candidates cannot change visible ranking for any variant', () => {
-    const general = candidates.filter((tip) => !tip.requiredSharedFields.length && !tip.applicablePhase && !tip.applicableSymptoms.length);
-    const hidden = candidates.filter((tip) => !general.includes(tip)).map((tip) => ({ ...tip, feedback: [{ helpful: true, dismissed: false }] } as SelectableTip));
-    const allowed = eligibleTips([...general, ...hidden], sharing, context);
-    expect(allowed.map((tip) => tip.id)).toEqual(general.map((tip) => tip.id));
+  it('shows nothing when nothing is allowed and rejects an invalid date', () => {
+    expect(selectPartnerTip([], 'partner', date(0), nothing)).toBeUndefined();
+    expect(() => selectPartnerTip(general, 'partner', 'today', nothing)).toThrow('Invalid tip date');
+  });
+
+  it('puts wishes first and takes turns between them', () => {
+    const wishes = [wish('wish-1', 'Bitte um 18 Uhr.'), wish('wish-2', 'Bitte erst morgen.')];
+    const chosen = days(4, [...general, ...wishes]);
+    expect(chosen.every((tip) => wishes.includes(tip))).toBe(true);
+    expect(chosen[0]).not.toBe(chosen[1]);
+    expect(pick([...general, ...wishes], 0, nothing, 2).category).not.toBe(TipCategory.USER_DEFINED);
+  });
+
+  it('answers a symptom shared today before anything else', () => {
+    const context = {
+      ...nothing,
+      applicablePhases: [CyclePhase.MENSTRUATION],
+      sharedSymptoms: ['CRAMPS'],
+      carePreferences: { likesHouseholdHelp: true } as never,
+    };
+    const allowed = eligibleTips(
+      builtIns,
+      sharing({ sharePhase: true, shareSymptoms: true, allowSymptomBasedTips: true }),
+      context,
+    );
+    const chosen = days(5, allowed, context);
+    expect(chosen.every((tip) => tip.applicableSymptoms.includes('CRAMPS'))).toBe(true);
+    expect(new Set(chosen).size).toBe(5);
+  });
+
+  it('does not show the only tip for a lasting symptom every single day', () => {
+    const context = { ...nothing, sharedSymptoms: ['Stress'] };
+    const allowed = eligibleTips(
+      builtIns,
+      sharing({ shareSymptoms: true, allowSymptomBasedTips: true }),
+      context,
+    );
+    const chosen = days(6, allowed, context).map((tip) => tip.applicableSymptoms.length > 0);
+    expect(chosen).toEqual([true, true, false, true, true, false]);
+    const thirdDay = allowed.map((_, variant) => pick(allowed, 2, context, variant));
+    expect(thirdDay[1]!.applicableSymptoms).toContain('STRESS');
+    expect(new Set(thirdDay)).toEqual(new Set(allowed));
+  });
+
+  it('gives the phase two days out of three, whatever is liked', () => {
+    const context = {
+      ...nothing,
+      applicablePhases: [CyclePhase.MENSTRUATION],
+      carePreferences: { likesHouseholdHelp: true, likesConversation: true } as never,
+    };
+    const allowed = eligibleTips(builtIns, sharing({ sharePhase: true }), context);
+    const chosen = days(24, allowed, context).map((tip) => tip.applicablePhase !== null);
+    expect(chosen).toEqual(Array.from({ length: 24 }, (_, day) => day % 3 !== 2));
+    const deck = allowed.map((_, variant) => pick(allowed, 0, context, variant));
+    expect(new Set(deck)).toEqual(new Set(allowed));
+  });
+
+  it('gives liked help two days out of three while no phase is shared', () => {
+    const carePreferences = { likesHouseholdHelp: true } as never;
+    const context = { ...nothing, carePreferences };
+    const chosen = days(12, general, context).map((tip) => carePreferenceScore(tip, carePreferences) > 0);
+    expect(chosen).toEqual(Array.from({ length: 12 }, (_, day) => day % 3 !== 2));
+  });
+
+  it('treats helpful feedback like a preference', () => {
+    const helpful = { ...builtIn(5), feedback: [{ helpful: true, dismissed: false }] } as unknown as SelectableTip;
+    const chosen = days(3, [helpful, builtIn(6)]);
+    expect(chosen).toEqual([helpful, helpful, builtIn(6)]);
+  });
+
+  it('alternates categories as long as there is a choice', () => {
+    const balanced = [TipCategory.COMFORT, TipCategory.SPACE, TipCategory.PRACTICAL_HELP].flatMap(
+      (category) =>
+        Array.from({ length: 4 }, (_, index) => ({ ...builtIn(5), id: `${category}-${index}`, category })),
+    );
+    const deck = balanced.map((_, variant) => pick(balanced, 0, nothing, variant).category);
+    for (let index = 1; index < deck.length; index++) expect(deck[index]).not.toBe(deck[index - 1]);
+  });
+
+  it('reveals nothing about tips that were ruled out', () => {
+    const withHidden = builtIns.map((tip) =>
+      general.includes(tip) ? tip : ({ ...tip, feedback: [{ helpful: true }] } as unknown as SelectableTip),
+    );
+    const allowed = eligibleTips(withHidden, sharing(), nothing);
     for (let variant = 0; variant <= 100; variant++) {
-      expect(selectPartnerTip(allowed, 'p', '2026-09-21', context, variant)?.id)
-        .toBe(selectPartnerTip(general, 'p', '2026-09-21', context, variant)?.id);
+      expect(pick(allowed, 0, nothing, variant).id).toBe(pick(general, 0, nothing, variant).id);
     }
-  });
-
-  it('helpful feedback increases relevance but cannot override a dismissal or disabled category', () => {
-    const helpful = { ...candidates[0]!, feedback: [{ helpful: true, dismissed: false }] } as SelectableTip;
-    const general = { ...candidates[5]!, id: 'general-control' };
-    const selected = [21, 22, 23].map((day) => selectPartnerTip([helpful, general], 'p', `2026-09-${day}`, context));
-    expect(selected.filter((tip) => tip === helpful)).toHaveLength(2);
-    const dismissed = { ...helpful, feedback: [{ helpful: true, dismissed: true }] } as SelectableTip;
-    expect(eligibleTips([dismissed, general], sharing, context)).toEqual([general]);
-    expect(eligibleTips([helpful, general], { ...sharing as object, disabledTipCategories: [helpful.category] } as never, context)).toEqual([general]);
-  });
-
-  it('rotates multiple personal wishes first without rewriting or mixing their language slots', () => {
-    const wishes = ['Bitte um 18 Uhr.', 'Bitte erst morgen.'].map((text, i) => ({
-      ...candidates[0]!, id: `wish-${i}`, category: TipCategory.USER_DEFINED,
-      householdId: 'pair', createdByUserId: 'tracker', callToActionDe: text, callToActionEn: text,
-    }));
-    const selected = [21, 22].map((day) => selectPartnerTip([...candidates.slice(0, 2), ...wishes], 'p', `2026-09-${day}`, context)!);
-    expect(new Set(selected.map((tip) => tip.id)).size).toBe(2);
-    selected.forEach((tip) => {
-      expect(wishes).toContain(tip);
-      expect(tip.callToActionDe).toBe(tip.callToActionEn);
-    });
   });
 });

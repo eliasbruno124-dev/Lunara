@@ -1,133 +1,259 @@
-import { CyclePhase, TipCategory } from '@prisma/client';
-import { TIP_CATALOG } from './tip-catalog.js';
-import { EDITORIAL_COPY } from './tip-editorial.js';
-import { CARE_ACTION_IDS } from './tip-care-actions.js';
+import { CyclePhase, PreferredLanguage, TipCategory } from '@prisma/client';
+import { PREDEFINED_SYMPTOMS } from '../symptoms/symptom-catalog.js';
+import { BUILT_IN_TIPS, BuiltInTip, RETIRED_TIP_NUMBERS, TIP_SOURCES } from './catalog/index.js';
+import { builtInTip, RETIRED_TIP_IDS, TIP_CATALOG, tipSource } from './tip-catalog.js';
 
-// Regression tripwires, not a claim to measure empathy or clinical quality.
-// New copy still needs the context/action/tone editorial review.
-const emptyAction = /^(frag(e)? (offen |ganz normal )?(nach|was)|ask (what|whether)|tu heute eine kleine|do one small kind|begegne der person|respond to the person|sei (einfach )?da|be there)\b/iu;
-const unsafeClaim = /(?:garantiert|guaranteed) (?:schmerzfrei|pain.?free)|(?:klinisch validiert|clinically validated)|(?:du bist|you are) (?:wegen|because of) (?:deiner phase|your phase)|(?:nimm|take) (?:ibuprofen|paracetamol)/iu;
+const LOCALES = ['de', 'en'] as const;
+const byNumber = new Map(BUILT_IN_TIPS.map((tip) => [tip.number, tip]));
+const tip = (number: number) => byNumber.get(number)!;
+const stored = (number: number) => ({
+  id: `10000000-0000-4000-8000-${String(number).padStart(12, '0')}`,
+  category: tip(number).category,
+  householdId: null,
+  createdByUserId: null,
+});
+const describeTip = (entry: BuiltInTip) => `${entry.number} ${entry.de.title}`;
 
-describe('TIP_CATALOG', () => {
-  it('contains careful German and English tips for every supported phase', () => {
-    for (const phase of [
-      CyclePhase.MENSTRUATION,
-      CyclePhase.PREMENSTRUAL_ESTIMATE,
-      CyclePhase.FOLLICULAR_ESTIMATE,
-      CyclePhase.LUTEAL_ESTIMATE,
-      CyclePhase.OVULATION_ESTIMATE,
-    ]) {
-      const phaseTips = TIP_CATALOG.filter((tip) => tip.applicablePhase === phase);
-      expect(phaseTips.length).toBeGreaterThanOrEqual(3);
-      for (const tip of phaseTips) {
-        expect(tip.titleDe.trim()).not.toHaveLength(0);
-        expect(tip.bodyDe.trim()).not.toHaveLength(0);
-        expect(tip.callToActionDe.trim()).not.toHaveLength(0);
-        expect(tip.titleEn.trim()).not.toHaveLength(0);
-        expect(tip.bodyEn.trim()).not.toHaveLength(0);
-        expect(tip.callToActionEn.trim()).not.toHaveLength(0);
+/** Every sentence a partner can read, with the tip it belongs to. */
+const texts = BUILT_IN_TIPS.flatMap((entry) =>
+  LOCALES.flatMap((locale) =>
+    (['title', 'body', 'action'] as const).map((part) => ({
+      name: `${entry.number} ${locale} ${part}`,
+      locale,
+      part,
+      text: entry[locale][part],
+    })),
+  ),
+);
+const offending = (pattern: RegExp, only?: 'de' | 'en') =>
+  texts
+    .filter(({ locale, text }) => (!only || locale === only) && pattern.test(text))
+    .map(({ name, text }) => `${name}: ${text}`);
+
+describe('identity of the built-in tips', () => {
+  it('never loses, renumbers or reuses a tip that people may have rated', () => {
+    const active = BUILT_IN_TIPS.map(({ number }) => number);
+    expect(new Set(active).size).toBe(active.length);
+    expect(active.filter((number) => RETIRED_TIP_NUMBERS.includes(number))).toEqual([]);
+    const upTo = Math.max(...active);
+    const known = [...active, ...RETIRED_TIP_NUMBERS].sort((a, b) => a - b);
+    expect(known).toEqual(Array.from({ length: upTo }, (_, index) => index + 1));
+  });
+
+  it('stores stable UUIDs', () => {
+    expect(TIP_CATALOG).toHaveLength(99);
+    expect(RETIRED_TIP_IDS).toHaveLength(23);
+    for (const { id } of TIP_CATALOG) {
+      expect(id).toMatch(/^10000000-0000-4000-8000-0{9}\d{3}$/);
+      expect(RETIRED_TIP_IDS).not.toContain(id);
+    }
+    expect(RETIRED_TIP_IDS[0]).toBe('10000000-0000-4000-8000-000000000001');
+  });
+
+  it('finds the record behind a stored tip, but never behind something a person wrote', () => {
+    expect(builtInTip(stored(122))).toBe(tip(122));
+    expect(builtInTip({ ...stored(11), id: RETIRED_TIP_IDS[0]! })).toBeNull();
+    expect(builtInTip({ ...stored(11), id: 'unknown' })).toBeNull();
+    for (const { number } of BUILT_IN_TIPS) {
+      expect(builtInTip({ ...stored(number), category: TipCategory.USER_DEFINED })).toBeNull();
+      expect(builtInTip({ ...stored(number), createdByUserId: 'tracker' })).toBeNull();
+      expect(builtInTip({ ...stored(number), householdId: 'relationship' })).toBeNull();
+    }
+  });
+});
+
+describe('sharing gates of the built-in tips', () => {
+  it('covers every phase and every symptom that can be shared', () => {
+    for (const phase of Object.values(CyclePhase).filter((value) => value !== CyclePhase.UNKNOWN)) {
+      expect(BUILT_IN_TIPS.filter((entry) => entry.phase === phase).length).toBeGreaterThanOrEqual(4);
+    }
+    for (const { key } of PREDEFINED_SYMPTOMS) {
+      expect(BUILT_IN_TIPS.some((entry) => entry.symptoms?.includes(key))).toBe(true);
+    }
+    expect(BUILT_IN_TIPS.filter((entry) => !entry.phase && !entry.symptoms).length).toBeGreaterThan(30);
+  });
+
+  it('requires the switch that belongs to the data a tip relies on', () => {
+    for (const entry of TIP_CATALOG) {
+      if (entry.applicableSymptoms.length) {
+        expect(entry.requiredSharedFields).toEqual(['shareSymptoms']);
+        expect(entry.applicablePhase).toBeNull();
+      } else if (entry.applicablePhase === CyclePhase.OVULATION_ESTIMATE) {
+        expect(entry.requiredSharedFields).toEqual(['shareFertileWindow']);
+      } else if (
+        entry.applicablePhase === CyclePhase.FOLLICULAR_ESTIMATE ||
+        entry.applicablePhase === CyclePhase.LUTEAL_ESTIMATE
+      ) {
+        expect(entry.requiredSharedFields).toEqual(['sharePhase']);
+      } else {
+        // Either of two switches allows these phases. tip-filter.ts checks them.
+        expect(entry.requiredSharedFields).toEqual([]);
       }
     }
   });
 
-  it('gates every fertility-phase tip behind the dedicated fertile-window permission', () => {
-    const fertilityTips = TIP_CATALOG.filter(
-      (tip) => tip.applicablePhase === CyclePhase.OVULATION_ESTIMATE,
-    );
-    expect(fertilityTips.length).toBeGreaterThan(0);
-    expect(
-      fertilityTips.every((tip) => tip.requiredSharedFields.includes('shareFertileWindow')),
-    ).toBe(true);
+  it('files period and premenstrual tips where the tracker can switch them off', () => {
+    for (const entry of BUILT_IN_TIPS) {
+      expect(entry.category === TipCategory.PERIOD_DAYS).toBe(entry.phase === CyclePhase.MENSTRUATION);
+      expect(entry.category === TipCategory.PREMENSTRUAL_ESTIMATE).toBe(
+        entry.phase === CyclePhase.PREMENSTRUAL_ESTIMATE,
+      );
+      expect(entry.category).not.toBe(TipCategory.USER_DEFINED);
+    }
   });
 
-  it('gates every symptom-targeted tip behind symptom sharing', () => {
-    const symptomTips = TIP_CATALOG.filter(
-      (tip) => (tip.applicableSymptoms?.length ?? 0) > 0,
-    );
-    expect(symptomTips.length).toBeGreaterThan(0);
-    expect(
-      symptomTips.every((tip) => tip.requiredSharedFields.includes('shareSymptoms')),
-    ).toBe(true);
+  it('recognises a symptom by its key and by its label in both languages', () => {
+    const cramps = TIP_CATALOG.find(({ id }) => id === stored(60).id)!;
+    expect(cramps.applicableSymptoms).toEqual(['CRAMPS', 'Krämpfe', 'Cramps']);
+    const stress = TIP_CATALOG.find(({ id }) => id === stored(64).id)!;
+    expect(stress.applicableSymptoms).toEqual(['STRESS', 'Stress']);
+  });
+});
+
+const FILLER = {
+  de: /\b(entscheidend|maßgeblich|vielfältig|ganzheitlich|nahtlos|wertvoll|liebevoll|achtsam|behutsam|einfühlsam|wohltuend|Wohlbefinden|darüber hinaus|zudem|nicht nur|gemeinsam stark|Studien zeigen|Experten)/iu,
+  en: /\b(crucial|essential|vital|seamless|holistic|foster|enhance|delve|cherish|nurture|mindful|meaningful|journey|not only|moreover|furthermore|studies show|experts say)/iu,
+};
+const EMPTY_APPEAL = {
+  de: /^(sei (einfach )?da|frag (doch )?(mal )?(nach)?,? ?was (hilft|guttut|los ist)|zeig (deine )?liebe)\b/iu,
+  en: /^(be there|be kind|ask what (helps|would help|they need)|show (your )?love)\b/iu,
+};
+
+// These rules catch slips. Whether a tip is useful still takes a reader, see
+// docs/TIP_QUALITY.md.
+describe('wording of the built-in tips', () => {
+  it('fits the card and the database columns', () => {
+    const limits = { title: 80, body: 360, action: 240 };
+    expect(texts.filter(({ part, text }) => text.length > limits[part]).map(({ name }) => name)).toEqual([]);
+    expect(texts.filter(({ text }) => text.length < 4 || text !== text.trim())).toEqual([]);
   });
 
-  it('uses unique stable identifiers for safe createMany seeding', () => {
-    expect(new Set(TIP_CATALOG.map((tip) => tip.id)).size).toBe(TIP_CATALOG.length);
-    expect(TIP_CATALOG.length).toBeGreaterThan(50);
-    expect(TIP_CATALOG.map((tip) => tip.id)).toEqual(Array.from({ length: 71 }, (_, i) => `10000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`));
-  });
-
-  it('has complete, bounded, distinct editorial copy for every ID, with no legacy fallback', () => {
-    expect(Object.keys(EDITORIAL_COPY).map(Number)).toEqual(Array.from({ length: TIP_CATALOG.length }, (_, i) => i + 1));
-    for (const locale of ['De', 'En'] as const) {
-      expect(new Set(TIP_CATALOG.map((tip) => tip[`title${locale}`])).size).toBe(TIP_CATALOG.length);
-      expect(new Set(TIP_CATALOG.map((tip) => tip[`callToAction${locale}`])).size).toBe(TIP_CATALOG.length);
-      for (const tip of TIP_CATALOG) {
-        expect(tip[`title${locale}`].length).toBeLessThanOrEqual(80);
-        expect(tip[`body${locale}`].length).toBeLessThanOrEqual(360);
-        expect(tip[`callToAction${locale}`].length).toBeLessThanOrEqual(240);
-        expect(tip[`callToAction${locale}`]).not.toMatch(emptyAction);
-        expect(`${tip[`body${locale}`]} ${tip[`callToAction${locale}`]}`).not.toMatch(unsafeClaim);
+  it('says nothing twice', () => {
+    for (const locale of LOCALES) {
+      for (const part of ['title', 'body', 'action'] as const) {
+        const all = BUILT_IN_TIPS.map((entry) => entry[locale][part]);
+        expect(new Set(all).size).toBe(all.length);
       }
     }
   });
 
-  it('proves the editorial tripwires reject counterexamples, not just an empty pattern', () => {
-    for (const bad of ['Frag offen nach dem Befinden.', 'Ask what would be helpful.', 'Tu heute eine kleine freundliche Sache.', 'Be there for them.']) expect(bad).toMatch(emptyAction);
-    for (const bad of ['Garantiert schmerzfrei.', 'Clinically validated.', 'Nimm Ibuprofen.', 'Take paracetamol.']) expect(bad).toMatch(unsafeClaim);
-    expect('Räume die Spülmaschine aus und wische die Arbeitsfläche ab.').not.toMatch(emptyAction);
-  });
-
-  it('keeps warmth optional and describes the cloth and personal temperature check in both locales', () => {
-    for (const number of [11, 60]) {
-      const copy = EDITORIAL_COPY[number]!;
-      expect(copy[1]).toMatch(/gewünscht/);
-      expect(copy[2]).toMatch(/Tuch/);
-      expect(copy[2]).toMatch(/selbst prüfen/);
-      expect(copy[4]).toMatch(/wanted/);
-      expect(copy[5]).toMatch(/cloth/);
-      expect(copy[5]).toMatch(/person check/);
-      expect(copy[2]).toMatch(/Wenn ja/);
-      expect(copy[5]).toMatch(/If yes/);
+  it('uses proper quotation marks and no dashes, ellipses or exclamation marks', () => {
+    expect(offending(/["'`´]|\.\.\.|…|[–—]|!| {2}/u)).toEqual([]);
+    for (const { name, locale, text } of texts) {
+      const [open, close] = locale === 'de' ? ['„', '“'] : ['“', '”'];
+      const count = (mark: string) => text.split(mark).length - 1;
+      expect(`${name} ${count(open)}`).toBe(`${name} ${count(close)}`);
     }
   });
 
-  it('preserves non-medical phase boundaries and the specific symptom-sharing gate', () => {
-    const allowedFields = new Set(['sharePeriodDates', 'sharePhase', 'sharePrediction', 'shareFertileWindow', 'shareSymptoms']);
-    for (const tip of TIP_CATALOG) {
-      expect(Object.values(TipCategory)).toContain(tip.category);
-      expect(tip.priority).toBeGreaterThanOrEqual(0);
-      expect(tip.priority).toBeLessThanOrEqual(100);
-      tip.requiredSharedFields.forEach((field) => expect(allowedFields.has(field)).toBe(true));
-      if (!tip.applicablePhase && !tip.applicableSymptoms?.length) expect(tip.requiredSharedFields).toEqual([]);
-    }
-    expect(TIP_CATALOG.filter((tip) => tip.applicableSymptoms?.length)).toHaveLength(6);
-    expect(TIP_CATALOG.filter((tip) => !tip.requiredSharedFields.length)).toHaveLength(40);
-    expect(EDITORIAL_COPY[57]![1]).toContain('bestätigt keinen Eisprung');
-    expect(EDITORIAL_COPY[58]![4]).toContain('not a contraceptive method');
+  it('avoids filler, advertising and appeals nobody can act on', () => {
+    expect(offending(FILLER.de, 'de')).toEqual([]);
+    expect(offending(FILLER.en, 'en')).toEqual([]);
+    expect(offending(EMPTY_APPEAL.de, 'de')).toEqual([]);
+    expect(offending(EMPTY_APPEAL.en, 'en')).toEqual([]);
   });
 
-  it('assigns care actions only to existing IDs with no duplicate assignments', () => {
-    for (const ids of Object.values(CARE_ACTION_IDS)) {
-      expect(new Set(ids).size).toBe(ids.length);
-      ids.forEach((id) => expect(EDITORIAL_COPY[id]).toBeDefined());
+  it('would notice the phrases it looks for', () => {
+    for (const text of ['Achtsam miteinander umgehen.', 'Das ist nicht nur hilfreich.']) {
+      expect(text).toMatch(FILLER.de);
     }
-    expect(CARE_ACTION_IDS.reminders).toEqual([]);
+    for (const text of ['A meaningful moment.', 'Studies show that it helps.']) {
+      expect(text).toMatch(FILLER.en);
+    }
+    for (const text of ['Sei einfach da.', 'Frag nach, was guttut.', 'Zeig Liebe.']) {
+      expect(text).toMatch(EMPTY_APPEAL.de);
+    }
+    for (const text of ['Be there for them.', 'Ask what would help.', 'Show your love.']) {
+      expect(text).toMatch(EMPTY_APPEAL.en);
+    }
   });
 
-  it('provides an actual educational anchor on each phase-sharing card, not just a disclaimer', () => {
-    const anchors: Record<number, [RegExp, RegExp]> = {
-      51: [/Eizelle/, /egg/], 52: [/Östrogen.*Gebärmutterschleimhaut/, /Oestrogen.*lining/],
-      53: [/Zyklen.*Monat/, /Cycle length.*month/], 54: [/Progesteron.*Gebärmutterschleimhaut/, /progesterone.*lining/],
-      55: [/zwischen Eisprung und nächster Periode/, /between ovulation and the next period/],
-      56: [/Blutung.*taggenau/, /period.*predicted to the day/], 57: [/Eizelle freigesetzt/, /release of an egg/],
-      58: [/Fruchtbare Tage.*Eisprung/, /Fertile days.*ovulation/], 59: [/Eisprung.*nicht in jedem Zyklus/, /Ovulation.*not.*every cycle/],
-      66: [/Blutungstag.*Zyklustag/, /bleeding.*cycle day one/], 67: [/Gebärmutterschleimhaut abgestoßen/, /lining is shed/],
-      68: [/Periode dauert.*mehrere Tage/, /period.*lasts several days/], 69: [/Prämenstruell heißt vor der Periode/, /Premenstrual means before a period/],
-      70: [/Schlaf beeinträchtigt/, /Sleep can be affected/], 71: [/Beschwerden.*nicht jeden Monat gleich/, /symptoms.*not identical every month/],
-    };
-    for (const [id, [german, english]] of Object.entries(anchors)) {
-      expect(EDITORIAL_COPY[Number(id)]![1]).toMatch(german);
-      expect(EDITORIAL_COPY[Number(id)]![4]).toMatch(english);
+  it('makes no assumption about who tracks and who reads', () => {
+    expect(offending(/\bdeine?[rmn]? (Partner|Partnerin|Freund|Freundin|Frau|Mann)\b/u, 'de')).toEqual([]);
+    expect(offending(/\byour (girlfriend|boyfriend|wife|husband)\b/iu, 'en')).toEqual([]);
+  });
+
+  it('recommends no medication and never explains behaviour with the cycle', () => {
+    expect(offending(/ibuprofen|paracetamol|acetaminophen|aspirin|naproxen/iu)).toEqual([]);
+    expect(offending(/(wegen|liegt an) (der |den |ihren )?(Hormone|Phase)/iu, 'de')).toEqual([]);
+    expect(offending(/because of (the |their )?(hormones|phase)/iu, 'en')).toEqual([]);
+    expect(offending(/garantiert|klinisch|guaranteed|clinically/iu)).toEqual([]);
+  });
+
+  it('backs every figure with a source', () => {
+    const figure = /\d|Prozent|percent/u;
+    const unsourced = BUILT_IN_TIPS.filter(
+      (entry) =>
+        !entry.source &&
+        LOCALES.some((locale) => figure.test(`${entry[locale].title} ${entry[locale].body}`)),
+    );
+    expect(unsourced.map(describeTip)).toEqual([]);
+  });
+
+  it('keeps heat safe and leaves the decision to the person who uses it', () => {
+    for (const number of [11, 60, 98]) {
+      expect(`${tip(number).de.body} ${tip(number).de.action}`).toMatch(/Tuch/u);
+      expect(`${tip(number).en.body} ${tip(number).en.action}`).toMatch(/cloth/u);
     }
+    expect(tip(60).de.action).toMatch(/Wenn ja: .*Temperatur selbst prüfen/u);
+    expect(tip(60).en.action).toMatch(/If yes: .*check the temperature themselves/u);
+    expect(tip(98).de.action).toContain('Ob es zu heiß ist, spürt nur, wer es am Rücken hat.');
+  });
+
+  it('states the limits of the fertile window', () => {
+    expect(tip(57).de.body).toContain('bestätigt keinen Eisprung');
+    expect(tip(57).en.body).toContain('does not confirm ovulation');
+    expect(tip(58).de.body).toContain('Lunara ist keine Verhütungsmethode');
+    expect(tip(58).en.body).toContain('Lunara is not a contraceptive method');
+  });
+});
+
+describe('sources of the built-in tips', () => {
+  const hosts = new Set([
+    'blogs.extension.iastate.edu',
+    'cbtrust.org.uk',
+    'dash.harvard.edu',
+    'doi.org',
+    'pmc.ncbi.nlm.nih.gov',
+    'pubmed.ncbi.nlm.nih.gov',
+    'www.aponet.de',
+    'www.ccw.org.uk',
+    'www.familienplanung.de',
+    'www.gesundheit.gv.at',
+    'www.gesundheitsinformation.de',
+    'www.informedhealth.org',
+    'www.nhs.uk',
+    'www.verbraucherzentrale.de',
+    'www.vzhh.de',
+  ]);
+
+  it('links only to fixed pages both apps are willing to open', () => {
+    for (const source of Object.values(TIP_SOURCES)) {
+      for (const locale of LOCALES) {
+        const url = new URL(source[locale].url);
+        expect(url.protocol).toBe('https:');
+        expect(hosts).toContain(url.host);
+        expect(url.username + url.password + url.hash).toBe('');
+        expect(source[locale].title.length).toBeGreaterThan(5);
+      }
+      // German readers learn from the title that a page is in English.
+      expect(source.de.title.endsWith('(englisch)')).toBe(source.de.url === source.en.url);
+    }
+  });
+
+  it('has no source without a tip', () => {
+    const used = new Set(BUILT_IN_TIPS.map(({ source }) => source));
+    expect(Object.keys(TIP_SOURCES).filter((key) => !used.has(key as never))).toEqual([]);
+  });
+
+  it('follows the language of the account and stays away from wishes', () => {
+    expect(tipSource(stored(33), PreferredLanguage.DE)?.url).toBe(
+      'https://www.gesundheitsinformation.de/regelschmerzen.html',
+    );
+    expect(tipSource(stored(33), PreferredLanguage.EN)?.url).toBe(
+      'https://www.informedhealth.org/period-pain.html',
+    );
+    expect(tipSource(stored(5), PreferredLanguage.DE)).toBeNull();
+    expect(tipSource({ ...stored(33), createdByUserId: 'tracker' }, PreferredLanguage.DE)).toBeNull();
   });
 });

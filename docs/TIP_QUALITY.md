@@ -1,98 +1,133 @@
-# Partner tip quality
+# Partner tips: standards and sources
 
-## Brief context and a suitable offer
+Lunara ships 99 tips in German and English. For 1.7.0 all of them were written
+again: 48 kept their number and changed their text, 51 are new, and 23 were
+retired because they said nothing a reader could use. The texts live in
+`services/api/src/tips/catalog/`. How a tip is chosen and what it may know is
+described in [PARTNER_TIPS.md](PARTNER_TIPS.md).
 
-All 71 German and English cards were revised for 1.2.1.
-The standard is brief, understandable context plus a useful idea,
-such as a concrete offer, a small way to ease everyday life, or time together.
-The copy should sound like a partnership, not a lecture.
-Boundaries are stated where needed, rather than repeating the same
-prohibitions on every card.
+## What makes a tip worth showing
 
-Phase cards 51–59 and 66–71, available through `sharePhase` or
-`shareFertileWindow`, each include a brief explanatory fact about the cycle.
-Cards with a specific symptom context respond only to explicitly shared symptoms.
-General cards require no health data. A picnic or movie night is an original
-date idea, not a recommendation derived from hormones.
-No phase establishes mood, performance, or sexual wishes.
+A tip has two parts. The first states a fact with a source, or an observation
+most people will recognize from their own kitchen. The second names one thing
+that can be done today, often with the sentence to say. “Be supportive” fails
+this test. “I’m going to the store at five. What should I bring?” passes it.
 
-Only the public descriptions of
-[Flo for Partners](https://flo.health/product-tour/flo-for-partners) and
-[Flo stories](https://help.flo.health/hc/en-us/articles/360061400591-What-are-Flo-stories)
-inspired the format, with short pieces of information alongside practical
-ideas. Paid Premium content was neither accessed nor copied. Lunara's copy
-is original. No equivalence to Flo Premium is claimed.
+Before a tip goes in, it has to survive these questions:
 
-## The person takes priority over the catalog
+- Would someone who has lived with their partner for years learn something, or
+  at least be reminded of something they keep putting off?
+- Can it be done without asking the tracking person for more work?
+- Is it still fine if the other person says no?
+- Does it hold for any couple, whoever tracks and whoever reads?
+- Is every figure backed by a source that was actually opened?
 
-Under **Settings → What really helps me**, the tracker can explicitly
-share personal wishes with their partner account and disable them again.
-These wishes take priority in selection and are displayed verbatim,
-without automatic translation. Private notes are not used for this purpose.
-Partner cards do not link to the editing view that exists only in the
-tracker account.
+The German and English versions are written separately and may use different
+examples. Where the health authorities of two countries give different numbers,
+each language quotes its own source.
 
-Offers can be declined or skipped. Previously agreed personal or shared
-responsibilities do not require a new task assignment.
-Touch, personal belongings, spending, and changes to shared plans follow
-your agreements. Liking a suggestion or saving a preference does not
-constitute consent at the present moment.
+`tip-catalog.spec.ts` catches slips: filler words, appeals without content,
+figures without a source, medication names, sentences that explain behavior with
+hormones, missing safety notes for heat. It cannot tell whether a tip is good.
+That takes a reader.
 
-## Selection and verifiable boundaries
+## What the tips leave out
 
-The 71 stable IDs are retained, together with feedback and dismissals.
-“Another suggestion” only browses the cards. It does not record negative feedback.
-Without context, the personal catalog rotates daily without repetition
-until the available pool is exhausted. Categories are interleaved within
-pools. A limited selection can still produce consecutive cards from the same category.
+They do not diagnose anything, recommend no medication and promise no effect.
+They say when seeing a doctor makes sense, as general information and never as a
+comment on somebody’s entries. They call predictions estimates. They never
+explain a mood with the cycle. Lunara does not confirm ovulation and is not a
+method of contraception, and the tips on the fertile window say so.
 
-After personal wishes, shared phase/symptom context is used on two of every
-three days when general ideas are also available.
-Broad preferences such as household help do not displace this context.
-Without such context, explicitly matching preferences or helpful feedback
-receive those two slots. The third day is reserved for a general idea.
-Other eligible suggestions remain available when browsing.
-If only one pool is available, selection uses that pool.
-Changes to sharing or wishes can change the order.
+The texts are fixed. There is no text generation while the app runs, and no
+health data leaves the server for the sake of a tip. No medical expert panel has
+reviewed the catalog.
 
-Built-in cards have explicit internal action mappings. Warmth is not touch,
-and a reminder for one's own calendar is not a reminder to the tracker.
-A preference switch that is off still means unknown rather than rejected.
-Explicitly unwanted terms are matched against the call to action and its
-mapped action labels. This normalized text matching does not understand
-arbitrary synonyms or negations. A copy change therefore also requires
-reviewing the mapping.
+## Personal wishes come first
 
-## Sources for the brief facts
+Under **Settings → What really helps me** the tracking person can write their
+own wishes. These are shown before anything from the catalog, word for word and
+without a source. A wish or a liked kind of help is an offer for discussion. It
+is not consent to touch, spending or changed plans at any given moment.
 
-Reviewed on September 26, 2026. The sources support only the respective
-health-related statements, not the date ideas or the catalog's effectiveness.
-23 cards have a fixed source link:
+## Sources
 
-| Source | Cards |
-|---|---|
-| [NHS – Period pain](https://www.nhs.uk/symptoms/period-pain/) | 11, 33, 35, 60 |
-| [NHS – Menstrual cycle](https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/) | 51, 52, 54, 57, 58, 66, 68 |
-| [NHS – PMS](https://www.nhs.uk/conditions/pre-menstrual-syndrome/) | 37, 38, 39, 69, 70, 71 |
-| [Office on Women’s Health – Your menstrual cycle](https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle) | 36, 53, 55, 56, 59, 67 |
+62 tips rest on a page or a study, which the app links below the text.
+The other 37 are observations from everyday life and contain no
+figures. The links are fixed, open only after a tap and never contain anything
+about the people using the app.
 
-The wording consists of short paraphrases, not copied specialist texts.
-Links belong only to their mapped global cards, never to personal wishes
-or private inputs. The browser opens only after a tap. A source link
-provides neither individual advice nor evidence of a medical review of
-the product.
+Reviewed in December 2026. The health pages were read in full. Of the studies,
+those linked to PubMed Central were read in full text. The others were read as
+abstracts or as summaries by the journal, a university or a professional
+society: Akin through American Family Physician, MacGregor through the American
+Academy of Neurology, Romans through the Canadian Institutes of Health Research,
+Carlson through the Council on Contemporary Families, Gable through the APA,
+Gordon through the Society for Personality and Social Psychology. Anyone who
+finds a statement that goes further than its source is welcome to correct it.
 
-Both warmth suggestions retain the person's wishes, manufacturer guidance,
-a cloth, and a personal temperature check. Guidance on seeking medical
-assessment is general information, not a claim about symptoms that are
-currently unshared. Lunara does not confirm ovulation and is not a method
-of contraception.
+### Health and household
 
-The catalog does not recommend medication or replace medical assessment.
-It has not been reviewed by a medical expert panel and promises no individual
-benefit. Automated tests check completeness, length, known problematic
-wording, source mapping, permissions, selection, and concrete counterexamples.
-They measure neither empathy nor medical quality.
+| Source | Origin | Supports | Tips |
+|---|---|---|---|
+| [gesundheitsinformation.de: Regelschmerzen](https://www.gesundheitsinformation.de/regelschmerzen.html)<br>[informedhealth.org: Period pain](https://www.informedhealth.org/period-pain.html) | IQWiG, version of March 22, 2023 | Prostaglandins make the uterus contract. Nausea, diarrhea and headache can come with it. About 1 in 10 women cannot manage everyday life for one to three days a month. Possible causes such as endometriosis can be treated, and pain that gets worse is a reason to see a doctor. Heat patches and belts can help. | 33, 35, 93 |
+| [gesundheitsinformation.de: Starke Periode](https://www.gesundheitsinformation.de/starke-periode.html)<br>[informedhealth.org: Heavy periods](https://www.informedhealth.org/heavy-periods.html) | IQWiG, version of December 4, 2024 | About 60 ml of blood is lost per period. Regularly more than 80 ml counts as heavy. A regular pad or tampon is full after about four hours. Changing it every one to two hours is a sign of heavy bleeding, which can lead to iron deficiency, shows up in a blood test and can be treated. | 34, 62, 67 |
+| [gesundheitsinformation.de: Wie funktioniert der weibliche Zyklus?](https://www.gesundheitsinformation.de/wie-funktioniert-der-weibliche-zyklus.html)<br>[informedhealth.org: How does the menstrual cycle work?](https://www.informedhealth.org/in-brief-copy_2449.html) | IQWiG | A period lasts three to seven days for most people. That it is heaviest on the first two days comes from the page on heavy periods. | 68 |
+| [gesundheitsinformation.de: Prämenstruelles Syndrom](https://www.gesundheitsinformation.de/praemenstruelles-syndrom-pms.html)<br>[informedhealth.org: Premenstrual syndrome](https://www.informedhealth.org/premenstrual-syndrome.html) | IQWiG, version of April 6, 2022 | PMS starts a few days to two weeks before the bleeding and ends with it at the latest. It includes physical complaints. 3 to 8 percent have PMDD. A diary over two to three months helps with the diagnosis. Some people do not talk about it because they expect not to be taken seriously. | 38, 39, 69, 81 |
+| [gesundheitsinformation.de: Meine Partnerin hat Endometriose](https://www.gesundheitsinformation.de/meine-partnerin-hat-endometriose-was-bedeutet-das-fuer-mich.html)<br>[informedhealth.org: My partner has endometriosis](https://www.informedhealth.org/my-partner-has-endometriosis-what-does-that-mean-for-me.html) | IQWiG | Up to 10 percent of women have endometriosis, often undiagnosed for years. Advice for partners: help more in the household when symptoms are worse, and say what you need yourself. | 79 |
+| [gesundheitsinformation.de: Rücken- und Kreuzschmerzen](https://www.gesundheitsinformation.de/ruecken-und-kreuzschmerzen.html)<br>[informedhealth.org: Low back pain](https://www.informedhealth.org/low-back-pain.html) | IQWiG, version of August 20, 2025 | Staying active helps more than resting. Heavy lifting is best avoided during severe acute pain. Heat feels good to some people. | 65, 98 |
+| [NHS: Period pain](https://www.nhs.uk/symptoms/period-pain/) | NHS, version of March 18, 2026 | The pain can spread to the back and thighs. A warm bath or shower, massage of the belly and back, gentle exercise and less alcohol may help. | 74, 95, 96 |
+| [NHS: Fertility in the menstrual cycle](https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/) | NHS | The first day of the period is day 1 of the cycle. | 66 |
+| [NHS: PMS](https://www.nhs.uk/conditions/pre-menstrual-syndrome/) | NHS, version of June 18, 2024 | Symptoms can differ from month to month and include trouble sleeping, tender breasts, spots and food cravings. Smaller meals every two to three hours can help. | 70, 71, 83, 101, 102, 103 |
+| [NHS: Headaches](https://www.nhs.uk/symptoms/headaches/) | NHS | With a headache, do not skip meals and drink enough. | 97 |
+| [NHS: Feeling sick](https://www.nhs.uk/symptoms/feeling-sick-nausea/) | NHS | Fresh air, small meals, regular sips of a cold drink, ginger or peppermint tea can help. Avoid strong smells and greasy food. | 63, 100 |
+| [NHS: Ovulation pain](https://www.nhs.uk/symptoms/ovulation-pain/) | NHS, version of July 17, 2026 | Dull or sharp pain on one side for minutes up to two days. A warm bath can help. Severe or recurring pain should be checked. | 91 |
+| [familienplanung.de: Der Eisprung und die fruchtbaren Tage](https://www.familienplanung.de/verhuetung/verhuetungsthemen/natuerliche-verhuetung-der-eisprung-und-die-fruchtbaren-tage/)<br>[NHS: Missed or late periods](https://www.nhs.uk/symptoms/missed-or-late-periods/) | Federal Institute of Public Health (BIÖG) in German; NHS, version of June 12, 2026, in English | German: an infection, a sleepless night or major stress can delay ovulation by days. English: stress, sudden weight loss or too much exercise can delay a period. | 87 |
+| [familienplanung.de: Der Eisprung und die fruchtbaren Tage](https://www.familienplanung.de/verhuetung/verhuetungsthemen/natuerliche-verhuetung-der-eisprung-und-die-fruchtbaren-tage/)<br>[Wilcox et al. 2000, BMJ](https://pubmed.ncbi.nlm.nih.gov/11082086/) | Federal Institute of Public Health (BIÖG) in German; Wilcox et al. in English | German: an egg can be fertilized for about 24 hours, sperm survive for up to five days, and calendar calculations or apps are not a reliable method of contraception. English: six fertile days, the five before ovulation and the day itself. | 58 |
+| [gesundheit.gv.at: Eisen](https://www.gesundheit.gv.at/leben/ernaehrung/vitamine-mineralstoffe/spurenelemente/eisen.html)<br>[NHS: Iron](https://www.nhs.uk/conditions/vitamins-and-minerals/iron/) | Austrian health portal in German; NHS in English | Daily intake: 16 mg for people who menstruate and 11 mg for men (Austria), 14.8 mg for women aged 19 to 49 and 8.7 mg for men (NHS). Vitamin C improves the absorption, coffee and black tea reduce it. The two countries use different reference values, so each language quotes its own source. The sentence on vitamin C is supported by the Austrian page. | 78 |
+| [Verbraucherzentrale Hamburg: Wie geht der Fleck raus?](https://www.vzhh.de/themen/umwelt-nachhaltigkeit/wasch-reinigungsmittel/wie-geht-der-fleck-raus)<br>[Iowa State University Extension: Laundry stain removal](https://blogs.extension.iastate.edu/answerline/?p=1944) | Consumer advice center Hamburg in German; Iowa State University Extension in English | Protein coagulates in hot water and sets the stain. Treat it with cold water and soap first. | 72 |
+| [Verbraucherzentrale: Was nicht in die Toilette gehört](https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/abfaelle-nicht-in-toilette-und-waschbecken-entsorgen-25920)<br>[Consumer Council for Water: Look after your loo](https://www.ccw.org.uk/news/look-after-your-loo-on-world-toilet-day/) | Consumer advice centers in German; Consumer Council for Water in English | Pads, tampons and wipes block pipes and pumps. | 73 |
+| [aponet.de: Fehler bei der Wärmflasche](https://www.aponet.de/artikel/waermflasche-diese-5-fehler-koennen-zu-schweren-verbrennungen-fuehren-34267)<br>[Children’s Burns Trust: Hot water bottles](https://cbtrust.org.uk/get-informed/causes-of-burns-and-preventions/hot-water-bottles/) | aponet.de, the portal of German pharmacists, in German; Children’s Burns Trust in English | German: 60 to 70 °C, at most two thirds full, wrapped in cloth, replaced after two to three years. English: let the kettle cool for five minutes, at most two thirds full, replaced after two years. The date symbol is explained by the Children’s Burns Trust. | 11 |
 
-There is no generative runtime feature, and no health data is sent to such
-a service. Copy and selection remain on the user's own server.
+IQWiG is the German Institute for Quality and Efficiency in Health Care. It
+publishes gesundheitsinformation.de and the English edition informedhealth.org.
+
+### Studies about the cycle
+
+| Source | Basis | Supports | Tips |
+|---|---|---|---|
+| [Bull et al. 2019, npj Digital Medicine](https://pubmed.ncbi.nlm.nih.gov/31482137/) | 612,613 cycles recorded with an app | 13 percent of the cycles were exactly 28 days long, the mean was 29.3. The first phase took 16.9 days on average (95 percent between 10 and 30), the second 12.4 (7 to 17). | 51, 53, 55 |
+| [Wilcox et al. 2000, BMJ](https://pubmed.ncbi.nlm.nih.gov/11082086/) | 221 women planning a pregnancy, 696 cycles | The fertile window has six days. It lay entirely between days 10 and 17 for only about 30 percent of the women. | 57 |
+| [Baker et al. 2020, Temperature](https://pmc.ncbi.nlm.nih.gov/articles/PMC7575238/) | Review | Body temperature is 0.3 to 0.7 °C higher after ovulation. | 88 |
+| [Armour et al. 2019, Cochrane](https://pubmed.ncbi.nlm.nih.gov/31538328/) | Cochrane review, 10 trials, 754 women | Exercise reduced period pain clearly. The authors rate the certainty as low. | 77 |
+| [Akin et al. 2001, Obstetrics & Gynecology](https://pubmed.ncbi.nlm.nih.gov/11239634/) | Randomized trial, 81 women | Complete relief: 70 percent with a 39 °C patch and a placebo pill, 35 percent with an unheated patch and a placebo pill. | 60 |
+| [Bernstein et al. 2014, BMC Women’s Health](https://pmc.ncbi.nlm.nih.gov/articles/PMC3901893/) | Survey of 156 women | Diarrhea during the period in 28 percent, before it in 24 percent. | 75 |
+| [Schoep et al. 2019, BMJ Open](https://pmc.ncbi.nlm.nih.gov/articles/PMC6597634/) | Survey of 32,748 women in the Netherlands | 4,514 had called in sick because of their period. 20.1 percent of them had told their employer or school the reason. | 76 |
+| [MacGregor & Hackshaw 2004, Neurology](https://doi.org/10.1212/01.WNL.0000133134.68143.2E) | Diaries of 155 women | The risk of migraine was more than twice as high on the first day of the period. | 61 |
+| [Romans et al. 2012, Gender Medicine](https://pubmed.ncbi.nlm.nih.gov/23036262/) | Review of 47 studies | 15 percent of the studies found low mood that was limited to the premenstrual phase. | 84 |
+| [Jang et al. 2025, PLOS ONE](https://pmc.ncbi.nlm.nih.gov/articles/PMC11913300/) | Meta-analysis of 102 articles, 3,943 people | No robust change in cognitive performance over the cycle. | 121 |
+| [Ussher & Perz 2017, PLOS ONE](https://pmc.ncbi.nlm.nih.gov/articles/PMC5395168/) | Randomized trial, 83 women with moderate to severe PMS | Felt understood and supported: 84 percent after therapy with their partner, 39 percent after therapy alone. | 82 |
+| [Goldstein et al. 2018, PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC5856497/) | Experiment with 22 couples | Pain rating of the women: 52 of 100 alone, 25 while holding hands. | 94 |
+
+### Studies about couples and conversations
+
+| Source | Basis | Supports | Tips |
+|---|---|---|---|
+| [Huang et al. 2017, Journal of Personality and Social Psychology](https://dash.harvard.edu/handle/1/35647952) | Chats with more than 600 participants, speed dating | People who ask more questions are liked more, above all because of follow-up questions. | 2 |
+| [Daminger 2019, American Sociological Review](https://doi.org/10.1177/0003122419859007) | Interviews with 35 couples | Women did more of the thinking behind the housework, above all noticing and monitoring. Decisions were shared about equally. | 4 |
+| [Maisel & Gable 2009, Psychological Science](https://doi.org/10.1111/j.1467-9280.2009.02388.x) | 67 couples | Support is experienced as helpful when it responds to what the other person needs. | 26 |
+| [Lewicki et al. 2016, Negotiation and Conflict Management Research](https://doi.org/10.1111/ncmr.12073) | 755 people in two studies | Taking responsibility mattered most, then the offer to repair the damage. Asking for forgiveness mattered least. | 27 |
+| [Carlson et al. 2018, Socius](https://doi.org/10.1177/2378023118765867) | US parents with low to moderate income, surveys from 1992 and 2006 | Of all chores, sharing the dishes was most strongly related to the satisfaction of the women. Doing most of them alone was related to more conflict. | 6 |
+| [Bolger et al. 2000, Journal of Personality and Social Psychology](https://pubmed.ncbi.nlm.nih.gov/11138764/) | Diary study with couples | Support that the other person did not notice helped most. Support they noticed could feel like a burden. | 109 |
+| [Murphy et al. 2018, PLOS ONE](https://pmc.ncbi.nlm.nih.gov/articles/PMC6169869/) | 404 adults, interviewed on 14 evenings | On days with a conflict, people who had also been hugged felt less bad. The study shows an association. | 48 |
+| [Dwyer et al. 2018, Journal of Experimental Social Psychology](https://doi.org/10.1016/j.jesp.2017.10.007) | More than 300 people in a restaurant | With the phone on the table people enjoyed the meal less and were more easily bored. | 18 |
+| [Gordon & Chen 2014, Social Psychological and Personality Science](https://doi.org/10.1177/1948550613488952) | Diaries and a laboratory conversation | More conflict after bad nights. Couples settled it most easily when both had slept well. | 105 |
+| [Algoe et al. 2010, Personal Relationships](https://doi.org/10.1111/j.1475-6811.2010.01273.x) | Diaries of more than 65 couples | Gratitude on one day went along with more satisfaction on both sides the next day. | 111 |
+| [Zhao & Epley 2021, Journal of Personality and Social Psychology](https://doi.org/10.1037/pspa0000277) | Experiments, among them pairs who had known each other for about ten years | People underestimate how much a compliment pleases and overestimate how awkward it is. | 112 |
+| [Gable et al. 2006, Journal of Personality and Social Psychology](https://pubmed.ncbi.nlm.nih.gov/17059309/) | 79 couples, asked again after eight weeks | An enthusiastic reaction to good news predicted a happier relationship better than the reaction to bad news. | 113 |
+| [Kumar & Epley 2023, Journal of Experimental Psychology: General](https://pubmed.ncbi.nlm.nih.gov/35980709/) | Series of experiments | People who gave something away underestimated how much it meant to the other person. | 117 |
+| [Aron et al. 2000, Journal of Personality and Social Psychology](https://pubmed.ncbi.nlm.nih.gov/10707334/) | Surveys and experiments with couples | After a new and arousing task couples rated their relationship higher than after a mundane one. | 41 |
+
+Most of these studies are small or come from a single country, and many show
+associations. The tips therefore report what was observed and leave the
+conclusion to the reader.

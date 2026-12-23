@@ -21,10 +21,9 @@ import {
   eligibleTips,
   TipSelectionContext,
 } from './tip-filter.js';
-import { TIP_CATALOG } from './tip-catalog.js';
+import { RETIRED_TIP_IDS, TIP_CATALOG, tipSource } from './tip-catalog.js';
 import { applicableTipPhases } from './tip-phase.js';
 import { selectPartnerTip } from './tip-selection.js';
-import { catalogTipSource } from './tip-sources.js';
 import {
   CreateUserDefinedTipDto,
   TipFeedbackDto,
@@ -69,7 +68,7 @@ export class TipsService {
           : chosen.applicableSymptoms.length > 0 ? 'SHARED_SYMPTOM'
             : chosen.applicablePhase ? 'SHARED_CONTEXT'
               : carePreferenceScore(chosen, selection.carePreferences) > 0 ? 'CARE_PREFERENCE' : 'GENERAL',
-        source: catalogTipSource(chosen),
+        source: tipSource(chosen, user.preferredLanguage),
       },
       date,
     };
@@ -239,8 +238,8 @@ export class TipsService {
         },
       }),
       this.prisma.carePreferences.findUnique({ where: { userId: tracker.userId } }),
-      this.prisma.dailyLog.findUnique({
-        where: { userId_localDate: { userId: tracker.userId, localDate: today } },
+      this.prisma.dailyLog.findFirst({
+        where: { userId: tracker.userId, localDate: today, deletedAt: null },
       }),
       this.prisma.periodEvent.findFirst({
         where: { userId: tracker.userId, deletedAt: null, startDate: { lte: today } },
@@ -256,7 +255,6 @@ export class TipsService {
       sharing.shareSymptoms &&
       sharing.allowSymptomBasedTips &&
       todayLog &&
-      !todayLog.deletedAt &&
       Array.isArray(todayLog.customSymptoms)
         ? todayLog.customSymptoms.filter(
             (symptom): symptom is string => typeof symptom === 'string',
@@ -349,21 +347,26 @@ export class TipsService {
     await this.catalogReady;
   }
 
+  /**
+   * Brings the stored built-in tips in line with this version. Wishes are left
+   * alone, even one whose client chose the UUID of a built-in tip. `enabled`
+   * is only ever switched off here, never on.
+   */
   private async persistBuiltIns(): Promise<void> {
-    // Stable UUIDs preserve feedback. Existing custom/household tips are never
-    // rewritten, including a deliberately colliding client-provided UUID.
+    const builtIn = {
+      createdByUserId: null,
+      householdId: null,
+      category: { not: TipCategory.USER_DEFINED },
+    } satisfies Prisma.PartnerTipWhereInput;
     await this.prisma.$transaction([
-      this.prisma.partnerTip.createMany({
-      data: TIP_CATALOG.map((tip) => ({
-        ...tip,
-        applicableSymptoms: tip.applicableSymptoms ?? [],
-      })),
-      skipDuplicates: true,
+      this.prisma.partnerTip.createMany({ data: [...TIP_CATALOG], skipDuplicates: true }),
+      ...TIP_CATALOG.map(({ id, ...tip }) =>
+        this.prisma.partnerTip.updateMany({ where: { ...builtIn, id }, data: tip }),
+      ),
+      this.prisma.partnerTip.updateMany({
+        where: { ...builtIn, id: { in: [...RETIRED_TIP_IDS] } },
+        data: { enabled: false },
       }),
-      ...TIP_CATALOG.map(({ id, ...tip }) => this.prisma.partnerTip.updateMany({
-        where: { id, createdByUserId: null, householdId: null, category: { not: TipCategory.USER_DEFINED } },
-        data: { ...tip, applicablePhase: tip.applicablePhase ?? null, applicableSymptoms: tip.applicableSymptoms ?? [] },
-      })),
     ]);
   }
 }

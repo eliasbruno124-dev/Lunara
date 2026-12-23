@@ -1,25 +1,32 @@
-import { createRequire } from 'node:module';
 import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 
 // Run after the API build. This is a documentation snapshot, never a database import.
 const require = createRequire(import.meta.url);
-const { TIP_CATALOG } = require('../services/api/dist/tips/tip-catalog.js');
+const { TIP_CATALOG, tipSource } = require('../services/api/dist/tips/tip-catalog.js');
 const output = new URL('../docs/partner-tips.seed.json', import.meta.url);
+
+function translation(tip, language) {
+  const builtIn = { ...tip, householdId: null, createdByUserId: null };
+  const suffix = language === 'DE' ? 'De' : 'En';
+  return {
+    title: tip[`title${suffix}`],
+    body: tip[`body${suffix}`],
+    callToAction: tip[`callToAction${suffix}`],
+    source: tipSource(builtIn, language),
+  };
+}
+
 const snapshot = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   locales: ['de', 'en'],
-  tips: TIP_CATALOG.map(tip => ({
+  tips: TIP_CATALOG.map((tip) => ({
     key: tip.id,
     category: tip.category,
-    priority: tip.priority,
     requiredSharedFields: tip.requiredSharedFields,
-    applicablePhase: tip.applicablePhase ? [tip.applicablePhase] : ['ANY'],
+    applicablePhase: tip.applicablePhase,
     applicableSymptoms: tip.applicableSymptoms,
-    enabled: true,
-    translations: {
-      de: { title: tip.titleDe, body: tip.bodyDe, callToAction: tip.callToActionDe },
-      en: { title: tip.titleEn, body: tip.bodyEn, callToAction: tip.callToActionEn },
-    },
+    translations: { de: translation(tip, 'DE'), en: translation(tip, 'EN') },
   })),
 };
 const content = `${JSON.stringify(snapshot, null, 2)}\n`;
