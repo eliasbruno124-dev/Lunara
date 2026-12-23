@@ -2,8 +2,8 @@
 # Updates from the last release with entries that have to survive it, and then brings back the backup
 # from before the update:
 #   published   with the published image, as docs/INSTALL.md describes it
-#   source      with the scripts next to this one, as DEPLOYMENT.md describes it, also when the
-#               database refuses the change
+#   source      with the scripts next to this one, as DEPLOYMENT.md describes it, also when a
+#               migration fails
 # Usage: update-ci.sh published|source
 set -Eeuo pipefail
 
@@ -14,7 +14,8 @@ fi
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 way="$1"
-release="$(git describe --tags --abbrev=0)"
+# The commit of a release already has its own tag, which is not the one to update from.
+release="$(git describe --tags --abbrev=0 HEAD^)"
 work="$(mktemp -d)"
 image=ghcr.io/eliasbruno124-dev/lunara
 password='Synthetic password 1!'
@@ -47,7 +48,7 @@ fail() {
 }
 
 database() {
-  compose exec -T --env PGOPTIONS='-c default_transaction_read_only=off' postgres \
+  compose exec -T postgres \
     psql --username=lunara --dbname=lunara --set=ON_ERROR_STOP=1 --tuples-only --no-align --command="$1"
 }
 
@@ -141,14 +142,14 @@ else
   wait_for_server
   set_up "$(sed -n 's/^BOOTSTRAP_TOKEN=//p' "${LUNARA_ENV_FILE}")"
 
-  # Stands for everything that can go wrong with a migration.
-  database 'ALTER DATABASE lunara SET default_transaction_read_only = on'
+  # What Prisma leaves behind when a migration fails. This also works when there is no new one.
+  database "INSERT INTO _prisma_migrations (id, checksum, migration_name) VALUES ('test', '', 'failed')"
   previous="$(compose ps --quiet api)"
-  if scripts/update.sh; then fail 'The update succeeded although the database refused it.'; fi
+  if scripts/update.sh; then fail 'The update succeeded although a migration had failed.'; fi
   [[ "$(compose ps --quiet api)" == "${previous}" ]] || fail 'The previous version is not running again.'
   wait_for_server
   [[ "$(entries)" == "${before}" ]] || fail 'The previous version does not show the entries any more.'
-  database 'ALTER DATABASE lunara RESET default_transaction_read_only'
+  database "DELETE FROM _prisma_migrations WHERE id = 'test'"
 
   scripts/update.sh | tee "${work}/update.log"
   check 'After the update'

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.1 (not released yet)
+
+### For operators
+
+- Running from source: if a migration fails, `scripts/update.sh` and `scripts/lunara-admin.sh migrate` start the old version again. Until now Compose repeated the failed migration first and gave up, so the server stayed off.
+
 ## 1.7.0
 
 Both apps were rebuilt and the server was reviewed. Accounts, entries, sharing choices and the prediction formula are unchanged.

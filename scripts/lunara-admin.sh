@@ -57,9 +57,10 @@ case "$1" in
       LUNARA_OPERATION_LOCK="${lock_file}.nested.$$" \
       "${script_dir}/backup.sh"
     # Nothing may write while the database changes, see update.sh.
+    previous="$(lunara_compose ps --all --quiet api)"
     lunara_compose stop api
     if ! lunara_compose run --rm migrate; then
-      lunara_compose start api
+      docker start "${previous}" > /dev/null
       echo "The database could not be migrated. The previous version is running again." >&2
       exit 1
     fi

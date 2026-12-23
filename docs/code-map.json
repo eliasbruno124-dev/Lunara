@@ -97,9 +97,9 @@
     {
       "path": "CHANGELOG.md",
       "role": "Documentation or project configuration",
-      "bytes": 39184,
-      "sha256": "1b5b72bcee6942886d0b43509ccb63c2b0a6b5a3aada6b53d9bab97b3a0adebc",
-      "lines": 565,
+      "bytes": 39458,
+      "sha256": "80adce43432352a1aa4555772c21438321f5a3d33fb99220962a0d3622a7eac7",
+      "lines": 571,
       "symbols": []
     },
     {
@@ -102267,9 +102267,9 @@
     {
       "path": "scripts/lunara-admin.sh",
       "role": "Build and maintenance",
-      "bytes": 2388,
-      "sha256": "a31048d91631e62bebf0d3344afbd3cde2ae68a0cc5ba0836a8727c6d5673971",
-      "lines": 76,
+      "bytes": 2456,
+      "sha256": "dd6833e1bb372a9018daba7feefd47c2c78104a62cc347e929b74f0eb704378a",
+      "lines": 77,
       "symbols": []
     },
     {
@@ -102594,17 +102594,17 @@
     {
       "path": "scripts/update-ci.sh",
       "role": "Build and maintenance",
-      "bytes": 7398,
-      "sha256": "d18ce852858f511063caa55105867c6dba7c38a5c43615574de726743614a946",
-      "lines": 163,
+      "bytes": 7478,
+      "sha256": "1892feaadd7f1ccb6bdbf24e02bc1ed504e8fb1de48c5332db918a0aebfde799",
+      "lines": 164,
       "symbols": []
     },
     {
       "path": "scripts/update.sh",
       "role": "Build and maintenance",
-      "bytes": 1643,
-      "sha256": "cb018c3acd9877a060147c9e1f25af2167a33bcf741d2a94bd34d99dbf6c07bd",
-      "lines": 50,
+      "bytes": 1787,
+      "sha256": "3742a278d9d37bf2ff75b1e0903eb396b53fbfab7e26a98117c2cb01e4928fdd",
+      "lines": 52,
       "symbols": []
     },
     {

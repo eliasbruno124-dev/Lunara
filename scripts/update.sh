@@ -28,9 +28,11 @@ lunara_compose build --pull api
 
 # The running version must not write while the database changes. If the change
 # fails, its container is still there and goes on with the database as it was.
+# Compose would repeat the failed migration first and then not start it at all.
+previous="$(lunara_compose ps --all --quiet api)"
 lunara_compose stop api
 if ! lunara_compose run --rm migrate; then
-  lunara_compose start api
+  docker start "${previous}" > /dev/null
   echo "The database could not be migrated. The previous version is running again." >&2
   exit 1
 fi
