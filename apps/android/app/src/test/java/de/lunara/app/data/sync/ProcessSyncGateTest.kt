@@ -1,44 +1,62 @@
 package de.lunara.app.data.sync
 
-import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ProcessSyncGateTest {
-    @Test
-    fun `serializes the complete worker body`() = runTest {
-        val active = AtomicInteger(0)
-        val maximumActive = AtomicInteger(0)
-        val firstEntered = CompletableDeferred<Unit>()
-        val releaseFirst = CompletableDeferred<Unit>()
+    private val events = mutableListOf<String>()
 
-        val first = launch {
-            ProcessSyncGate.serialized {
-                val count = active.incrementAndGet()
-                maximumActive.updateAndGet { maxOf(it, count) }
-                firstEntered.complete(Unit)
-                releaseFirst.await()
-                active.decrementAndGet()
-            }
-        }
-        firstEntered.await()
-        val second = launch {
-            ProcessSyncGate.serialized {
-                val count = active.incrementAndGet()
-                maximumActive.updateAndGet { maxOf(it, count) }
-                active.decrementAndGet()
-            }
-        }
+    @Test
+    fun `one sync run at a time`() = runTest {
+        val answer = CompletableDeferred<Unit>()
+        launch { ProcessSyncGate.syncing { events += "first"; answer.await(); events += "first done" } }
+        launch { ProcessSyncGate.syncing { events += "second" } }
 
         runCurrent()
-        assertEquals(1, maximumActive.get())
-        releaseFirst.complete(Unit)
-        joinAll(first, second)
-        assertEquals(1, maximumActive.get())
+        assertEquals(listOf("first"), events)
+
+        answer.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("first", "first done", "second"), events)
+    }
+
+    @Test
+    fun `an entry does not wait for a sync that waits for the server`() = runTest {
+        val answer = CompletableDeferred<Unit>()
+        launch { ProcessSyncGate.syncing { answer.await(); ProcessSyncGate.withEntries { events += "answer stored" } } }
+        launch { ProcessSyncGate.withEntries { events += "entry saved" } }
+
+        runCurrent()
+        assertEquals(listOf("entry saved"), events)
+
+        answer.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("entry saved", "answer stored"), events)
+    }
+
+    @Test
+    fun `deleting everything waits for the sync and keeps entries out`() = runTest {
+        val answer = CompletableDeferred<Unit>()
+        val deleted = CompletableDeferred<Unit>()
+        launch { ProcessSyncGate.syncing { answer.await(); events += "sync done" } }
+        launch { ProcessSyncGate.serialized { events += "deleting"; deleted.await(); events += "deleted" } }
+        runCurrent()
+        assertEquals(emptyList<String>(), events)
+
+        answer.complete(Unit)
+        runCurrent()
+        launch { ProcessSyncGate.withEntries { events += "entry" } }
+        runCurrent()
+        assertEquals(listOf("sync done", "deleting"), events)
+
+        deleted.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("sync done", "deleting", "deleted", "entry"), events)
     }
 }

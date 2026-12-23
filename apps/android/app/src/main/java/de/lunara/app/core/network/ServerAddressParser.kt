@@ -21,10 +21,10 @@ sealed class ServerAddressException(message: String) : IllegalArgumentException(
 
 object ServerAddressParser {
     fun parse(raw: String, allowInsecureHttp: Boolean): ParsedServerAddress {
-        val candidate = raw.trim()
-        if (candidate.isBlank() || candidate.any { it == '\r' || it == '\n' }) {
-            throw ServerAddressException.InvalidUrl
-        }
+        val entered = raw.trim()
+        if (entered.isBlank() || entered.any(Char::isWhitespace)) throw ServerAddressException.InvalidUrl
+        // People type addresses the way browsers show them. Encryption is then taken for granted.
+        val candidate = if ("://" in entered) entered else "https://$entered"
 
         val uri = runCatching { URI(candidate) }.getOrElse { throw ServerAddressException.InvalidUrl }
         val scheme = uri.scheme?.lowercase() ?: throw ServerAddressException.InvalidUrl
@@ -78,10 +78,3 @@ object ServerAddressParser {
     private const val MAX_GATEWAY_USERNAME_LENGTH = 128
     private const val MAX_GATEWAY_PASSWORD_LENGTH = 512
 }
-
-object ServerChangePolicy {
-    fun requiresConfirmation(currentBaseUrl: String?, requestedBaseUrl: String): Boolean =
-        currentBaseUrl != null && currentBaseUrl != requestedBaseUrl
-}
-
-class ServerChangeConfirmationRequired : IllegalStateException("server_change_confirmation_required")

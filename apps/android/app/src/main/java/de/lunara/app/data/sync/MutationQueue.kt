@@ -1,7 +1,8 @@
 package de.lunara.app.data.sync
 
-import de.lunara.app.data.local.MutationEntity
-import de.lunara.app.data.remote.dto.PartnerDashboardDto
+import de.lunara.app.data.repository.ApiException
+import java.time.Instant
+import java.time.format.DateTimeFormatterBuilder
 import kotlin.math.min
 
 object MutationQueuePolicy {
@@ -12,76 +13,46 @@ object MutationQueuePolicy {
 
     fun nextDelayMillis(attempt: Int): Long {
         val bounded = attempt.coerceIn(0, MAX_ATTEMPTS)
-        return min(6L * 60L * 60L * 1_000L, 15_000L * (1L shl bounded))
+        return min(LONGEST_DELAY_MS, 15_000L * (1L shl bounded))
     }
 
-    fun stableOrder(items: List<MutationEntity>): List<MutationEntity> =
-        items.distinctBy { it.clientMutationId }.sortedWith(compareBy({ it.createdAt }, { it.id }))
+    const val LONGEST_DELAY_MS = 6L * 60L * 60L * 1_000L
 }
 
-internal object SyncDrainPolicy {
-    const val MAX_MUTATIONS_PER_RUN = 100
+internal object MutationTimestampPolicy {
+    private val formatter = DateTimeFormatterBuilder().appendInstant(9).toFormatter()
 
-    fun needsContinuation(completedMutations: Int, anotherMutationReady: Boolean): Boolean =
-        anotherMutationReady && completedMutations >= MAX_MUTATIONS_PER_RUN
+    /** Always equally long, so that the database sorts the texts by time. */
+    fun format(value: Instant): String = formatter.format(value)
 }
 
 internal object SyncConflictPolicy {
+    /** The same change arrived twice at once. The first request is still being worked on. */
     fun isTransientReservation(status: Int, responseDetails: String?): Boolean =
         status == 409 && responseDetails?.contains("already being processed", ignoreCase = true) == true
-}
 
-internal object SyncReplayPolicy {
-    /** Finalization depends on completing the replay, not on the cursor used to start this run. */
-    fun shouldFinalizeResolvingRows(hasMore: Boolean): Boolean = !hasMore
-}
-
-internal object PartnerDashboardCachePolicy {
     /**
-     * A sync projection is authoritative. In particular, a missing tip means the server no
-     * longer permits one (for example after sharing was paused or symptom access was revoked).
-     * Retaining any field from the previous projection would turn a server-side revocation into
-     * a privacy leak while the partner is offline.
+     * The entry has been changed or deleted on the server meanwhile, or the account has become a partner's.
+     * Sending the same again changes nothing.
      */
-    fun replace(
-        @Suppress("UNUSED_PARAMETER") previous: PartnerDashboardDto?,
-        current: PartnerDashboardDto,
-    ): PartnerDashboardDto = current
+    fun isRefusal(failure: Throwable): Boolean = failure is ApiException && !failure.fromProxy &&
+        (failure.status == 403 || failure.status == 404 || failure.status == 409 && !isTransientReservation(failure.status, failure.message))
 }
-
-internal data class SyncEntityKey(val type: String, val id: String)
 
 internal object SyncAcknowledgementPolicy {
-    fun key(entityType: String, entityId: String): SyncEntityKey = SyncEntityKey(
-        type = when (entityType) {
-            "PeriodEvent" -> "PERIOD"
-            "DailyLog" -> "DAILY_LOG"
-            else -> entityType
-        },
-        id = entityId,
-    )
-
-    fun preserveOptimisticState(unresolvedFollowUpCount: Int): Boolean = unresolvedFollowUpCount > 0
-
-    /** Remote echoes must not overwrite edits that still need an explicit local decision. */
+    /** What still waits here, or needs a decision, is not overwritten by what the server has. */
     fun protectsLocalState(syncState: String?): Boolean =
         syncState == "PENDING" || syncState == "CONFLICT"
 
-    fun completedVersion(operation: String, baseVersion: Long, responseVersion: Long?): Long = when (operation) {
-        "DELETE" -> {
-            require(baseVersion > 0L) { "A delete acknowledgement needs a positive base version" }
-            // The DELETE endpoint performs one compare-and-increment operation and does not
-            // return an entity body. Deriving this from its optimistic base is deterministic.
-            baseVersion + 1L
-        }
-        else -> responseVersion ?: if (baseVersion == 0L) 1L else baseVersion + 1L
+    /**
+     * An accepted change adds one to the version it was based on, and a new entry starts at one. The
+     * answer may name a later version: if the first answer got lost, another device can have changed the
+     * entry before the same change was sent again. Its version would hide what that device wrote.
+     */
+    fun completedVersion(operation: String, baseVersion: Long): Long {
+        require(operation != "DELETE" || baseVersion > 0L) { "Nothing can be deleted that the server never had" }
+        return baseVersion + 1L
     }
-
-    fun protectsRemoteChange(
-        entityType: String,
-        entityId: String,
-        protectedEntities: Set<SyncEntityKey>,
-    ): Boolean = key(entityType, entityId) in protectedEntities
 
     fun shouldApplyRemoteUpsert(localVersion: Long?, incomingVersion: Long): Boolean =
         localVersion == null || incomingVersion > localVersion
@@ -90,13 +61,13 @@ internal object SyncAcknowledgementPolicy {
         localVersion == null || incomingVersion == null || incomingVersion >= localVersion
 }
 
-internal enum class SyncAuthenticationAction { SKIP, REFRESH, SYNC }
+internal enum class SyncAuthenticationAction { SIGN_IN, RENEW, SYNC }
 
+/** Nothing is sent without an access token. */
 internal object SyncAuthenticationPolicy {
-    fun decide(hasSession: Boolean, accessToken: String?, refreshToken: String?): SyncAuthenticationAction = when {
-        !hasSession -> SyncAuthenticationAction.SKIP
+    fun decide(accessToken: String?, refreshToken: String?): SyncAuthenticationAction = when {
         !accessToken.isNullOrBlank() -> SyncAuthenticationAction.SYNC
-        !refreshToken.isNullOrBlank() -> SyncAuthenticationAction.REFRESH
-        else -> SyncAuthenticationAction.SKIP
+        !refreshToken.isNullOrBlank() -> SyncAuthenticationAction.RENEW
+        else -> SyncAuthenticationAction.SIGN_IN
     }
 }

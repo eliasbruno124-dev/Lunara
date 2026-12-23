@@ -4,6 +4,7 @@ import java.time.LocalDate
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -118,7 +119,7 @@ class PortableBackupCryptoTest {
                 schemaVersion = 1,
                 product = "Lunara",
                 exportedAt = "2026-08-25T12:00:00Z",
-                settings = PortableLocalSettings(displayName = "Mia"),
+                settings = PortableLocalSettings(displayName = "Alex"),
                 periods = listOf(
                     PortablePeriod(
                         id = "00000000-0000-4000-8000-000000000001",
@@ -143,6 +144,28 @@ class PortableBackupCryptoTest {
         )
     }
 
+    /** Whoever made the backup in Auckland was a day ahead of somebody who opens it in Berlin. */
+    @Test
+    fun validatorAcceptsTomorrowButNothingLater() {
+        val today = LocalDate.parse("2026-08-25")
+        val created = "2026-08-25T12:00:00Z"
+        val period = PortablePeriod(id = "00000000-0000-4000-8000-000000000001", createdAt = created, updatedAt = created)
+        val log = PortableDailyLog(id = "00000000-0000-4000-8000-000000000002", createdAt = created, updatedAt = created)
+        fun backupOf(date: String, endDate: String? = null) = PortableBackupPayload(
+            schemaVersion = 1, product = "Lunara", exportedAt = created, settings = PortableLocalSettings(displayName = "Alex"),
+            periods = listOf(period.copy(startDate = date, endDate = endDate)), dailyLogs = listOf(log.copy(localDate = date)),
+        )
+        PortableBackupValidator.validate(backupOf("2026-08-26"), today)
+        PortableBackupValidator.validate(backupOf("2026-08-24", endDate = "2026-08-26"), today)
+        listOf(
+            backupOf("2026-08-27"),
+            backupOf("2026-08-24", endDate = "2026-08-27"),
+            backupOf("2026-08-27").copy(periods = emptyList()),
+        ).forEach { tooLate ->
+            assertThrows(IllegalArgumentException::class.java) { PortableBackupValidator.validate(tooLate, today) }
+        }
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun validatorRejectsDuplicateDailyDates() {
         val log = PortableDailyLog(
@@ -156,7 +179,7 @@ class PortableBackupCryptoTest {
                 schemaVersion = 1,
                 product = "Lunara",
                 exportedAt = "2026-08-25T12:00:00Z",
-                settings = PortableLocalSettings(displayName = "Mia"),
+                settings = PortableLocalSettings(displayName = "Alex"),
                 dailyLogs = listOf(log, log.copy(id = "00000000-0000-4000-8000-000000000003")),
             ),
             today = LocalDate.parse("2026-08-25"),

@@ -12,6 +12,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import de.lunara.app.core.model.AppSession
 import de.lunara.app.core.model.UserRole
+import de.lunara.app.data.repository.CycleSettings
 import de.lunara.app.data.repository.SessionRecoveryPolicy
 import de.lunara.app.notifications.NotificationPreferences
 import kotlinx.coroutines.flow.Flow
@@ -63,6 +64,8 @@ data class AppPreferencesState(
     val localPredictionPaused: Boolean = false,
     val localSpecialMode: String = "NONE",
     val reauthenticationRequired: Boolean = false,
+    /** The period whose missing end was left open on purpose. Lunara does not ask about it again. */
+    val endLeftOpen: String? = null,
 )
 
 @Singleton
@@ -86,31 +89,18 @@ class AppPreferences @Inject constructor(
                     role = role,
                     serverName = values[SERVER_NAME].orEmpty(),
                     serverVersion = values[SERVER_VERSION].orEmpty(),
+                    username = values[USERNAME].orEmpty(),
                 )
             } else null,
             privacyMode = values[PRIVACY_MODE] ?: true,
             useSystemTheme = values[USE_SYSTEM_THEME] ?: true,
             darkMode = values[DARK_MODE] ?: false,
             lastSyncAt = values[LAST_SYNC],
-            notifications = NotificationPreferences(
-                master = values[NOTIFICATION_MASTER] ?: false,
-                periodTomorrow = values[NOTIFICATION_PERIOD_TOMORROW] ?: true,
-                fertileTomorrow = values[NOTIFICATION_FERTILE_TOMORROW] ?: false,
-                dailyLogReminder = values[NOTIFICATION_DAILY_LOG] ?: false,
-                partnerTip = values[NOTIFICATION_PARTNER_TIP] ?: false,
-                reminderHour = (values[NOTIFICATION_HOUR] ?: 9).coerceIn(0, 23),
-                reminderMinute = (values[NOTIFICATION_MINUTE] ?: 0).coerceIn(0, 59),
-                quietStartHour = (values[NOTIFICATION_QUIET_START_HOUR] ?: 22).coerceIn(0, 23),
-                quietStartMinute = (values[NOTIFICATION_QUIET_START_MINUTE] ?: 0).coerceIn(0, 59),
-                quietEndHour = (values[NOTIFICATION_QUIET_END_HOUR] ?: 8).coerceIn(0, 23),
-                quietEndMinute = (values[NOTIFICATION_QUIET_END_MINUTE] ?: 0).coerceIn(0, 59),
-                hideSensitiveContent = values[NOTIFICATION_HIDE_SENSITIVE] ?: true,
-                maxPerDay = (values[NOTIFICATION_MAX_PER_DAY] ?: 2).coerceIn(1, 3),
-            ),
+            notifications = values.reminders(),
             appMode = appMode,
             localFertilityPredictionEnabled = values[LOCAL_FERTILITY_ENABLED] ?: false,
-            localTypicalCycleLength = values[LOCAL_TYPICAL_CYCLE_LENGTH]?.takeIf { it in 15..90 },
-            localTypicalPeriodLength = values[LOCAL_TYPICAL_PERIOD_LENGTH]?.takeIf { it in 1..14 },
+            localTypicalCycleLength = values[LOCAL_TYPICAL_CYCLE_LENGTH]?.takeIf { it in CycleSettings.CYCLE_LENGTHS },
+            localTypicalPeriodLength = values[LOCAL_TYPICAL_PERIOD_LENGTH]?.takeIf { it in CycleSettings.PERIOD_LENGTHS },
             localLutealLength = values[LOCAL_LUTEAL_LENGTH]?.takeIf { it in 8..20 },
             localPredictionPaused = values[LOCAL_PREDICTION_PAUSED] ?: false,
             localSpecialMode = values[LOCAL_SPECIAL_MODE].orEmpty().ifBlank { "NONE" },
@@ -118,6 +108,7 @@ class AppPreferences @Inject constructor(
                 appMode, values[BASE_URL], userId, role,
                 values[REAUTHENTICATION_BASE_URL], values[REAUTHENTICATION_USER_ID], values[REAUTHENTICATION_ROLE],
             ),
+            endLeftOpen = values[END_LEFT_OPEN],
         )
     }
 
@@ -125,6 +116,15 @@ class AppPreferences @Inject constructor(
         context.lunaraDataStore.edit {
             it[APP_MODE] = AppMode.SERVER.name
             it[BASE_URL] = baseUrl
+            it[SERVER_NAME] = serverName
+            it[SERVER_VERSION] = serverVersion
+        }
+    }
+
+    /** Belongs to a server that is still the current one, or is dropped. */
+    suspend fun updateServerDetails(baseUrl: String, serverName: String, serverVersion: String) {
+        context.lunaraDataStore.edit {
+            if (it[BASE_URL] != baseUrl || it[APP_MODE] == AppMode.LOCAL.name) return@edit
             it[SERVER_NAME] = serverName
             it[SERVER_VERSION] = serverVersion
         }
@@ -173,16 +173,15 @@ class AppPreferences @Inject constructor(
      * Creates the single-device tracker identity atomically. Its UUID remains stable across app
      * restarts and is never derived from a device identifier or account service.
      */
-    suspend fun activateLocalMode(displayName: String): AppSession {
+    suspend fun activateLocalMode(): AppSession {
         var session: AppSession? = null
         context.lunaraDataStore.edit { values ->
             val localUserId = LocalIdentityPolicy.resolve(values[LOCAL_USER_ID])
-            val safeDisplayName = displayName.trim().take(120).ifBlank { "Lunara" }
             values[LOCAL_USER_ID] = localUserId
             values[APP_MODE] = AppMode.LOCAL.name
             values[USER_ID] = localUserId
             values[USERNAME] = "local"
-            values[DISPLAY_NAME] = safeDisplayName
+            values[DISPLAY_NAME] = LOCAL_NAME
             values[ROLE] = UserRole.TRACKER.name
             values[SERVER_NAME] = "Lunara"
             values[SERVER_VERSION] = "local"
@@ -190,7 +189,7 @@ class AppPreferences @Inject constructor(
             values.remove(LAST_SYNC)
             session = AppSession(
                 userId = localUserId,
-                displayName = safeDisplayName,
+                displayName = LOCAL_NAME,
                 role = UserRole.TRACKER,
                 serverName = "Lunara",
                 serverVersion = "local",
@@ -199,36 +198,19 @@ class AppPreferences @Inject constructor(
         return requireNotNull(session)
     }
 
-    suspend fun setLocalFertilityPredictionEnabled(expectedUserId: String, enabled: Boolean) {
+    /** The cycle settings of somebody who uses Lunara without an account. */
+    suspend fun setLocalCycleSettings(expectedUserId: String, settings: CycleSettings) {
         context.lunaraDataStore.edit { values ->
             if (
                 values[APP_MODE] == AppMode.LOCAL.name &&
                 values[USER_ID] == expectedUserId &&
                 values[ROLE] == UserRole.TRACKER.name
             ) {
-                values[LOCAL_FERTILITY_ENABLED] = enabled
-            }
-        }
-    }
-
-    /** Solo mode: life phase, known lengths and prediction pause of the local tracker. */
-    suspend fun setLocalCycleSettings(
-        expectedUserId: String,
-        specialMode: String,
-        typicalCycleLength: Int?,
-        typicalPeriodLength: Int?,
-        predictionPaused: Boolean,
-    ) {
-        context.lunaraDataStore.edit { values ->
-            if (
-                values[APP_MODE] == AppMode.LOCAL.name &&
-                values[USER_ID] == expectedUserId &&
-                values[ROLE] == UserRole.TRACKER.name
-            ) {
-                values[LOCAL_SPECIAL_MODE] = specialMode
-                values.putOrRemove(LOCAL_TYPICAL_CYCLE_LENGTH, typicalCycleLength?.takeIf { it in 15..90 })
-                values.putOrRemove(LOCAL_TYPICAL_PERIOD_LENGTH, typicalPeriodLength?.takeIf { it in 1..14 })
-                values[LOCAL_PREDICTION_PAUSED] = predictionPaused
+                values[LOCAL_SPECIAL_MODE] = settings.specialMode
+                values.putOrRemove(LOCAL_TYPICAL_CYCLE_LENGTH, settings.typicalCycleLength?.takeIf { it in CycleSettings.CYCLE_LENGTHS })
+                values.putOrRemove(LOCAL_TYPICAL_PERIOD_LENGTH, settings.typicalPeriodLength?.takeIf { it in CycleSettings.PERIOD_LENGTHS })
+                values[LOCAL_PREDICTION_PAUSED] = settings.predictionPaused
+                values[LOCAL_FERTILITY_ENABLED] = settings.fertilityEstimated
             }
         }
     }
@@ -265,6 +247,10 @@ class AppPreferences @Inject constructor(
         }
     }
 
+    suspend fun leaveEndOpen(expectedUserId: String, periodId: String) {
+        context.lunaraDataStore.edit { if (it[USER_ID] == expectedUserId) it[END_LEFT_OPEN] = periodId }
+    }
+
     suspend fun setLastSync(instant: String) {
         context.lunaraDataStore.edit { it[LAST_SYNC] = instant }
     }
@@ -274,19 +260,10 @@ class AppPreferences @Inject constructor(
         context.lunaraDataStore.edit { it.remove(LAST_SYNC) }
     }
 
-    suspend fun setNotificationPreferences(
-        expectedUserId: String,
-        requested: NotificationPreferences,
-    ) {
+    /** Works on what is stored, so that two quick changes do not undo each other. */
+    suspend fun changeReminders(expectedUserId: String, change: (NotificationPreferences) -> NotificationPreferences) {
         context.lunaraDataStore.edit { values ->
-            values.writeNotificationPreferencesForSession(expectedUserId, requested)
-        }
-    }
-
-    suspend fun clearAccount() {
-        context.lunaraDataStore.edit { values ->
-            listOf(USER_ID, USERNAME, DISPLAY_NAME, ROLE, BASE_URL, SERVER_NAME, SERVER_VERSION, LAST_SYNC)
-                .forEach(values::remove)
+            values.writeNotificationPreferencesForSession(expectedUserId, change(values.reminders()))
         }
     }
 
@@ -295,6 +272,9 @@ class AppPreferences @Inject constructor(
     }
 
     internal companion object {
+        /** Without an account there is nobody to tell apart, so the app does not ask for a name. */
+        private const val LOCAL_NAME = "Lunara"
+
         val BASE_URL = stringPreferencesKey("server.base_url")
         val SERVER_NAME = stringPreferencesKey("server.name")
         val SERVER_VERSION = stringPreferencesKey("server.version")
@@ -309,6 +289,7 @@ class AppPreferences @Inject constructor(
         val USE_SYSTEM_THEME = booleanPreferencesKey("appearance.system")
         val DARK_MODE = booleanPreferencesKey("appearance.dark")
         val LAST_SYNC = stringPreferencesKey("sync.last_success")
+        val END_LEFT_OPEN = stringPreferencesKey("periods.end_left_open")
         val APP_MODE = stringPreferencesKey("app.mode")
         val LOCAL_USER_ID = stringPreferencesKey("local.user_id")
         val LOCAL_FERTILITY_ENABLED = booleanPreferencesKey("local.profile.fertility_enabled")
@@ -336,6 +317,22 @@ class AppPreferences @Inject constructor(
 private fun MutablePreferences.putOrRemove(key: Preferences.Key<Int>, value: Int?) {
     if (value == null) remove(key) else this[key] = value
 }
+
+private fun Preferences.reminders() = NotificationPreferences(
+    master = this[AppPreferences.NOTIFICATION_MASTER] ?: false,
+    periodTomorrow = this[AppPreferences.NOTIFICATION_PERIOD_TOMORROW] ?: true,
+    fertileTomorrow = this[AppPreferences.NOTIFICATION_FERTILE_TOMORROW] ?: false,
+    dailyLogReminder = this[AppPreferences.NOTIFICATION_DAILY_LOG] ?: false,
+    partnerTip = this[AppPreferences.NOTIFICATION_PARTNER_TIP] ?: false,
+    reminderHour = (this[AppPreferences.NOTIFICATION_HOUR] ?: 9).coerceIn(0, 23),
+    reminderMinute = (this[AppPreferences.NOTIFICATION_MINUTE] ?: 0).coerceIn(0, 59),
+    quietStartHour = (this[AppPreferences.NOTIFICATION_QUIET_START_HOUR] ?: 22).coerceIn(0, 23),
+    quietStartMinute = (this[AppPreferences.NOTIFICATION_QUIET_START_MINUTE] ?: 0).coerceIn(0, 59),
+    quietEndHour = (this[AppPreferences.NOTIFICATION_QUIET_END_HOUR] ?: 8).coerceIn(0, 23),
+    quietEndMinute = (this[AppPreferences.NOTIFICATION_QUIET_END_MINUTE] ?: 0).coerceIn(0, 59),
+    hideSensitiveContent = this[AppPreferences.NOTIFICATION_HIDE_SENSITIVE] ?: true,
+    maxPerDay = (this[AppPreferences.NOTIFICATION_MAX_PER_DAY] ?: 2).coerceIn(1, 3),
+)
 
 internal fun MutablePreferences.writeNotificationPreferencesForSession(
     expectedUserId: String,

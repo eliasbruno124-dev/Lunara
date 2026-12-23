@@ -2,493 +2,266 @@ package de.lunara.app.ui.onboarding
 
 import android.content.Intent
 import androidx.lifecycle.ViewModel
-import de.lunara.app.core.locale.AppLanguage
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.lunara.app.BuildConfig
-import de.lunara.app.core.network.ServerAddressException
+import de.lunara.app.core.locale.AppLanguage
+import de.lunara.app.core.network.InvitationLink
 import de.lunara.app.core.network.ServerAddressParser
-import de.lunara.app.core.network.ServerChangeConfirmationRequired
-import de.lunara.app.data.remote.dto.MetaDto
-import de.lunara.app.data.repository.ApiException
 import de.lunara.app.data.repository.AuthentikLoginResult
 import de.lunara.app.data.repository.ConnectionRepository
-import de.lunara.app.data.repository.shouldClearPendingInvitationAfterOidcFailure
+import de.lunara.app.data.repository.SignInCancelledException
 import de.lunara.app.security.limitAccountPasswordInput
-import de.lunara.app.security.AuthentikAuthorizationException
+import java.util.Locale
+import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.net.SocketTimeoutException
-import java.net.UnknownHostException
-import java.util.Locale
-import javax.inject.Inject
-import javax.net.ssl.SSLException
 
-enum class OnboardingStage { INTRO, LOCAL, SERVER, AUTH }
-enum class AuthMode { LOGIN, SETUP, REGISTER, JOIN }
-enum class OnboardingError {
-    INVALID_URL,
-    HTTPS_REQUIRED,
-    INCOMPLETE_CREDENTIALS,
-    CREDENTIALS_REQUIRE_HTTPS,
-    QR_CREDENTIALS,
-    QR_CAMERA,
-    DNS,
-    TLS,
-    TIMEOUT,
-    GATEWAY_AUTH,
-    GATEWAY_AUTH_JOIN,
-    API,
-    USERNAME,
-    USERNAME_IN_USE,
-    PASSWORD_REQUIRED,
-    PASSWORD,
-    DISPLAY_NAME,
-    BOOTSTRAP_TOKEN,
-    BOOTSTRAP_REJECTED,
-    SETUP_COMPLETE,
-    INVITATION_CODE,
-    INVITATION_INVALID,
-    INVITATION_UNAVAILABLE,
-    INVITATION_ACCOUNT_NOT_EMPTY,
-    INVITATION_ACCEPT_CONFLICT,
-    PARTNER_ALREADY_CONNECTED,
-    INVALID_CREDENTIALS,
-    REGISTRATION_UNAVAILABLE,
-    OIDC_CANCELLED,
-    OIDC_NOT_LINKED,
-    OIDC_FAILED,
-    GENERIC,
-}
-
-data class OnboardingUiState(
-    val stage: OnboardingStage = OnboardingStage.INTRO,
-    val language: String = AppLanguage.DEFAULT,
-    // Deliberately blank: a production server or credential-bearing gateway URL must never
-    // appear in a distributable APK or be silently selected for a new user.
-    val serverUrl: String = "",
-    val allowInsecureHttp: Boolean = false,
-    val isBusy: Boolean = false,
-    val meta: MetaDto? = null,
-    val authMode: AuthMode = AuthMode.LOGIN,
-    val username: String = "",
-    val password: String = "",
-    val displayName: String = "",
-    val bootstrapToken: String = "",
-    val invitationCode: String = "",
-    val invitationConfirmationReady: Boolean = false,
-    val authentikGatewayReady: Boolean = false,
-    val serverChangeConfirmationRequired: Boolean = false,
-    val error: OnboardingError? = null,
-)
-
+/** Everything before the first screen. What is typed here lives in memory only. */
 @HiltViewModel
-class OnboardingViewModel @Inject constructor(
-    private val connectionRepository: ConnectionRepository,
-) : ViewModel() {
+class OnboardingViewModel @Inject constructor(private val connection: ConnectionRepository) : ViewModel(), OnboardingActions {
     private val _state = MutableStateFlow(OnboardingUiState())
     val state: StateFlow<OnboardingUiState> = _state.asStateFlow()
 
-    /** Mirrors the language the UI is currently shown in; persisting it is the caller's job. */
-    fun chooseLanguage(language: String) {
+    private val _browser = Channel<Intent>(Channel.CONFLATED)
+
+    /** Sign-in pages to open. The screen that is visible then opens them, also after a rotation. */
+    val browser: Flow<Intent> = _browser.receiveAsFlow()
+
+    /** Asked for with a button of its own. After a restart of the app the answer is no. */
+    private var createsProviderAccount = false
+    private var request: Job? = null
+
+    fun showsLanguage(language: String) {
         require(AppLanguage.isSupported(language))
         _state.update { it.copy(language = language) }
     }
 
-    fun continueFromIntro() = _state.update { it.copy(stage = OnboardingStage.SERVER, error = null) }
-    fun beginLocalSetup() = _state.update { it.copy(stage = OnboardingStage.LOCAL, error = null) }
-    fun back() = _state.update {
-        it.copy(
-            stage = when (it.stage) {
-                OnboardingStage.AUTH -> OnboardingStage.SERVER
-                OnboardingStage.LOCAL, OnboardingStage.SERVER -> OnboardingStage.INTRO
-                OnboardingStage.INTRO -> OnboardingStage.INTRO
-            },
-            error = null,
-        )
-    }
-    fun setServerUrl(value: String) = _state.update {
-        it.copy(
-            serverUrl = value,
-            error = null,
-            meta = null,
-            authentikGatewayReady = false,
-            serverChangeConfirmationRequired = false,
-        )
-    }
-    fun acceptScannedServerUrl(value: String) {
-        val parsed = runCatching { ServerAddressParser.parse(value, BuildConfig.ALLOW_INSECURE_HTTP) }.getOrNull()
-        if (parsed == null) {
-            _state.update { it.copy(error = OnboardingError.INVALID_URL) }
-        } else if (parsed.gatewayCredentials != null) {
-            _state.update { it.copy(error = OnboardingError.QR_CREDENTIALS) }
-        } else {
-            _state.update { it.copy(serverUrl = parsed.baseUrl, error = null, meta = null) }
+    override fun chooseLocal() = _state.update { it.copy(stage = OnboardingStage.LOCAL, error = null) }
+
+    override fun chooseServer(invited: Boolean) =
+        _state.update { it.copy(stage = OnboardingStage.SERVER, invited = invited, error = null) }
+
+    override fun back() {
+        val current = _state.value
+        // The search for a server can be given up. A sign-in that is on its way cannot be taken back.
+        if (current.isBusy && current.stage != OnboardingStage.SERVER) return
+        request?.cancel()
+        _state.value = when (current.stage) {
+            OnboardingStage.ACCOUNT -> current.copy(
+                stage = OnboardingStage.SERVER,
+                password = "",
+                bootstrapToken = "",
+                confirmInvitationAs = null,
+                error = null,
+            )
+            else -> current.copy(stage = OnboardingStage.WELCOME, isBusy = false, error = null)
         }
     }
-    fun setAllowHttp(value: Boolean) = _state.update { it.copy(allowInsecureHttp = value, error = null) }
-    fun setAuthMode(value: AuthMode) {
-        if (value != AuthMode.JOIN) connectionRepository.clearPendingInvitation()
-        _state.update { state ->
-            if (value == AuthMode.REGISTER && !registrationAvailable(state)) {
-                state.copy(error = OnboardingError.REGISTRATION_UNAVAILABLE, password = "")
-            } else {
-                state.copy(
-                    authMode = value,
-                    password = "",
-                    invitationConfirmationReady = false,
-                    error = null,
+
+    override fun startLocally() = work({ OnboardingError.GENERIC }) {
+        connection.startLocalMode()
+        startOver()
+    }
+
+    override fun enterServer(address: String) =
+        _state.update { it.copy(serverUrl = address, meta = null, authentikGatewayReady = false, error = null) }
+
+    override fun allowHttp(allow: Boolean) = _state.update { it.copy(allowInsecureHttp = allow, error = null) }
+
+    override fun connect() {
+        val entered = _state.value
+        val invitation = InvitationLink.parse(entered.serverUrl)
+        work(::connectionProblem) {
+            val address = ServerAddressParser.parse(
+                raw = invitation?.server ?: entered.serverUrl,
+                allowInsecureHttp = BuildConfig.ALLOW_INSECURE_HTTP && entered.allowInsecureHttp,
+            )
+            val meta = connection.testAndSaveConnection(address)
+            val gatewayReady = authentikJoinPolicy(meta) == AuthentikJoinPolicy.LEGACY_OPTIONAL && connection.hasAuthentikGatewaySession()
+            _state.update {
+                it.copy(
+                    stage = OnboardingStage.ACCOUNT,
+                    meta = meta,
+                    serverUrl = address.baseUrl,
+                    authMode = when {
+                        meta.setupRequired -> AuthMode.SETUP
+                        invitation != null || it.invited -> AuthMode.JOIN
+                        else -> AuthMode.LOGIN
+                    },
+                    invitationCode = invitation?.code ?: it.invitationCode,
+                    authentikGatewayReady = gatewayReady,
                 )
             }
         }
     }
-    fun setUsername(value: String) = _state.update { it.copy(username = value.take(64), error = null) }
-    fun setPassword(value: String) = _state.update {
-        it.copy(password = limitAccountPasswordInput(value), error = null)
-    }
-    fun setDisplayName(value: String) = _state.update { it.copy(displayName = value.take(120), error = null) }
-    fun setBootstrapToken(value: String) = _state.update { it.copy(bootstrapToken = value.take(256), error = null) }
-    fun setInvitationCode(value: String) = _state.update {
-        it.copy(invitationCode = value.take(512), invitationConfirmationReady = false, error = null)
-    }
-    fun reportInvalidInvitationQr() = _state.update { it.copy(error = OnboardingError.INVITATION_CODE) }
-    fun reportQrCameraUnavailable() = _state.update { it.copy(error = OnboardingError.QR_CAMERA) }
 
-    fun submitLocalSetup() {
-        val snapshot = _state.value
-        if (snapshot.isBusy) return
-        if (snapshot.displayName.trim().length !in 1..120) {
-            _state.update { it.copy(error = OnboardingError.DISPLAY_NAME) }
-            return
-        }
-        _state.update { it.copy(isBusy = true, error = null) }
-        viewModelScope.launch {
-            runCatching { connectionRepository.startLocalMode(snapshot.displayName) }
-                .onSuccess { resetForNewSession() }
-                .onFailure {
-                    _state.update { state -> state.copy(isBusy = false, error = OnboardingError.GENERIC) }
-                }
+    /** A scanned code is an invitation, the address of a server or nothing Lunara knows. */
+    fun acceptScan(text: String) {
+        val current = _state.value
+        val code = InvitationLink.codeFor(current.serverUrl, text)
+        if (current.stage == OnboardingStage.ACCOUNT && code != null) return enterInvitationCode(code)
+        if (InvitationLink.parse(text) != null) return connectTo(text)
+        val address = text.takeIf { "://" in it }
+            ?.let { runCatching { ServerAddressParser.parse(it, BuildConfig.ALLOW_INSECURE_HTTP) }.getOrNull() }
+        when {
+            address == null -> report(OnboardingError.QR_UNKNOWN)
+            address.gatewayCredentials != null -> report(OnboardingError.QR_CREDENTIALS)
+            else -> connectTo(address.baseUrl)
         }
     }
 
-    fun testConnection(confirmServerChange: Boolean = false) {
-        val snapshot = _state.value
-        val parsed = runCatching {
-            ServerAddressParser.parse(
-                snapshot.serverUrl,
-                allowInsecureHttp = BuildConfig.ALLOW_INSECURE_HTTP && snapshot.allowInsecureHttp,
-            )
-        }.getOrElse {
-            _state.update { state -> state.copy(error = mapError(it)) }
-            return
-        }
-        _state.update { it.copy(isBusy = true, error = null, serverChangeConfirmationRequired = false) }
-        viewModelScope.launch {
-            runCatching {
-                val meta = connectionRepository.testAndSaveConnection(parsed, confirmServerChange)
-                val gatewayReady = if (
-                    authentikJoinPolicy(meta) == AuthentikJoinPolicy.LEGACY_OPTIONAL
-                ) {
-                    connectionRepository.hasAuthentikGatewaySession()
-                } else {
-                    false
-                }
-                meta to gatewayReady
+    private fun connectTo(address: String) {
+        enterServer(address)
+        connect()
+    }
+
+    fun reportBlockedCamera() = report(OnboardingError.QR_CAMERA)
+
+    override fun switchTo(mode: AuthMode) {
+        if (mode != AuthMode.JOIN) connection.clearPendingInvitation()
+        _state.update { it.copy(authMode = mode, password = "", confirmInvitationAs = null, error = null) }
+    }
+
+    override fun enterName(name: String) = _state.update { it.copy(displayName = name, error = null) }
+    override fun enterUsername(username: String) = _state.update { it.copy(username = username, error = null) }
+    override fun enterPassword(password: String) =
+        _state.update { it.copy(password = limitAccountPasswordInput(password), error = null) }
+    override fun enterSetupCode(code: String) = _state.update { it.copy(bootstrapToken = code, error = null) }
+
+    /** A pasted link of this server is as good as its code. */
+    override fun enterInvitationCode(code: String) = _state.update {
+        val link = InvitationLink.parse(code)
+        it.copy(
+            invitationCode = if (link == null) code else InvitationLink.codeFor(it.serverUrl, code) ?: code,
+            confirmInvitationAs = null,
+            error = null,
+        )
+    }
+
+    override fun submit() {
+        val form = _state.value
+        if (form.isBusy) return
+        validateOnboardingForm(form)?.let { return report(it) }
+        if (form.confirmInvitationAs != null) return acceptInvitation(form)
+        // Where the provider owns the accounts there is no hidden second way in.
+        if (!requiresLocalIdentityFields(form)) return
+        work({ accountProblem(it, form.authMode, form.meta) }) {
+            when (form.authMode) {
+                AuthMode.LOGIN -> connection.login(form.username, form.password)
+                AuthMode.SETUP -> connection.setup(form.bootstrapToken, form.username, form.displayName, form.password, form.language)
+                AuthMode.REGISTER -> connection.register(form.username, form.displayName, form.password, form.language)
+                AuthMode.JOIN -> connection.join(
+                    invitationCode = requireNotNull(InvitationLink.codeFor(form.serverUrl, form.invitationCode)),
+                    username = form.username,
+                    displayName = form.displayName,
+                    password = form.password,
+                    language = form.language,
+                )
             }
-                .onSuccess { (meta, authentikGatewayReady) ->
-                    _state.update {
-                        it.copy(
-                            isBusy = false,
-                            stage = OnboardingStage.AUTH,
-                            meta = meta,
-                            serverUrl = parsed.baseUrl,
-                            authMode = if (meta.setupRequired) AuthMode.SETUP else AuthMode.LOGIN,
-                            authentikGatewayReady = authentikGatewayReady,
-                            error = null,
-                        )
-                    }
-                }
-                .onFailure { failure ->
-                    _state.update {
-                        if (failure is ServerChangeConfirmationRequired) {
-                            it.copy(isBusy = false, serverChangeConfirmationRequired = true, error = null)
-                        } else {
-                            it.copy(isBusy = false, error = mapError(failure))
-                        }
-                    }
-                }
+            startOver()
         }
     }
 
-    fun confirmServerChange() = testConnection(confirmServerChange = true)
-    fun cancelServerChange() = _state.update { it.copy(serverChangeConfirmationRequired = false) }
-
-    fun submitAuthentication() {
-        val snapshot = _state.value
-        if (snapshot.isBusy) return
-        if (snapshot.invitationConfirmationReady) {
-            val code = parseInvitationQrPayload(snapshot.invitationCode, snapshot.serverUrl) ?: run {
-                _state.update { it.copy(error = OnboardingError.INVITATION_CODE) }
-                return
-            }
-            _state.update { it.copy(isBusy = true, error = null) }
-            viewModelScope.launch {
-                runCatching { connectionRepository.acceptInvitation(code) }
-                    .onSuccess { resetForNewSession() }
-                    .onFailure { failure ->
-                        _state.update { it.copy(isBusy = false, error = mapInvitationAcceptanceError(failure)) }
-                    }
-            }
-            return
-        }
-        // Current Authentik-primary servers complete LOGIN and JOIN through the
-        // browser callback. There is intentionally no hidden local-credential
-        // fallback behind the primary OIDC UI.
-        if (
-            usesPrimaryAuthentikIdentity(snapshot.meta) &&
-            snapshot.authMode in setOf(AuthMode.LOGIN, AuthMode.JOIN)
-        ) {
-            _state.update { it.copy(error = OnboardingError.OIDC_FAILED) }
-            return
-        }
-        val validationError = validateOnboardingForm(snapshot)
-        if (validationError != null) {
-            _state.update { it.copy(error = validationError) }
-            return
-        }
-        _state.update { it.copy(isBusy = true, error = null) }
-        viewModelScope.launch {
-            runCatching {
-                when (snapshot.authMode) {
-                    AuthMode.LOGIN -> connectionRepository.login(snapshot.username, snapshot.password)
-                    AuthMode.SETUP -> connectionRepository.setup(
-                        snapshot.bootstrapToken,
-                        snapshot.username,
-                        snapshot.displayName,
-                        snapshot.password,
-                        snapshot.language,
-                    )
-                    AuthMode.REGISTER -> connectionRepository.register(
-                        snapshot.username,
-                        snapshot.displayName,
-                        snapshot.password,
-                        snapshot.language,
-                    )
-                    AuthMode.JOIN -> connectionRepository.join(
-                        requireNotNull(parseInvitationQrPayload(snapshot.invitationCode, snapshot.serverUrl)),
-                        snapshot.username,
-                        snapshot.displayName,
-                        snapshot.password,
-                        snapshot.language,
-                    )
-                }
-            }.onSuccess {
-                resetForNewSession()
-            }.onFailure { failure ->
-                _state.update { state ->
-                    val mappedError = mapAuthenticationError(failure, snapshot.authMode)
-                    // Fail closed against an unexpectedly stale intermediary/meta response:
-                    // the authoritative setup endpoint can move the UI straight to login.
-                    authenticationFailureState(state, mappedError)
-                }
-            }
-        }
+    private fun acceptInvitation(form: OnboardingUiState) = work(::acceptanceProblem) {
+        connection.acceptInvitation(requireNotNull(InvitationLink.codeFor(form.serverUrl, form.invitationCode)))
+        startOver()
     }
 
-    fun beginAuthentikLogin(onReady: (Intent) -> Unit) {
-        val snapshot = _state.value
-        val oidc = snapshot.meta?.oidc
-        val gatewayJoinPolicy = authentikJoinPolicy(snapshot.meta)
-        if (
-            snapshot.isBusy ||
-            snapshot.authMode !in setOf(AuthMode.LOGIN, AuthMode.JOIN) ||
-            oidc == null ||
-            (snapshot.authMode == AuthMode.JOIN &&
-                (gatewayJoinPolicy == AuthentikJoinPolicy.NONE || snapshot.authentikGatewayReady))
-        ) return
-        val invitationForOidc = if (usesPrimaryAuthentikIdentity(snapshot.meta) && snapshot.authMode == AuthMode.JOIN) {
-            parseInvitationQrPayload(snapshot.invitationCode, snapshot.serverUrl) ?: run {
-                _state.update { it.copy(error = OnboardingError.INVITATION_CODE) }
-                return
-            }
+    override fun useProvider(newAccount: Boolean) {
+        val form = _state.value
+        val oidc = form.meta?.oidc ?: return
+        val invitation = if (usesPrimaryAuthentikIdentity(form.meta) && form.authMode == AuthMode.JOIN) {
+            InvitationLink.codeFor(form.serverUrl, form.invitationCode) ?: return report(OnboardingError.INVITATION_CODE)
         } else {
             null
         }
-        if (shouldClearPendingInvitationBeforeOidc(invitationForOidc)) {
-            connectionRepository.clearPendingInvitation()
-        } else {
-            connectionRepository.rememberPendingInvitation(requireNotNull(invitationForOidc))
-        }
-        _state.update { it.copy(isBusy = true, error = null) }
-        viewModelScope.launch {
-            runCatching { connectionRepository.authentikAuthorizationIntent(oidc) }
-                .onSuccess { intent ->
-                    _state.update { it.copy(isBusy = false) }
-                    onReady(intent)
-                }
-                .onFailure {
-                    connectionRepository.clearPendingInvitation()
-                    _state.update { state -> state.copy(isBusy = false, error = OnboardingError.OIDC_FAILED) }
-                }
+        // An ordinary sign-in must never inherit an invitation that somebody gave up on.
+        if (invitation == null) connection.clearPendingInvitation() else connection.rememberPendingInvitation(invitation)
+        createsProviderAccount = newAccount
+        work({ OnboardingError.OIDC_FAILED }) {
+            try {
+                _browser.send(connection.authentikAuthorizationIntent(oidc))
+            } catch (failure: Exception) {
+                connection.clearPendingInvitation()
+                throw failure
+            }
         }
     }
 
-    fun completeAuthentikLogin(result: Intent?) {
-        val snapshot = _state.value
-        val continuation = invitationOidcContinuation(snapshot, connectionRepository.pendingInvitationCode())
-        // A restored AppAuth callback has no reliable in-memory meta/auth-mode.
-        // The encrypted invitation proof is authoritative for this one callback.
-        val mode = if (continuation != null) AuthMode.JOIN else snapshot.authMode
-        val primaryIdentity = continuation != null || usesPrimaryAuthentikIdentity(snapshot.meta)
-        val gatewayJoinPolicy = authentikJoinPolicy(snapshot.meta)
-        if (snapshot.isBusy) return
-        val invitationCode = continuation?.code
-        _state.update { it.copy(isBusy = true, error = null) }
-        viewModelScope.launch {
-            runCatching {
-                connectionRepository.authentikLogin(
+    fun returnFromBrowser(result: Intent?) {
+        val before = _state.value
+        val invitation = invitationAfterBrowser(before, connection.pendingInvitationCode())
+        val providerOwnsAccounts = invitation != null || usesPrimaryAuthentikIdentity(before.meta)
+        val mode = if (invitation != null) AuthMode.JOIN else before.authMode
+        work({ providerProblem(it, mode, providerOwnsAccounts) }) {
+            val outcome = try {
+                connection.authentikLogin(
                     result = result,
-                    invitationCode = invitationCode,
-                    preferredLanguage = if (primaryIdentity) {
-                        snapshot.language.uppercase(Locale.ROOT)
-                    } else {
-                        null
-                    },
-                    // Creation is deliberately distinct from invitation
-                    // redemption. Only a primary Authentik LOGIN may create a
-                    // missing TRACKER projection; JOIN always needs its code.
+                    invitationCode = invitation,
+                    preferredLanguage = before.language.uppercase(Locale.ROOT).takeIf { providerOwnsAccounts },
                     createIfMissing = true.takeIf {
-                        continuation == null && primaryIdentity && shouldCreateMissingAuthentikTracker(snapshot.meta, mode)
+                        invitation == null && mode == AuthMode.LOGIN && createsProviderAccount && offersProviderRegistration(before.meta)
                     },
-                    allowLegacyGatewayPreparation = continuation == null && !primaryIdentity,
+                    allowLegacyGatewayPreparation = !providerOwnsAccounts,
                 )
+            } catch (failure: Exception) {
+                // A failure must not turn a later sign-in into an invitation.
+                connection.clearPendingInvitation()
+                throw failure
             }
-                .onSuccess { outcome ->
-                    when (outcome) {
-                        is AuthentikLoginResult.SignedIn -> resetForNewSession()
-                        AuthentikLoginResult.InvitationConfirmationRequired -> _state.update {
-                            it.copy(
-                                stage = OnboardingStage.AUTH,
-                                authMode = AuthMode.JOIN,
-                                invitationCode = requireNotNull(invitationCode),
-                                isBusy = false,
-                                invitationConfirmationReady = true,
-                                error = null,
-                            )
-                        }
-                        AuthentikLoginResult.LegacyGatewayPrepared -> _state.update {
-                            if (
-                                mode == AuthMode.JOIN &&
-                                gatewayJoinPolicy == AuthentikJoinPolicy.LEGACY_OPTIONAL
-                            ) {
-                                it.copy(isBusy = false, authentikGatewayReady = true, error = null)
-                            } else {
-                                it.copy(isBusy = false, error = OnboardingError.OIDC_NOT_LINKED)
-                            }
-                        }
-                    }
+            when (outcome) {
+                is AuthentikLoginResult.SignedIn -> startOver()
+                is AuthentikLoginResult.InvitationConfirmationRequired -> _state.update {
+                    it.copy(
+                        stage = OnboardingStage.ACCOUNT,
+                        authMode = AuthMode.JOIN,
+                        invitationCode = requireNotNull(invitation),
+                        confirmInvitationAs = outcome.displayName,
+                    )
                 }
-                .onFailure { failure ->
-                    // A committed partner provisioning keeps its proof through a transient
-                    // post-commit role refresh failure. Actual callback/auth failures must
-                    // never turn a later ordinary OIDC login into invitation redemption.
-                    if (shouldClearPendingInvitationAfterOidcFailure(failure)) {
-                        connectionRepository.clearPendingInvitation()
+                AuthentikLoginResult.LegacyGatewayPrepared -> _state.update {
+                    if (mode == AuthMode.JOIN && authentikJoinPolicy(before.meta) == AuthentikJoinPolicy.LEGACY_OPTIONAL) {
+                        it.copy(authentikGatewayReady = true)
+                    } else {
+                        it.copy(error = OnboardingError.OIDC_NOT_LINKED)
                     }
-                    _state.update {
-                        it.copy(
-                            isBusy = false,
-                            error = mapAuthentikError(failure, mode, primaryIdentity),
-                        )
-                    }
-                }
-        }
-    }
-
-    private fun mapAuthentikError(
-        error: Throwable,
-        mode: AuthMode,
-        primaryIdentity: Boolean,
-    ): OnboardingError = when {
-        error is AuthentikAuthorizationException &&
-            error.message?.contains("cancel", ignoreCase = true) == true -> OnboardingError.OIDC_CANCELLED
-        primaryIdentity && mode == AuthMode.JOIN && error is ApiException && error.status == 404 ->
-            OnboardingError.INVITATION_INVALID
-        primaryIdentity && mode == AuthMode.JOIN && error is ApiException && error.status == 410 ->
-            OnboardingError.INVITATION_UNAVAILABLE
-        primaryIdentity && mode == AuthMode.JOIN && error is ApiException && error.status == 409 ->
-            OnboardingError.PARTNER_ALREADY_CONNECTED
-        primaryIdentity && mode == AuthMode.LOGIN && error is ApiException && error.status == 403 ->
-            OnboardingError.REGISTRATION_UNAVAILABLE
-        error is ApiException && error.status in setOf(401, 404) -> OnboardingError.OIDC_NOT_LINKED
-        else -> OnboardingError.OIDC_FAILED
-    }
-
-    private fun mapAuthenticationError(error: Throwable, mode: AuthMode): OnboardingError {
-        if (error is ApiException && mode == AuthMode.SETUP) {
-            if (error.status == 401) return OnboardingError.BOOTSTRAP_REJECTED
-            if (error.status == 409) return OnboardingError.SETUP_COMPLETE
-        }
-        if (error is ApiException && mode == AuthMode.LOGIN && error.status == 401) {
-            return OnboardingError.INVALID_CREDENTIALS
-        }
-        if (error is ApiException && mode == AuthMode.REGISTER) {
-            if (error.status == 403) return OnboardingError.REGISTRATION_UNAVAILABLE
-            if (error.status == 409) return OnboardingError.USERNAME_IN_USE
-        }
-        if (error is ApiException && mode == AuthMode.JOIN) {
-            if (error.status == 404) return OnboardingError.INVITATION_INVALID
-            if (error.status == 410) return OnboardingError.INVITATION_UNAVAILABLE
-            if (error.status == 403) return OnboardingError.INVITATION_ACCOUNT_NOT_EMPTY
-            if (error.status == 409) {
-                return if (error.message?.contains("username", ignoreCase = true) == true) {
-                    OnboardingError.USERNAME_IN_USE
-                } else {
-                    OnboardingError.PARTNER_ALREADY_CONNECTED
                 }
             }
-            gatewayJoinRecoveryError(
-                mode = mode,
-                failure = error,
-                gatewayOidcAvailable = _state.value.meta?.let {
-                    authentikJoinPolicy(it) != AuthentikJoinPolicy.NONE
-                } == true,
-            )?.let { return it }
         }
-        return mapError(error)
     }
 
-    private fun mapInvitationAcceptanceError(error: Throwable): OnboardingError = when {
-        error is ApiException && error.status == 404 -> OnboardingError.INVITATION_INVALID
-        error is ApiException && error.status == 410 -> OnboardingError.INVITATION_UNAVAILABLE
-        // A move conflict can mean data, a non-standalone source, a self-invite,
-        // or an occupied target. Do not expose or infer server-side relationship data.
-        error is ApiException && error.status == 409 -> OnboardingError.INVITATION_ACCEPT_CONFLICT
-        error is ApiException && error.status == 403 -> OnboardingError.INVITATION_ACCOUNT_NOT_EMPTY
-        else -> mapError(error)
+    private fun report(problem: OnboardingError) = _state.update { it.copy(error = problem) }
+
+    /** Signed in. Nothing of the form is kept, and the next sign-in starts from the beginning. */
+    private fun startOver() {
+        createsProviderAccount = false
+        _state.update { OnboardingUiState(language = it.language) }
     }
 
-    fun resetForNewSession() {
-        val language = _state.value.language
-        _state.value = OnboardingUiState(language = language)
-    }
-
-    private fun mapError(error: Throwable): OnboardingError = when (error) {
-        ServerAddressException.InvalidUrl -> OnboardingError.INVALID_URL
-        ServerAddressException.HttpsRequired -> OnboardingError.HTTPS_REQUIRED
-        ServerAddressException.IncompleteCredentials -> OnboardingError.INCOMPLETE_CREDENTIALS
-        ServerAddressException.CredentialsRequireHttps -> OnboardingError.CREDENTIALS_REQUIRE_HTTPS
-        is UnknownHostException -> OnboardingError.DNS
-        is SSLException -> OnboardingError.TLS
-        is SocketTimeoutException -> OnboardingError.TIMEOUT
-        is ApiException -> if (error.status in 300..399 || error.status == 401 || error.status == 403) {
-            OnboardingError.GATEWAY_AUTH
-        } else {
-            OnboardingError.API
+    /** One request at a time. Whatever fails ends on the page it was started from. */
+    private fun work(problem: (Throwable) -> OnboardingError, block: suspend () -> Unit) {
+        if (_state.value.isBusy) return
+        _state.update { it.copy(isBusy = true, error = null) }
+        request = viewModelScope.launch {
+            try {
+                block()
+                _state.update { it.copy(isBusy = false) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: SignInCancelledException) {
+                _state.update { it.copy(isBusy = false) }
+            } catch (failure: Exception) {
+                _state.update { authenticationFailureState(it, problem(failure)) }
+            }
         }
-        else -> OnboardingError.GENERIC
     }
 }

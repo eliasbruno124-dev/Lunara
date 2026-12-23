@@ -5,7 +5,7 @@ import de.lunara.app.data.preferences.AppMode
 import de.lunara.app.data.preferences.AppPreferencesState
 import java.net.URI
 
-class SessionRecoveryCancelledException : Exception("Session recovery was cancelled")
+class SignInCancelledException : Exception("The sign-in in the browser was cancelled")
 
 internal data class RecoveryIdentity(val baseUrl: String, val userId: String, val role: UserRole)
 

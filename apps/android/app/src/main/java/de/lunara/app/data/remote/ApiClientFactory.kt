@@ -4,6 +4,7 @@ import de.lunara.app.core.network.GatewayCredentials
 import de.lunara.app.core.security.SecureCookieJar
 import de.lunara.app.security.AuthentikAuthManager
 import okhttp3.Authenticator
+import okhttp3.ConnectionPool
 import okhttp3.Credentials
 import okhttp3.Dispatcher
 import okhttp3.Interceptor
@@ -68,36 +69,22 @@ internal data class GatewayOrigin(
     }
 }
 
-internal object GatewayHeaderPolicy {
-    fun shouldAttach(
-        credentialsPresent: Boolean,
-        requestMatchesOrigin: Boolean,
-        existingAuthorization: String?,
-    ): Boolean = credentialsPresent && requestMatchesOrigin && existingAuthorization == null
-}
-
 /**
- * A reverse proxy may redirect anonymous API traffic to an HTML login page. Cookies set
- * during that anonymous redirect are not proof of authentication, so the app password is sent
- * preemptively on every request to the configured server origin and never to another origin.
+ * Adds a credential to requests to [origin] and to nowhere else. What a request already carries stays.
+ *
+ * The gateway gets its part with every request, without waiting to be asked: a proxy may send somebody
+ * it does not know to a sign-in page instead, and the cookies it sets on the way prove nothing.
  */
-private class PreemptiveGatewayHeaderInterceptor(
-    private val credentials: GatewayCredentials?,
-    private val bearerProvider: () -> String?,
-    private val expectedOrigin: GatewayOrigin,
+internal class CredentialHeader(
+    private val origin: GatewayOrigin,
+    private val name: String,
+    private val value: () -> String?,
 ) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
-        if (!expectedOrigin.matches(request.url) || request.header("Authorization") != null) {
-            return chain.proceed(request)
-        }
-        val authorization = GatewayAuthorizationPolicy.value(credentials, bearerProvider())
-            ?: return chain.proceed(request)
-        return chain.proceed(
-            request.newBuilder()
-                .header("Authorization", authorization)
-                .build(),
-        )
+        if (!origin.matches(request.url) || request.header(name) != null) return chain.proceed(request)
+        val credential = value() ?: return chain.proceed(request)
+        return chain.proceed(request.newBuilder().header(name, credential).build())
     }
 }
 
@@ -107,33 +94,6 @@ internal object GatewayAuthorizationPolicy {
             ?: credentials?.let {
                 Credentials.basic(it.username, it.appPassword, StandardCharsets.UTF_8)
             }
-}
-
-private class AppTokenInterceptor(
-    private val accessToken: String?,
-    private val gatewayEnabled: Boolean,
-    private val expectedOrigin: GatewayOrigin,
-) : Interceptor {
-    override fun intercept(chain: Interceptor.Chain): Response {
-        val request = chain.request()
-        val token = accessToken?.takeIf(String::isNotBlank) ?: return chain.proceed(request)
-        val header = if (gatewayEnabled) "X-Lunara-Authorization" else "Authorization"
-        if (!AppTokenHeaderPolicy.shouldAttach(
-                tokenPresent = true,
-                requestMatchesOrigin = expectedOrigin.matches(request.url),
-                existingHeader = request.header(header),
-            )
-        ) return chain.proceed(request)
-        return chain.proceed(request.newBuilder().header(header, "Bearer $token").build())
-    }
-}
-
-internal object AppTokenHeaderPolicy {
-    fun shouldAttach(
-        tokenPresent: Boolean,
-        requestMatchesOrigin: Boolean,
-        existingHeader: String?,
-    ): Boolean = tokenPresent && requestMatchesOrigin && existingHeader == null
 }
 
 internal object BlockingTokenBridgePolicy {
@@ -148,6 +108,9 @@ class ApiClientFactory @Inject constructor(
     private val authentik: AuthentikAuthManager,
 ) {
     private val dispatcher = Dispatcher()
+
+    /** Every request gets its own client, but not its own TLS handshake. */
+    private val connections = ConnectionPool()
 
     fun create(
         baseUrl: String,
@@ -173,14 +136,20 @@ class ApiClientFactory @Inject constructor(
         }
         val client = OkHttpClient.Builder()
             .dispatcher(dispatcher)
+            .connectionPool(connections)
             .connectTimeout(12, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .writeTimeout(20, TimeUnit.SECONDS)
             .callTimeout(30, TimeUnit.SECONDS)
             .cookieJar(cookieJar.scoped())
             .authenticator(GatewayAuthenticator(gateway, gatewayOrigin))
-            .addInterceptor(PreemptiveGatewayHeaderInterceptor(gateway, bearerProvider, gatewayOrigin))
-            .addInterceptor(AppTokenInterceptor(accessToken, gatewayEnabled, gatewayOrigin))
+            .addInterceptor(CredentialHeader(gatewayOrigin, AUTHORIZATION) { GatewayAuthorizationPolicy.value(gateway, bearerProvider()) })
+            // Behind a gateway the usual header belongs to the gateway.
+            .addInterceptor(
+                CredentialHeader(gatewayOrigin, if (gatewayEnabled) "X-Lunara-Authorization" else AUTHORIZATION) {
+                    accessToken?.takeIf(String::isNotBlank)?.let { "Bearer $it" }
+                },
+            )
             // A REST client must not follow a browser-login redirect and try to parse
             // HTML as JSON. A valid gateway header returns the API response directly.
             .followRedirects(false)
@@ -197,5 +166,9 @@ class ApiClientFactory @Inject constructor(
 
     fun cancelAll() {
         dispatcher.cancelAll()
+    }
+
+    private companion object {
+        const val AUTHORIZATION = "Authorization"
     }
 }

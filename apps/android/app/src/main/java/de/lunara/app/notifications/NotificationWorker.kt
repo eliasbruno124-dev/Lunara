@@ -12,8 +12,11 @@ import de.lunara.app.data.preferences.AppPreferences
 import de.lunara.app.data.preferences.AppMode
 import de.lunara.app.data.remote.dto.PartnerDashboardDto
 import de.lunara.app.data.remote.dto.PredictionDto
-import de.lunara.app.data.repository.DashboardRepository
+import de.lunara.app.data.repository.CycleRepository
+import de.lunara.app.data.repository.PartnerRepository
 import de.lunara.app.data.repository.PredictionOutdatedException
+import de.lunara.app.data.repository.SessionBinding
+import de.lunara.app.data.repository.hasUnsentPeriods
 import de.lunara.app.data.sync.ProcessSyncGate
 import java.time.LocalDate
 import java.time.LocalTime
@@ -25,43 +28,40 @@ class NotificationWorker @AssistedInject constructor(
     @Assisted appContext: Context,
     @Assisted workerParameters: WorkerParameters,
     private val preferences: AppPreferences,
-    private val dashboardRepository: DashboardRepository,
+    private val cycleRepository: CycleRepository,
+    private val partnerRepository: PartnerRepository,
     private val database: LunaraDatabase,
     private val notificationManager: LunaraNotificationManager,
     private val deliveryStore: NotificationDeliveryStore,
-    private val dataCache: NotificationDataCache,
     private val notificationScheduler: NotificationScheduler,
 ) : CoroutineWorker(appContext, workerParameters) {
     override suspend fun doWork(): Result {
         val state = preferences.state.first()
-        val session = state.session ?: return Result.success()
+        val owner = SessionBinding.of(state) ?: return Result.success()
         val settings = state.notifications
         if (!settings.master) return Result.success()
         if (!notificationManager.notificationsAllowed()) {
-            return scheduleIfCurrent(session.userId, deferUntilQuietEnd = false)
+            return scheduleIfCurrent(owner.userId, deferUntilQuietEnd = false)
         }
         if (NotificationPolicy.isQuietTime(LocalTime.now(), settings)) {
-            return scheduleIfCurrent(session.userId, deferUntilQuietEnd = true)
+            return scheduleIfCurrent(owner.userId, deferUntilQuietEnd = true)
         }
 
         return try {
-            performNotificationCheck(session.userId, session.role, settings)
+            performNotificationCheck(owner, settings)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Throwable) {
             if (runAttemptCount < MAX_ATTEMPTS) {
                 Result.retry()
             } else {
-                scheduleIfCurrent(session.userId, deferUntilQuietEnd = false)
+                scheduleIfCurrent(owner.userId, deferUntilQuietEnd = false)
             }
         }
     }
 
-    private suspend fun performNotificationCheck(
-        userId: String,
-        role: UserRole,
-        settings: NotificationPreferences,
-    ): Result {
+    private suspend fun performNotificationCheck(owner: SessionBinding, settings: NotificationPreferences): Result {
+        val (userId, role) = owner
         var prediction: PredictionDto? = null
         var partnerDashboard: PartnerDashboardDto? = null
         var remoteUnavailable = false
@@ -71,7 +71,7 @@ class NotificationWorker @AssistedInject constructor(
             UserRole.TRACKER -> {
                 if (settings.periodTomorrow || settings.fertileTomorrow) {
                     try {
-                        prediction = dashboardRepository.trackerPrediction(userId)
+                        prediction = cycleRepository.prediction(owner, LocalDate.now())
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: PredictionOutdatedException) {
@@ -85,14 +85,14 @@ class NotificationWorker @AssistedInject constructor(
             UserRole.PARTNER -> {
                 if (settings.periodTomorrow || settings.fertileTomorrow || settings.partnerTip) {
                     try {
-                        partnerDashboard = dashboardRepository.partnerDashboard(userId)
+                        // Never the stored answer: the other person may have stopped sharing since then.
+                        partnerDashboard = partnerRepository.refresh(owner)
+                        // Without a tip there is still everything the other reminders need.
+                        if (settings.partnerTip) partnerDashboard = partnerDashboard.copy(tip = partnerRepository.tip(owner))
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: Throwable) {
                         remoteUnavailable = true
-                        // A cached projection may predate a sharing revocation. Notifications are
-                        // therefore strictly fail-closed whenever the partner endpoint is unavailable.
-                        partnerDashboard = null
                     }
                 }
             }
@@ -100,26 +100,24 @@ class NotificationWorker @AssistedInject constructor(
 
         // Repository network work stays outside the process gate. Everything that reads or writes
         // local health state, publishes, commits delivery, or appends work is serialized with wipe.
-        return ProcessSyncGate.serialized {
+        return ProcessSyncGate.withEntries {
             val currentState = preferences.state.first()
-            val currentSession = currentState.session
-            if (currentSession?.userId != userId || currentSession.role != role) {
-                return@serialized Result.success()
-            }
+            if (SessionBinding.of(currentState) != owner) return@withEntries Result.success()
             val currentSettings = currentState.notifications
-            if (!currentSettings.master) return@serialized Result.success()
+            if (!currentSettings.master) return@withEntries Result.success()
             if (!notificationManager.notificationsAllowed()) {
-                return@serialized finishAndScheduleNext(currentSettings)
+                return@withEntries finishAndScheduleNext(currentSettings)
             }
             if (NotificationPolicy.isQuietTime(LocalTime.now(), currentSettings)) {
-                return@serialized finishAfterQuietTime(currentSettings)
+                return@withEntries finishAfterQuietTime(currentSettings)
             }
 
             val today = LocalDate.now()
             val effectivePrediction = if (
                 role == UserRole.TRACKER && prediction == null && remoteUnavailable && !predictionOutdated
             ) {
-                dataCache.trackerPrediction(userId)
+                // One that lacks an entry could announce a period that has already started.
+                cycleRepository.cachedForecast(owner)?.takeUnless { it.outdated }?.prediction
             } else {
                 prediction
             }
@@ -128,11 +126,7 @@ class NotificationWorker @AssistedInject constructor(
             } else {
                 false
             }
-            val pendingTrackerChanges = role == UserRole.TRACKER && currentState.appMode == AppMode.SERVER && (
-                database.mutationDao().observeCount().first() > 0 ||
-                    database.periodDao().observeResolvingCount().first() > 0 ||
-                    database.dailyLogDao().observeResolvingCount().first() > 0
-                )
+            val pendingTrackerChanges = role == UserRole.TRACKER && currentState.appMode == AppMode.SERVER && database.hasUnsentPeriods()
             val candidates = NotificationPolicy.candidates(
                 role = role,
                 today = today,
@@ -170,10 +164,10 @@ class NotificationWorker @AssistedInject constructor(
     private suspend fun scheduleIfCurrent(
         expectedUserId: String,
         deferUntilQuietEnd: Boolean,
-    ): Result = ProcessSyncGate.serialized {
+    ): Result = ProcessSyncGate.withEntries {
         val currentState = preferences.state.first()
         if (currentState.session?.userId != expectedUserId || !currentState.notifications.master) {
-            return@serialized Result.success()
+            return@withEntries Result.success()
         }
         if (
             deferUntilQuietEnd &&

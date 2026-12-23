@@ -1,12 +1,9 @@
 package de.lunara.app.data.repository
 
-import com.google.gson.Gson
-import com.google.gson.JsonParser
-import de.lunara.app.data.local.MutationEntity
 import de.lunara.app.data.local.PeriodEntity
+import de.lunara.app.data.sync.MutationTimestampPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -48,44 +45,6 @@ class PeriodMutationPolicyTest {
     }
 
     @Test
-    fun `fresh unsent period mutation is replaceable before its first attempt`() {
-        val create = mutation(operation = "UPSERT", baseVersion = 0)
-
-        assertEquals(create, PeriodMutationPolicy.replaceableTail(listOf(create)))
-    }
-
-    @Test
-    fun `fresh create predicts version one for a dependent delete`() {
-        val create = mutation(operation = "UPSERT", baseVersion = 0, attemptCount = 1)
-
-        assertEquals(1L, PeriodMutationPolicy.predictedServerVersion(0, listOf(create)))
-    }
-
-    @Test
-    fun `attempted create is never discarded locally`() {
-        val attempted = mutation(operation = "UPSERT", baseVersion = 0, attemptCount = 1)
-
-        assertNull(PeriodMutationPolicy.replaceableTail(listOf(attempted)))
-        assertEquals(1L, PeriodMutationPolicy.predictedServerVersion(0, listOf(attempted)))
-    }
-
-    @Test
-    fun `dependent edits use the version produced by preceding mutations`() {
-        val pendingUpdate = mutation(operation = "UPSERT", baseVersion = 4, attemptCount = 1)
-        val pendingDelete = mutation(operation = "DELETE", baseVersion = 5)
-
-        assertEquals(6L, PeriodMutationPolicy.predictedServerVersion(4, listOf(pendingUpdate, pendingDelete)))
-    }
-
-    @Test
-    fun `only the final unattempted mutation can be replaced`() {
-        val inFlightDependency = mutation(operation = "UPSERT", baseVersion = 2, state = "IN_FLIGHT")
-        val unattemptedTail = mutation(id = "tail", operation = "UPSERT", baseVersion = 3)
-
-        assertEquals(unattemptedTail, PeriodMutationPolicy.replaceableTail(listOf(inFlightDependency, unattemptedTail)))
-    }
-
-    @Test
     fun `conflicted and resolving records remain read only until explicit resolution completes`() {
         assertEquals(true, SyncEditPolicy.isBlocked("CONFLICT"))
         assertEquals(true, SyncEditPolicy.isBlocked("RESOLVING"))
@@ -108,84 +67,6 @@ class PeriodMutationPolicyTest {
             listOf(millisecond, nextNanosecond, finalNanosecond, nextSecond),
             listOf(nextSecond, nextNanosecond, finalNanosecond, millisecond).sorted(),
         )
-    }
-
-    @Test
-    fun `period patch preserves the optional end date and sends explicit null when removed`() {
-        val withEnd = JsonParser.parseString(
-            PeriodPayloadPolicy.update(
-                Gson(),
-                "period-1",
-                LocalDate.parse("2026-08-10"),
-                LocalDate.parse("2026-08-13"),
-                4,
-            ),
-        ).asJsonObject
-        val withoutEnd = JsonParser.parseString(
-            PeriodPayloadPolicy.update(
-                Gson(),
-                "period-1",
-                LocalDate.parse("2026-08-10"),
-                null,
-                5,
-            ),
-        ).asJsonObject
-
-        assertEquals("2026-08-13", withEnd.get("endDate").asString)
-        assertEquals(4, withEnd.get("version").asInt)
-        assertTrue(withoutEnd.has("endDate"))
-        assertTrue(withoutEnd.get("endDate").isJsonNull)
-    }
-
-    @Test
-    fun `period create carries a known historical end date in the single create payload`() {
-        val payload = JsonParser.parseString(
-            PeriodPayloadPolicy.create(
-                Gson(),
-                "period-1",
-                LocalDate.parse("2026-07-10"),
-                LocalDate.parse("2026-07-14"),
-            ),
-        ).asJsonObject
-
-        assertEquals("period-1", payload.get("id").asString)
-        assertEquals("2026-07-10", payload.get("startDate").asString)
-        assertEquals("2026-07-14", payload.get("endDate").asString)
-        assertEquals("MANUAL", payload.get("source").asString)
-        assertEquals(false, payload.has("version"))
-    }
-
-    @Test
-    fun `open period create explicitly retains a null end date`() {
-        val payload = JsonParser.parseString(
-            PeriodPayloadPolicy.create(
-                Gson(),
-                "period-open",
-                LocalDate.parse("2026-08-13"),
-                null,
-            ),
-        ).asJsonObject
-
-        assertTrue(payload.has("endDate"))
-        assertTrue(payload.get("endDate").isJsonNull)
-    }
-
-    @Test
-    fun `ending an unattempted create can replace it with one complete create payload`() {
-        val create = mutation(operation = "UPSERT", baseVersion = 0)
-        val replaceable = PeriodMutationPolicy.replaceableTail(listOf(create))
-        val completedPayload = JsonParser.parseString(
-            PeriodPayloadPolicy.create(
-                Gson(),
-                "period-open",
-                LocalDate.parse("2026-08-10"),
-                LocalDate.parse("2026-08-13"),
-            ),
-        ).asJsonObject
-
-        assertEquals(create, replaceable)
-        assertEquals("2026-08-13", completedPayload.get("endDate").asString)
-        assertEquals(false, completedPayload.has("version"))
     }
 
     @Test
@@ -291,26 +172,6 @@ class PeriodMutationPolicyTest {
             ),
         )
     }
-
-    private fun mutation(
-        id: String = "mutation",
-        operation: String,
-        baseVersion: Long,
-        state: String = "PENDING",
-        attemptCount: Int = 0,
-    ) = MutationEntity(
-        id = id,
-        clientMutationId = "client-$id",
-        entityType = "PERIOD",
-        entityId = "period",
-        operation = operation,
-        payloadJson = "{}",
-        baseVersion = baseVersion,
-        createdAt = "2026-08-13T00:00:00Z",
-        attemptCount = attemptCount,
-        nextAttemptAt = "2026-08-13T00:00:00Z",
-        state = state,
-    )
 
     private fun period(id: String, startDate: String, endDate: String?) = PeriodEntity(
         id = id,

@@ -41,24 +41,7 @@ enum class NotificationType {
     PARTNER_TIP,
 }
 
-/**
- * Stable localization keys for a later Android renderer. Estimate-related keys deliberately avoid
- * claiming that a period or fertile day is certain.
- */
-enum class NotificationContent {
-    PRIVATE_REMINDER,
-    ESTIMATED_PERIOD_WINDOW_STARTS_TOMORROW,
-    ROUGH_ESTIMATED_FERTILE_WINDOW_STARTS_TOMORROW,
-    DAILY_LOG_REMINDER,
-    PARTNER_TIP_AVAILABLE,
-}
-
-data class NotificationCandidate(
-    val type: NotificationType,
-    val content: NotificationContent,
-    val eventDate: LocalDate,
-    val sensitive: Boolean = true,
-)
+data class NotificationCandidate(val type: NotificationType, val eventDate: LocalDate)
 
 object NotificationPolicy {
     /**
@@ -80,7 +63,8 @@ object NotificationPolicy {
         val tomorrow = today.plusDays(1)
         val dashboard = partnerDashboard?.takeUnless { it.sharingPaused }
         val visiblePrediction = when (role) {
-            UserRole.TRACKER -> prediction
+            // Without the periods that are still on their way the server knows too little.
+            UserRole.TRACKER -> prediction.takeUnless { pendingTrackerChanges }
             UserRole.PARTNER -> dashboard?.prediction
         }
         val result = mutableListOf<NotificationCandidate>()
@@ -94,39 +78,23 @@ object NotificationPolicy {
                 tomorrow,
             )
         ) {
-            result += candidate(
-                NotificationType.PERIOD_WINDOW_STARTS_TOMORROW,
-                NotificationContent.ESTIMATED_PERIOD_WINDOW_STARTS_TOMORROW,
-                tomorrow,
-            )
+            result += NotificationCandidate(NotificationType.PERIOD_WINDOW_STARTS_TOMORROW, tomorrow)
         }
 
         if (
             preferences.fertileTomorrow &&
             (role != UserRole.PARTNER || dashboard?.calendarAccess?.fertileWindow != false) &&
-            FertilityWindowPolicy.current(visiblePrediction, today, role == UserRole.TRACKER && pendingTrackerChanges)?.from == tomorrow
+            FertilityWindowPolicy.current(visiblePrediction, today)?.from == tomorrow
         ) {
-            result += candidate(
-                NotificationType.FERTILE_WINDOW_STARTS_TOMORROW,
-                NotificationContent.ROUGH_ESTIMATED_FERTILE_WINDOW_STARTS_TOMORROW,
-                tomorrow,
-            )
+            result += NotificationCandidate(NotificationType.FERTILE_WINDOW_STARTS_TOMORROW, tomorrow)
         }
 
         if (preferences.dailyLogReminder && role == UserRole.TRACKER && !hasDailyLogToday) {
-            result += candidate(
-                NotificationType.DAILY_LOG_REMINDER,
-                NotificationContent.DAILY_LOG_REMINDER,
-                today,
-            )
+            result += NotificationCandidate(NotificationType.DAILY_LOG_REMINDER, today)
         }
 
         if (preferences.partnerTip && role == UserRole.PARTNER && dashboard?.tip != null) {
-            result += candidate(
-                NotificationType.PARTNER_TIP,
-                NotificationContent.PARTNER_TIP_AVAILABLE,
-                today,
-            )
+            result += NotificationCandidate(NotificationType.PARTNER_TIP, today)
         }
 
         return result.take(preferences.maxPerDay)
@@ -162,16 +130,6 @@ object NotificationPolicy {
             .filter { scheduled -> !scheduled.isBefore(now) }
             .minOrNull()
     }
-
-    private fun candidate(
-        type: NotificationType,
-        visibleContent: NotificationContent,
-        eventDate: LocalDate,
-    ) = NotificationCandidate(
-        type = type,
-        content = visibleContent,
-        eventDate = eventDate,
-    )
 
     private fun validRangeStartsOn(
         prediction: PredictionDto?,

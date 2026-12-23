@@ -1,39 +1,38 @@
 package de.lunara.app.data.repository
 
-import de.lunara.app.data.preferences.AppPreferences
-import de.lunara.app.data.remote.ApiClientFactory
 import de.lunara.app.data.remote.dto.SharingSettingsDto
 import de.lunara.app.data.remote.dto.UpdateSharingRequest
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** What the tracking person lets the partner see. */
 @Singleton
-class SharingRepository @Inject constructor(
-    private val preferences: AppPreferences,
-    private val secrets: SessionSecrets,
-    private val apiFactory: ApiClientFactory,
-    private val connectionRepository: ConnectionRepository,
-) {
-    suspend fun load(): SharingSettingsDto {
-        val base = preferences.state.first().baseUrl ?: throw ApiException(400)
-        var response = apiFactory.create(base, secrets.gatewayCredentials, secrets.accessToken)
-            .sharing(endpoint(base, "api/v1/sharing"))
-        if (response.code() == 401 && connectionRepository.refresh()) {
-            response = apiFactory.create(base, secrets.gatewayCredentials, secrets.accessToken)
-                .sharing(endpoint(base, "api/v1/sharing"))
-        }
-        return response.requireBody()
-    }
+class SharingRepository @Inject constructor(private val api: SessionApi) {
+    suspend fun load(owner: SessionBinding): SharingSettingsDto = api.call(owner, PATH) { sharing(it) }
 
-    suspend fun update(request: UpdateSharingRequest): SharingSettingsDto {
-        val base = preferences.state.first().baseUrl ?: throw ApiException(400)
-        var response = apiFactory.create(base, secrets.gatewayCredentials, secrets.accessToken)
-            .updateSharing(endpoint(base, "api/v1/sharing"), request)
-        if (response.code() == 401 && connectionRepository.refresh()) {
-            response = apiFactory.create(base, secrets.gatewayCredentials, secrets.accessToken)
-                .updateSharing(endpoint(base, "api/v1/sharing"), request)
-        }
-        return response.requireBody()
+    suspend fun change(owner: SessionBinding, changes: UpdateSharingRequest): SharingSettingsDto =
+        api.call(owner, PATH) { updateSharing(it, changes) }
+
+    private companion object {
+        const val PATH = "api/v1/sharing"
     }
 }
+
+/** The settings as they will be once the server has accepted [change]. */
+internal fun SharingSettingsDto.with(change: UpdateSharingRequest) = copy(
+    sharePrediction = change.sharePrediction ?: sharePrediction,
+    sharePeriodDates = change.sharePeriodDates ?: sharePeriodDates,
+    sharePhase = change.sharePhase ?: sharePhase,
+    shareFlow = change.shareFlow ?: shareFlow,
+    sharePain = change.sharePain ?: sharePain,
+    shareMood = change.shareMood ?: shareMood,
+    shareEnergy = change.shareEnergy ?: shareEnergy,
+    shareSleep = change.shareSleep ?: shareSleep,
+    shareSymptoms = change.shareSymptoms ?: shareSymptoms,
+    shareNotes = change.shareNotes ?: shareNotes,
+    shareFertileWindow = change.shareFertileWindow ?: shareFertileWindow,
+    allowSymptomBasedTips = change.allowSymptomBasedTips ?: allowSymptomBasedTips,
+    tipsEnabled = change.tipsEnabled ?: tipsEnabled,
+    checkInsEnabled = change.checkInsEnabled ?: checkInsEnabled,
+    sharingPaused = change.sharingPaused ?: sharingPaused,
+)

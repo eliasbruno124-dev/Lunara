@@ -1,7 +1,6 @@
 package de.lunara.app.di
 
 import android.content.Context
-import androidx.room.Room
 import com.google.gson.Gson
 import dagger.Binds
 import dagger.Module
@@ -13,8 +12,6 @@ import de.lunara.app.core.security.KeystoreSecretStore
 import de.lunara.app.core.security.DatabaseSecrets
 import de.lunara.app.core.security.SecretStore
 import de.lunara.app.data.local.LunaraDatabase
-import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
-import java.security.SecureRandom
 import javax.inject.Singleton
 
 @Module
@@ -34,19 +31,11 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun database(
-        @ApplicationContext context: Context,
-        secretStore: SecretStore,
-    ): LunaraDatabase {
-        System.loadLibrary("sqlcipher")
-        val passphrase = secretStore.getBytes(DatabaseSecrets.PASSPHRASE_KEY) ?: ByteArray(32).also { generated ->
-            SecureRandom().nextBytes(generated)
-            secretStore.putBytes(DatabaseSecrets.PASSPHRASE_KEY, generated.copyOf())
-        }
-        val factory = SupportOpenHelperFactory(passphrase)
-        return Room.databaseBuilder(context, LunaraDatabase::class.java, "lunara-encrypted.db")
-            .openHelperFactory(factory)
-            .addMigrations(LunaraDatabase.MIGRATION_1_2)
-            .build()
+    fun database(@ApplicationContext context: Context, secretStore: SecretStore): LunaraDatabase {
+        // Without its key nobody can open a file that is left, for example after erasing was interrupted.
+        if (!secretStore.contains(DatabaseSecrets.PASSPHRASE_KEY)) context.deleteDatabase(DATABASE)
+        return LunaraDatabase.open(context, DATABASE, DatabaseSecrets.passphrase(secretStore))
     }
+
+    private const val DATABASE = "lunara-encrypted.db"
 }

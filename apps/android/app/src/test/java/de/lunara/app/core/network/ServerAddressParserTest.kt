@@ -25,6 +25,14 @@ class ServerAddressParserTest {
     }
 
     @Test
+    fun `an address without a scheme is taken as encrypted`() {
+        assertEquals("https://cycle.example.de/", ServerAddressParser.parse("cycle.example.de", false).baseUrl)
+        assertEquals("https://cycle.example.de:8443/", ServerAddressParser.parse("Cycle.Example.de:8443/", true).baseUrl)
+        assertThrows(ServerAddressException.InvalidUrl::class.java) { ServerAddressParser.parse("cycle example de", false) }
+        assertThrows(ServerAddressException.InvalidUrl::class.java) { ServerAddressParser.parse("ftp://cycle.example.de", false) }
+    }
+
+    @Test
     fun `normalizes a pasted meta endpoint back to the server base`() {
         assertEquals(
             "https://cycle.example.de/",

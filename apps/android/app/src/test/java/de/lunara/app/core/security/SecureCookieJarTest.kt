@@ -29,25 +29,3 @@ class SecureCookieJarTest {
         assertNull(store.getString("authentik.cookies.v1"))
     }
 }
-
-private class InMemorySecretStore : SecretStore {
-    private val values = mutableMapOf<String, ByteArray>()
-
-    override fun contains(key: String): Boolean = values.containsKey(key)
-
-    override fun putString(key: String, value: String?) {
-        putBytes(key, value?.encodeToByteArray())
-    }
-
-    override fun getString(key: String): String? = values[key]?.decodeToString()
-
-    override fun putBytes(key: String, value: ByteArray?) {
-        if (value == null) values.remove(key) else values[key] = value.copyOf()
-    }
-
-    override fun getBytes(key: String): ByteArray? = values[key]?.copyOf()
-
-    override fun clear() {
-        values.clear()
-    }
-}

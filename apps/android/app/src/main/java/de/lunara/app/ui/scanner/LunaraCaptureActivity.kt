@@ -1,25 +1,28 @@
 package de.lunara.app.ui.scanner
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import android.widget.ImageButton
-import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import com.google.zxing.client.android.Intents
+import androidx.core.view.isVisible
 import com.journeyapps.barcodescanner.CaptureActivity
 import com.journeyapps.barcodescanner.DecoratedBarcodeView
 import de.lunara.app.R
+import de.lunara.app.core.locale.AppLanguage
 
 class LunaraCaptureActivity : CaptureActivity(), DecoratedBarcodeView.TorchListener {
-    private lateinit var scannerView: DecoratedBarcodeView
-    private var torchButton: ImageButton? = null
-    private var torchEnabled = false
+    private lateinit var scanner: DecoratedBarcodeView
+    private lateinit var light: ImageButton
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // An invitation is as good as a password until somebody has used it.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         super.onCreate(savedInstanceState)
@@ -27,50 +30,26 @@ class LunaraCaptureActivity : CaptureActivity(), DecoratedBarcodeView.TorchListe
 
     override fun initializeContent(): DecoratedBarcodeView {
         setContentView(R.layout.activity_lunara_scanner)
-        scannerView = findViewById(R.id.zxing_barcode_scanner)
-        scannerView.setTorchListener(this)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scanner_root)) { view, insets ->
-            val safeArea = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
-            )
-            view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom)
+            val safe = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
             insets
         }
-        findViewById<TextView>(R.id.scanner_context_prompt)?.text =
-            intent.getStringExtra(Intents.Scan.PROMPT_MESSAGE) ?: getString(R.string.scan_qr_prompt)
-
         findViewById<View>(R.id.scanner_close).setOnClickListener { finish() }
-        torchButton = findViewById<ImageButton>(R.id.scanner_torch).also { button ->
-            button.visibility = if (packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
-                View.VISIBLE
-            } else {
-                View.GONE
-            }
-            button.setOnClickListener {
-                if (torchEnabled) scannerView.setTorchOff() else scannerView.setTorchOn()
-            }
-        }
-        updateTorchButton()
-        return scannerView
+        scanner = findViewById(R.id.zxing_barcode_scanner)
+        scanner.setTorchListener(this)
+        light = findViewById(R.id.scanner_light)
+        light.isVisible = packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
+        light.setOnClickListener { if (light.isActivated) scanner.setTorchOff() else scanner.setTorchOn() }
+        return scanner
     }
 
-    override fun onTorchOn() {
-        torchEnabled = true
-        updateTorchButton()
-    }
+    override fun onTorchOn() = showLight(on = true)
 
-    override fun onTorchOff() {
-        torchEnabled = false
-        updateTorchButton()
-    }
+    override fun onTorchOff() = showLight(on = false)
 
-    private fun updateTorchButton() {
-        torchButton?.apply {
-            isActivated = torchEnabled
-            imageAlpha = if (torchEnabled) 255 else 176
-            contentDescription = getString(
-                if (torchEnabled) R.string.scanner_flashlight_off else R.string.scanner_flashlight_on,
-            )
-        }
+    private fun showLight(on: Boolean) {
+        light.isActivated = on
+        light.contentDescription = getString(if (on) R.string.light_off else R.string.light_on)
     }
 }

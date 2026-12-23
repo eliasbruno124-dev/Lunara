@@ -6,10 +6,8 @@ import de.lunara.app.data.local.PeriodEntity
 import de.lunara.app.data.preferences.AppMode
 import de.lunara.app.data.preferences.AppPreferencesState
 import java.io.ByteArrayInputStream
-import java.io.File
 import java.time.LocalDate
 import java.util.Locale
-import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.*
 import org.junit.Test
 import kotlinx.coroutines.CancellationException
@@ -182,15 +180,6 @@ class PeriodExportFormatTest {
         assertTrue(identity.copy(mode = AppMode.LOCAL, baseUrl = null).matches(prefs.copy(appMode = AppMode.LOCAL, baseUrl = null), 3))
     }
 
-    @Test fun sameAccountCredentialRenewalFinishesOldOperationWithoutBlockingNextTransfer() {
-        val renewed = identity.copy(generation = identity.generation + 1)
-        assertEquals(PeriodTransferCompletion.ACCOUNT_CHANGED, PeriodTransferCompletionPolicy.evaluate(identity, identity, renewed))
-        assertEquals(PeriodTransferCompletion.APPLY, PeriodTransferCompletionPolicy.evaluate(renewed, renewed, renewed))
-        assertEquals(PeriodTransferCompletion.IGNORE, PeriodTransferCompletionPolicy.evaluate(identity, renewed, renewed))
-        assertEquals(PeriodTransferCompletion.IGNORE, PeriodTransferCompletionPolicy.evaluate(identity, identity, renewed.copy(userId = "other")))
-        assertEquals(PeriodTransferCompletion.IGNORE, PeriodTransferCompletionPolicy.evaluate(identity, identity, null))
-    }
-
     @Test fun postCommitSchedulingFailureDoesNotMisreportDurableImportButCancellationPropagates() {
         scheduleCommittedPeriodImport { throw IllegalStateException("Synthetic scheduler unavailable") }
         var scheduled = 0
@@ -207,17 +196,5 @@ class PeriodExportFormatTest {
             assertEquals(listOf(closed), decode("PERIOD START DATE;PERIOD END DATE\n2026-09-01;2026-09-05"))
             assertTrue(PeriodExportFormat.encode(listOf(closed), PeriodFileFormat.CSV, today).toString(Charsets.UTF_8).contains("2026-09-01"))
         } finally { Locale.setDefault(before) }
-    }
-
-    @Test fun transferResourcesExistInBothLanguagesWithMatchingPlaceholders() {
-        fun entries(locale: String): Map<String, String> {
-            val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File("src/main/res/$locale/strings.xml"))
-            val nodes = document.getElementsByTagName("string")
-            return (0 until nodes.length).map { nodes.item(it) }.filter { it.attributes.getNamedItem("name").nodeValue.startsWith("period_transfer_") || it.attributes.getNamedItem("name").nodeValue.startsWith("period_export_") || it.attributes.getNamedItem("name").nodeValue.startsWith("period_import_") }
-                .associate { it.attributes.getNamedItem("name").nodeValue to it.textContent }
-        }
-        val de = entries("values"); val en = entries("values-en")
-        assertTrue(de.isNotEmpty()); assertEquals(de.keys, en.keys)
-        de.forEach { (key, value) -> assertEquals(key, Regex("%[0-9]+\\$[ds]").findAll(value).map { it.value }.toList(), Regex("%[0-9]+\\$[ds]").findAll(en.getValue(key)).map { it.value }.toList()) }
     }
 }

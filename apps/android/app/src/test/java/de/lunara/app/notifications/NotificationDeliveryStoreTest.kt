@@ -1,7 +1,7 @@
 package de.lunara.app.notifications
 
 import com.google.gson.Gson
-import de.lunara.app.core.security.SecretStore
+import de.lunara.app.core.security.InMemorySecretStore
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -81,23 +81,5 @@ class NotificationDeliveryStoreTest {
         store.clear()
 
         assertNotNull(store.reserve(NotificationType.DAILY_LOG_REMINDER, "log:2026-09-17", "2026-09-17", 2))
-    }
-
-    private class InMemorySecretStore : SecretStore {
-        private val values = mutableMapOf<String, ByteArray>()
-        override fun contains(key: String): Boolean = values.containsKey(key)
-
-        override fun putString(key: String, value: String?) = putBytes(key, value?.encodeToByteArray())
-
-        override fun getString(key: String): String? = getBytes(key)?.decodeToString()
-
-        override fun putBytes(key: String, value: ByteArray?) {
-            if (value == null) values.remove(key) else values[key] = value.copyOf()
-            value?.fill(0)
-        }
-
-        override fun getBytes(key: String): ByteArray? = values[key]?.copyOf()
-
-        override fun clear() = values.clear()
     }
 }

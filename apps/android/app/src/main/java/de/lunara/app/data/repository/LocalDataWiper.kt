@@ -10,11 +10,8 @@ import de.lunara.app.data.remote.ApiClientFactory
 import de.lunara.app.data.sync.SyncScheduler
 import de.lunara.app.data.sync.ProcessSyncGate
 import de.lunara.app.notifications.LunaraNotificationManager
-import de.lunara.app.notifications.NotificationDataCache
 import de.lunara.app.notifications.NotificationDeliveryStore
 import de.lunara.app.notifications.NotificationScheduler
-import net.zetetic.database.sqlcipher.SQLiteDatabase
-import java.security.SecureRandom
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +29,7 @@ class LocalDataWiper @Inject constructor(
     private val sessionSecrets: SessionSecrets,
     private val notificationScheduler: NotificationScheduler,
     private val notificationManager: LunaraNotificationManager,
-    private val notificationDataCache: NotificationDataCache,
+    private val forecastCache: ForecastCache,
     private val notificationDeliveryStore: NotificationDeliveryStore,
 ) {
     suspend fun wipe() = withContext(Dispatchers.IO) {
@@ -49,14 +46,14 @@ class LocalDataWiper @Inject constructor(
                         { syncScheduler.cancelAllAndWait() },
                         { notificationScheduler.cancelAllAndWait() },
                         { notificationManager.cancelAll() },
-                        { notificationDataCache.clear() },
+                        { forecastCache.clear() },
                         { notificationDeliveryStore.clear() },
                         { clearEncryptedDatabase() },
                         { cookieJar.clear() },
-                        // Tokens and gateway credentials must be removed even if SQLCipher
-                        // cannot rekey the already-cleared database afterwards.
+                        // Tokens and gateway credentials must be removed even if the
+                        // empty database cannot get a new key afterwards.
                         { sessionSecrets.clearAccountSecrets() },
-                        { rotateDatabaseKeyAndDestroyAllOldSecrets() },
+                        { replaceKeys() },
                         // Clear DataStore last so the UI cannot expose onboarding before the wipe finished.
                         { preferences.clearAll() },
                         // Remove a trigger that may have been enqueued while the local wipe ran.
@@ -69,29 +66,20 @@ class LocalDataWiper @Inject constructor(
     }
 
     private fun clearEncryptedDatabase() {
-        // Room 2.8 clears every declared entity table, checkpoints the WAL and vacuums the file.
+        // Room empties every table and lets SQLite rewrite the file, so that nothing stays in unused pages.
         database.clearAllTables()
     }
 
-    private fun rotateDatabaseKeyAndDestroyAllOldSecrets() {
-        val replacement = ByteArray(32).also(SecureRandom()::nextBytes)
-        try {
-            val sqlCipher = database.openHelper.writableDatabase as? SQLiteDatabase
-                ?: error("Encrypted database implementation is unavailable")
-            val rekeyInput = replacement.copyOf()
-            try {
-                sqlCipher.changePassword(rekeyInput)
-            } finally {
-                rekeyInput.fill(0)
-            }
-
-            // This removes tokens, gateway credentials, encrypted cookie storage, the previous
-            // database passphrase and the old Android Keystore alias. A fresh alias then wraps
-            // only the replacement key for the already-empty database.
-            secretStore.clear()
-            secretStore.putBytes(DatabaseSecrets.PASSPHRASE_KEY, replacement.copyOf())
-        } finally {
-            replacement.fill(0)
-        }
+    /**
+     * Whatever remains of old files on the storage stays unreadable, because the key for it is gone. If the app
+     * is stopped halfway there is no stored key at all, and the next start begins with a new, empty file.
+     */
+    private suspend fun replaceKeys() {
+        val old = secretStore.getBytes(DatabaseSecrets.PASSPHRASE_KEY)
+        val new = DatabaseSecrets.newPassphrase()
+        secretStore.clear()
+        val failure = runCatching { database.changePassphrase(new) }.exceptionOrNull()
+        secretStore.putBytes(DatabaseSecrets.PASSPHRASE_KEY, if (failure == null) new.copyOf() else old)
+        failure?.let { throw it }
     }
 }

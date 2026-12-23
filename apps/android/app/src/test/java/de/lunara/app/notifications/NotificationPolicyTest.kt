@@ -37,6 +37,17 @@ class NotificationPolicyTest {
     }
 
     @Test
+    fun `an outdated forecast announces nothing`() {
+        val settings = NotificationPreferences(master = true, periodTomorrow = true, fertileTomorrow = true)
+        val forecast = completePrediction(today.plusDays(1))
+        fun announced(pending: Boolean) =
+            NotificationPolicy.candidates(UserRole.TRACKER, today, settings, forecast, pendingTrackerChanges = pending).size
+
+        assertTrue(announced(pending = false) > 0)
+        assertEquals(0, announced(pending = true))
+    }
+
+    @Test
     fun `defaults require explicit opt in and avoid intrusive categories`() {
         val preferences = NotificationPreferences()
 
@@ -71,13 +82,6 @@ class NotificationPolicyTest {
             ),
             candidates.map { it.type },
         )
-        assertEquals(
-            listOf(
-                NotificationContent.ESTIMATED_PERIOD_WINDOW_STARTS_TOMORROW,
-                NotificationContent.ROUGH_ESTIMATED_FERTILE_WINDOW_STARTS_TOMORROW,
-            ),
-            candidates.map { it.content },
-        )
     }
 
     @Test
@@ -111,14 +115,6 @@ class NotificationPolicyTest {
                 NotificationType.PARTNER_TIP,
             ),
             projected.map { it.type },
-        )
-        assertEquals(
-            listOf(
-                NotificationContent.ESTIMATED_PERIOD_WINDOW_STARTS_TOMORROW,
-                NotificationContent.ROUGH_ESTIMATED_FERTILE_WINDOW_STARTS_TOMORROW,
-                NotificationContent.PARTNER_TIP_AVAILABLE,
-            ),
-            projected.map { it.content },
         )
 
         val paused = NotificationPolicy.candidates(
@@ -211,8 +207,8 @@ class NotificationPolicyTest {
         )
         val complete = completePrediction(today.plusDays(1))
         assertEquals(
-            NotificationContent.ROUGH_ESTIMATED_FERTILE_WINDOW_STARTS_TOMORROW,
-            NotificationPolicy.candidates(UserRole.TRACKER, today, preferences, complete).single().content,
+            NotificationCandidate(NotificationType.FERTILE_WINDOW_STARTS_TOMORROW, today.plusDays(1)),
+            NotificationPolicy.candidates(UserRole.TRACKER, today, preferences, complete).single(),
         )
 
         val safety = complete.fertilityEstimate!!

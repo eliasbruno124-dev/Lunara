@@ -1,30 +1,44 @@
 package de.lunara.app.data.repository
 
 import de.lunara.app.data.remote.dto.CycleProfileDto
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CycleSettingsTest {
-    @Test fun emptyInputMeansAutomatic() {
-        assertNull(CycleSettings.parseLength("  ", 15..90).getOrThrow())
+    @Test
+    fun `reads the profile of the server`() {
+        val profile = CycleProfileDto(
+            specialMode = "PREGNANCY",
+            typicalCycleLengthOptional = 30,
+            typicalPeriodLengthOptional = 4,
+            predictionPaused = true,
+            fertilityPredictionEnabled = true,
+        )
+        assertEquals(CycleSettings("PREGNANCY", 30, 4, predictionPaused = true, fertilityEstimated = true), CycleSettings.of(profile))
     }
 
-    @Test fun lengthsOutsideTheServerLimitsAreRejected() {
-        assertTrue(CycleSettings.parseLength("14", 15..90).isFailure)
-        assertTrue(CycleSettings.parseLength("91", 15..90).isFailure)
-        assertTrue(CycleSettings.parseLength("abc", 1..14).isFailure)
-        assertEquals(28, CycleSettings.parseLength("28", 15..90).getOrThrow())
+    @Test
+    fun `sends only what somebody changed`() {
+        val before = CycleSettings(typicalCycleLength = 28, typicalPeriodLength = 5)
+        assertEquals(emptyMap<String, Any?>(), before.changesSince(before))
+        assertEquals(mapOf("fertilityPredictionEnabled" to true), before.copy(fertilityEstimated = true).changesSince(before))
+        assertEquals(
+            mapOf("specialMode" to "POSTPARTUM", "predictionPaused" to true),
+            before.copy(specialMode = "POSTPARTUM", predictionPaused = true).changesSince(before),
+        )
     }
 
-    @Test fun unknownLifePhasesFallBackToRegular() {
-        val settings = CycleSettings.of(CycleProfileDto(specialMode = "SOMETHING_NEW", typicalCycleLengthOptional = 30, predictionPaused = true))
-        assertEquals("NONE", settings.specialMode)
-        assertEquals(30, settings.typicalCycleLength)
-        assertTrue(settings.predictionPaused)
+    @Test
+    fun `an emptied length is sent as null, so that the server forgets it`() {
+        val before = CycleSettings(typicalCycleLength = 28)
+        assertEquals(mapOf("typicalCycleLengthOptional" to null), before.copy(typicalCycleLength = null).changesSince(before))
     }
 
-    @Test fun lifePhasesAndPauseSwitchPredictionsOff() {
-        val regular = CycleSettings("NONE", null, null, false)
+    @Test
+    fun `a phase of life and a pause switch the forecast off`() {
+        val regular = CycleSettings()
         assertFalse(regular.switchesPredictionsOff())
         assertTrue(regular.copy(predictionPaused = true).switchesPredictionsOff())
         assertTrue(regular.copy(specialMode = "PREGNANCY").switchesPredictionsOff())

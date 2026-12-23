@@ -25,19 +25,27 @@ internal object SessionRecoverySyncPolicy {
         }
     }
 
+    /** The server or the way to it is down. The request itself is not to blame, waiting helps. */
+    fun isOutage(failure: Throwable): Boolean = failure is IOException ||
+        (failure is ApiException && (failure.status in setOf(408, 425, 429) || failure.status >= 500 || failure.isBlocked))
+
+    /** A proxy lets nothing through, for example after too many requests. */
+    private val ApiException.isBlocked: Boolean get() = fromProxy && status == 403
+
     fun failureAction(failure: Throwable, attempt: Int): RecoveryFailureAction = when {
         failure is CancellationException -> RecoveryFailureAction.CANCEL
         requiresReauthentication(failure) -> RecoveryFailureAction.PAUSE_AUTHENTICATION
-        failure is IOException -> RecoveryFailureAction.RETRY
-        failure is ApiException && (failure.status in setOf(408, 425, 429) || failure.status >= 500 ||
-            SyncConflictPolicy.isTransientReservation(failure.status, failure.message)) -> RecoveryFailureAction.RETRY
+        isOutage(failure) -> RecoveryFailureAction.RETRY
+        failure is ApiException && SyncConflictPolicy.isTransientReservation(failure.status, failure.message) ->
+            RecoveryFailureAction.RETRY
         MutationQueuePolicy.isTerminalAfterNextFailure(attempt) -> RecoveryFailureAction.FAIL
         else -> RecoveryFailureAction.RETRY
     }
 
-    /** Reset only retry bookkeeping. Stable mutation UUIDs make uncertain previous uploads safe. */
-    fun afterRecovery(mutation: MutationEntity, now: String): MutationEntity =
-        if (mutation.state !in recoverableStates) mutation else mutation.copy(
-            state = "PENDING", attemptCount = 0, nextAttemptAt = now, lastErrorCode = null,
-        )
+    /** A fresh start for every change. What may have arrived already still counts as sent once. */
+    fun afterRecovery(mutation: MutationEntity, now: String): MutationEntity {
+        if (mutation.state !in recoverableStates) return mutation
+        val neverSent = mutation.state == "PENDING" && mutation.attemptCount == 0
+        return mutation.copy(state = "PENDING", attemptCount = if (neverSent) 0 else 1, nextAttemptAt = now, lastErrorCode = null)
+    }
 }

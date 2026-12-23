@@ -20,31 +20,14 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-enum class PeriodFileFormat(val mimeType: String, val extension: String) {
-    CSV("text/csv", "csv"), JSON("application/json", "json"),
-}
-
 data class PeriodTransferIdentity(val userId: String, val mode: AppMode, val baseUrl: String?, val generation: Long) {
     fun matches(state: AppPreferencesState, currentGeneration: Long): Boolean =
         state.session?.role == UserRole.TRACKER && state.session.userId == userId &&
             state.appMode == mode && state.baseUrl == baseUrl && generation == currentGeneration
 }
 
-enum class PeriodTransferCompletion { APPLY, ACCOUNT_CHANGED, IGNORE }
-object PeriodTransferCompletionPolicy {
-    fun evaluate(expected: PeriodTransferIdentity, active: PeriodTransferIdentity?, current: PeriodTransferIdentity?): PeriodTransferCompletion = when {
-        active != expected || current == null || current.copy(generation = expected.generation) != expected -> PeriodTransferCompletion.IGNORE
-        current.generation != expected.generation -> PeriodTransferCompletion.ACCOUNT_CHANGED
-        else -> PeriodTransferCompletion.APPLY
-    }
-}
-
 data class PeriodDateRange(val startDate: String, val endDate: String?)
-data class PeriodImportSummary(val newCount: Int, val duplicateCount: Int, val conflictCount: Int) {
-    val canImport: Boolean get() = newCount > 0 && conflictCount == 0
-}
 data class PeriodImportPlan(val additions: List<PeriodDateRange>, val summary: PeriodImportSummary)
-enum class PeriodFileProblem { INVALID_FORMAT, INVALID_DATE, AMBIGUOUS_DATE, TOO_LARGE, TOO_MANY, CHANGED, ACCOUNT_CHANGED }
 class PeriodFileException(val problem: PeriodFileProblem) : IllegalArgumentException(problem.name)
 
 /** Date-only migration boundary: no identities, symptoms, forecast derivation, or overwrites. */

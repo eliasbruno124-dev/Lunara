@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only for what Android draws before or outside Compose. The screens use LunaraColors. -->
+<resources>
+    <color name="paper">#FFFFFF</color>
+    <color name="ink">#12242A</color>
+    <color name="period">#B3203C</color>
+    <color name="tile">#12242A</color>
+    <color name="tile_line">#FFFFFF</color>
+    <color name="tile_dot">#E5536F</color>
+</resources>

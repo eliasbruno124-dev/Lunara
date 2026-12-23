@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import androidx.core.content.edit
 import java.io.File
 import java.util.Locale
 
@@ -44,10 +45,11 @@ object AppLanguage {
             explicitChoice = frameworkLanguage(context),
             existingInstallation = isExistingInstallation(context),
         )
-        prefs.edit()
-            .putBoolean(KEY_INITIALIZED, true)
-            .apply { if (language != null) putString(KEY_LANGUAGE, language) }
-            .commit()
+        // Written before anything else is, because the files of the app decide whether it is new.
+        prefs.edit(commit = true) {
+            putBoolean(KEY_INITIALIZED, true)
+            if (language != null) putString(KEY_LANGUAGE, language)
+        }
     }
 
     /** Pure decision so it can be unit tested. */
@@ -70,20 +72,19 @@ object AppLanguage {
         if (manager.applicationLocales.isEmpty) {
             manager.applicationLocales = LocaleList.forLanguageTags(stored)
         }
-        prefs.edit().remove(KEY_LANGUAGE).commit()
+        prefs.edit { remove(KEY_LANGUAGE) }
     }
 
     /** An explicit choice by the user, e.g. on the first onboarding screen. */
     fun set(context: Context, language: String) {
         require(isSupported(language))
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putBoolean(KEY_INITIALIZED, true)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            prefs.remove(KEY_LANGUAGE).commit()
-            context.getSystemService(LocaleManager::class.java)?.applicationLocales =
-                LocaleList.forLanguageTags(language)
-        } else {
-            prefs.putString(KEY_LANGUAGE, language).commit()
+        val frameworkKeepsIt = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_INITIALIZED, true)
+            if (frameworkKeepsIt) remove(KEY_LANGUAGE) else putString(KEY_LANGUAGE, language)
+        }
+        if (frameworkKeepsIt) {
+            context.getSystemService(LocaleManager::class.java)?.applicationLocales = LocaleList.forLanguageTags(language)
         }
     }
 

@@ -46,6 +46,14 @@ class SessionRecoverySyncPolicyTest {
         assertEquals(RecoveryFailureAction.RETRY, SessionRecoverySyncPolicy.failureAction(ApiException(422), 0))
     }
 
+    @Test fun `an outage is told apart from a refusal`() {
+        listOf(IOException(), SocketTimeoutException(), ApiException(408), ApiException(425), ApiException(429),
+            ApiException(500), ApiException(502)).forEach { assertTrue(SessionRecoverySyncPolicy.isOutage(it)) }
+        listOf(ApiException(400), ApiException(401), ApiException(404), ApiException(409), IllegalStateException()).forEach {
+            assertFalse(SessionRecoverySyncPolicy.isOutage(it))
+        }
+    }
+
     @Test fun `cancellation preserves the retry budget even if it wraps an auth error`() {
         val cancelled = CancellationException("cancelled").apply { initCause(ApiException(401)) }
         assertFalse(SessionRecoverySyncPolicy.requiresReauthentication(cancelled))
@@ -55,7 +63,7 @@ class SessionRecoverySyncPolicyTest {
     @Test fun `one recovery revives legacy ApiException failures without replacing mutation identity`() {
         val row = mutation("FAILED", "ApiException")
         val recovered = SessionRecoverySyncPolicy.afterRecovery(row, "now")
-        assertEquals(row.copy(state = "PENDING", attemptCount = 0, nextAttemptAt = "now", lastErrorCode = null), recovered)
+        assertEquals(row.copy(state = "PENDING", attemptCount = 1, nextAttemptAt = "now", lastErrorCode = null), recovered)
         assertEquals(row.id, recovered.id)
         assertEquals(row.clientMutationId, recovered.clientMutationId)
         assertEquals(row.payloadJson, recovered.payloadJson)
@@ -68,9 +76,11 @@ class SessionRecoverySyncPolicyTest {
         SessionRecoverySyncPolicy.recoverableStates.forEach {
             val recovered = SessionRecoverySyncPolicy.afterRecovery(mutation(it), "now")
             assertEquals("PENDING", recovered.state)
-            assertEquals(0, recovered.attemptCount)
+            assertEquals(1, recovered.attemptCount)
             assertEquals("now", recovered.nextAttemptAt)
         }
+        val neverSent = SessionRecoverySyncPolicy.afterRecovery(mutation("PENDING").copy(attemptCount = 0), "now")
+        assertEquals(0, neverSent.attemptCount)
         val conflict = mutation("CONFLICT", "VERSION_CONFLICT")
         assertEquals(conflict, SessionRecoverySyncPolicy.afterRecovery(conflict, "now"))
     }

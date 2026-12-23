@@ -15,9 +15,9 @@ import de.lunara.app.data.local.PeriodEntity
 import de.lunara.app.data.preferences.AppMode
 import de.lunara.app.data.preferences.AppPreferences
 import de.lunara.app.data.preferences.LocalSettingsSnapshot
-import de.lunara.app.notifications.NotificationPreferences
+import de.lunara.app.data.repository.ForecastCache
 import de.lunara.app.data.sync.ProcessSyncGate
-import de.lunara.app.notifications.NotificationDataCache
+import de.lunara.app.notifications.NotificationPreferences
 import de.lunara.app.notifications.NotificationDeliveryStore
 import java.io.ByteArrayOutputStream
 import java.io.ByteArrayInputStream
@@ -42,48 +42,6 @@ import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-
-object PortableBackupPassphrasePolicy {
-    const val MIN_CODE_POINTS = 12
-    const val MAX_CODE_POINTS = 128
-    const val MAX_UTF16_CODE_UNITS = MAX_CODE_POINTS * 2
-
-    fun isValid(passphrase: CharSequence): Boolean {
-        var index = 0
-        var count = 0
-        while (index < passphrase.length) {
-            val current = passphrase[index]
-            if (Character.isHighSurrogate(current)) {
-                if (index + 1 >= passphrase.length || !Character.isLowSurrogate(passphrase[index + 1])) return false
-                index += 2
-            } else {
-                if (Character.isLowSurrogate(current)) return false
-                index += 1
-            }
-            count += 1
-            if (count > MAX_CODE_POINTS) return false
-        }
-        return count >= MIN_CODE_POINTS
-    }
-
-    fun isValid(passphrase: CharArray): Boolean {
-        var index = 0
-        var count = 0
-        while (index < passphrase.size) {
-            val current = passphrase[index]
-            if (Character.isHighSurrogate(current)) {
-                if (index + 1 >= passphrase.size || !Character.isLowSurrogate(passphrase[index + 1])) return false
-                index += 2
-            } else {
-                if (Character.isLowSurrogate(current)) return false
-                index += 1
-            }
-            count += 1
-            if (count > MAX_CODE_POINTS) return false
-        }
-        return count >= MIN_CODE_POINTS
-    }
-}
 
 class InvalidPortableBackupException(cause: Throwable? = null) : Exception("Invalid Lunara backup", cause)
 class IncorrectBackupPassphraseException : Exception("The backup passphrase is incorrect")
@@ -290,6 +248,8 @@ internal object PortableBackupValidator {
     private val isoPattern = Regex("^\\d{4}-\\d{2}-\\d{2}$")
 
     fun validate(payload: PortableBackupPayload, today: LocalDate) {
+        // It can be tomorrow already where the backup was made. Later than that, a date is wrong.
+        val latest = today.plusDays(1)
         require(payload.schemaVersion == SCHEMA_VERSION)
         require(payload.product == "Lunara")
         Instant.parse(payload.exportedAt)
@@ -306,7 +266,7 @@ internal object PortableBackupValidator {
             Instant.parse(period.updatedAt)
             val start = strictDate(period.startDate)
             val end = period.endDate?.let(::strictDate)
-            require(!start.isAfter(today) && end?.isAfter(today) != true)
+            require(!start.isAfter(latest) && end?.isAfter(latest) != true)
             require(end?.isBefore(start) != true)
             Triple(start, PeriodEndPolicy.overlapEnd(start, end), period.id)
         }.sortedBy { it.first }
@@ -319,7 +279,7 @@ internal object PortableBackupValidator {
             require(log.version >= 0)
             Instant.parse(log.createdAt)
             Instant.parse(log.updatedAt)
-            require(!strictDate(log.localDate).isAfter(today))
+            require(!strictDate(log.localDate).isAfter(latest))
             require(log.flowLevel == null || log.flowLevel.length <= 32)
             require(log.painLevel == null || log.painLevel in 0..10)
             require(log.mood == null || log.mood.length <= 64)
@@ -366,7 +326,7 @@ class PortableLocalBackupRepository @Inject constructor(
     private val database: LunaraDatabase,
     private val preferences: AppPreferences,
     private val gson: Gson,
-    private val notificationDataCache: NotificationDataCache,
+    private val forecastCache: ForecastCache,
     private val notificationDeliveryStore: NotificationDeliveryStore,
 ) {
     private var clock: Clock = Clock.systemUTC()
@@ -398,7 +358,8 @@ class PortableLocalBackupRepository @Inject constructor(
                 plaintext.fill(0)
             }
             try {
-                context.contentResolver.openOutputStream(uri, "w")?.use { output -> output.write(encrypted) }
+                // Without the t, an older and longer file under this name would keep its end.
+                context.contentResolver.openOutputStream(uri, "wt")?.use { output -> output.write(encrypted) }
                     ?: throw InvalidPortableBackupException()
             } finally {
                 encrypted.fill(0)
@@ -484,7 +445,7 @@ class PortableLocalBackupRepository @Inject constructor(
         }.getOrNull() ?: throw InvalidPortableBackupException()
         validateSettingsSnapshot(snapshot)
         preferences.restoreLocalSettings(journal.userId, snapshot)
-        notificationDataCache.clear()
+        forecastCache.clear()
         notificationDeliveryStore.clear()
         database.portableImportJournalDao().complete(journal.id)
     }

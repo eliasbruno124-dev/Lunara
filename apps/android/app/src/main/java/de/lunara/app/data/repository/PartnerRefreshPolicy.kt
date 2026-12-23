@@ -1,56 +1,47 @@
 package de.lunara.app.data.repository
 
+import androidx.room.withTransaction
+import com.google.gson.Gson
+import de.lunara.app.data.local.LunaraDatabase
+import de.lunara.app.data.local.PartnerDashboardEntity
 import de.lunara.app.data.remote.dto.PartnerDashboardDto
 import de.lunara.app.data.remote.dto.PartnerTipDto
-import de.lunara.app.core.model.UserRole
-import de.lunara.app.data.preferences.AppMode
-import de.lunara.app.data.preferences.AppPreferencesState
-import kotlinx.coroutines.CancellationException
 import java.time.Instant
 
 data class PartnerDashboardSnapshot(val dashboard: PartnerDashboardDto, val updatedAt: String)
 
-internal data class PartnerRefreshState(
-    val snapshot: PartnerDashboardSnapshot? = null,
-    val unavailable: Boolean = true,
-    val refreshing: Boolean = false,
-)
-
-/** Only server-filtered partner payloads are accepted; never supplement them from local logs. */
+/** Only what the server allows for the partner is kept, never supplemented from anywhere else. */
 internal object PartnerRefreshPolicy {
-    fun canCommit(expectedUserId: String, expectedBaseUrl: String, current: AppPreferencesState): Boolean =
-        current.appMode == AppMode.SERVER && current.baseUrl == expectedBaseUrl &&
-            current.session?.userId == expectedUserId && current.session.role == UserRole.PARTNER
-
     fun permitted(dashboard: PartnerDashboardDto): PartnerDashboardDto =
         if (dashboard.sharingPaused) PartnerDashboardDto(sharingPaused = true) else dashboard
 
-    suspend fun withOptionalTip(
-        dashboard: PartnerDashboardDto,
-        fetch: suspend () -> PartnerTipDto?,
-    ): PartnerDashboardDto {
-        val permitted = permitted(dashboard)
-        if (permitted.sharingPaused) return permitted
-        return try {
-            permitted.copy(tip = fetch())
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            // A missing optional tip must never erase an otherwise successful dashboard.
-            permitted
+    /**
+     * An answer replaces the stored one only if it was requested later, or if both are the same request.
+     * A request from the future was made before somebody set the clock right. Waiting until then would
+     * keep what is no longer shared.
+     */
+    fun supersedes(askedAt: Instant, storedAskedAt: String?, now: Instant): Boolean {
+        val stored = storedAskedAt?.let { runCatching { Instant.parse(it) }.getOrNull() } ?: return true
+        return !stored.isAfter(askedAt) || stored.isAfter(now)
+    }
+}
+
+/**
+ * Replaces the stored answer as a whole. What is missing in the new one is no longer shared and must
+ * not survive on this device. An answer that was asked for earlier comes too late.
+ */
+internal suspend fun LunaraDatabase.keepNewestDashboard(dashboard: PartnerDashboardDto, askedAt: Instant, gson: Gson) =
+    withTransaction {
+        if (PartnerRefreshPolicy.supersedes(askedAt, partnerDashboardDao().current()?.updatedAt, now = Instant.now())) {
+            val json = gson.toJson(PartnerRefreshPolicy.permitted(dashboard))
+            partnerDashboardDao().save(PartnerDashboardEntity(payloadJson = json, updatedAt = askedAt.toString()))
         }
     }
 
-    fun cached(state: PartnerRefreshState, snapshot: PartnerDashboardSnapshot?): PartnerRefreshState {
-        if (snapshot == null) return state.copy(snapshot = null, unavailable = true)
-        val currentTime = state.snapshot?.updatedAt?.let { runCatching { Instant.parse(it) }.getOrNull() }
-        val incomingTime = runCatching { Instant.parse(snapshot.updatedAt) }.getOrNull()
-        if (currentTime != null && (incomingTime == null || incomingTime < currentTime)) return state
-        return state.copy(snapshot = snapshot.copy(dashboard = permitted(snapshot.dashboard)))
-    }
-
-    fun succeeded(state: PartnerRefreshState, dashboard: PartnerDashboardDto, at: String): PartnerRefreshState =
-        state.copy(snapshot = PartnerDashboardSnapshot(permitted(dashboard), at), unavailable = false, refreshing = false)
-
-    fun failed(state: PartnerRefreshState): PartnerRefreshState = state.copy(unavailable = true, refreshing = false)
+/** Joins the answer it belongs to, so that it is there for a day without a connection. */
+internal suspend fun LunaraDatabase.keepTip(tip: PartnerTipDto?, gson: Gson) = withTransaction {
+    val stored = partnerDashboardDao().current() ?: return@withTransaction
+    val dashboard = runCatching { gson.fromJson(stored.payloadJson, PartnerDashboardDto::class.java) }.getOrNull()
+    if (dashboard == null || dashboard.sharingPaused) return@withTransaction
+    partnerDashboardDao().save(stored.copy(payloadJson = gson.toJson(dashboard.copy(tip = tip))))
 }

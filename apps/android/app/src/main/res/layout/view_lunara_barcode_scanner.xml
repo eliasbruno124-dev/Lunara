@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The library looks for these three ids. The words stand below the picture, never on it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -14,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <com.journeyapps.barcodescanner.ViewfinderView
+        <de.lunara.app.ui.scanner.ScannerFrameView
             android:id="@+id/zxing_viewfinder_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
@@ -24,20 +26,10 @@
         android:id="@+id/zxing_status_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="20dp"
-        android:background="@drawable/scanner_prompt_background"
-        android:fontFamily="sans"
         android:gravity="center"
-        android:lineSpacingExtra="2dp"
-        android:maxLines="3"
-        android:paddingStart="20dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="14dp"
-        android:text="@string/scan_qr_prompt"
-        android:textColor="@color/brand_cream"
-        android:textSize="15sp" />
+        android:lineSpacingMultiplier="1.2"
+        android:padding="20dp"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        tools:text="@string/scan_prompt" />
 </LinearLayout>

@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon without its tile, in the size Android asks for on the start screen. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="@android:color/transparent" android:strokeColor="@color/brand_aubergine" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M74,76 A30,30 0,1 1,74 32 M59,74 A22,22 0,0 1,47 34" />
-    <path android:fillColor="@color/brand_coral" android:pathData="M82,39 A4,4 0,1 0,82 47 A4,4 0,1 0,82 39" />
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="768"
+    android:viewportHeight="768"
+    tools:ignore="VectorRaster">
+    <group
+        android:translateX="128"
+        android:translateY="128">
+        <path
+            android:pathData="M354,367A146,146 0,1 1,354 145M285,352A100,100 0,0 1,220 161"
+            android:strokeColor="@color/ink"
+            android:strokeLineCap="round"
+            android:strokeWidth="20" />
+        <path
+            android:fillColor="@color/period"
+            android:pathData="M389,205m-23,0a23,23 0,1 1,46 0a23,23 0,1 1,-46 0" />
+    </group>
 </vector>

@@ -31,14 +31,4 @@ class SessionCredentialGateTest {
         })
         assertFalse(cacheResetEntered)
     }
-
-    @Test
-    fun `post-provision role refresh failure retains invitation proof for retry`() {
-        assertFalse(
-            shouldClearPendingInvitationAfterOidcFailure(
-                PostProvisionFinalizationException(IllegalStateException("offline")),
-            ),
-        )
-        assertTrue(shouldClearPendingInvitationAfterOidcFailure(IllegalStateException("cancelled")))
-    }
 }

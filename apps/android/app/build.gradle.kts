@@ -39,7 +39,6 @@ android {
         versionName = "1.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables.useSupportLibrary = true
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
             arg("room.generateKotlin", "true")
@@ -112,8 +111,20 @@ android {
         localeFilters += listOf("de", "en")
     }
 
+    // The language can be changed in the app, so a download needs both of them.
+    bundle.language.enableSplit = false
+
+    lint {
+        // Ranges and fractions such as "5 to 9 days" or "3 out of 10" have no singular.
+        disable += "PluralsCandidate"
+        // The only hyphens between numbers are those of dates such as 2026-12-07.
+        disable += "TypographyDashes"
+    }
+
     packaging.resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}")
     testOptions.unitTests.isIncludeAndroidResources = true
+    // The tests of the database migrations start from the tables of an older version.
+    sourceSets["androidTest"].assets.srcDir("$projectDir/schemas")
 }
 
 kotlin {
@@ -130,6 +141,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.19.0")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.activity:activity-compose:1.13.0")
+    // Only AppAuth needs it, and would bring a version from 2021.
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
@@ -137,9 +149,7 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.9.8")
     implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.4.0")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.foundation:foundation")
 
     implementation("com.google.dagger:hilt-android:2.60.1")
@@ -155,7 +165,6 @@ dependencies {
 
     implementation("androidx.work:work-runtime-ktx:2.11.2")
     implementation("androidx.datastore:datastore-preferences:1.2.1")
-    implementation("androidx.biometric:biometric:1.1.0")
 
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
@@ -173,9 +182,6 @@ dependencies {
 
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
-    androidTestImplementation("androidx.test:rules:1.7.0")
-    androidTestImplementation("androidx.room:room-testing:2.8.4")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

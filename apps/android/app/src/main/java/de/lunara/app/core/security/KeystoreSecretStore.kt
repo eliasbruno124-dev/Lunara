@@ -1,5 +1,6 @@
 package de.lunara.app.core.security
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -23,6 +24,8 @@ interface SecretStore {
     fun clear()
 }
 
+/** Says when a secret could not be written, which the short form of `edit` keeps to itself. */
+@SuppressLint("UseKtx")
 @Singleton
 class KeystoreSecretStore @Inject constructor(
     @ApplicationContext context: Context,
@@ -46,7 +49,7 @@ class KeystoreSecretStore @Inject constructor(
             return
         }
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
+        cipher.init(Cipher.ENCRYPT_MODE, key() ?: newKey())
         cipher.updateAAD(key.encodeToByteArray())
         val encrypted = cipher.doFinal(value)
         val payload = Base64.encodeToString(cipher.iv + encrypted, Base64.NO_WRAP)
@@ -68,7 +71,7 @@ class KeystoreSecretStore @Inject constructor(
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(
                 Cipher.DECRYPT_MODE,
-                getOrCreateKey(),
+                checkNotNull(key()) { "The key is gone" },
                 GCMParameterSpec(128, decoded.copyOfRange(0, IV_SIZE)),
             )
             cipher.updateAAD(key.encodeToByteArray())
@@ -84,10 +87,11 @@ class KeystoreSecretStore @Inject constructor(
         check(!store.containsAlias(alias)) { "Android Keystore alias could not be deleted" }
     }
 
-    private fun getOrCreateKey(): SecretKey {
-        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (store.getKey(alias, null) as? SecretKey)?.let { return it }
-        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").run {
+    private fun key(): SecretKey? =
+        KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.getKey(alias, null) as? SecretKey
+
+    private fun newKey(): SecretKey =
+        KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").run {
             init(
                 KeyGenParameterSpec.Builder(
                     alias,
@@ -100,7 +104,6 @@ class KeystoreSecretStore @Inject constructor(
             )
             generateKey()
         }
-    }
 
     private companion object { const val IV_SIZE = 12 }
 }

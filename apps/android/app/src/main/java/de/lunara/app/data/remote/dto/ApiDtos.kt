@@ -149,6 +149,8 @@ data class UserDto(
     val membership: MembershipDto? = null,
 )
 
+data class UpdateAccountRequest(val preferredLanguage: String)
+
 data class AuthResponseDto(
     val accessToken: String,
     val refreshToken: String,
@@ -156,14 +158,6 @@ data class AuthResponseDto(
     val expiresInSeconds: Long? = null,
     val sessionId: String? = null,
     val user: UserDto,
-)
-
-data class CreatePeriodRequest(
-    val id: String,
-    val startDate: String,
-    val endDate: String? = null,
-    val source: String = "MANUAL",
-    val clientMutationId: String,
 )
 
 data class PeriodDto(
@@ -290,10 +284,6 @@ data class CycleProfileDto(
     val timezone: String? = null,
 )
 
-data class UpdateCycleProfileRequest(
-    val fertilityPredictionEnabled: Boolean? = null,
-)
-
 data class PartnerTipDto(
     val id: String,
     val title: String,
@@ -322,11 +312,26 @@ data class PartnerDashboardDto(
     val sharingPaused: Boolean = false,
     val prediction: PredictionDto? = null,
     val phase: String? = null,
-    val periodDates: List<Map<String, Any?>> = emptyList(),
-    val todayLog: Map<String, Any?>? = null,
+    val periodDates: List<SharedPeriodDto> = emptyList(),
+    val todayLog: SharedDailyLogDto? = null,
     val tip: PartnerTipDto? = null,
+    val checkInsEnabled: Boolean = false,
     /** Effective permissions, not record availability. Absent on older servers. */
     val calendarAccess: PartnerCalendarAccessDto? = null,
+)
+
+data class SharedPeriodDto(val startDate: String = "", val endDate: String? = null)
+
+/** Only the fields that are shared are present. */
+data class SharedDailyLogDto(
+    val localDate: String? = null,
+    val flowLevel: String? = null,
+    val painLevel: Int? = null,
+    val mood: String? = null,
+    val energy: Int? = null,
+    val sleepQuality: Int? = null,
+    val customSymptoms: List<String>? = null,
+    val note: String? = null,
 )
 
 data class PartnerCalendarAccessDto(
@@ -336,12 +341,21 @@ data class PartnerCalendarAccessDto(
 
 data class TodayTipDto(val tip: PartnerTipDto? = null, val date: String? = null)
 
-data class CreateCheckInRequest(val prompt: String)
+/** [dismissed] keeps the tip from being suggested again. */
+data class TipFeedbackRequest(val helpful: Boolean, val dismissed: Boolean? = null)
+
+/** Without a prompt the server asks its default question in the language of the receiver. */
+data class CreateCheckInRequest(val prompt: String? = null)
+data class CheckInResponseRequest(val response: String)
 data class CheckInDto(
     val id: String,
+    /** SENT or RECEIVED, seen from the account that asks. */
+    val direction: String? = null,
     val prompt: String,
     val status: String,
     val response: String? = null,
+    val createdAt: String? = null,
+    val answeredAt: String? = null,
     val expiresAt: String,
 )
 
@@ -385,7 +399,6 @@ data class SharingSettingsDto(
     val tipsEnabled: Boolean = true,
     val checkInsEnabled: Boolean = true,
     val sharingPaused: Boolean = false,
-    val privateDate: String? = null,
 )
 
 data class UpdateSharingRequest(
@@ -404,7 +417,6 @@ data class UpdateSharingRequest(
     val tipsEnabled: Boolean? = null,
     val checkInsEnabled: Boolean? = null,
     val sharingPaused: Boolean? = null,
-    val privateDate: String? = null,
 )
 
 data class CarePreferencesDto(
@@ -415,9 +427,6 @@ data class CarePreferencesDto(
     val likesConversation: Boolean = false,
     val likesHouseholdHelp: Boolean = false,
     val likesReminders: Boolean = false,
-    val dislikesUnsolicitedAdvice: Boolean = true,
-    val customHelpfulActions: List<String> = emptyList(),
-    val customUnhelpfulActions: List<String> = emptyList(),
 )
 
 data class UpdateCarePreferencesRequest(
@@ -428,5 +437,4 @@ data class UpdateCarePreferencesRequest(
     val likesConversation: Boolean? = null,
     val likesHouseholdHelp: Boolean? = null,
     val likesReminders: Boolean? = null,
-    val dislikesUnsolicitedAdvice: Boolean? = null,
 )

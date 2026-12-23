@@ -31,7 +31,7 @@ class PeriodExportRepository @Inject constructor(
     private val credentialGate: SessionCredentialGate,
 ) {
     suspend fun exportTo(uri: Uri, format: PeriodFileFormat, identity: PeriodTransferIdentity, today: LocalDate = LocalDate.now()): Int = withContext(Dispatchers.IO) {
-        val snapshot = ProcessSyncGate.serialized {
+        val snapshot = ProcessSyncGate.withEntries {
             var payload: Pair<ByteArray, Int>? = null
             val committed = credentialGate.commitIfCurrent(identity.generation) {
                 requireIdentity(identity)
@@ -71,7 +71,7 @@ class PeriodExportRepository @Inject constructor(
             ?: error("Document unavailable")
         val ranges = PeriodExportFormat.decode(bytes, today)
         currentCoroutineContext().ensureActive()
-        ProcessSyncGate.serialized {
+        ProcessSyncGate.withEntries {
             requireIdentity(identity)
             val existing = PeriodExportFormat.ownedRanges(database.periodDao().activeForUser(identity.userId), identity)
             val plan = PeriodExportFormat.plan(ranges, existing, today)

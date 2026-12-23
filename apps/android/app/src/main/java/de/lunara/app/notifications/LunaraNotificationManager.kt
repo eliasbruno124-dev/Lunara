@@ -2,7 +2,6 @@ package de.lunara.app.notifications
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -28,7 +27,6 @@ class LunaraNotificationManager @Inject constructor(
     private fun text(id: Int): String = AppLanguage.wrap(context).getString(id)
 
     fun createChannels() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannels(
             listOf(
@@ -38,7 +36,6 @@ class LunaraNotificationManager @Inject constructor(
                     NotificationManager.IMPORTANCE_DEFAULT,
                 ).apply {
                     description = text(R.string.notification_channel_cycle_description)
-                    lockscreenVisibility = Notification.VISIBILITY_PRIVATE
                 },
                 NotificationChannel(
                     SUPPORT_CHANNEL,
@@ -46,49 +43,49 @@ class LunaraNotificationManager @Inject constructor(
                     NotificationManager.IMPORTANCE_DEFAULT,
                 ).apply {
                     description = text(R.string.notification_channel_support_description)
-                    lockscreenVisibility = Notification.VISIBILITY_PRIVATE
                 },
             ),
         )
     }
 
+    /**
+     * With [hideSensitiveContent] the notification itself says nothing about the cycle. Marking it
+     * as private is not enough for that: by default Android shows private notifications in full on
+     * the lock screen, and a watch repeats them.
+     */
     @SuppressLint("MissingPermission")
     fun publish(candidate: NotificationCandidate, hideSensitiveContent: Boolean): Boolean {
         if (!notificationsAllowed()) return false
         createChannels()
-        val (title, body) = localizedContent(candidate.content)
-        val generic = NotificationCompat.Builder(context, channel(candidate.type))
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(text(R.string.notification_generic_title))
-            .setContentText(text(R.string.notification_generic_body))
-            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        val channel = channel(candidate.type)
+        val neutral = notification(channel, R.string.notification_generic_title, R.string.notification_generic_body)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .build()
-        val builder = NotificationCompat.Builder(context, channel(candidate.type))
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            .setAutoCancel(true)
-            .setOnlyAlertOnce(true)
-            .setContentIntent(contentIntent())
-            .setVisibility(
-                if (hideSensitiveContent) {
-                    NotificationCompat.VISIBILITY_PRIVATE
-                } else {
-                    NotificationCompat.VISIBILITY_PUBLIC
-                },
-            )
-        if (hideSensitiveContent) builder.setPublicVersion(generic)
+        val notification = if (hideSensitiveContent) neutral else {
+            val (title, body) = content(candidate.type)
+            notification(channel, title, body)
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setPublicVersion(neutral)
+                .build()
+        }
         return try {
-            NotificationManagerCompat.from(context).notify(notificationId(candidate.type), builder.build())
+            NotificationManagerCompat.from(context).notify(notificationId(candidate.type), notification)
             true
         } catch (_: SecurityException) {
             false
         }
     }
+
+    private fun notification(channel: String, title: Int, body: Int) = NotificationCompat.Builder(context, channel)
+        .setSmallIcon(R.drawable.ic_notification)
+        .setContentTitle(text(title))
+        .setContentText(text(body))
+        .setStyle(NotificationCompat.BigTextStyle().bigText(text(body)))
+        .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+        .setAutoCancel(true)
+        .setOnlyAlertOnce(true)
+        .setContentIntent(contentIntent())
 
     fun cancelAll() {
         NotificationManagerCompat.from(context).cancelAll()
@@ -101,18 +98,17 @@ class LunaraNotificationManager @Inject constructor(
         return permissionGranted && NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    private fun localizedContent(content: NotificationContent): Pair<String, String> = when (content) {
-        NotificationContent.PRIVATE_REMINDER ->
-            R.string.notification_generic_title to R.string.notification_generic_body
-        NotificationContent.ESTIMATED_PERIOD_WINDOW_STARTS_TOMORROW ->
+    /** The estimates are worded as estimates: nobody can know the day beforehand. */
+    private fun content(type: NotificationType): Pair<Int, Int> = when (type) {
+        NotificationType.PERIOD_WINDOW_STARTS_TOMORROW ->
             R.string.notification_period_title to R.string.notification_period_body
-        NotificationContent.ROUGH_ESTIMATED_FERTILE_WINDOW_STARTS_TOMORROW ->
+        NotificationType.FERTILE_WINDOW_STARTS_TOMORROW ->
             R.string.notification_fertile_title to R.string.notification_fertile_body
-        NotificationContent.DAILY_LOG_REMINDER ->
+        NotificationType.DAILY_LOG_REMINDER ->
             R.string.notification_log_title to R.string.notification_log_body
-        NotificationContent.PARTNER_TIP_AVAILABLE ->
+        NotificationType.PARTNER_TIP ->
             R.string.notification_tip_title to R.string.notification_tip_body
-    }.let { (title, body) -> text(title) to text(body) }
+    }
 
     private fun channel(type: NotificationType): String = when (type) {
         NotificationType.PARTNER_TIP -> SUPPORT_CHANNEL

@@ -3,6 +3,7 @@ package de.lunara.app.security
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import de.lunara.app.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import de.lunara.app.data.remote.dto.OidcMetaDto
@@ -73,13 +74,11 @@ class AuthentikAuthManager @Inject constructor(
                 }
             }
         }
-        val redirectUri = Uri.parse(
-            OidcRedirectPolicy.select(
-                packageName = context.packageName,
-                verifiedAppLinkEnabled = BuildConfig.OIDC_USE_VERIFIED_APP_LINK,
-                appLinkHost = BuildConfig.OIDC_APP_LINK_HOST,
-            ),
-        )
+        val redirectUri = OidcRedirectPolicy.select(
+            packageName = context.packageName,
+            verifiedAppLinkEnabled = BuildConfig.OIDC_USE_VERIFIED_APP_LINK,
+            appLinkHost = BuildConfig.OIDC_APP_LINK_HOST,
+        ).toUri()
         val clientId = (meta.clientId ?: meta.audience)
             ?.takeIf(String::isNotBlank)
             ?: throw AuthentikAuthorizationException("OIDC client identifier is missing")
@@ -245,7 +244,7 @@ class AuthentikAuthManager @Inject constructor(
         require(parsed.query == null && parsed.fragment == null)
         // Discovery may be hosted below the issuer path, but never on a different origin.
         require(parsed.host.equals(expected.host, ignoreCase = true) && parsed.port == expected.port)
-        return Uri.parse(parsed.toString())
+        return parsed.toString().toUri()
     }
 
     private fun canonicalBaseUrl(raw: String): String {

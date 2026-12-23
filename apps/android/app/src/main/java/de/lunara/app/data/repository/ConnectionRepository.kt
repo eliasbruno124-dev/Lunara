@@ -6,8 +6,6 @@ import androidx.room.withTransaction
 import de.lunara.app.core.model.AppSession
 import de.lunara.app.core.model.UserRole
 import de.lunara.app.core.network.ParsedServerAddress
-import de.lunara.app.core.network.ServerChangeConfirmationRequired
-import de.lunara.app.core.network.ServerChangePolicy
 import de.lunara.app.core.security.SecureCookieJar
 import de.lunara.app.data.preferences.AppPreferences
 import de.lunara.app.data.remote.ApiClientFactory
@@ -25,6 +23,7 @@ import de.lunara.app.data.remote.dto.RegisterRequest
 import de.lunara.app.data.remote.dto.SetupRequest
 import de.lunara.app.data.sync.SyncScheduler
 import de.lunara.app.data.sync.ProcessSyncGate
+import de.lunara.app.data.sync.MutationTimestampPolicy
 import de.lunara.app.data.sync.SessionRecoverySyncPolicy
 import de.lunara.app.data.local.LunaraDatabase
 import de.lunara.app.security.AuthentikAuthManager
@@ -39,6 +38,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import net.openid.appauth.AuthorizationException
+import retrofit2.Response
 import java.util.Locale
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicReference
@@ -47,18 +47,14 @@ import javax.inject.Singleton
 
 sealed interface AuthentikLoginResult {
     data class SignedIn(val session: AppSession) : AuthentikLoginResult
-    /** OIDC authenticated an existing TRACKER; only an explicit second action may change role. */
-    data object InvitationConfirmationRequired : AuthentikLoginResult
+    /** The provider's account already tracks a cycle here. Only an explicit second action may change its role. */
+    data class InvitationConfirmationRequired(val displayName: String) : AuthentikLoginResult
     /** Compatibility path for older gateways that cannot provision through OIDC yet. */
     data object LegacyGatewayPrepared : AuthentikLoginResult
 }
 
-/** A tracker-to-partner move must discard every cursor, queued mutation and cached health record. */
-internal fun requiresInvitationScopeReset(previous: UserRole?, refreshed: UserRole): Boolean =
-    previous == UserRole.TRACKER && refreshed == UserRole.PARTNER
-
-/** The local queue contains health records that must never be discarded for a role move. */
-internal fun blocksInvitationAcceptance(pendingMutations: Int): Boolean = pendingMutations > 0
+/** How somebody whose session has ended can prove who they are. */
+data class SignInWays(val provider: String?, val password: Boolean)
 
 @Singleton
 class ConnectionRepository @Inject constructor(
@@ -85,6 +81,13 @@ class ConnectionRepository @Inject constructor(
             .meta(endpoint(base, "api/v1/meta")).requireBody().also { metadata[key] = it }
     }
 
+    /** The server may have been updated or renamed since this device connected to it. */
+    suspend fun updateServerDetails(owner: SessionBinding) {
+        val base = owner.baseUrl.takeIf { owner.withServer } ?: return
+        val meta = publicMetadata(base)
+        preferences.updateServerDetails(base, meta.name, meta.version)
+    }
+
     private suspend fun recoveryAttempt(): RecoveryAttempt {
         val generation = credentialGate.snapshot()
         val identity = SessionRecoveryPolicy.identity(preferences.state.first())
@@ -92,11 +95,13 @@ class ConnectionRepository @Inject constructor(
         return RecoveryAttempt(identity, generation)
     }
 
-    suspend fun recoveryUsesAuthentik(): Boolean {
-        val attempt = recoveryAttempt()
-        val meta = publicMetadata(attempt.identity.baseUrl)
-        return meta.oidc != null && (authentik.isConfiguredFor(attempt.identity.baseUrl) ||
-            meta.primaryAuthenticationMethod == "OIDC" || "OIDC" in meta.authenticationMethods)
+    suspend fun waysToSignInAgain(): SignInWays {
+        val meta = publicMetadata(recoveryAttempt().identity.baseUrl)
+        return SignInWays(
+            provider = meta.oidc?.providerName,
+            // Behind a gateway that signs people in itself, a password would not even reach Lunara.
+            password = meta.oidc == null || meta.primaryAuthenticationMethod != "OIDC",
+        )
     }
 
     /** Launching the browser saves only an in-memory proof of the existing vault's identity. */
@@ -112,13 +117,7 @@ class ConnectionRepository @Inject constructor(
     suspend fun reauthenticateWithAuthentik(result: Intent?): AppSession {
         val attempt = pendingRecovery.getAndSet(null)
             ?: throw CredentialGenerationChangedException()
-        if (result == null) throw SessionRecoveryCancelledException()
-        val authorizationFailure = AuthorizationException.fromIntent(result)
-        if (authorizationFailure != null &&
-            authorizationFailure.type == AuthorizationException.GeneralErrors.USER_CANCELED_AUTH_FLOW.type &&
-            authorizationFailure.code == AuthorizationException.GeneralErrors.USER_CANCELED_AUTH_FLOW.code) {
-            throw SessionRecoveryCancelledException()
-        }
+        requireAnswer(result)
         requireCurrentRecovery(attempt)
         val pending = authentik.completeAuthorization(result)
         return recoverSession(attempt, pending) { base, api ->
@@ -226,22 +225,19 @@ class ConnectionRepository @Inject constructor(
         }
     }
 
-    suspend fun startLocalMode(displayName: String): AppSession {
-        require(preferences.state.first().session == null) { "An active account must be removed first" }
+    suspend fun startLocalMode(): AppSession {
+        check(preferences.state.first().session == null) { "An active account must be removed first" }
         // A connection test may already have stored gateway state. Entering local mode starts
         // from a cryptographically fresh, empty local vault and never carries server credentials.
         accountRepository.eraseLocalAccount()
-        return preferences.activateLocalMode(displayName)
+        return preferences.activateLocalMode()
     }
 
-    suspend fun testAndSaveConnection(
-        address: ParsedServerAddress,
-        confirmServerChange: Boolean = false,
-    ): MetaDto {
+    /** Checks that a server the app understands answers, and remembers it for the sign-in that follows. */
+    suspend fun testAndSaveConnection(address: ParsedServerAddress): MetaDto {
         val requestGeneration = credentialGate.snapshot()
-        val oldBase = preferences.state.first().baseUrl
-        val switchingServer = ServerChangePolicy.requiresConfirmation(oldBase, address.baseUrl)
-        if (switchingServer && !confirmServerChange) throw ServerChangeConfirmationRequired()
+        val before = preferences.state.first()
+        check(before.session == null) { "An active account must be removed first" }
 
         // Anonymous proxy redirects can leave a cookie even when URL and credentials
         // have not changed. Every explicit connection test starts clean so "try again" can never
@@ -249,15 +245,16 @@ class ConnectionRepository @Inject constructor(
         // to every request and are stored separately only after this test succeeds.
         cookieJar.clear()
         val api = apiFactory.create(address.baseUrl, address.gatewayCredentials, null)
-        val meta = api.meta(endpoint(address.baseUrl, "api/v1/meta")).requireBody()
+        val answer = api.meta(endpoint(address.baseUrl, "api/v1/meta"))
+        // Whoever gave it, at this point every answer says something about the address.
+        if (!answer.isSuccessful) throw ApiException(answer.code())
+        val meta = answer.requireBody()
         if (meta.apiVersion != SUPPORTED_API_VERSION || meta.name.isBlank()) {
             throw ApiException(426, "unsupported_api_version")
         }
-        if (switchingServer) {
-            // The new endpoint has been validated and the user explicitly confirmed. Revoke the
-            // old session best-effort and destroy all old local state before saving anything new.
-            accountRepository.eraseLocalAccount()
-        }
+        val switchingServer = before.baseUrl != null && before.baseUrl != address.baseUrl
+        // Nobody is signed in, so only the gateway login and cookies of the previous server are at stake.
+        if (switchingServer) accountRepository.eraseLocalAccount()
         val commitGeneration = if (switchingServer) credentialGate.snapshot() else requestGeneration
         val committed = credentialGate.commitIfCurrent(commitGeneration) {
             secrets.gatewayCredentials = address.gatewayCredentials
@@ -354,13 +351,10 @@ class ConnectionRepository @Inject constructor(
         return gatewayBearerAccepted(base, accessToken)
     }
 
-    suspend fun authentikAuthorizationIntent(): Intent {
-        val state = preferences.state.first()
-        val base = state.baseUrl ?: throw ApiException(400, "server_not_configured")
-        val meta = apiFactory.create(base, secrets.gatewayCredentials, null)
-            .meta(endpoint(base, "api/v1/meta"))
-            .requireBody()
-        val oidc = meta.oidc ?: throw ApiException(404, "oidc_disabled")
+    /** For an account that is already signed in and adds the provider. */
+    suspend fun authentikLinkIntent(): Intent {
+        val base = preferences.state.first().baseUrl ?: throw ApiException(400, "server_not_configured")
+        val oidc = publicMetadata(base).oidc ?: throw ApiException(404, "oidc_disabled")
         return authentik.authorizationIntent(oidc)
     }
 
@@ -371,12 +365,13 @@ class ConnectionRepository @Inject constructor(
         createIfMissing: Boolean? = null,
         allowLegacyGatewayPreparation: Boolean = true,
     ): AuthentikLoginResult {
+        requireAnswer(result)
         val pending = authentik.completeAuthorization(result)
         val generation = credentialGate.snapshot()
-        val initialState = preferences.state.first()
-        val base = initialState.baseUrl ?: throw ApiException(400, "server_not_configured")
+        val base = preferences.state.first().baseUrl ?: throw ApiException(400, "server_not_configured")
         try {
-            val deferInvitationSession = invitationCode != null && createIfMissing != true
+            // An account that tracks a cycle becomes a partner's only after another yes. Until then nobody is signed in.
+            fun signsIn(role: UserRole) = invitationCode == null || createIfMissing == true || role == UserRole.PARTNER
             val session = authenticate(
                     outerBearerOverride = pending.accessToken,
                     onCommitted = {
@@ -384,7 +379,7 @@ class ConnectionRepository @Inject constructor(
                         // A personal OIDC session supersedes the legacy shared gateway credential.
                         secrets.gatewayCredentials = null
                     },
-                    persistSession = !deferInvitationSession,
+                    signsIn = ::signsIn,
                 ) { requestBase, api ->
                     api.oidcLogin(
                         endpoint(requestBase, "api/v1/auth/oidc/login"),
@@ -403,29 +398,9 @@ class ConnectionRepository @Inject constructor(
                         ),
                     ).requireBody()
                 }
-            if (!deferInvitationSession) return AuthentikLoginResult.SignedIn(session)
-            return if (session.role == UserRole.PARTNER) {
-                val access = secrets.accessToken ?: throw ApiException(401, "not_authenticated")
-                val refreshed = try {
-                    ProcessSyncGate.serialized {
-                        finalizeSessionFromMe(
-                            clearServerData = false,
-                            expectedGeneration = generation,
-                            base = base,
-                            access = access,
-                            serverName = initialState.serverName,
-                            serverVersion = initialState.serverVersion,
-                            syncAlreadyStopped = false,
-                        )
-                    }
-                } catch (failure: Throwable) {
-                    throw PostProvisionFinalizationException(failure)
-                }
-                secrets.pendingInvitationCode = null
-                AuthentikLoginResult.SignedIn(refreshed)
-            } else {
-                AuthentikLoginResult.InvitationConfirmationRequired
-            }
+            if (!signsIn(session.role)) return AuthentikLoginResult.InvitationConfirmationRequired(session.displayName)
+            if (invitationCode != null) secrets.pendingInvitationCode = null
+            return AuthentikLoginResult.SignedIn(session)
         } catch (error: ApiException) {
             if (
                 allowLegacyGatewayPreparation &&
@@ -467,105 +442,97 @@ class ConnectionRepository @Inject constructor(
             )
         }.getOrDefault(false)
 
-    /** Redeems an invitation only after the UI has shown its explicit confirmation. */
-    suspend fun acceptInvitation(invitationCode: String): AppSession {
-        // Avoid disrupting ordinary sync when the queue is already known to contain data.
-        if (blocksInvitationAcceptance(database.mutationDao().observeCount().first())) {
-            throw ApiException(409, "pending_local_data")
-        }
+    /**
+     * Redeems an invitation only after the UI has shown its explicit confirmation. The new role ends the
+     * screen that asked for it, so this must not stop half way when that screen goes away.
+     */
+    suspend fun acceptInvitation(invitationCode: String) = withContext(NonCancellable) {
+        // An ordinary sync goes on if it is clear already that nothing will come of it.
+        requireNothingUnsent()
         // Workers must be cancelled before acquiring the process gate because an active worker
         // may already be waiting to finish while it holds that same gate.
         syncScheduler.cancelAllAndWait()
         apiFactory.cancelAll()
-        var resumeSyncOnFailure = true
         try {
-            return ProcessSyncGate.serialized {
-                // Hold the same gate as all local health-data writes from this re-check through
-                // the network acceptance and credential-guarded role commit.
-                if (blocksInvitationAcceptance(database.mutationDao().observeCount().first())) {
-                    throw ApiException(409, "pending_local_data")
-                }
+            // From here until the new role is stored nobody writes an entry that would have no owner any more.
+            ProcessSyncGate.serialized {
+                requireNothingUnsent()
                 val generation = credentialGate.snapshot()
-                val initialState = preferences.state.first()
-                val base = initialState.baseUrl ?: throw ApiException(400, "server_not_configured")
-                val access = secrets.accessToken ?: throw ApiException(401, "not_authenticated")
-                val response = apiFactory.create(base, secrets.gatewayCredentials, access)
-                    .acceptInvitation(
+                val base = preferences.state.first().baseUrl ?: throw ApiException(400, "server_not_configured")
+                // Asked first. Once the invitation is redeemed, nothing may depend on a second answer.
+                val account = withRenewal { token ->
+                    apiFactory.create(base, secrets.gatewayCredentials, token).me(endpoint(base, "api/v1/me"))
+                }.requireBody()
+                val answer = withRenewal { token ->
+                    apiFactory.create(base, secrets.gatewayCredentials, token).acceptInvitation(
                         endpoint(base, "api/v1/household/invitations/accept"),
                         AcceptInvitationRequest(invitationCode.trim().uppercase(Locale.ROOT)),
                     )
-                if (!response.isSuccessful) throw ApiException(response.code())
-                val refreshed = finalizeSessionFromMe(
-                    clearServerData = true,
-                    expectedGeneration = generation,
-                    base = base,
-                    access = access,
-                    serverName = initialState.serverName,
-                    serverVersion = initialState.serverVersion,
-                    syncAlreadyStopped = true,
-                )
+                }
+                if (!answer.isSuccessful) throw answer.failure()
+                val committed = credentialGate.commitIfCurrent(generation) {
+                    val current = preferences.state.first()
+                    if (current.baseUrl != base || current.session?.let { it.userId != account.id } == true) return@commitIfCurrent false
+                    saveAsPartner(account.id, account.username, account.displayName)
+                    true
+                }
+                if (!committed) throw CredentialGenerationChangedException()
                 secrets.pendingInvitationCode = null
-                resumeSyncOnFailure = false
-                refreshed
             }
         } finally {
-            if (resumeSyncOnFailure) {
-                syncScheduler.schedulePeriodic()
-                syncScheduler.requestImmediate()
+            // If only the answer got lost, the next sync finds out.
+            syncScheduler.schedulePeriodic()
+            syncScheduler.requestImmediate()
+        }
+    }
+
+    /** Entries that are only on this device could not be sent by a partner any more. */
+    private suspend fun requireNothingUnsent() {
+        if (hasUnsentEntries()) throw ApiException(409, "pending_local_data")
+    }
+
+    private suspend fun hasUnsentEntries() = database.mutationDao().observeCount().first() > 0
+
+    /**
+     * The server answers [owner] like a partner: the account has accepted an invitation on another device.
+     * Entries that still wait here come first. Somebody has to decide what becomes of them.
+     */
+    suspend fun becomePartner(owner: SessionBinding) = ProcessSyncGate.withEntries {
+        credentialGate.exclusive {
+            val current = preferences.state.first()
+            val account = current.session
+            if (account != null && SessionBinding.of(current) == owner && !hasUnsentEntries()) {
+                saveAsPartner(account.userId, account.username, account.displayName)
             }
         }
     }
 
-    private suspend fun finalizeSessionFromMe(
-        clearServerData: Boolean,
-        expectedGeneration: Long,
-        base: String,
-        access: String,
-        serverName: String?,
-        serverVersion: String?,
-        syncAlreadyStopped: Boolean,
-    ): AppSession {
-        val user = apiFactory.create(base, secrets.gatewayCredentials, access)
-            .me(endpoint(base, "api/v1/me"))
-            .requireBody()
-        val role = runCatching { UserRole.valueOf(user.role) }.getOrElse { throw ApiException(403, "unsupported_role") }
-        val committed = credentialGate.commitIfCurrent(expectedGeneration) {
-            val current = preferences.state.first()
-            if (current.baseUrl != base || secrets.accessToken != access) return@commitIfCurrent false
-            if (clearServerData || requiresInvitationScopeReset(current.session?.role, role)) {
-                if (!syncAlreadyStopped) {
-                    syncScheduler.cancelAllAndWait()
-                    apiFactory.cancelAll()
-                }
-                withContext(Dispatchers.IO) {
-                    database.clearAllTables()
-                }
-                preferences.clearLastSync()
-            }
-            preferences.saveSession(user.id, user.username, user.displayName, role)
-            true
+    /** What the tracking account left on this device must not mix with what the partner sees. */
+    private suspend fun saveAsPartner(userId: String, username: String, displayName: String) {
+        withContext(Dispatchers.IO) { database.clearAllTables() }
+        preferences.clearLastSync()
+        preferences.saveSession(userId, username, displayName, UserRole.PARTNER)
+    }
+
+    private suspend fun <T> withRenewal(request: suspend (accessToken: String) -> Response<T>): Response<T> {
+        suspend fun attempt(): Pair<String, Response<T>> {
+            val accessToken = secrets.accessToken ?: throw ApiException(401, "not_authenticated")
+            return accessToken to request(accessToken)
         }
-        if (!committed) throw CredentialGenerationChangedException()
-        syncScheduler.schedulePeriodic()
-        syncScheduler.requestImmediate()
-        return AppSession(user.id, user.displayName, role, serverName ?: "Lunara", serverVersion.orEmpty())
+        val (rejectedToken, response) = attempt()
+        return if (response.code() == 401 && renew(rejectedToken)) attempt().second else response
     }
 
     suspend fun linkAuthentik(result: Intent?, currentPassword: String): OidcStatusDto {
+        requireAnswer(result)
         val pending = authentik.completeAuthorization(result)
         val generation = credentialGate.snapshot()
         val state = preferences.state.first()
         val base = state.baseUrl ?: throw ApiException(400, "server_not_configured")
-        val localAccessToken = secrets.accessToken ?: throw ApiException(401, "not_authenticated")
-        val status = apiFactory.create(
-            base,
-            secrets.gatewayCredentials,
-            localAccessToken,
-            outerBearerOverride = pending.accessToken,
-        ).linkOidc(
-            endpoint(base, "api/v1/auth/oidc/link"),
-            OidcLinkRequest(pending.accessToken, currentPassword),
-        ).requireBody()
+        val status = withRenewal { accessToken ->
+            apiFactory.create(base, secrets.gatewayCredentials, accessToken, outerBearerOverride = pending.accessToken)
+                .linkOidc(endpoint(base, "api/v1/auth/oidc/link"), OidcLinkRequest(pending.accessToken, currentPassword))
+        }.requireBody()
         val committed = credentialGate.commitIfCurrent(generation) {
             val current = preferences.state.first()
             if (current.baseUrl != base || current.session?.userId != state.session?.userId) {
@@ -579,22 +546,18 @@ class ConnectionRepository @Inject constructor(
         return status
     }
 
-    suspend fun oidcStatus(): OidcStatusDto {
-        val state = preferences.state.first()
-        val base = state.baseUrl ?: throw ApiException(400, "server_not_configured")
-        val access = secrets.accessToken ?: throw ApiException(401, "not_authenticated")
-        return apiFactory.create(base, secrets.gatewayCredentials, access)
-            .oidcStatus(endpoint(base, "api/v1/auth/oidc/status"))
-            .requireBody()
-    }
-
-    suspend fun refresh(): Boolean = sessionRenewal.run {
+    /**
+     * Exchanges the refresh token for new credentials. Requests that were rejected together wait for
+     * each other, and only the first one renews: every exchange uses up the old token.
+     */
+    suspend fun renew(rejectedToken: String?): Boolean = sessionRenewal.run {
         val generation = credentialGate.snapshot()
         val state = preferences.state.first()
         if (state.reauthenticationRequired) return@run false
         val base = state.baseUrl ?: return@run false
         val session = state.session ?: return@run false
         val originalAccess = secrets.accessToken
+        if (rejectedToken != null && !originalAccess.isNullOrBlank() && originalAccess != rejectedToken) return@run true
         val refresh = secrets.refreshToken
         if (refresh.isNullOrBlank()) {
             recordAuthenticationFailure(ApiException(401), base, session.userId, originalAccess, generation)
@@ -654,7 +617,7 @@ class ConnectionRepository @Inject constructor(
     private suspend fun authenticate(
         outerBearerOverride: String? = null,
         onCommitted: (String) -> Unit = {},
-        persistSession: Boolean = true,
+        signsIn: (UserRole) -> Boolean = { true },
         call: suspend (baseUrl: String, api: de.lunara.app.data.remote.LunaraApi) -> AuthResponseDto,
     ): AppSession {
         val generation = credentialGate.snapshot()
@@ -675,12 +638,14 @@ class ConnectionRepository @Inject constructor(
             secrets.accessToken = auth.accessToken
             secrets.clearRefreshRequestId()
             onCommitted(base)
-            if (persistSession) preferences.saveSession(auth.user.id, auth.user.username, auth.user.displayName, role)
-            if (persistSession) preferences.setReauthenticationRequired(base, auth.user.id, role, false)
+            if (signsIn(role)) {
+                preferences.saveSession(auth.user.id, auth.user.username, auth.user.displayName, role)
+                preferences.setReauthenticationRequired(base, auth.user.id, role, false)
+            }
             true
         }
         if (!committed) throw CredentialGenerationChangedException()
-        if (persistSession) {
+        if (signsIn(role)) {
             syncScheduler.schedulePeriodic()
             syncScheduler.requestImmediate()
         }
@@ -690,7 +655,15 @@ class ConnectionRepository @Inject constructor(
             role,
             state.serverName ?: "Lunara",
             state.serverVersion.orEmpty(),
+            auth.user.username,
         )
+    }
+
+    /** Somebody who closes the browser has changed their mind. Nothing went wrong. */
+    private fun requireAnswer(result: Intent?) {
+        val cancelled = AuthorizationException.GeneralErrors.USER_CANCELED_AUTH_FLOW
+        val failure = result?.let(AuthorizationException::fromIntent)
+        if (result == null || (failure?.type == cancelled.type && failure.code == cancelled.code)) throw SignInCancelledException()
     }
 
     private fun deviceName(): String = "${Build.MANUFACTURER} ${Build.MODEL}".trim().take(80)

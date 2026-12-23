@@ -7,6 +7,7 @@ import de.lunara.app.data.repository.ApiException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class OnboardingValidationTest {
@@ -139,72 +140,16 @@ class OnboardingValidationTest {
     }
 
     @Test
-    fun `invitation qr parser trims and normalizes a valid payload`() {
-        assertEquals("ABCDEFGH2345", parseInvitationQrPayload("  abcdefgh2345\n"))
-        assertEquals("ABCDEFGH", parseInvitationQrPayload("abcdefgh"))
+    fun `an invitation that was kept safe continues after Android closed the app`() {
+        val restarted = OnboardingUiState(serverUrl = "https://lunara.example")
+        assertEquals("ABCDEFGH2345", invitationAfterBrowser(restarted, "abcdefgh2345"))
     }
 
     @Test
-    fun `invitation qr parser rejects ambiguous or wrapped payloads`() {
-        listOf(
-            null,
-            "",
-            "ABCDEFG",
-            "ABCDEFGH23456",
-            "ABCD1FGH",
-            "ABCD0FGH",
-            "ABCDIFGH",
-            "ABCDOFGH",
-            "ABCD FGH",
-            "https://lunara.example/invite/ABCDEFGH",
-            "{\"code\":\"ABCDEFGH\"}",
-        ).forEach { payload -> assertNull(payload, parseInvitationQrPayload(payload)) }
-    }
-
-    @Test
-    fun `invitation parser accepts only the canonical same-server fragment link`() {
-        val server = "https://lunara.example"
-
-        assertEquals(
-            "ABCDEFGH2345",
-            parseInvitationQrPayload("https://lunara.example/invite#invite=abcdefgh2345", server),
-        )
-        assertEquals("ABCDEFGH2345", parseInvitationQrPayload("ABCDEFGH2345", server))
-        listOf(
-            "https://other.example/invite#invite=ABCDEFGH2345",
-            "https://user@lunara.example/invite#invite=ABCDEFGH2345",
-            "https://lunara.example/invite?code=ABCDEFGH2345",
-            "https://lunara.example/invite#invite=ABCDEFGH2345&other=x",
-        ).forEach { assertNull(it, parseInvitationQrPayload(it, server)) }
-    }
-
-    @Test
-    fun `canonical invitation link keeps the code in the fragment`() {
-        assertEquals(
-            "https://lunara.example:8443/invite#invite=ABCDEFGH2345",
-            canonicalInvitationLink("https://lunara.example:8443", "abcdefgh2345"),
-        )
-        assertNull(canonicalInvitationLink("http://lunara.example", "ABCDEFGH2345"))
-        assertNull(canonicalInvitationLink("https://user@lunara.example", "ABCDEFGH2345"))
-    }
-
-    @Test
-    fun `recovered invitation proof forces join continuation after volatile state is lost`() {
-        val recovered = invitationOidcContinuation(
-            OnboardingUiState(),
-            "abcdefgh2345",
-        )
-
-        assertEquals("ABCDEFGH2345", recovered?.code)
-        assertEquals(true, recovered?.recoveredFromSecureStore)
-    }
-
-    @Test
-    fun `ordinary oidc login clears abandoned invitation intent before it starts`() {
-        val ordinaryLogin = invitationOidcContinuation(OnboardingUiState(authMode = AuthMode.LOGIN), null)
-
-        assertNull(ordinaryLogin)
-        assertEquals(true, shouldClearPendingInvitationBeforeOidc(ordinaryLogin?.code))
+    fun `an ordinary sign-in does not pick up a code that was typed before`() {
+        val signIn = OnboardingUiState(authMode = AuthMode.LOGIN, invitationCode = "ABCDEFGH2345", meta = oidcMeta("authentik"))
+        assertNull(invitationAfterBrowser(signIn, null))
+        assertEquals("ABCDEFGH2345", invitationAfterBrowser(signIn.copy(authMode = AuthMode.JOIN), null))
     }
 
     @Test
@@ -231,7 +176,6 @@ class OnboardingValidationTest {
 
         assertFalse(requiresLocalIdentityFields(state))
         assertNull(validateOnboardingForm(state))
-        assertEquals(true, shouldCreateMissingAuthentikTracker(state.meta, state.authMode))
     }
 
     @Test
@@ -247,7 +191,6 @@ class OnboardingValidationTest {
 
         assertFalse(requiresLocalIdentityFields(state))
         assertNull(validateOnboardingForm(state))
-        assertFalse(shouldCreateMissingAuthentikTracker(state.meta, state.authMode))
         assertEquals(
             OnboardingError.INVITATION_CODE,
             validateOnboardingForm(state.copy(invitationCode = "invalid")),
@@ -263,8 +206,7 @@ class OnboardingValidationTest {
         )
 
         assertEquals(AuthentikJoinPolicy.LEGACY_OPTIONAL, authentikJoinPolicy(state.meta))
-        assertFalse(shouldCreateMissingAuthentikTracker(state.meta, AuthMode.LOGIN))
-        assertEquals(OnboardingError.USERNAME, validateOnboardingForm(state))
+        assertEquals(OnboardingError.DISPLAY_NAME, validateOnboardingForm(state))
     }
 
     @Test
@@ -277,7 +219,15 @@ class OnboardingValidationTest {
 
         assertFalse(usesPrimaryAuthentikIdentity(legacyMeta))
         assertEquals(OnboardingError.USERNAME, validateOnboardingForm(state))
-        assertFalse(shouldCreateMissingAuthentikTracker(legacyMeta, AuthMode.LOGIN))
+    }
+
+    @Test
+    fun `a new account at the provider is only offered where the server allows it`() {
+        val open = oidcMeta("authentik").copy(registrationEnabled = true)
+        assertTrue(offersProviderRegistration(open))
+        assertFalse(offersProviderRegistration(open.copy(registrationEnabled = false)))
+        assertFalse(offersProviderRegistration(oidcMeta(null).copy(registrationEnabled = true)))
+        assertFalse(offersProviderRegistration(null))
     }
 
     @Test
@@ -331,6 +281,17 @@ class OnboardingValidationTest {
         assertFalse(state.authentikGatewayReady)
         assertEquals("", state.password)
         assertEquals(OnboardingError.GATEWAY_AUTH_JOIN, state.error)
+    }
+
+    @Test
+    fun `only the password in an address is hidden`() {
+        fun hidden(address: String) = gatewayPassword(address)?.let(address::substring)
+
+        assertEquals("secret", hidden("https://name:secret@lunara.example"))
+        assertEquals("s:e@c", hidden("https://name:s:e@c@lunara.example"))
+        assertEquals("secret", hidden("name:secret@lunara.example"))
+        listOf("", "https://", "https://lunara.example", "https://lunara.example:8443", "https://name@lunara.example", "https://name:@lunara.example")
+            .forEach { assertNull(it, hidden(it)) }
     }
 
     private fun oidcMeta(gatewayMode: String?) = MetaDto(

@@ -17,13 +17,19 @@ import javax.inject.Singleton
 import kotlinx.coroutines.guava.await
 
 @Singleton
-class SyncScheduler @Inject constructor(@ApplicationContext context: Context) {
+class SyncScheduler @Inject constructor(
+    @ApplicationContext context: Context,
+    private val monitor: SyncMonitor,
+) {
     private val workManager = WorkManager.getInstance(context)
     private val constraints = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
-    fun requestImmediate() {
-        enqueueOneTime(IMMEDIATE, ExistingWorkPolicy.KEEP)
-    }
+    /**
+     * Somebody is looking at the app. After an outage the last request may still wait for hours until
+     * its next attempt, so a new one takes its place. One that is running goes on.
+     */
+    fun requestImmediate() =
+        enqueueOneTime(IMMEDIATE, if (isRunning) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.REPLACE)
 
     /** A user action deliberately replaces only the manual slot, never mutation retries. */
     fun requestManual() {
@@ -31,19 +37,18 @@ class SyncScheduler @Inject constructor(@ApplicationContext context: Context) {
     }
 
     /**
-     * Local mutations are committed while [ProcessSyncGate] is held and call this only after
-     * the previous worker has left that gate. APPEND_OR_REPLACE preserves an existing WorkManager
-     * retry/backoff instead of cancelling the only scheduled retry when another local edit is
-     * made. If the old chain is terminal, the new request becomes a fresh root.
+     * Somebody has written something. After an outage that is a good moment for another attempt. A run
+     * that is on its way takes the new change along or leaves it to this request.
      */
-    fun requestAfterMutation() {
-        enqueueOneTime(MUTATION, ExistingWorkPolicy.APPEND_OR_REPLACE)
-    }
+    fun requestAfterMutation() =
+        enqueueOneTime(MUTATION, if (isRunning) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE)
 
     /** Continues a deliberately capped successful drain without WorkManager retry backoff. */
     fun requestContinuation() {
         enqueueOneTime(CONTINUATION, ExistingWorkPolicy.APPEND_OR_REPLACE)
     }
+
+    private val isRunning get() = monitor.activity.value.running
 
     private fun enqueueOneTime(uniqueName: String, policy: ExistingWorkPolicy) {
         val work = OneTimeWorkRequestBuilder<SyncWorker>()

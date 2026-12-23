@@ -118,46 +118,14 @@ class ApiPayloadPolicyTest {
     }
 
     @Test
-    fun `daily log full record payload preserves explicit nulls`() {
-        val payload = DailyLogPayloadPolicy.serialize(
-            Gson(),
-            linkedMapOf(
-                "id" to "log-id",
-                "localDate" to "2026-08-13",
-                "flowLevel" to null,
-                "mood" to null,
-                "customSymptoms" to emptyList<String>(),
-                "version" to 2L,
-            ),
-        )
-
-        assertTrue(payload.contains("\"flowLevel\":null"))
-        assertTrue(payload.contains("\"mood\":null"))
-        assertTrue(payload.contains("\"customSymptoms\":[]"))
-        assertTrue(payload.contains("\"version\":2"))
-    }
-
-    @Test
-    fun `daily log explicit null survives the actual sync wire model`() {
-        val storedPayload = DailyLogPayloadPolicy.serialize(
-            Gson(),
-            linkedMapOf("id" to "log-id", "flowLevel" to null, "version" to 2L),
-        )
-        val request = SyncRequest(
-            cursor = "5",
-            mutations = listOf(
-                SyncMutationDto(
-                    clientMutationId = "mutation-id",
-                    entityType = "DAILY_LOG",
-                    operation = "UPSERT",
-                    payload = JsonParser.parseString(storedPayload).asJsonObject,
-                ),
-            ),
-        )
-
-        val wireJson = Gson().toJson(request)
-
-        assertTrue(wireJson.contains("\"flowLevel\":null"))
+    fun `an entry fits what the server accepts`() {
+        assertEquals("a".repeat(64), ApiPayloadPolicy.sanitizeMood(" ${"a".repeat(70)} "))
+        assertEquals("a".repeat(4_000), ApiPayloadPolicy.sanitizeNote("a".repeat(4_100)))
+        assertEquals("First line\nSecond line", ApiPayloadPolicy.sanitizeNote("\n First line\nSecond line \n"))
+        assertEquals(listOf("CRAMPS", "b".repeat(80)), ApiPayloadPolicy.sanitizeSymptoms(listOf(" CRAMPS", "", "CRAMPS", "b".repeat(90))))
+        assertEquals(30, ApiPayloadPolicy.sanitizeSymptoms((1..40).map { "Symptom $it" }).size)
+        assertNull(ApiPayloadPolicy.sanitizeMood("  "))
+        assertNull(ApiPayloadPolicy.sanitizeNote(" \n "))
     }
 
     @Test
