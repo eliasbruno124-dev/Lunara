@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: infra/docker/api.Dockerfile
-    image: lunara-api:1.6.1
+    image: lunara-api:1.7.0
     restart: unless-stopped
     init: true
     environment:
@@ -93,7 +93,7 @@ services:
     build:
       context: .
       dockerfile: infra/docker/api.Dockerfile
-    image: lunara-api:1.6.1
+    image: lunara-api:1.7.0
     restart: "no"
     environment:
       NODE_ENV: production

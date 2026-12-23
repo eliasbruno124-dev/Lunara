@@ -207,7 +207,7 @@ docker compose up -d
 ```
 
 This installs the newest version. To stay on one version, add for example
-`LUNARA_VERSION=1.6.1` to `.env`. Each start adapts the database to the installed
+`LUNARA_VERSION=1.7.0` to `.env`. Each start adapts the database to the installed
 version. An older version cannot be trusted with it afterwards. To go back, enter the old
 version in `.env` and restore the backup from before the update.
 

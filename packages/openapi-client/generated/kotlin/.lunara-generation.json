@@ -1,7 +1,7 @@
 {
   "generator": "OpenAPITools/openapi-generator",
   "generatorVersion": "7.24.0",
-  "specificationSha256": "35c37dd3e934266c0306e18d08d86fec3d68f34c57d4b0b907c6b6c323f1c38b",
+  "specificationSha256": "86da048a4bd18d92cf4174e41d6d683d9913b79fbf0fa22109f4d7988113abbb",
   "configurationSha256": "934230718d726ea3b336ea3b14171cd1ff7720fc47a9fdea33f8cfcbaae924a3",
-  "generatedTreeSha256": "6f1d6f183069b0c71c4a6e2bb16eb2de88c867b9d501353c7cfdd89a1b8c4047"
+  "generatedTreeSha256": "afe4ef30dc0b7e679e24d7439d822aea4041ec3cc2b55c610157919d6f3ce45d"
 }

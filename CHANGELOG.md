@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0 (not released yet)
+## 1.7.0
 
 Both apps were rebuilt and the server was reviewed. Accounts, entries, sharing choices and the prediction formula are unchanged.
 

@@ -97,8 +97,8 @@
     {
       "path": "CHANGELOG.md",
       "role": "Documentation or project configuration",
-      "bytes": 39203,
-      "sha256": "1ac39f8d57dc5336b6217912e80bd577eac4d168f1b31d711cd9b49b99ec2fd1",
+      "bytes": 39184,
+      "sha256": "1b5b72bcee6942886d0b43509ccb63c2b0a6b5a3aada6b53d9bab97b3a0adebc",
       "lines": 565,
       "symbols": []
     },
@@ -106,7 +106,7 @@
       "path": "DEPLOYMENT.md",
       "role": "Documentation or project configuration",
       "bytes": 13611,
-      "sha256": "ed773ad6c569c36882c339fd11527ca042f39fa9fd1a8890b302a9ea5bb6b824",
+      "sha256": "6f2257097678d2d8b60c47422a398ce15a631744da94e94b5f073b334911025c",
       "lines": 331,
       "symbols": []
     },
@@ -160,7 +160,7 @@
       "path": "apps/android/app/build.gradle.kts",
       "role": "Android application and build",
       "bytes": 7803,
-      "sha256": "7506013e4771731254fd8c20cb1e0145a29a3abd99924f2f386674c037075e24",
+      "sha256": "8af85c651a809c678c94a9f875b61e9afd650c04f67fecc82f5d351902fd96e0",
       "lines": 188,
       "symbols": []
     },
@@ -74520,7 +74520,7 @@
       "path": "apps/web/package.json",
       "role": "Web application",
       "bytes": 659,
-      "sha256": "467b4cf4e91ee1932285d4218b502c6298c695d7ebfe336af9448085baff6917",
+      "sha256": "004f631e6d077af9b32ede41fb3c44f968791825cc95cb2aba839d5723c7f45b",
       "lines": 29,
       "symbols": []
     },
@@ -100056,7 +100056,7 @@
       "path": "docker-compose.yml",
       "role": "Documentation or project configuration",
       "bytes": 5355,
-      "sha256": "6cbea75d56da77ba75e312bd2417ac88cb05031e7b16e8cee578ec08290d7d25",
+      "sha256": "e25ee9d2b3e2acdbfbdcbfd95a1f0b3e643096eb085bcf522669c2c540376869",
       "lines": 180,
       "symbols": []
     },
@@ -100088,7 +100088,7 @@
       "path": "docs/INSTALL.md",
       "role": "Documentation or project configuration",
       "bytes": 10432,
-      "sha256": "92d21ea002e2239ee5205643cbb81649e7f13e1aaed98f40d9613f0241f1a9fc",
+      "sha256": "e7f97782852fa2400bfb06791d6d8158145816e6bc30be2b6670cdd452713bb1",
       "lines": 271,
       "symbols": []
     },
@@ -100273,7 +100273,7 @@
       "path": "infra/docker/api.Dockerfile",
       "role": "Deployment",
       "bytes": 2827,
-      "sha256": "ae9ab569c2d58f1838b516b6523ffd7099aed2019fa8a195df6967e55e28f02d",
+      "sha256": "1e051148c411fa0eccaffc334f383dce730e6d59c636ad7c92d384e3be9fd07f",
       "symbols": []
     },
     {
@@ -100328,7 +100328,7 @@
       "path": "package-lock.json",
       "role": "Documentation or project configuration",
       "bytes": 637086,
-      "sha256": "2d4d4c2739cad33aef3a26adf1825434ce5a4edd3c1983d9b7c2fff79574ad01",
+      "sha256": "4fa6e608f889e32d6e5431b6ba680de4a6b87473c85c7ad54c1afa593cd22e55",
       "lines": 17848,
       "symbols": []
     },
@@ -100336,7 +100336,7 @@
       "path": "package.json",
       "role": "Documentation or project configuration",
       "bytes": 2128,
-      "sha256": "e33385f640dd4207229780d1e1734cfd12dca8b38c1f6fffcd65431a0cf9dfb4",
+      "sha256": "a5900e0f033d9e3987ce718064d22ca4109c1fbac80686eae13b05df1fc594bd",
       "lines": 61,
       "symbols": []
     },
@@ -100352,7 +100352,7 @@
       "path": "packages/openapi-client/generated/kotlin/.lunara-generation.json",
       "role": "Generated API client",
       "bytes": 363,
-      "sha256": "422554bfb8cdb4a24e1aea797d074c6ce5e3c226ce977b5a17d3c5fac18e7997",
+      "sha256": "f6e523171c523f00d453fdf98478d871611f43c44af99c4424df99570f3aee99",
       "lines": 8,
       "symbols": []
     },
@@ -100381,7 +100381,7 @@
       "path": "packages/openapi-client/generated/kotlin/README.md",
       "role": "Generated API client",
       "bytes": 1549,
-      "sha256": "d2591ababd3121c1c72d815a9c2f47e848cad14f282aba3afc09de2f97946626",
+      "sha256": "0113a11935d7736ec2c1502affdfce8c3db0c9c0f01fecc9e29cd5debd60e124",
       "lines": 59,
       "symbols": []
     },
@@ -101120,7 +101120,7 @@
       "path": "packages/openapi-client/openapi/lunara-v1.openapi.json",
       "role": "Documentation or project configuration",
       "bytes": 95085,
-      "sha256": "35c37dd3e934266c0306e18d08d86fec3d68f34c57d4b0b907c6b6c323f1c38b",
+      "sha256": "86da048a4bd18d92cf4174e41d6d683d9913b79fbf0fa22109f4d7988113abbb",
       "lines": 3974,
       "symbols": []
     },
@@ -101136,7 +101136,7 @@
       "path": "packages/openapi-client/package.json",
       "role": "Documentation or project configuration",
       "bytes": 377,
-      "sha256": "a38623f66acf3239da6d9a24ad52eac587da24fa7f8c12d9e7117554657b95bb",
+      "sha256": "c9c20e1e2629937a15d3408b27a08f618aaed138a56cec5afaa0115835466e2a",
       "lines": 13,
       "symbols": []
     },
@@ -102836,7 +102836,7 @@
       "path": "services/api/package.json",
       "role": "Documentation or project configuration",
       "bytes": 2056,
-      "sha256": "fabb0bdfcfc481976a323946ff40743596b24c6a57cc4fc0127fe20ae14b7df5",
+      "sha256": "538910f35c55abcbf61a5f9f2ffa3c5630bc19ed6b90f95940ad65dada3766db",
       "lines": 67,
       "symbols": []
     },
