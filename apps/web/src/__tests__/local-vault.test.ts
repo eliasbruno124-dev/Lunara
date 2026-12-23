@@ -74,6 +74,19 @@ describe('local Solo vault', () => {
     await expect(new LocalVaultSession().unlock('correct horse battery', envelope)).rejects.toThrow();
   });
 
+  it('reads what another tab has stored, unless that is a new vault', async () => {
+    const session = new LocalVaultSession();
+    const envelope = await session.create('correct horse battery', state);
+    const other = new LocalVaultSession();
+    await other.unlock('correct horse battery', envelope);
+    await expect(session.read(await other.seal({ ...state, periods: [] }))).resolves.toMatchObject({ periods: [] });
+
+    const created = await new LocalVaultSession().create('another long passphrase', state);
+    await expect(session.read(created)).rejects.toThrow();
+    session.lock();
+    await expect(session.read(envelope)).rejects.toThrow(/locked/u);
+  });
+
   it('keeps an in-flight seal decryptable when the page session locks', async () => {
     const session = new LocalVaultSession();
     await session.create('correct horse battery', state);

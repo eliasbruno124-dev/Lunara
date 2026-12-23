@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
   <title id="title">Lunara</title>
-  <rect width="512" height="512" fill="#F7F4ED"/>
-  <path d="M354 367 A146 146 0 1 1 354 145 M285 352 A100 100 0 0 1 220 161" fill="none" stroke="#173E43" stroke-width="14" stroke-linecap="round"/>
-  <circle cx="389" cy="205" r="19" fill="#D97762"/>
+  <rect width="512" height="512" fill="#12242A"/>
+  <path d="M354 367 A146 146 0 1 1 354 145 M285 352 A100 100 0 0 1 220 161" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="389" cy="205" r="23" fill="#E5536F"/>
 </svg>

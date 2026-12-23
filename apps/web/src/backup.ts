@@ -1,4 +1,5 @@
-import { parseIsoDate, todayIso } from './date';
+import { base64ToBytes, bytesToBase64, ownedBuffer } from './bytes';
+import { addDays, parseIsoDate, todayIso } from './date';
 import type { PeriodEvent } from './types';
 import { periodRangesOverlap } from './period-end';
 
@@ -8,12 +9,6 @@ const ITERATIONS = 310_000;
 const AAD = new TextEncoder().encode('lunara-portable-backup:v1');
 const MAX_IMPORT_BYTES = 16 * 1024 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
-
-function ownedBuffer(bytes: Uint8Array): ArrayBuffer {
-  const copy = new Uint8Array(bytes.byteLength);
-  copy.set(bytes);
-  return copy.buffer;
-}
 
 export interface PortableBackupEnvelope {
   format: 'lunara-portable-backup';
@@ -127,20 +122,12 @@ export function defaultPortableExtras(): PortableBackupExtras {
   };
 }
 
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = '';
-  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+/** The file is a backup, but this passphrase does not open it. */
+export class WrongPassphraseError extends Error {
+  constructor() {
+    super('The passphrase does not match this backup');
+    this.name = 'WrongPassphraseError';
   }
-  return btoa(binary);
-}
-
-function base64ToBytes(value: string): Uint8Array {
-  if (!/^[A-Za-z0-9+/]*={0,2}$/u.test(value) || value.length % 4 !== 0) {
-    throw new Error('Invalid base64');
-  }
-  const binary = atob(value);
-  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
 
 function validatePassphrase(passphrase: string): void {
@@ -322,7 +309,6 @@ function validateDailyLog(value: unknown): PortableDailyLog {
   if (typeof input.id !== 'string' || !UUID.test(input.id)) throw new Error('Invalid daily log id');
   if (typeof input.localDate !== 'string') throw new Error('Invalid daily log date');
   parseIsoDate(input.localDate);
-  if (input.localDate > todayIso()) throw new Error('Future daily logs are not portable');
   const painLevel = nullableInteger(input.painLevel, 0, 10);
   const bodyTemperature = nullableFiniteNumber(input.bodyTemperature, 25, 45);
   if (typeof input.symptomsJson !== 'string' || input.symptomsJson.length > 20_000) {
@@ -383,10 +369,6 @@ export function validatePortablePlaintext(value: unknown): PortablePlaintext {
     left.startDate.localeCompare(right.startDate),
   );
   for (const [index, period] of periods.entries()) {
-    if (
-      period.startDate > todayIso() ||
-      (period.endDate !== null && period.endDate > todayIso())
-    ) throw new Error('Future periods are not portable');
     const previous = periods[index - 1];
     if (previous && periodRangesOverlap(previous, period)) {
       throw new Error('Overlapping periods are not portable');
@@ -414,54 +396,11 @@ function compareFreshness(left: PeriodEvent, right: PeriodEvent): number {
   return (left.updatedAt ?? '').localeCompare(right.updatedAt ?? '');
 }
 
-export function mergePeriods(existing: PeriodEvent[], imported: PeriodEvent[]): PeriodEvent[] {
-  const merged = new Map(existing.map((period) => [period.id, period]));
-  for (const period of imported) {
-    const current = merged.get(period.id);
-    if (!current || compareFreshness(current, period) < 0) merged.set(period.id, period);
-  }
-  const result = [...merged.values()].sort((left, right) => right.startDate.localeCompare(left.startDate));
-  const chronological = result.filter((period) => !period.deletedAt).sort((left, right) => left.startDate.localeCompare(right.startDate));
-  for (const [index, period] of chronological.entries()) {
-    const previous = chronological[index - 1];
-    if (previous && periodRangesOverlap(previous, period)) {
-      throw new Error('Merged period histories overlap');
-    }
-  }
-  return result;
-}
-
-/**
- * Daily logs are single records per local calendar day. Updates with the same
- * UUID are resolved by version/timestamp; two different UUIDs for one day are
- * rejected so an import can never silently discard a note or symptom log.
- */
-export function mergeDailyLogs(
-  existing: PortableDailyLog[],
-  imported: PortableDailyLog[],
-): PortableDailyLog[] {
-  const merged = new Map<string, PortableDailyLog>();
-  for (const value of [...existing, ...imported]) {
-    const log = validateDailyLog(value);
-    const current = merged.get(log.id);
-    if (
-      !current ||
-      log.version > current.version ||
-      (log.version === current.version && log.updatedAt > current.updatedAt)
-    ) {
-      merged.set(log.id, log);
-    }
-  }
-
-  const dates = new Map<string, string>();
-  for (const log of merged.values()) {
-    const existingId = dates.get(log.localDate);
-    if (existingId && existingId !== log.id) {
-      throw new Error('Daily log histories conflict on the same local date');
-    }
-    dates.set(log.localDate, log.id);
-  }
-  return [...merged.values()].sort((left, right) => right.localDate.localeCompare(left.localDate));
+/** It can be tomorrow already where a backup was made. Later than that, a date is wrong. */
+function assertNothingAhead({ periods, dailyLogs }: PortablePlaintext): void {
+  const latest = addDays(todayIso(), 1);
+  const dates = [...periods.flatMap(({ startDate, endDate }) => [startDate, endDate ?? '']), ...dailyLogs.map(({ localDate }) => localDate)];
+  if (dates.some((date) => date > latest)) throw new Error('Entries in the future are not portable');
 }
 
 export async function encryptPortableBackup(
@@ -500,19 +439,13 @@ export async function encryptPortableBackup(
   };
 }
 
-export async function decryptPortableBackup(
-  serialized: string,
-  passphrase: string,
-): Promise<PortablePlaintext> {
-  const plaintext = JSON.parse(await decryptPortablePayload(serialized, passphrase));
-  return validatePortablePlaintext(plaintext);
+export async function decryptPortableBackup(serialized: string, passphrase: string): Promise<PortablePlaintext> {
+  const plaintext = validatePortablePlaintext(JSON.parse(await decryptPortablePayload(serialized, passphrase)));
+  assertNothingAhead(plaintext);
+  return plaintext;
 }
 
-export async function decryptPortablePayload(
-  serialized: string,
-  passphrase: string,
-): Promise<string> {
-  validatePassphrase(passphrase);
+export async function decryptPortablePayload(serialized: string, passphrase: string): Promise<string> {
   if (new TextEncoder().encode(serialized).byteLength > MAX_IMPORT_BYTES) {
     throw new Error('Backup exceeds 16 MiB');
   }
@@ -532,12 +465,18 @@ export async function decryptPortablePayload(
   const salt = base64ToBytes(envelope.kdf.salt);
   const iv = base64ToBytes(envelope.cipher.iv);
   if (salt.length !== 16 || iv.length !== 12) throw new Error('Invalid backup parameters');
-  const key = await deriveKey(passphrase, salt);
-  const decrypted = await crypto.subtle.decrypt(
-    { name: 'AES-GCM', iv: ownedBuffer(iv), additionalData: ownedBuffer(AAD) },
-    key,
-    ownedBuffer(base64ToBytes(envelope.ciphertext)),
-  );
+  const ciphertext = ownedBuffer(base64ToBytes(envelope.ciphertext));
+  let decrypted: ArrayBuffer;
+  try {
+    // A passphrase that is too short for any backup does not match either.
+    validatePassphrase(passphrase);
+    const key = await deriveKey(passphrase, salt);
+    decrypted = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: ownedBuffer(iv), additionalData: ownedBuffer(AAD) }, key, ciphertext,
+    );
+  } catch {
+    throw new WrongPassphraseError();
+  }
   return new TextDecoder('utf-8', { fatal: true }).decode(decrypted);
 }
 

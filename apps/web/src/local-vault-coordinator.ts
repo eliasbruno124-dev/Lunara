@@ -10,16 +10,8 @@ export class LocalVaultCoordinator {
     return this.activeWrite !== null || this.deletion !== null;
   }
 
-  get deleting(): boolean {
-    return this.deletion !== null;
-  }
-
   invalidate(): number {
     this.generation += 1;
-    return this.generation;
-  }
-
-  capture(): number {
     return this.generation;
   }
 

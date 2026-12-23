@@ -1,0 +1,508 @@
+/* Shared building blocks */
+.measure {
+  max-width: 38rem;
+}
+
+.fit {
+  width: fit-content;
+  justify-self: start;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-faint);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link:disabled,
+.link[aria-disabled] {
+  color: var(--ink-faint);
+  text-decoration-color: transparent;
+  pointer-events: none;
+}
+
+.block,
+.facts,
+.limits {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.block-head .link {
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.facts:empty {
+  display: none;
+}
+
+.fact {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+.fact .button {
+  justify-self: start;
+}
+
+/* Name and value share a line as long as both have room. */
+.log > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  padding-block: 0.625rem;
+}
+
+.log > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.log dt {
+  flex: 1 1 7.5rem;
+  max-width: 11rem;
+}
+
+.log dd {
+  flex: 3 1 8rem;
+  white-space: pre-line;
+}
+
+.code-text {
+  font-size: var(--text-l);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
+@media (min-width: 40rem) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+}
+
+/* Today */
+.today {
+  display: grid;
+}
+
+.today > .notice {
+  margin-bottom: 1.75rem;
+}
+
+.today > .readout ~ .notice {
+  margin-block: 1.75rem 0;
+}
+
+.readout .title {
+  margin-block: 0.125rem 0.375rem;
+}
+
+.today > .actions {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.today > .measure {
+  margin-top: 1.5rem;
+}
+
+.question .form {
+  max-width: 40rem;
+}
+
+.question .actions {
+  gap: 0.25rem 1.25rem;
+}
+
+.replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reply {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.reply:hover {
+  border-color: var(--ink);
+}
+
+.today .block {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.tip-action {
+  font-weight: 600;
+}
+
+.tip .actions {
+  margin-top: 0.75rem;
+}
+
+.thanks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+}
+
+.answer {
+  margin: 0.25rem 0 1rem;
+}
+
+@media (min-width: 56rem) {
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  .pair > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  /* The entry for today moves next to the numbers. */
+  .today:has(> .actions + .facts) {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-auto-flow: dense;
+  }
+
+  .today:has(> .actions + .facts) > * {
+    grid-column: 1 / -1;
+  }
+
+  .today:has(> .actions + .facts) > .facts {
+    grid-column: 1;
+    padding-right: 3rem;
+  }
+
+  .today:has(> .actions + .facts) > .actions {
+    grid-column: 2;
+    align-content: start;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Calendar */
+.calendar {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.day-panel {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.day-status li + li {
+  margin-top: 0.125rem;
+}
+
+.day-panel .actions:empty {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .calendar {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 4rem;
+  }
+
+  .day-panel {
+    padding: 0.5rem 0 0;
+    border: 0;
+  }
+
+  .day-panel .button {
+    width: 100%;
+  }
+}
+
+/* History */
+.history .bars,
+.history > .muted {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Settings */
+.settings.has-section .settings-list {
+  display: none;
+}
+
+.settings-list ul {
+  margin-top: 1rem;
+}
+
+.settings-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-height: 4.25rem;
+  padding: 0.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-item svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--ink-faint);
+}
+
+.settings-item-title {
+  font-weight: 600;
+}
+
+.settings-item:hover .settings-item-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.settings-back {
+  gap: 0.25rem;
+  margin: -0.75rem 0 0.75rem -0.375rem;
+}
+
+.settings-section > .value {
+  margin-bottom: 1.25rem;
+}
+
+.settings-section .block {
+  margin-top: 0.5rem;
+}
+
+/* A heading belongs to the text below it. */
+.form > .value-small {
+  margin-bottom: -0.75rem;
+}
+
+.switches {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.switches legend {
+  padding: 1rem 0 0.375rem;
+}
+
+.switches legend + p {
+  padding-bottom: 0.375rem;
+}
+
+.switches .switch + .switch {
+  border-top: 1px solid var(--line);
+}
+
+.length-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.length-setting .field {
+  flex: 1;
+  min-width: min(16rem, 100%);
+}
+
+.details summary::marker {
+  color: var(--ink-faint);
+  font-size: 0.75em;
+}
+
+.details summary {
+  width: fit-content;
+  padding-block: 0.625rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-faint);
+  cursor: pointer;
+}
+
+.links li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.dialog-actions {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 56rem) {
+  .settings {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 38rem);
+    gap: 5rem;
+  }
+
+  .settings.has-section .settings-list {
+    display: block;
+  }
+
+  .settings-back,
+  .settings-item svg {
+    display: none;
+  }
+
+  .settings-list .title {
+    font-size: 2rem;
+  }
+
+  .settings-item {
+    position: relative;
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .settings-item[aria-current]::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: -1rem;
+    width: 2px;
+    background: var(--ink);
+  }
+
+  .settings-section > .value {
+    margin-top: 0.75rem;
+  }
+}
+
+/* Before the first screen */
+.entry {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 2rem;
+  width: min(100%, 26rem + 2 * var(--gutter));
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: calc(1rem + env(safe-area-inset-top)) var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.entry .entry-strip {
+  height: 1.75rem;
+  cursor: default;
+}
+
+.entry-main {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.entry-title {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.entry-title .title {
+  font-size: min(2rem, var(--text-title));
+}
+
+.entry-main > .button.quiet {
+  justify-self: start;
+}
+
+.entry-alternative {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.toast.update {
+  top: calc(0.75rem + env(safe-area-inset-top));
+  bottom: auto;
+}
+
+@media (min-width: 56rem) {
+  .entry {
+    padding-top: 2rem;
+  }
+
+  .entry-main {
+    align-content: center;
+  }
+}

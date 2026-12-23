@@ -6,7 +6,7 @@ import { normalizeInvitationCode } from './oidc';
  * until that page stores it, so it is never sent to the reverse proxy or OIDC
  * provider.
  */
-export const INVITATION_STORAGE_KEY = 'lunara-invitation.v1';
+const INVITATION_STORAGE_KEY = 'lunara-invitation.v1';
 
 interface StoredInvitation {
   invitationCode: string;
@@ -49,13 +49,6 @@ export function storeInvitation(storage: Storage, invitationCode: string, captur
 
 export function clearPendingInvitation(storage: Storage): void {
   storage.removeItem(INVITATION_STORAGE_KEY);
-}
-
-/** Invitation acceptance must never discard health changes that have not reached the server. */
-export function hasUnresolvedInvitationMutations(
-  mutations: readonly unknown[],
-): boolean {
-  return mutations.length > 0;
 }
 
 /**

@@ -1,19 +1,37 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { tipSourcePublisher } from '../tip-source';
+import { tipSourceLink } from '../tip-source';
 
-describe('public tip background references', () => {
-  it('labels the exact known sources', () => {
-    for (const url of [
-      'https://www.nhs.uk/symptoms/period-pain/',
-      'https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/',
-      'https://www.nhs.uk/conditions/pre-menstrual-syndrome/',
-    ]) expect(tipSourcePublisher(url)).toBe('NHS');
-    expect(tipSourcePublisher('https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle')).toBe('Office on Women’s Health');
+const NHS = 'https://www.nhs.uk/symptoms/period-pain/';
+const link = (url: string) => tipSourceLink({ title: 'Synthetic source', url });
+
+describe('the source of a tip', () => {
+  it('opens for everything the server refers to', () => {
+    const catalog = readFileSync('../../services/api/src/tips/catalog/sources.ts', 'utf8');
+    const urls = [...new Set(catalog.match(/https:[^'\s]+/gu))];
+    expect(urls.length).toBeGreaterThan(40);
+    expect(urls.filter((url) => link(url) !== url)).toEqual([]);
   });
 
-  it('rejects untrusted and personalized links', () => {
-    for (const url of [undefined, null, '', 'http://www.nhs.uk/symptoms/period-pain/', 'https://www.nhs.uk.evil.example/symptoms/period-pain/', 'https://user@www.nhs.uk/symptoms/period-pain/', 'https://www.nhs.uk/symptoms/period-pain/?symptom=private', 'https://www.nhs.uk/symptoms/period-pain/#private', 'javascript:alert(1)']) {
-      expect(tipSourcePublisher(url)).toBeUndefined();
-    }
+  it('opens for the pages older servers refer to', () => {
+    expect(link('https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle')).not.toBeNull();
+  });
+
+  it.each([
+    ['an unknown site', 'https://example.com/symptoms/period-pain/'],
+    ['a site that only looks known', 'https://www.nhs.uk.example.com/symptoms/period-pain/'],
+    ['an unencrypted page', NHS.replace('https:', 'http:')],
+    ['a script', 'javascript:alert(1)'],
+    ['hidden sign-in details', NHS.replace('www.', 'someone@www.')],
+    ['another port', NHS.replace('.uk/', '.uk:8443/')],
+    ['a fragment', `${NHS}#note`],
+    ['no address at all', ''],
+  ])('stays plain text for %s', (_, url) => {
+    expect(link(url)).toBeNull();
+  });
+
+  it('is missing where a tip has none', () => {
+    expect(tipSourceLink(null)).toBeNull();
+    expect(tipSourceLink(undefined)).toBeNull();
   });
 });

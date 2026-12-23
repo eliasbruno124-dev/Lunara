@@ -1,0 +1,475 @@
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--quick), border-color var(--quick);
+}
+
+.button.primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.button.primary:hover {
+  background: var(--ink-hover);
+}
+
+.button.secondary {
+  border-color: var(--edge);
+}
+
+.button.secondary:hover {
+  border-color: var(--ink);
+}
+
+.button.danger {
+  border-color: var(--alert);
+  color: var(--alert);
+}
+
+.button.danger:hover {
+  background: var(--alert-well);
+}
+
+.button.quiet {
+  padding-inline: 0;
+  border-width: 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-faint);
+}
+
+.button.quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+.button.quiet.danger-text {
+  color: var(--alert);
+}
+
+.button:disabled,
+.button[aria-disabled] {
+  border-color: var(--line);
+  background: var(--well);
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.button.quiet:disabled,
+.button.quiet[aria-disabled] {
+  background: none;
+  text-decoration-color: transparent;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--well);
+}
+
+.icon-button:disabled {
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+
+/* Fields */
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  /* A date field would take more room than there is. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.field > label {
+  font-weight: 500;
+}
+
+.field-help {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--control);
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--raised);
+  appearance: none;
+}
+
+.input:hover {
+  border-color: var(--ink-soft);
+}
+
+.input:focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--alert);
+}
+
+.input:disabled {
+  border-color: var(--line);
+  background: var(--well);
+  color: var(--ink-faint);
+}
+
+.input::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+textarea.input {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.select {
+  position: relative;
+}
+
+.select .input {
+  padding-right: 2.75rem;
+  cursor: pointer;
+}
+
+.select svg {
+  position: absolute;
+  top: 50%;
+  right: 0.875rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.input.code {
+  font-size: var(--text-l);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.input.code::placeholder {
+  font-size: var(--text-m);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.input.short {
+  max-width: 9rem;
+}
+
+.error {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--alert);
+  font-weight: 500;
+}
+
+.error svg {
+  margin-top: 0.125rem;
+}
+
+/* Switch. The native checkbox keeps keyboard, forms and screen readers working. */
+.switch {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.125rem 1.25rem;
+  min-height: var(--control);
+  padding-block: 0.625rem;
+  cursor: pointer;
+}
+
+.switch .field-help {
+  grid-column: 1;
+}
+
+.switch input {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  position: relative;
+  width: 2.75rem;
+  height: 1.625rem;
+  margin: 0;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: var(--well);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--quick);
+}
+
+.switch input::before {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  transition: transform var(--quick);
+}
+
+.switch input:checked {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.switch input:checked::before {
+  background: var(--on-ink);
+  transform: translateX(1.125rem);
+}
+
+.switch input:disabled {
+  opacity: 0.45;
+}
+
+.switch:has(input:disabled) {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+@media (max-width: 16rem) {
+  .input {
+    padding-inline: 0.5rem;
+  }
+
+  .switch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .switch input {
+    grid-area: auto;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: inherit;
+}
+
+/* Two to four choices next to each other */
+.choice {
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  padding: 0;
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+}
+
+/* The lines between the options are gaps. They stay right when large text needs a second row. */
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--edge);
+  overflow: hidden;
+}
+
+.choice-option {
+  position: relative;
+  display: grid;
+  flex: auto;
+  place-items: center;
+  text-align: center;
+  min-height: calc(var(--control) - 2px);
+  padding: 0.5rem 0.875rem;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.choice-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choice-option:has(input:checked) {
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+.choice-option:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+/* Dialog. A sheet from below on phones, centred on larger screens. */
+.dialog {
+  width: min(28rem, 100vw);
+  max-width: none;
+  max-height: min(92dvh, 48rem);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--raised);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.dialog-content {
+  padding: 1.5rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.dialog::backdrop {
+  /* Older browsers do not hand variables down to a backdrop. */
+  background: rgb(6 14 17 / 55%);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.dialog-head h2 {
+  font-size: var(--text-xl);
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+.dialog-head .icon-button {
+  margin: -0.5rem -0.75rem 0 0;
+}
+
+@media (min-width: 40rem) {
+  .dialog {
+    margin: auto;
+    border-radius: 1rem;
+  }
+
+  .dialog-content {
+    padding: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: rise 160ms ease-out;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+}
+
+/* One line that says what just happened */
+.toast {
+  position: fixed;
+  z-index: 5;
+  right: var(--gutter);
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: fit-content;
+  max-width: 34rem;
+  min-height: var(--control);
+  margin-inline: auto;
+  padding: 0.375rem 0.5rem 0.375rem 1.125rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.toast .button {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  text-decoration-color: currentColor;
+}
+
+.toast p {
+  padding-block: 0.375rem;
+  padding-right: 0.625rem;
+}
+
+@media (min-width: 56rem) {
+  .toast {
+    bottom: 1.5rem;
+  }
+}
+
+/* A remark that belongs to the page, not a warning */
+.notice {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius);
+  background: var(--well);
+}

@@ -1,5 +1,3 @@
-import type { Language } from './types';
-
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function todayIso(now = new Date()): string {
@@ -26,7 +24,7 @@ export function parseIsoDate(value: string): Date {
   return result;
 }
 
-export function toIsoDate(date: Date): string {
+function toIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
@@ -54,24 +52,6 @@ export function monthDistance(from: string, to: string): number {
   const [fromYear, fromMonth] = from.split('-').map(Number);
   const [toYear, toMonth] = to.split('-').map(Number);
   return (toYear! - fromYear!) * 12 + toMonth! - fromMonth!;
-}
-
-export function formatDate(value: string, language: Language, options?: Intl.DateTimeFormatOptions): string {
-  return new Intl.DateTimeFormat(language === 'de' ? 'de-DE' : 'en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-    ...options,
-  }).format(parseIsoDate(value));
-}
-
-export function formatMonth(value: string, language: Language): string {
-  return new Intl.DateTimeFormat(language === 'de' ? 'de-DE' : 'en-GB', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(parseIsoDate(`${value}-01`));
 }
 
 export interface CalendarCell {

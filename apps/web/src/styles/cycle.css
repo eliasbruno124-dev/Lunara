@@ -1,0 +1,472 @@
+/*
+ * The four marks, used by strip, calendar and legend. Filled means recorded,
+ * lighter means assumed, hatched means estimated.
+ */
+.recorded {
+  --fill: var(--period);
+  --rim: var(--period);
+}
+
+.assumed {
+  --fill: var(--period-soft);
+  --rim: var(--period-soft);
+}
+
+.expected {
+  --fill: var(--hatch-expected);
+  --rim: var(--period);
+}
+
+.fertile {
+  --fill: var(--hatch-fertile);
+  --rim: color-mix(in srgb, var(--fertile) 70%, transparent);
+}
+
+/* The current cycle, one cell per day */
+.strip {
+  margin-top: 1.75rem;
+}
+
+.strip-days {
+  display: flex;
+  gap: 2px;
+  height: 2.75rem;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.strip-days:focus-visible {
+  outline-offset: 0.75rem;
+  border-radius: 1px;
+}
+
+.strip-day {
+  position: relative;
+  flex: 1;
+  border: 1px solid var(--rim, var(--well));
+  border-radius: 2px;
+  background: var(--fill, var(--well));
+}
+
+.strip-day.ahead {
+  border-color: var(--rim, var(--line));
+  background: var(--fill, none);
+}
+
+.strip-day.today::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  /* Keeps the line visible on a filled day. */
+  box-shadow: 0 0 0 1px var(--paper);
+}
+
+.strip-day.shown:not(.today)::before {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -0.4375rem;
+  left: -1px;
+  height: 3px;
+  background: var(--ink);
+}
+
+.strip-scale {
+  position: relative;
+  height: 1.375rem;
+  margin-top: 0.625rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: 1.375rem;
+  white-space: nowrap;
+}
+
+.strip-scale span {
+  position: absolute;
+}
+
+.strip-start {
+  left: 0;
+}
+
+.strip-end {
+  right: 0;
+}
+
+.strip-today {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .strip-days {
+    gap: 3px;
+    height: 4rem;
+  }
+
+  .strip-day {
+    border-radius: 3px;
+  }
+}
+
+/* Sixty days still have to fit. */
+@media (max-width: 16rem) {
+  .strip-days {
+    gap: 0;
+  }
+}
+
+/* Past cycles, all to the same scale */
+.bars {
+  --date: 4.5rem;
+  --length: 4.25rem;
+  --between: 0.75rem;
+
+  container-type: inline-size;
+}
+
+.bars-median {
+  position: relative;
+  height: 1.5rem;
+  margin: 0 calc(var(--length) + var(--between)) 0 calc(var(--date) + var(--between));
+  color: var(--ink-soft);
+  line-height: 1.5rem;
+}
+
+.bars-median span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.bars-year {
+  padding-top: 0.75rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.bar-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date) minmax(0, 1fr) var(--length);
+  gap: var(--between);
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+button.bar-row {
+  cursor: pointer;
+}
+
+/* Reaches past the text on both sides, so that the row reads as one target. */
+button.bar-row:hover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -0.625rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--well) 60%, transparent);
+}
+
+button.bar-row:focus-visible {
+  outline-offset: 0.125rem;
+  border-radius: 1px;
+}
+
+.bar-date {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.bar-length {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bar {
+  position: relative;
+  height: 0.875rem;
+}
+
+.bar span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+}
+
+.bar-cycle {
+  background: var(--well);
+}
+
+.bar-cycle.running {
+  border: 1px solid var(--edge);
+  border-left: 0;
+  border-right-style: dashed;
+  background: none;
+}
+
+/* Longer than the scale. The break says that the bar is not to scale. */
+.bar-cycle.cut::after {
+  content: '';
+  position: absolute;
+  inset: -1px 15% -1px auto;
+  width: 5px;
+  background: var(--paper);
+  transform: skewX(-20deg);
+}
+
+.bar .bar-bleeding {
+  background: var(--fill, var(--period));
+}
+
+.bar .bar-median {
+  top: -0.9375rem;
+  height: calc(100% + 1.875rem);
+  border-left: 1px dashed var(--ink-faint);
+  border-radius: 0;
+}
+
+@media (min-width: 40rem) {
+  .bar-row {
+    min-height: 2.25rem;
+  }
+
+  .bar .bar-median {
+    top: -0.6875rem;
+    height: calc(100% + 1.375rem);
+  }
+}
+
+/* With large text there is no room for a bar between its date and its length. */
+@container (max-width: 14rem) {
+  .bars-median {
+    margin-inline: 0;
+  }
+
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem var(--between);
+    padding-block: 0.5rem;
+  }
+
+  .bar {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .bar .bar-median {
+    top: -0.25rem;
+    height: calc(100% + 0.5rem);
+  }
+}
+
+/* Month */
+.month {
+  container-type: inline-size;
+}
+
+.month-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.month-title {
+  flex: 1 1 8rem;
+  font-size: var(--text-xl);
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+.month-turn {
+  display: flex;
+  align-items: center;
+  margin: 0 -0.75rem 0 auto;
+}
+
+.month-turn .button {
+  margin-right: 0.75rem;
+}
+
+.month-days {
+  width: 100%;
+  table-layout: fixed;
+  touch-action: pan-y;
+}
+
+.month-days th {
+  padding: 0 0 0.375rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+.month-days td {
+  padding: 0;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+/*
+ * The band behind the number. Neighbouring days of the same kind join up, and each
+ * one shows its part of a hatching as wide as the month, so the lines do not break.
+ */
+.day::before {
+  --start: 0.125rem;
+
+  content: '';
+  position: absolute;
+  inset: 0.25rem 0.125rem 0.25rem var(--start);
+  border: 1px solid var(--rim, transparent);
+  border-radius: 0.5rem;
+  background: var(--fill, none) calc(var(--column, 0) * -100cqw / 7 - var(--start)) 0 / 100cqw 100% border-box;
+}
+
+.month-days td:nth-child(2) {
+  --column: 1;
+}
+
+.month-days td:nth-child(3) {
+  --column: 2;
+}
+
+.month-days td:nth-child(4) {
+  --column: 3;
+}
+
+.month-days td:nth-child(5) {
+  --column: 4;
+}
+
+.month-days td:nth-child(6) {
+  --column: 5;
+}
+
+.month-days td:nth-child(7) {
+  --column: 6;
+}
+
+.day:not(.recorded, .assumed, .expected, .fertile):hover::before {
+  background: var(--well);
+}
+
+.day.joins-previous::before {
+  --start: 0px;
+
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.day.joins-next::before {
+  right: 0;
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.day-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.875rem;
+}
+
+.day.recorded {
+  color: var(--on-period);
+  font-weight: 600;
+}
+
+/* Digits stay readable on hatching */
+.day.expected .day-number,
+.day.fertile .day-number {
+  background: var(--paper);
+}
+
+.day.is-today .day-number {
+  box-shadow: 0 0 0 2px currentColor;
+  font-weight: 650;
+}
+
+.day[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.day:focus-visible {
+  z-index: 1;
+}
+
+@media (min-width: 40rem) {
+  .day {
+    height: 3.75rem;
+  }
+}
+
+@media (max-width: 16rem) {
+  .month-days th {
+    font-size: 0.6875rem;
+  }
+
+  .day {
+    font-size: 0.75rem;
+  }
+
+  .day-number {
+    min-width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.25rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatch {
+  width: 1.25rem;
+  height: 0.875rem;
+  border: 1px solid var(--rim);
+  border-radius: 3px;
+  background: var(--fill);
+}

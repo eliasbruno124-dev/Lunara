@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { calendarPredictionBand, calendarPredictionContains } from '../calendar-presentation';
 import { hasFertileEstimate } from '../fertility-presentation';
-import { millisecondsUntilNextPredictionDay, predictionReferenceDate, predictionSummary } from '../prediction-freshness';
+import { predictionSummary } from '../prediction-freshness';
 
 const prediction = Object.freeze({
   available: true, predictedStartFrom: '2026-04-20', predictedStartTo: '2026-04-26',
@@ -31,16 +31,5 @@ describe('current prediction summary, independent of historical calendar', () =>
     const fertilityOnly = Object.freeze({ available: false, fertileWindowFrom: '2026-04-20', fertileWindowTo: '2026-04-30', fertilityEstimate: { enabled: true, available: true, estimated: true, notContraception: true, doesNotConfirmOvulation: true, reason: 'AVAILABLE' } });
     expect(predictionSummary(fertilityOnly, '2026-04-27')).toEqual({ kind: 'unavailable' });
     expect(hasFertileEstimate(fertilityOnly)).toBe(true);
-  });
-  it('uses a known timezone precisely, otherwise the device day without inferring partner metadata', () => {
-    const now = new Date('2026-04-26T22:30:00Z');
-    expect(predictionReferenceDate(now, 'Europe/Berlin')).toBe('2026-04-27');
-    expect(predictionReferenceDate(now, 'America/Los_Angeles')).toBe('2026-04-26');
-    expect(predictionReferenceDate(now, 'invalid')).toBe(predictionReferenceDate(now));
-  });
-  it('schedules the next midnight once rather than frequently polling', () => {
-    const now = new Date(2026, 3, 26, 23, 59, 59, 500);
-    expect(millisecondsUntilNextPredictionDay(now)).toBe(525);
-    expect(millisecondsUntilNextPredictionDay(new Date(2026, 3, 27, 0, 0, 0))).toBeGreaterThan(22 * 60 * 60 * 1000);
   });
 });

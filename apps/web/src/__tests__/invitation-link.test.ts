@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   captureInvitationHash,
   clearPendingInvitation,
-  hasUnresolvedInvitationMutations,
   pendingInvitation,
   storeInvitation,
 } from '../invitation-link';
@@ -48,11 +47,5 @@ describe('invitation link hand-off', () => {
     storage.setItem('lunara-invitation.v1', JSON.stringify({ invitationCode: 'not-valid', capturedAt: 123 }));
     expect(pendingInvitation(storage)).toBeNull();
     expect(storage.length).toBe(0);
-  });
-
-  it('blocks acceptance while any local health mutation remains unresolved', () => {
-    expect(hasUnresolvedInvitationMutations([])).toBe(false);
-    expect(hasUnresolvedInvitationMutations([{ clientMutationId: 'pending' }])).toBe(true);
-    expect(hasUnresolvedInvitationMutations([{ clientMutationId: 'failed' }])).toBe(true);
   });
 });

@@ -1,25 +1,28 @@
 <!doctype html>
-<html lang="en">
+<!-- No spell check for any field: Chrome and Edge have one that sends to their makers what somebody types. -->
+<html lang="en" spellcheck="false">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#132326" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10191C" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Private, self-hosted cycle tracking for two people." />
+    <meta name="description" content="Self-hosted period tracker with a partner view." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Lunara" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icons/lunara.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/lunara-180.png" />
     <title>Lunara</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div id="app" aria-live="polite"></div>
-    <noscript>Lunara benötigt JavaScript für die verschlüsselte Anmeldung und Synchronisation.</noscript>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="app"></div>
+    <noscript>
+      <p>Lunara needs JavaScript to encrypt and synchronize your entries.</p>
+      <p lang="de">Lunara braucht JavaScript, um deine Einträge zu verschlüsseln und abzugleichen.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

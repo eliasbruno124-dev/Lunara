@@ -1,5 +1,6 @@
 import type { LunaraApi } from './api';
-import type { OidcRefreshSession } from './auth';
+import { ApiError, exchange, ForeignError } from './http';
+import type { ProviderSession } from './session-store';
 import type {
   AuthResponse,
   MetaResponse,
@@ -33,6 +34,22 @@ interface PendingAuthorization {
 }
 
 const INVITATION_PATTERN = /^[A-HJ-NP-Z2-9]{8,12}$/u;
+
+/** The provider's words for a session that is over. Whatever else it says may pass. */
+const REJECTIONS = ['invalid_grant', 'invalid_client', 'unauthorized_client', 'invalid_token'];
+
+interface TokenAnswer {
+  access_token?: string;
+  refresh_token?: string;
+  expires_in?: number;
+  error?: string;
+}
+
+/** What the provider has just issued. Not every provider says how long it is valid. */
+export interface ProviderTokens {
+  session: ProviderSession;
+  lifetimeSeconds: number | undefined;
+}
 
 function base64Url(bytes: Uint8Array): string {
   let binary = '';
@@ -111,15 +128,10 @@ export async function startOidc(
   if (!canStartOidc(meta, intent.kind) || !meta.oidc?.clientId) {
     throw new Error('OIDC browser login is not configured');
   }
-  const discoveryUrl = secureEndpoint(meta.oidc.discoveryUrl);
-  const discoveryResponse = await fetch(discoveryUrl, {
+  const discovery = await exchange<DiscoveryDocument>(secureEndpoint(meta.oidc.discoveryUrl), {
     headers: { Accept: 'application/json' },
-    cache: 'no-store',
     credentials: 'omit',
-    redirect: 'error',
   });
-  if (!discoveryResponse.ok) throw new Error('OIDC discovery failed');
-  const discovery = (await discoveryResponse.json()) as DiscoveryDocument;
   const configuredIssuer = secureEndpoint(meta.oidc.issuer).href.replace(/\/$/u, '');
   const discoveredIssuer = secureEndpoint(discovery.issuer).href.replace(/\/$/u, '');
   if (configuredIssuer !== discoveredIssuer) throw new Error('OIDC issuer mismatch');
@@ -263,44 +275,51 @@ export async function finishOidcCallback(api: LunaraApi): Promise<AuthResponse |
   ) {
     throw new Error('OIDC callback could not be verified');
   }
-  const tokenResponse = await fetch(secureEndpoint(pending.tokenEndpoint), {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: new URLSearchParams({
-      grant_type: 'authorization_code',
-      code,
-      redirect_uri: pending.redirectUri,
-      client_id: pending.clientId,
-      code_verifier: pending.verifier,
-    }),
-    credentials: 'omit',
-    cache: 'no-store',
-    redirect: 'error',
+  const answer = await requestTokens(secureEndpoint(pending.tokenEndpoint), {
+    grant_type: 'authorization_code',
+    code,
+    redirect_uri: pending.redirectUri,
+    client_id: pending.clientId,
+    code_verifier: pending.verifier,
   });
-  if (!tokenResponse.ok) throw new Error('OIDC code exchange failed');
-  const tokenBody = (await tokenResponse.json()) as {
-    access_token?: string;
-    refresh_token?: string;
-  };
-  if (!tokenBody.access_token || !tokenBody.refresh_token) {
-    throw new Error('OIDC provider returned no renewable session');
-  }
+  const { access_token: accessToken, refresh_token: refreshToken, expires_in: lifetimeSeconds } = answer;
+  if (!accessToken || !refreshToken) throw new Error('OIDC provider returned no renewable session');
   // Connecting needs the signed-in Lunara session plus the password, not a new login.
   if (pending.intent === 'link') {
-    return { linkAccessToken: tokenBody.access_token, linkUserId: pending.linkUserId ?? '', receivedAt: Date.now() };
+    return { linkAccessToken: accessToken, linkUserId: pending.linkUserId ?? '', receivedAt: Date.now() };
   }
-  const refreshSession: OidcRefreshSession = {
-    accessToken: tokenBody.access_token,
-    refreshToken: tokenBody.refresh_token,
-    tokenEndpoint: pending.tokenEndpoint,
-    clientId: pending.clientId,
+  const session = { accessToken, refreshToken, tokenEndpoint: pending.tokenEndpoint, clientId: pending.clientId };
+  return api.oidcLogin({ session, lifetimeSeconds }, enrollmentIntent(pending));
+}
+
+function requestTokens(endpoint: URL, fields: Record<string, string>, signal?: AbortSignal): Promise<TokenAnswer> {
+  return exchange(endpoint, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(fields),
+    credentials: 'omit',
+  }, signal);
+}
+
+/** Trades the provider's refresh token. An `ApiError` with 400 or 401 means that the session is over. */
+export async function renewProvider(session: ProviderSession, signal?: AbortSignal): Promise<ProviderTokens> {
+  let endpoint: URL;
+  try {
+    endpoint = secureEndpoint(session.tokenEndpoint);
+  } catch {
+    throw new ApiError(400, 'The stored address of the provider is not valid');
+  }
+  const answer = await requestTokens(endpoint, {
+    grant_type: 'refresh_token',
+    refresh_token: session.refreshToken,
+    client_id: session.clientId,
+  }, signal).catch((error: unknown) => {
+    const refusal = error instanceof ForeignError ? (error.answer as TokenAnswer | null)?.error : undefined;
+    throw refusal && REJECTIONS.includes(refusal) ? new ApiError(401, `The provider answered ${refusal}`) : error;
+  });
+  if (!answer.access_token) throw new ApiError(502, 'The provider returned no access token');
+  return {
+    lifetimeSeconds: answer.expires_in,
+    session: { ...session, accessToken: answer.access_token, refreshToken: answer.refresh_token ?? session.refreshToken },
   };
-  return api.oidcLogin(
-    tokenBody.access_token,
-    refreshSession,
-    enrollmentIntent(pending),
-  );
 }

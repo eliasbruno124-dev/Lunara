@@ -1,0 +1,79 @@
+/*
+ * One set of names, two sets of values. `color-scheme` picks the value, so the
+ * browser's own controls and scrollbars always match.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and lines */
+  --paper: light-dark(#ffffff, #10191c);
+  --raised: light-dark(#ffffff, #172327);
+  --well: light-dark(#eff2f2, #1d2a2f);
+  --line: light-dark(#dbe1e2, #2a393e);
+  --edge: light-dark(#839196, #5f737b);
+
+  /* Text */
+  --ink: light-dark(#12242a, #e8eeee);
+  --ink-soft: light-dark(#4a5c63, #aebdc1);
+  --ink-faint: light-dark(#66767c, #8b9ca1);
+  --on-ink: light-dark(#ffffff, #10191c);
+  --ink-hover: light-dark(#26404a, #ffffff);
+
+  /* Data. Red is bleeding, blue is the fertility estimate, nothing else uses them. */
+  --period: light-dark(#b3203c, #e5536f);
+  --on-period: light-dark(#ffffff, #10191c);
+  --period-soft: light-dark(#ecc3ca, #6a3040);
+  --fertile: light-dark(#2b6cb0, #5b9be6);
+
+  /* Errors and destructive actions */
+  --alert: light-dark(#9a3412, #f5a27a);
+  --alert-well: light-dark(#fbf0eb, #33231c);
+
+  /* Type scale, in rem so that the browser's text size applies */
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --text-xl: 1.625rem;
+  --text-title: 2.375rem;
+
+  --control: 3rem;
+  --radius: 0.625rem;
+  --radius-s: 0.25rem;
+  --gutter: 1.25rem;
+  --page: 65rem;
+  --quick: 120ms ease-out;
+
+  /* Hatching means "estimated" everywhere: strip, calendar, legend */
+  --hatch-expected: repeating-linear-gradient(135deg, var(--period) 0 1.5px, transparent 1.5px 4.5px);
+  --hatch-fertile: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fertile) 60%, transparent) 0 1px, transparent 1px 5px);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (min-width: 56rem) {
+  :root {
+    --text-title: 3rem;
+    --gutter: 2rem;
+  }
+}
+
+/* A phone with a zoomed page. Below this width most words do not fit into a line at the usual size. */
+@media (max-width: 16rem) {
+  :root {
+    --text-xl: 1.375rem;
+    --text-title: 1.625rem;
+    --gutter: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+  }
+}

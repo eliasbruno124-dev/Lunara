@@ -81,6 +81,13 @@ export interface InvitationResponse {
   expiresAt: string | null;
 }
 
+/** The server keeps only a hash of the code, so an open invitation cannot show it again. */
+export interface OpenInvitation {
+  id: string;
+  createdAt: string;
+  expiresAt: string | null;
+}
+
 export interface PeriodEvent {
   id: string;
   startDate: string;
@@ -90,7 +97,6 @@ export interface PeriodEvent {
   updatedAt?: string;
   deletedAt?: string | null;
   version?: number;
-  pending?: boolean;
 }
 
 export interface Prediction {
@@ -109,32 +115,76 @@ export interface Prediction {
   reason?: string;
 }
 
+export type CyclePhase =
+  | 'MENSTRUATION'
+  | 'FOLLICULAR_ESTIMATE'
+  | 'OVULATION_ESTIMATE'
+  | 'LUTEAL_ESTIMATE'
+  | 'PREMENSTRUAL_ESTIMATE'
+  | 'UNKNOWN';
+
+/** Today's entry, reduced to the fields that are shared. Everything else is null or empty. */
+export interface SharedDailyLog {
+  localDate: string;
+  flowLevel?: string | null;
+  painLevel?: number | null;
+  mood?: string | null;
+  energy?: number | null;
+  sleepQuality?: number | null;
+  customSymptoms?: string[] | null;
+  note?: string | null;
+}
+
 export interface PartnerDashboard {
+  sharingPaused?: boolean;
   /** Effective server permissions, not evidence that health records exist. */
   calendarAccess?: { periodDates: boolean; fertileWindow: boolean };
+  /** Missing on servers before 1.7.0. */
+  checkInsEnabled?: boolean;
   prediction?: Prediction | null;
-  phase?: string | null;
+  phase?: CyclePhase | null;
   periodDates?: Array<{ startDate: string; endDate: string | null }>;
-  tip?: {
-    title?: string;
-    body?: string;
-    callToAction?: string;
-  } | null;
-  todayTip?: {
-    title?: string;
-    body?: string;
-    callToAction?: string;
-  } | null;
-  sharingPaused?: boolean;
+  todayLog?: SharedDailyLog | null;
 }
 
 export interface PartnerTip {
-  id?: string;
-  title?: string;
-  body?: string;
-  callToAction?: string;
-  category?: string;
+  id: string;
+  title: string;
+  body: string;
+  callToAction: string;
+  selectionReason?: 'PERSONAL_REQUEST' | 'SHARED_SYMPTOM' | 'SHARED_CONTEXT' | 'CARE_PREFERENCE' | 'GENERAL';
   source?: { title: string; url: string } | null;
+}
+
+/** A short question from one person to the other, later with the answer. It disappears on its own. */
+export interface CheckIn {
+  id: string;
+  direction: 'SENT' | 'RECEIVED';
+  prompt: string;
+  response: string | null;
+  status: 'PENDING' | 'ANSWERED';
+  createdAt: string;
+  expiresAt: string;
+  answeredAt: string | null;
+}
+
+/** Why the server does not take a change of a period. */
+export type RefusalReason = 'CHANGED' | 'DELETED' | 'SAME_DATE' | 'OVERLAP' | 'FUTURE_DATE';
+
+export interface Refusal {
+  /** Servers before 1.7.0 do not say, and neither do errors that have nothing to do with the entry. */
+  reason: RefusalReason | 'UNKNOWN';
+  /** The version of the entry on the server, if another device has changed it. */
+  currentVersion?: number;
+}
+
+/** A creation has no version, every later change names the one it builds on. */
+export interface PeriodMutationPayload {
+  id: string;
+  version?: number;
+  startDate?: string;
+  endDate?: string | null;
+  source?: string;
 }
 
 export interface SyncMutation {
@@ -142,42 +192,54 @@ export interface SyncMutation {
   entityId: string;
   entityType: 'PERIOD';
   operation: 'UPSERT' | 'DELETE';
-  payload: Record<string, unknown>;
+  payload: PeriodMutationPayload;
   createdAt: number;
   attemptCount: number;
   nextAttemptAt: number;
-  state: 'PENDING' | 'FAILED';
-  lastError?: string;
   /** Set before the first transmission and never reset: the server may already have it. */
   sent?: boolean;
+  /**
+   * The server does not take it, and somebody has to decide. Versions before 1.7.0 only noted that
+   * it had failed, sometimes because of an outage. Without a reason a change is simply sent again.
+   */
+  refusal?: Refusal;
 }
 
 export interface SyncResponse {
   cursor: string;
   hasMore: boolean;
-  results?: Array<{
+  results: Array<{
     clientMutationId: string;
     entity?: PeriodEvent;
     id?: string;
     deleted?: boolean;
   }>;
-  changes?: Array<{
+  changes: Array<{
     entityType: string;
     operation: string;
     entityId: string;
     entity: PeriodEvent | null;
   }>;
-  partnerDashboard?: PartnerDashboard;
 }
 
-/** Partner sharing switches the web app can change (subset of the API settings). */
+/** Everything the partner may see. All switches are shown, a hidden one could not be revoked here. */
 export interface SharingSettings {
-  sharePrediction: boolean;
+  sharingPaused: boolean;
   sharePeriodDates: boolean;
+  sharePrediction: boolean;
   sharePhase: boolean;
   shareFertileWindow: boolean;
+  shareFlow: boolean;
+  sharePain: boolean;
+  shareMood: boolean;
+  shareEnergy: boolean;
+  shareSleep: boolean;
+  shareSymptoms: boolean;
+  shareNotes: boolean;
   tipsEnabled: boolean;
-  sharingPaused: boolean;
+  allowSymptomBasedTips: boolean;
+  /** Missing on servers before 1.7.0. */
+  checkInsEnabled?: boolean;
 }
 
 export type SpecialMode = 'NONE' | 'HORMONAL_CONTRACEPTION' | 'PREGNANCY' | 'POSTPARTUM' | 'MENOPAUSE_TRANSITION' | 'PAUSED';
@@ -188,4 +250,6 @@ export interface CycleProfile {
   fertilityPredictionEnabled: boolean;
   predictionPaused: boolean;
   specialMode: SpecialMode;
+  /** The server needs it to know which calendar day it is for this account. */
+  timezone?: string;
 }

@@ -3,7 +3,7 @@ import type { PeriodEvent } from './types';
 import { periodRangesOverlap } from './period-end';
 
 export const PERIOD_FILE_LIMIT = 2 * 1024 * 1024;
-export const PERIOD_COUNT_LIMIT = 5_000;
+const PERIOD_COUNT_LIMIT = 5_000;
 export type PeriodRange = { startDate: string; endDate: string | null };
 export type PeriodTransferFormat = 'csv' | 'json';
 export class PeriodTransferError extends Error {
