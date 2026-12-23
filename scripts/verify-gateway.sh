@@ -4,7 +4,7 @@ set +x
 umask 077
 
 credential_file="${1:-${LUNARA_GATEWAY_URL_FILE:-/docker/lunara/lunara-app-headerauth.url}}"
-public_host="${LUNARA_PUBLIC_HOST:-lunara.3li361.de}"
+public_host="${LUNARA_PUBLIC_HOST:?Set LUNARA_PUBLIC_HOST to the public host name of Lunara, e.g. lunara.example.com}"
 resolve_ip="${LUNARA_GATEWAY_RESOLVE_IP:-}"
 allow_untrusted_tls="${LUNARA_GATEWAY_ALLOW_UNTRUSTED_TLS:-false}"
 

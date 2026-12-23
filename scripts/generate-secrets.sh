@@ -3,7 +3,7 @@ set -Eeuo pipefail
 umask 077
 
 if [[ $# -ne 1 ]]; then
-  echo "Usage: $0 /absoluter/pfad/.env" >&2
+  echo "Usage: $0 /absolute/path/.env" >&2
   exit 2
 fi
 

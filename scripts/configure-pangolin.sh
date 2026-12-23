@@ -27,10 +27,10 @@ fi
 pangolin_db="${PANGOLIN_DB:-/docker/pangolin/config/db/db.sqlite}"
 backup_dir="${LUNARA_INFRA_BACKUP_DIR:-/var/backups/lunara/infrastructure}"
 pangolin_container="${PANGOLIN_CONTAINER:-pangolin}"
-public_host="${LUNARA_PUBLIC_HOST:-lunara.3li361.de}"
+public_host="${LUNARA_PUBLIC_HOST:?Set LUNARA_PUBLIC_HOST to the public host name of Lunara, e.g. lunara.example.com}"
 domain_id="${PANGOLIN_DOMAIN_ID:-domain1}"
 site_id="${PANGOLIN_SITE_ID:-1}"
-org_id="${PANGOLIN_ORG_ID:-example-org}"
+org_id="${PANGOLIN_ORG_ID:?Set PANGOLIN_ORG_ID to the ID of your Pangolin organization}"
 target_host="${LUNARA_AUTHENTIK_TARGET:-authentik-server}"
 target_port="${LUNARA_AUTHENTIK_PORT:-9000}"
 
@@ -120,7 +120,7 @@ pangolin_version="$(docker inspect --type container --format '{{index .Config.La
 pangolin_revision="$(docker inspect --type container --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "${pangolin_container}")"
 if [[ "${pangolin_version}" != "${expected_pangolin_version}" ]] ||
    [[ "${pangolin_revision}" != "${expected_pangolin_revision}" ]]; then
-  echo "Unverified Pangolin image (version '${pangolin_version:-unbekannt}', revision '${pangolin_revision:-unbekannt}'); no changes made." >&2
+  echo "Unverified Pangolin image (version '${pangolin_version:-unknown}', revision '${pangolin_revision:-unknown}'); no changes made." >&2
   exit 1
 fi
 if [[ "$(docker inspect --type container --format '{{.State.Running}}' "${pangolin_container}")" != "true" ]]; then

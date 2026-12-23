@@ -28,7 +28,7 @@ runtime_dir="${LUNARA_RUNTIME_DIR:-/docker/lunara}"
 backup_dir="${LUNARA_INFRA_BACKUP_DIR:-/var/backups/lunara/infrastructure}"
 authentik_container="${AUTHENTIK_CONTAINER:-authentik-server}"
 authentik_db_container="${AUTHENTIK_DB_CONTAINER:-postgresql}"
-public_host="${LUNARA_PUBLIC_HOST:-lunara.3li361.de}"
+public_host="${LUNARA_PUBLIC_HOST:?Set LUNARA_PUBLIC_HOST to the public host name of Lunara, e.g. lunara.example.com}"
 internal_host="${LUNARA_INTERNAL_URL:-http://lunara-api:3000}"
 expected_authentik_version="2026.5.3"
 credential_pipe_container="/media/.lunara-authentik-credentials.pipe"
@@ -67,7 +67,7 @@ fi
 authentik_version="$(docker inspect --type container --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "${authentik_container}")"
 if [[ "${authentik_version}" != "${expected_authentik_version}" &&
       "${authentik_version}" != "refs/tags/version/${expected_authentik_version}" ]]; then
-  echo "Unverified Authentik version '${authentik_version:-unbekannt}'; expected ${expected_authentik_version}. No changes made." >&2
+  echo "Unverified Authentik version '${authentik_version:-unknown}'; expected ${expected_authentik_version}. No changes made." >&2
   exit 1
 fi
 if [[ "$(docker inspect --type container --format '{{.State.Running}}' "${authentik_container}")" != "true" ]] ||
@@ -115,7 +115,6 @@ INTERNAL_HOST = os.environ["LUNARA_INTERNAL_URL"]
 CREDENTIAL_PIPE = os.environ.get("LUNARA_CREDENTIAL_PIPE", "")
 
 OWNER_KEY = "lunara.infrastructure.owner"
-LEGACY_OWNER = "lunara-authentik-gateway-v1"
 TARGET_OWNER = "lunara-authentik-gateway-v2"
 PROVIDER_NAME = "Lunara Proxy"
 APPLICATION_NAME = "Lunara"
@@ -125,17 +124,7 @@ APPLICATION_DESCRIPTION = "Private selbst gehostete Zyklusbegleitung"
 GROUP_NAME = "Lunara Gateway"
 USER_PATH = "service-accounts/lunara"
 EXTERNAL_HOST = f"https://{PUBLIC_HOST}"
-API_SKIP_PATH_REGEX = r"^/api/v1(?:/|$)"
 
-LEGACY_HUMAN_USERNAMES = ("Mia", "Alex")
-LEGACY_IDENTITIES = {
-    suffix: {
-        "username": f"lunara-gateway-{suffix}",
-        "name": f"Lunara Gateway {suffix.upper()}",
-        "identifier": f"lunara-gateway-{suffix}-app-password",
-    }
-    for suffix in ("a", "b")
-}
 TARGET_IDENTITY = {
     "username": "lunara-native-app",
     "name": "Lunara Native App",
@@ -147,12 +136,12 @@ def fail(message):
     raise RuntimeError(f"Lunara Authentik preflight failed: {message}")
 
 
-def owner_attributes(owner):
-    return {OWNER_KEY: owner}
+def owner_attributes():
+    return {OWNER_KEY: TARGET_OWNER}
 
 
-def token_description(owner):
-    return f"Lunara native app header authentication [{owner}]"
+def token_description():
+    return f"Lunara native app header authentication [{TARGET_OWNER}]"
 
 
 def dependencies():
@@ -211,20 +200,6 @@ def inspect_named_objects():
         Token.objects.including_expired().filter(identifier=TARGET_IDENTITY["identifier"]),
         "target token",
     )
-    legacy_users = {
-        suffix: one_or_none(
-            User.objects.filter(username=identity["username"]),
-            f"legacy user {suffix}",
-        )
-        for suffix, identity in LEGACY_IDENTITIES.items()
-    }
-    legacy_tokens = {
-        suffix: one_or_none(
-            Token.objects.including_expired().filter(identifier=identity["identifier"]),
-            f"legacy token {suffix}",
-        )
-        for suffix, identity in LEGACY_IDENTITIES.items()
-    }
 
     host_provider_ids = set(
         ProxyProvider.objects.filter(external_host=EXTERNAL_HOST).values_list("pk", flat=True)
@@ -237,12 +212,7 @@ def inspect_named_objects():
     path_user_ids = set(User.objects.filter(path=USER_PATH).values_list("pk", flat=True))
 
     core_collections = [providers, applications_by_slug, applications_by_name, groups]
-    identity_collections = [
-        target_users,
-        target_tokens,
-        *legacy_users.values(),
-        *legacy_tokens.values(),
-    ]
+    identity_collections = [target_users, target_tokens]
     if all(len(items) == 0 for items in [*core_collections, *identity_collections]):
         if host_provider_ids or launch_application_ids or path_user_ids:
             fail("a differently named object already uses a Lunara-owned host or user path")
@@ -257,39 +227,20 @@ def inspect_named_objects():
     if host_provider_ids != {provider.pk} or launch_application_ids != {applications_by_slug[0].pk}:
         fail("another provider or application collides with a Lunara host")
 
-    target_complete = len(target_users) == 1 and len(target_tokens) == 1
-    target_absent = len(target_users) == 0 and len(target_tokens) == 0
-    legacy_complete = all(
-        len(items) == 1 for items in [*legacy_users.values(), *legacy_tokens.values()]
-    )
-    legacy_absent = all(
-        len(items) == 0 for items in [*legacy_users.values(), *legacy_tokens.values()]
-    )
-    common = {
+    if len(target_users) != 1 or len(target_tokens) != 1:
+        fail("partial or colliding Lunara gateway identities exist")
+    if path_user_ids != {target_users[0].pk}:
+        fail("the Lunara service-account path contains an unexpected user")
+    return "target_layout", {
         "provider": provider,
         "application": applications_by_slug[0],
         "group": groups[0],
+        "user": target_users[0],
+        "token": target_tokens[0],
     }
-    if target_complete and legacy_absent:
-        if path_user_ids != {target_users[0].pk}:
-            fail("the Lunara service-account path contains an unexpected user")
-        return "target_layout", {
-            **common,
-            "user": target_users[0],
-            "token": target_tokens[0],
-        }
-    if target_absent and legacy_complete:
-        if path_user_ids != {users[0].pk for users in legacy_users.values()}:
-            fail("the legacy Lunara service-account path contains an unexpected user")
-        return "legacy_layout", {
-            **common,
-            "users": {suffix: users[0] for suffix, users in legacy_users.items()},
-            "tokens": {suffix: tokens[0] for suffix, tokens in legacy_tokens.items()},
-        }
-    fail("partial, mixed, or colliding Lunara gateway identities exist")
 
 
-def verify_common(objects, flows, outpost, expected_scopes, owner, skip_path_regex):
+def verify_common(objects, flows, outpost, expected_scopes):
     provider = objects["provider"]
     application = objects["application"]
     group = objects["group"]
@@ -303,7 +254,7 @@ def verify_common(objects, flows, outpost, expected_scopes, owner, skip_path_reg
         "external_host": EXTERNAL_HOST,
         "internal_host_ssl_validation": True,
         "mode": ProxyMode.PROXY,
-        "skip_path_regex": skip_path_regex,
+        "skip_path_regex": "",
         "intercept_header_auth": True,
         "basic_auth_enabled": False,
         "basic_auth_user_attribute": "",
@@ -365,7 +316,7 @@ def verify_common(objects, flows, outpost, expected_scopes, owner, skip_path_reg
         "meta_launch_url": EXTERNAL_HOST,
         "open_in_new_tab": True,
         "meta_description": APPLICATION_DESCRIPTION,
-        "meta_publisher": owner,
+        "meta_publisher": TARGET_OWNER,
         "meta_hide": False,
         "policy_engine_mode": "any",
     }
@@ -375,7 +326,7 @@ def verify_common(objects, flows, outpost, expected_scopes, owner, skip_path_reg
     if str(application.meta_icon) != "":
         fail("application has an unexpected icon override")
 
-    if group.is_superuser or group.attributes != owner_attributes(owner):
+    if group.is_superuser or group.attributes != owner_attributes():
         fail("gateway group is not exactly marked as Lunara-owned and non-superuser")
     if group.roles.exists() or group.parents.exists() or group.children.exists():
         fail("gateway group has unexpected roles or hierarchy relationships")
@@ -399,33 +350,33 @@ def verify_common(objects, flows, outpost, expected_scopes, owner, skip_path_reg
         fail("provider is not linked exclusively to the embedded managed outpost")
 
 
-def verify_service_account(user, token, group, identity, owner):
+def verify_service_account(user, token, group):
     if (
-        user.username != identity["username"]
-        or user.name != identity["name"]
+        user.username != TARGET_IDENTITY["username"]
+        or user.name != TARGET_IDENTITY["name"]
         or user.type != UserTypes.SERVICE_ACCOUNT
         or user.path != USER_PATH
         or not user.is_active
         or user.is_staff
         or user.is_superuser
         or user.email != ""
-        or user.attributes != owner_attributes(owner)
+        or user.attributes != owner_attributes()
         or user.has_usable_password()
     ):
-        fail(f"service account {identity['username']} does not match the exact owned contract")
+        fail(f"service account {TARGET_IDENTITY['username']} does not match the exact owned contract")
     if set(user.groups.values_list("pk", flat=True)) != {group.pk}:
-        fail(f"service account {identity['username']} has unexpected group memberships")
+        fail(f"service account {TARGET_IDENTITY['username']} has unexpected group memberships")
     if user.roles.exists() or user.sources.exists():
-        fail(f"service account {identity['username']} has unexpected relationships")
+        fail(f"service account {TARGET_IDENTITY['username']} has unexpected relationships")
     if set(
         Token.objects.including_expired().filter(user_id=user.pk).values_list("pk", flat=True)
     ) != {token.pk}:
-        fail(f"service account {identity['username']} must own exactly one token")
+        fail(f"service account {TARGET_IDENTITY['username']} must own exactly one token")
     if (
-        token.identifier != identity["identifier"]
+        token.identifier != TARGET_IDENTITY["identifier"]
         or token.user_id != user.pk
         or token.intent != TokenIntents.INTENT_APP_PASSWORD
-        or token.description != token_description(owner)
+        or token.description != token_description()
         or token.expiring
         or token.expires is not None
         or not isinstance(token.key, str)
@@ -433,56 +384,21 @@ def verify_service_account(user, token, group, identity, owner):
         or len(token.key) > 255
         or not token.key.isalnum()
     ):
-        fail(f"app password for {identity['username']} does not match the exact contract")
-
-
-def legacy_human_users():
-    users = []
-    for username in LEGACY_HUMAN_USERNAMES:
-        matches = list(User.objects.filter(username=username))
-        if len(matches) != 1:
-            fail(f"legacy human user {username} is missing or ambiguous")
-        user = matches[0]
-        if not user.is_active or user.type != UserTypes.INTERNAL:
-            fail(f"legacy human user {username} is not an active internal account")
-        users.append(user)
-    return users
+        fail(f"app password for {TARGET_IDENTITY['username']} does not match the exact contract")
 
 
 def classify_and_verify(flows, outpost, expected_scopes):
     layout, objects = inspect_named_objects()
     if layout == "create":
-        return "create", None, None
-    if layout == "target_layout":
-        verify_common(objects, flows, outpost, expected_scopes, TARGET_OWNER, "")
-        verify_service_account(
-            objects["user"], objects["token"], objects["group"], TARGET_IDENTITY, TARGET_OWNER
-        )
-        if set(objects["group"].users.values_list("pk", flat=True)) != {objects["user"].pk}:
-            fail("target gateway group must contain only lunara-native-app")
-        return "target", objects, {
-            "username": objects["user"].username,
-            "appPassword": objects["token"].key,
-        }
-
-    skip_path_regex = objects["provider"].skip_path_regex
-    if skip_path_regex == "":
-        state = "legacy_v102"
-    elif skip_path_regex == API_SKIP_PATH_REGEX:
-        state = "legacy_v103"
-    else:
-        fail("legacy provider skip_path_regex is neither blank nor the exact API bypass")
-    verify_common(objects, flows, outpost, expected_scopes, LEGACY_OWNER, skip_path_regex)
-    humans = legacy_human_users()
-    expected_group_users = {user.pk for user in humans}
-    for suffix, identity in LEGACY_IDENTITIES.items():
-        user = objects["users"][suffix]
-        token = objects["tokens"][suffix]
-        verify_service_account(user, token, objects["group"], identity, LEGACY_OWNER)
-        expected_group_users.add(user.pk)
-    if set(objects["group"].users.values_list("pk", flat=True)) != expected_group_users:
-        fail("legacy gateway group does not exactly contain A, B, Mia, and Alex")
-    return state, objects, None
+        return "create", None
+    verify_common(objects, flows, outpost, expected_scopes)
+    verify_service_account(objects["user"], objects["token"], objects["group"])
+    if set(objects["group"].users.values_list("pk", flat=True)) != {objects["user"].pk}:
+        fail("target gateway group must contain only lunara-native-app")
+    return "target", {
+        "username": objects["user"].username,
+        "appPassword": objects["token"].key,
+    }
 
 
 def create_service_account(group):
@@ -492,7 +408,7 @@ def create_service_account(group):
         type=UserTypes.SERVICE_ACCOUNT,
         path=USER_PATH,
         is_active=True,
-        attributes=owner_attributes(TARGET_OWNER),
+        attributes=owner_attributes(),
     )
     user.set_unusable_password()
     user.save()
@@ -501,7 +417,7 @@ def create_service_account(group):
         identifier=TARGET_IDENTITY["identifier"],
         user=user,
         intent=TokenIntents.INTENT_APP_PASSWORD,
-        description=token_description(TARGET_OWNER),
+        description=token_description(),
         expiring=False,
         expires=None,
     )
@@ -550,7 +466,7 @@ def create_target(flows, outpost):
     group = Group.objects.create(
         name=GROUP_NAME,
         is_superuser=False,
-        attributes=owner_attributes(TARGET_OWNER),
+        attributes=owner_attributes(),
     )
     PolicyBinding.objects.create(
         target=application,
@@ -567,48 +483,25 @@ def create_target(flows, outpost):
     create_service_account(group)
 
 
-def migrate_legacy(objects):
-    provider = objects["provider"]
-    application = objects["application"]
-    group = objects["group"]
-
-    # The complete source contract was verified while this same transaction
-    # holds the namespace advisory lock. No partial or user-managed state is
-    # adopted. Human accounts themselves remain untouched.
-    group.users.clear()
-    create_service_account(group)
-    for suffix in ("a", "b"):
-        objects["tokens"][suffix].delete()
-        objects["users"][suffix].delete()
-    provider.skip_path_regex = ""
-    provider.save(update_fields=["skip_path_regex"])
-    application.meta_publisher = TARGET_OWNER
-    application.save(update_fields=["meta_publisher"])
-    group.attributes = owner_attributes(TARGET_OWNER)
-    group.save(update_fields=["attributes"])
-
-
 if ACTION not in {"check", "apply"}:
     fail("invalid action")
 flows, outpost, expected_scopes = dependencies()
 if ACTION == "check":
     with transaction.atomic():
         lock_configuration_namespace()
-        state, _, _ = classify_and_verify(flows, outpost, expected_scopes)
+        state, _ = classify_and_verify(flows, outpost, expected_scopes)
     print(f"LUNARA_AUTHENTIK_PREFLIGHT={state}")
 else:
-    if EXPECTED_STATE not in {"create", "target", "legacy_v102", "legacy_v103"}:
+    if EXPECTED_STATE not in {"create", "target"}:
         fail("invalid expected state")
     with transaction.atomic():
         lock_configuration_namespace()
-        state, objects, credentials = classify_and_verify(flows, outpost, expected_scopes)
+        state, _ = classify_and_verify(flows, outpost, expected_scopes)
         if state != EXPECTED_STATE:
             fail("named object state changed after preflight")
         if state == "create":
             create_target(flows, outpost)
-        elif state in {"legacy_v102", "legacy_v103"}:
-            migrate_legacy(objects)
-        state, _, credentials = classify_and_verify(flows, outpost, expected_scopes)
+        state, credentials = classify_and_verify(flows, outpost, expected_scopes)
         if state != "target" or credentials is None:
             fail("target gateway contract could not be verified after apply")
         if CREDENTIAL_PIPE != "/media/.lunara-authentik-credentials.pipe":
@@ -639,7 +532,7 @@ fi
 preflight_state="$(sed -n 's/^LUNARA_AUTHENTIK_PREFLIGHT=//p' <<< "${preflight_output}" | tail -n 1)"
 unset preflight_output
 case "${preflight_state}" in
-  create|target|legacy_v102|legacy_v103)
+  create|target)
     ;;
   *)
     echo "Authentik preflight did not return an unambiguous state; no changes made." >&2
@@ -650,12 +543,6 @@ if [[ "${check_only}" == "true" ]]; then
   case "${preflight_state}" in
     create)
       echo "Authentik check passed: all Lunara names are available; the protected single-app configuration could be created."
-      ;;
-    legacy_v102)
-      echo "Authentik check passed: the exact legacy A/B+Mia/Alex state with full protection was detected; migration to a single app credential is pending (no changes made)."
-      ;;
-    legacy_v103)
-      echo "Authentik check passed: the exact A/B+Mia/Alex state with an API exception was detected; migration to a fully protected single app credential is pending (no changes made)."
       ;;
     target)
       echo "Authentik check passed: exactly one technical app credential protects all Lunara paths; no human group members and no API exception."
@@ -722,29 +609,6 @@ for output_file in "${credentials_file}" "${gateway_file}"; do
 done
 
 backup_path=""
-legacy_files_archive=""
-archived_legacy_names=()
-restore_archived_legacy_files() {
-  local archived_name
-  local failed_output
-  if [[ -z "${legacy_files_archive}" ]]; then
-    return 0
-  fi
-  for failed_output in "${credentials_file}" "${gateway_file}"; do
-    if [[ -f "${failed_output}" && ! -L "${failed_output}" && -O "${failed_output}" ]]; then
-      mv -T -- "${failed_output}" \
-        "${legacy_files_archive}/failed-new-$(basename -- "${failed_output}")"
-      chmod 0600 -- "${legacy_files_archive}/failed-new-$(basename -- "${failed_output}")"
-    fi
-  done
-  for archived_name in "${archived_legacy_names[@]}"; do
-    if [[ -e "${legacy_files_archive}/${archived_name}" &&
-          ! -e "${runtime_dir}/${archived_name}" ]]; then
-      mv -T -- "${legacy_files_archive}/${archived_name}" "${runtime_dir}/${archived_name}"
-      chmod 0600 -- "${runtime_dir}/${archived_name}"
-    fi
-  done
-}
 if [[ "${preflight_state}" != "target" ]]; then
   timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
   backup_path="$(mktemp --tmpdir="${backup_dir}" "authentik-before-lunara-single-app-${timestamp}.XXXXXX.dump")"
@@ -761,55 +625,6 @@ if [[ "${preflight_state}" != "target" ]]; then
   fi
 fi
 
-if [[ "${preflight_state}" == "legacy_v102" || "${preflight_state}" == "legacy_v103" ]]; then
-  legacy_files_archive="$(mktemp -d --tmpdir="${backup_dir}" "authentik-legacy-headerauth-${timestamp}.XXXXXX")"
-  chmod 0700 -- "${legacy_files_archive}"
-  legacy_file_names=(
-    authentik-gateway-credentials.json
-    authentik-lunara-config.log
-    gateway-a.url
-    gateway-b.url
-    mia-headerauth.url
-    alex-headerauth.url
-    lunara-app-headerauth.url
-  )
-  for legacy_name in "${legacy_file_names[@]}"; do
-    legacy_path="${runtime_dir}/${legacy_name}"
-    if [[ ! -e "${legacy_path}" ]]; then
-      continue
-    fi
-    if [[ ! -f "${legacy_path}" || -L "${legacy_path}" || ! -O "${legacy_path}" ]]; then
-      echo "Unsafe legacy file; no Authentik changes made: ${legacy_path}" >&2
-      exit 1
-    fi
-    legacy_mode="$(stat -c '%a' -- "${legacy_path}")"
-    if (( (8#${legacy_mode} & 077) != 0 )); then
-      echo "Legacy file grants group or other permissions; no Authentik changes made: ${legacy_path}" >&2
-      exit 1
-    fi
-  done
-  for legacy_name in "${legacy_file_names[@]}"; do
-    legacy_path="${runtime_dir}/${legacy_name}"
-    if [[ -e "${legacy_path}" ]]; then
-      if mv -T -- "${legacy_path}" "${legacy_files_archive}/${legacy_name}"; then
-        archived_legacy_names+=("${legacy_name}")
-        if ! chmod 0600 -- "${legacy_files_archive}/${legacy_name}"; then
-          set +e
-          restore_archived_legacy_files
-          echo "Legacy file permissions could not be backed up; no Authentik changes made." >&2
-          exit 1
-        fi
-      else
-        set +e
-        restore_archived_legacy_files
-        echo "Legacy files could not be fully backed up; no Authentik changes made." >&2
-        exit 1
-      fi
-    fi
-  done
-  unset legacy_file_names legacy_name legacy_path legacy_mode
-fi
-
 print_authentik_rollback() {
   local output_fd="${1:-2}"
   if [[ -n "${backup_path}" ]]; then
@@ -824,9 +639,7 @@ on_postapply_error() {
   local status=$?
   trap - EXIT
   set +e
-  if [[ "${configuration_may_have_committed}" == "false" ]]; then
-    restore_archived_legacy_files
-  else
+  if [[ "${configuration_may_have_committed}" == "true" ]]; then
     echo "Error during or after the Authentik commit; check the database with --check first." >&2
     print_authentik_rollback 2
   fi
@@ -974,12 +787,6 @@ trap - EXIT
 case "${preflight_state}" in
   create)
     echo "Authentik Lunara was newly configured with exactly one technical app credential and full protection."
-    ;;
-  legacy_v102|legacy_v103)
-    echo "The exactly validated legacy state was transactionally migrated to exactly one technical app credential and full protection."
-    echo "Human Authentik accounts were left untouched; they are no longer members of the Lunara gateway group."
-    echo "The legacy 0600 credential files were moved to the dated 0700 archive: ${legacy_files_archive}"
-    echo "The previous A/B credentials are invalid on the server."
     ;;
   target)
     echo "The existing single-app configuration matches exactly; no Authentik database changes were needed."

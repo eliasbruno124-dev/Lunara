@@ -1,29 +1,26 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  Lunara – the whole installation in one file
+#  Lunara: the whole server in one file
 #
-#  1. Point a domain (e.g. lunara.example.com) to this server.
-#  2. Put this file into an empty folder, then run in that folder:
+#  1. Point a domain, for example lunara.example.com, to this computer.
+#  2. Put this file into an empty folder and run there:
 #
 #        echo "LUNARA_DOMAIN=lunara.example.com" > .env
 #        docker compose up -d
 #
-#     (Portainer, standalone Docker: paste this file as a stack and add the
-#      environment variable LUNARA_DOMAIN. Docker Swarm is not supported.)
-#  3. Open https://lunara.example.com, choose "My own server" →
-#     "Set up Lunara" and enter the setup code shown by:
+#     In Portainer with standalone Docker, paste it as a stack and add the
+#     environment variable LUNARA_DOMAIN. Docker Swarm is not supported.
+#  3. Read the setup code, open the domain and create the first account with it:
 #
 #        docker compose logs lunara
 #
-#  That's it. Passwords and keys are created automatically on the first start
-#  and kept in the "lunara_secrets" volume. HTTPS certificates come from
-#  Let's Encrypt automatically (ports 80 and 443 must be reachable).
+#  Passwords and keys are created on the first start and kept in the volume
+#  "lunara_secrets". The certificate comes from Let's Encrypt and needs ports
+#  80 and 443. If another web server uses them, take docker-compose.proxy.yml.
 #
-#  Already running a reverse proxy (Traefik, Nginx Proxy Manager …)?
-#  Use docker-compose.proxy.yml instead.
+#  Back up the volumes "lunara_database" and "lunara_secrets" together. Without
+#  the keys, the notes in the database cannot be read.
 #
-#  Back up BOTH volumes "database" and "secrets" – the keys in "secrets" are
-#  needed to read the data in "database".
-#  More help: https://github.com/eliasbruno124-dev/Lunara/blob/main/docs/INSTALL.md
+#  https://github.com/eliasbruno124-dev/Lunara/blob/main/docs/INSTALL.md
 # ─────────────────────────────────────────────────────────────────────────────
 
 name: lunara
@@ -38,7 +35,7 @@ x-hardening: &hardening
   security_opt: ["no-new-privileges:true"]
 
 services:
-  # Creates the passwords and keys once (nothing to do for you).
+  # Creates the passwords and keys once.
   init:
     image: *lunara-image
     <<: *hardening
@@ -48,9 +45,9 @@ services:
       - secrets:/secrets
     network_mode: none
 
-  # The database. Only reachable inside this installation.
+  # The database, reachable only for the services in this file.
   postgres:
-    image: postgres:18.6-bookworm
+    image: postgres:18-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: lunara
@@ -70,7 +67,7 @@ services:
         condition: service_completed_successfully
     networks: [internal]
 
-  # Updates the database structure on every start, then stops.
+  # Adapts the database to the installed version at every start, then stops.
   migrate:
     image: *lunara-image
     <<: *hardening
@@ -83,7 +80,7 @@ services:
         condition: service_healthy
     networks: [internal]
 
-  # Lunara itself: server, web app and Android app download.
+  # The server with the web app and the Android app.
   lunara:
     image: *lunara-image
     <<: *hardening
@@ -92,7 +89,7 @@ services:
     environment:
       PUBLIC_BASE_URL: https://${LUNARA_DOMAIN:?Set LUNARA_DOMAIN to your domain, e.g. lunara.example.com}
       TZ: ${TZ:-Europe/Berlin}
-      # Optional: sign in with Authentik (see docs/AUTHENTIK.md).
+      # Only for signing in with Authentik, see docs/AUTHENTIK.md.
       AUTHENTIK_URL: ${AUTHENTIK_URL:-}
       AUTHENTIK_CLIENT_ID: ${AUTHENTIK_CLIENT_ID:-}
       AUTHENTIK_SLUG: ${AUTHENTIK_SLUG:-}
@@ -111,7 +108,7 @@ services:
         condition: service_completed_successfully
     networks: [internal, web]
 
-  # Automatic HTTPS for your domain.
+  # HTTPS for the domain.
   caddy:
     image: caddy:2
     restart: unless-stopped
@@ -124,7 +121,7 @@ services:
     depends_on: [lunara]
     networks: [web]
 
-# Fixed names, so backups work the same no matter what the stack is called.
+# Fixed names, so that the commands for the backup do not depend on the name of the stack.
 volumes:
   database:
     name: lunara_database

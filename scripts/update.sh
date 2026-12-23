@@ -25,7 +25,15 @@ fi
 # the nested backup while preserving mutual exclusion for external operations.
 LUNARA_ENV_FILE="${env_file}" LUNARA_OPERATION_LOCK="${lock_file}.nested.$$" "${script_dir}/backup.sh"
 lunara_compose build --pull api
-lunara_compose run --rm migrate
+
+# The running version must not write while the database changes. If the change
+# fails, its container is still there and goes on with the database as it was.
+lunara_compose stop api
+if ! lunara_compose run --rm migrate; then
+  lunara_compose start api
+  echo "The database could not be migrated. The previous version is running again." >&2
+  exit 1
+fi
 lunara_compose up -d --no-deps api
 
 for attempt in {1..20}; do

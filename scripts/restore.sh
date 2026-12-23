@@ -3,7 +3,7 @@ set -Eeuo pipefail
 umask 077
 
 if [[ $# -ne 2 || "$1" != "--confirm-replace-lunara-database" ]]; then
-  echo "Usage: $0 --confirm-replace-lunara-database /absoluter/pfad/lunara-....tar.gz" >&2
+  echo "Usage: $0 --confirm-replace-lunara-database /absolute/path/lunara-....tar.gz" >&2
   echo "Warning: the current contents of the Lunara database will be replaced." >&2
   exit 2
 fi

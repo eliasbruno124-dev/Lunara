@@ -26,9 +26,9 @@ backup_dir="${LUNARA_INFRA_BACKUP_DIR:-/var/backups/lunara/infrastructure}"
 authentik_container="${AUTHENTIK_CONTAINER:-authentik-server}"
 authentik_db_container="${AUTHENTIK_DB_CONTAINER:-postgresql}"
 expected_authentik_version="${AUTHENTIK_EXPECTED_VERSION:-2026.5.3}"
-public_host="${LUNARA_PUBLIC_HOST:-lunara.3li361.de}"
-authentik_public_url="${AUTHENTIK_PUBLIC_URL:-https://auth.example.com}"
-access_group_name="${LUNARA_AUTHENTIK_ACCESS_GROUP:-service-accounts}"
+public_host="${LUNARA_PUBLIC_HOST:?Set LUNARA_PUBLIC_HOST to the public host name of Lunara, e.g. lunara.example.com}"
+authentik_public_url="${AUTHENTIK_PUBLIC_URL:?Set AUTHENTIK_PUBLIC_URL to the address of Authentik, e.g. https://auth.example.com}"
+access_group_name="${LUNARA_AUTHENTIK_ACCESS_GROUP:?Set LUNARA_AUTHENTIK_ACCESS_GROUP to the Authentik group whose members may sign in}"
 signing_key_name="${AUTHENTIK_SIGNING_KEY_NAME:-authentik Self-signed Certificate}"
 android_app_link_host="${LUNARA_ANDROID_APP_LINK_HOST:-lunara.3li361.de}"
 android_app_package="${LUNARA_ANDROID_APP_PACKAGE:-de.lunara.app}"
@@ -110,7 +110,7 @@ fi
 authentik_version="$(docker inspect --type container --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "${authentik_container}")"
 if [[ "${authentik_version}" != "${expected_authentik_version}" &&
       "${authentik_version}" != "refs/tags/version/${expected_authentik_version}" ]]; then
-  echo "Unverified Authentik version '${authentik_version:-unbekannt}'; expected ${expected_authentik_version}." >&2
+  echo "Unverified Authentik version '${authentik_version:-unknown}'; expected ${expected_authentik_version}." >&2
   exit 1
 fi
 if [[ "$(docker inspect --type container --format '{{.State.Running}}' "${authentik_container}")" != "true" ]] ||
