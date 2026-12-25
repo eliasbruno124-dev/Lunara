@@ -10,13 +10,13 @@ const FIRST_HALF_TIPS: readonly BuiltInTip[] = [
     source: 'cycleLength',
     de: {
       title: 'Warum ein Zyklus mal länger dauert',
-      body: 'Die Unterschiede liegen meist in der ersten Hälfte, vor dem Eisprung. In einer Auswertung von 612.613 Zyklen dauerte sie bei den meisten zwischen 10 und 30 Tagen. Die zweite Hälfte schwankt weniger.',
-      action: 'Verschiebt sich die Vorhersage, hat Lunara neue Daten verarbeitet. Plane für Wichtiges vor und nach dem Zeitraum zwei Tage Luft ein.',
+      body: 'In einer Auswertung von 612.613 Zyklen mit geschätztem Eisprung aus einer kommerziellen Fruchtbarkeits-App variierte vor allem die erste Zyklushälfte. Die zweite Hälfte war weniger variabel.',
+      action: 'Lunaras Vorhersage ist eine Schätzung, kein fester Termin.',
     },
     en: {
       title: 'Why a cycle sometimes takes longer',
-      body: 'Most of the difference lies in the first half, before ovulation. In an analysis of 612,613 cycles it usually lasted between 10 and 30 days. The second half varies less.',
-      action: 'When the forecast moves, Lunara has taken in new data. For anything important, leave two spare days before and after the range.',
+      body: 'In an analysis of 612,613 cycles with estimated ovulation from a commercial fertility app, most variation was in the first part of the cycle. The second part varied less.',
+      action: 'Lunara’s forecast is an estimate, not a fixed date.',
     },
   },
   {
@@ -25,14 +25,14 @@ const FIRST_HALF_TIPS: readonly BuiltInTip[] = [
     phase: CyclePhase.FOLLICULAR_ESTIMATE,
     source: 'cycleLength',
     de: {
-      title: '28 Tage sind die Ausnahme',
-      body: 'Von 612.613 ausgewerteten Zyklen waren 13 Prozent genau 28 Tage lang. Im Durchschnitt waren es gut 29, und auch bei derselben Person schwankt die Länge um einige Tage.',
-      action: 'Lies Lunaras Zeitraum als Ganzes. Beginnt die Periode am letzten Tag, ist sie genauso pünktlich wie am ersten.',
+      title: 'Ein Zyklus muss keine 28 Tage haben',
+      body: 'In einer Auswertung von 612.613 Zyklen mit geschätztem Eisprung aus einer kommerziellen Fruchtbarkeits-App war der Durchschnitt 29,3 Tage. Die Zykluslänge schwankte auch bei derselben Person.',
+      action: 'Lunaras Zeitraum ist eine Schätzung, keine Frist.',
     },
     en: {
-      title: '28 days is the exception',
-      body: 'Of 612,613 cycles analyzed, 13 percent were exactly 28 days long. The average was a little over 29, and the length varies by a few days even for the same person.',
-      action: 'Read Lunara’s range as a whole. A period that starts on its last day is just as punctual as one that starts on the first.',
+      title: 'A cycle need not be 28 days',
+      body: 'In an analysis of 612,613 cycles with estimated ovulation from a commercial fertility app, the mean was 29.3 days. Cycle length varied within individuals too.',
+      action: 'Lunara’s range is an estimate, not a deadline.',
     },
   },
   {
@@ -57,14 +57,14 @@ const FIRST_HALF_TIPS: readonly BuiltInTip[] = [
     phase: CyclePhase.FOLLICULAR_ESTIMATE,
     source: 'ovulationTiming',
     de: {
-      title: 'Wenn sich der Eisprung verschiebt',
-      body: 'Ein Infekt, eine durchwachte Nacht oder großer Stress können den Eisprung um ein paar Tage verschieben. Die nächste Periode kommt dann ebenfalls später.',
-      action: 'Waren die letzten Wochen anstrengend, rechne mit einer Vorhersage, die danebenliegt. „Müsste die nicht längst da sein?“ hilft dann niemandem.',
+      title: 'Wenn die Periode später kommt',
+      body: 'Stress, wenig Schlaf oder Krankheit können eine Periode verschieben. Auch eine Schwangerschaft ist eine mögliche Ursache. Der Kalender kann die Ursache nicht feststellen.',
+      action: 'Bei einer unerwartet ausbleibenden Periode kann ein Schwangerschaftstest sinnvoll sein, falls eine Schwangerschaft möglich ist. Bleibt die Blutung aus, kann eine Praxis beraten.',
     },
     en: {
       title: 'When the period takes its time',
-      body: 'Stress, sudden weight loss or too much exercise can make a period come late. An estimate from past cycles knows nothing about that.',
-      action: 'If the last few weeks were rough, expect the forecast to be off. “Shouldn’t it have started by now?” helps nobody then.',
+      body: 'Stress, sudden weight loss or too much exercise can make a period late. Pregnancy is also a possible cause. A calendar estimate cannot identify the cause.',
+      action: 'If pregnancy is possible, an unexpectedly missed period may warrant a pregnancy test. If periods remain absent or become irregular, seek medical advice.',
     },
   },
 ];
@@ -94,12 +94,12 @@ const FERTILE_WINDOW_TIPS: readonly BuiltInTip[] = [
     source: 'fertileDays',
     de: {
       title: 'Sechs fruchtbare Tage',
-      body: 'Eine Eizelle ist etwa 24 Stunden lang befruchtbar, Spermien überleben bis zu fünf Tage. Zusammen sind das sechs Tage pro Zyklus, deren genaue Lage vorher niemand kennt. Lunara ist keine Verhütungsmethode.',
+      body: 'Rund um den Eisprung liegt ein fruchtbarer Zeitraum von mehreren Tagen. Wann er eintritt, lässt sich im Voraus nicht sicher aus einem Kalender bestimmen. Lunara ist keine Verhütungsmethode.',
       action: 'Frag, ob du bei Verhütung oder Familienplanung etwas übernehmen kannst: den Termin, die Kosten oder das Drandenken. Das bleibt sonst leicht an einer Person hängen.',
     },
     en: {
       title: 'Six fertile days',
-      body: 'Pregnancy is possible on six days per cycle: the five before ovulation and the day itself. Nobody knows in advance exactly when they fall. Lunara is not a contraceptive method.',
+      body: 'The fertile window is usually about six days around ovulation. Its dates cannot be reliably determined in advance from a calendar. Lunara is not a contraceptive method.',
       action: 'Ask whether you can take on part of contraception or family planning: the appointment, the cost or the remembering. Otherwise it easily stays with one person.',
     },
   },
@@ -145,13 +145,13 @@ const SECOND_HALF_TIPS: readonly BuiltInTip[] = [
     phase: CyclePhase.LUTEAL_ESTIMATE,
     source: 'cycleLength',
     de: {
-      title: 'Die zweite Hälfte ist berechenbarer',
-      body: 'Zwischen Eisprung und nächster Periode liegen im Schnitt gut zwölf Tage, bei den meisten zwischen 7 und 17.',
+      title: 'Die zweite Zyklushälfte schwankt weniger',
+      body: 'In einer Auswertung von Zyklen einer kommerziellen Fruchtbarkeits-App lagen im Schnitt gut zwölf Tage zwischen geschätztem Eisprung und nächster Periode. Auch das ist individuell verschieden.',
       action: 'Geh deinen Kalender für die nächsten zwei Wochen durch und such die Aufgaben, die du ganz übernehmen oder jetzt schon erledigen kannst.',
     },
     en: {
-      title: 'The second half is more predictable',
-      body: 'On average there are a little over twelve days between ovulation and the next period, usually between 7 and 17.',
+      title: 'The second part of the cycle varies less',
+      body: 'In an analysis of cycles from a commercial fertility app, the average from estimated ovulation to the next period was just over twelve days. That interval varies between individuals too.',
       action: 'Go through your calendar for the next two weeks and look for things you could take on completely or get done now.',
     },
   },
@@ -162,13 +162,13 @@ const SECOND_HALF_TIPS: readonly BuiltInTip[] = [
     source: 'bodyTemperature',
     de: {
       title: 'Ein halbes Grad wärmer',
-      body: 'Nach dem Eisprung liegt die Körpertemperatur 0,3 bis 0,7 Grad höher als davor. Die gewohnte Decke kann dann zu warm sein.',
-      action: 'Leg eine dünne Decke ans Fußende und lass nachts das Fenster einen Spalt offen. Wem kalt wird, der nimmt die dicke.',
+      body: 'Nach einem Eisprung kann die Körperkerntemperatur gegenüber der Zeit davor etwas erhöht sein. Gemessen wurde das vor allem im Ruhezustand. Ob eine Decke angenehm ist, entscheidet die Person selbst.',
+      action: 'Frag, ob eine dünnere oder dickere Decke gewünscht ist. Lass die Raumtemperatur gemeinsam entscheiden.',
     },
     en: {
       title: 'Half a degree warmer',
-      body: 'After ovulation, body temperature is 0.3 to 0.7 °C (about 0.5 to 1.3 °F) higher than before. The usual blanket can be too warm then.',
-      action: 'Put a thin blanket at the foot of the bed and leave the window open a crack at night. Whoever gets cold takes the thick one.',
+      body: 'After ovulation, core body temperature can be slightly higher than before, particularly when measured at rest. Whether a blanket feels comfortable is personal.',
+      action: 'Ask whether a lighter or heavier blanket would be welcome. Agree on the room temperature together.',
     },
   },
   {

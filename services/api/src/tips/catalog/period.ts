@@ -12,12 +12,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Die richtige Packung',
       body: 'Binden und Tampons gibt es in so vielen Größen und Stärken, dass die falsche Packung meist ungeöffnet im Schrank bleibt. Ein Foto von der richtigen erspart dir jeden Anruf aus dem Drogeriemarkt.',
-      action: 'Fotografiere die Packung im Bad und frag einmal, ob das die bevorzugte Sorte ist. Beim nächsten Einkauf bringst du genau die mit.',
+      action: 'Frag, welche Sorte bevorzugt wird und ob du ein Foto der Packung machen darfst. Beim nächsten Einkauf kannst du die richtige mitbringen.',
     },
     en: {
       title: 'The right pack',
       body: 'Pads and tampons come in so many sizes and strengths that the wrong pack usually stays unopened in the cupboard. One photo of the right one saves you every call from the store.',
-      action: 'Take a photo of the pack in the bathroom and ask once whether it’s the preferred kind. Next time you shop, bring exactly that one.',
+      action: 'Ask which kind is preferred and whether a photo of the pack is okay. Next time you shop, you can bring the right one.',
     },
   },
   {
@@ -41,14 +41,14 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     number: 34,
     source: 'heavyPeriods',
     de: {
-      title: 'Alle zwei bis drei Stunden ein Halt',
-      body: 'Eine normale Binde oder ein normaler Tampon ist im Schnitt nach etwa vier Stunden voll, an starken Tagen früher. Bei einer langen Fahrt oder Wanderung zählt dann, wie weit die nächste Toilette weg ist.',
-      action: 'Plane bei Ausflügen alle zwei bis drei Stunden einen Halt mit Toilette ein und sag ihn einfach an. Dann muss niemand darum bitten.',
+      title: 'Pausen mit Toilette',
+      body: 'Wie oft Binden oder Tampons gewechselt werden müssen, hängt von der Blutung und dem Produkt ab. An stärkeren Tagen kann schon nach kurzer Zeit ein Wechsel nötig sein.',
+      action: 'Frag vor einer längeren Fahrt oder Wanderung, welche Pausen passen. Plane Toiletten ein, ohne den Grund mit anderen zu teilen.',
     },
     en: {
-      title: 'A stop every two to three hours',
-      body: 'A regular pad or tampon is full after about four hours on average, sooner on heavy days. On a long drive or a hike, what counts then is how far away the next restroom is.',
-      action: 'On trips, plan a stop with a restroom every two to three hours and just announce it. That way nobody has to ask.',
+      title: 'Stops with a restroom',
+      body: 'How often pads or tampons need changing depends on flow and the product. On heavier days, a change may be needed sooner.',
+      action: 'Before a long drive or hike, ask what stops would work. Plan for restrooms without sharing the reason with anyone else.',
     },
   },
   {
@@ -73,13 +73,13 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'cycleDays',
     de: {
       title: 'Was „Tag 1“ heißt',
-      body: 'Gezählt wird ab dem ersten Blutungstag. Er ist Tag 1 des Zyklus, und in Arztpraxen wird fast immer nach diesem Datum gefragt. In Lunara bleibt es im Kalender stehen, auch für zurückliegende Monate.',
-      action: 'Erinnere vor dem nächsten Arzttermin kurz daran: „Schreib dir auf, wann deine letzte Periode angefangen hat. Danach fragen sie bestimmt.“',
+      body: 'Der erste Tag der Menstruation ist Tag 1 des Zyklus. In Lunara lässt sich das Datum auch für frühere Monate nachsehen.',
+      action: 'Falls vor einem Arzttermin Hilfe gewünscht ist, könnt ihr den Beginn der letzten Periode im Kalender nachsehen.',
     },
     en: {
       title: 'What “day 1” means',
-      body: 'Counting starts on the first day of bleeding. That’s day 1 of the cycle, and doctors almost always ask for that date. Lunara keeps it in the calendar, past months included.',
-      action: 'Before the next appointment, a quick reminder: “Write down when your last period started. They’re going to ask.”',
+      body: 'The first day of a period is day 1 of the cycle. Lunara keeps the date in the calendar, including past months.',
+      action: 'If help is wanted before a medical appointment, you can look up the start of the last period together.',
     },
   },
   {
@@ -103,13 +103,13 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'cycle',
     de: {
       title: 'Drei bis sieben Tage',
-      body: 'So lange dauert die Periode bei den meisten. Am stärksten ist sie in der Regel an den ersten beiden Tagen, danach lässt sie nach.',
-      action: 'Schau, ob diese Woche etwas Anstrengendes ansteht, und schlag einen Termin ein paar Tage später vor. Mit den anderen klärst du das selbst.',
+      body: 'Eine Periode dauert bei den meisten drei bis sieben Tage. Die Dauer kann von Person zu Person und von Zyklus zu Zyklus unterschiedlich sein.',
+      action: 'Falls ein anstrengender Termin ansteht, frag, ob der Termin passt. Nur auf Wunsch beim Verschieben helfen.',
     },
     en: {
       title: 'Three to seven days',
-      body: 'That’s how long a period lasts for most people. It’s usually heaviest on the first two days and then eases off.',
-      action: 'Check whether something strenuous is planned this week and suggest moving it back a few days. You sort it out with the others.',
+      body: 'A period usually lasts three to seven days. The length can differ between people and between cycles.',
+      action: 'If something strenuous is planned, ask whether the timing works. Help move it only if wanted.',
     },
   },
   {
@@ -243,13 +243,13 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     offers: ['household'],
     de: {
       title: 'Ein Schoner unter dem Laken',
-      body: 'Mit Sorge um die Matratze schläft man schlecht. Ein wasserdichter, waschbarer Matratzenschoner nimmt sie weg und ist unter dem Laken nicht zu sehen.',
-      action: 'Miss eure Matratze aus, bestell einen und zieh ihn beim nächsten Bettwäschewechsel mit auf.',
+      body: 'Ein waschbarer Matratzenschoner kann die Matratze schützen, wenn die Person das möchte.',
+      action: 'Frag, ob so ein Schoner erwünscht ist, bevor du einen bestellst oder das Bett damit beziehst.',
     },
     en: {
       title: 'A protector under the sheet',
-      body: 'Worrying about the mattress makes for bad sleep. A waterproof, washable protector takes care of that, and nobody can see it under the sheet.',
-      action: 'Measure your mattress, order one, and put it on the next time you change the bed.',
+      body: 'A washable mattress protector can protect the mattress if the person wants one.',
+      action: 'Ask whether a protector would be welcome before ordering one or putting it on the bed.',
     },
   },
 ];

@@ -48,7 +48,7 @@ export const TIP_SOURCES = {
     },
     en: {
       title: 'informedhealth.org: How does the menstrual cycle work?',
-      url: 'https://www.informedhealth.org/in-brief-copy_2449.html',
+      url: 'https://www.informedhealth.org/how-does-the-menstrual-cycle-work_2907.html',
     },
   },
   pms: {
@@ -92,8 +92,8 @@ export const TIP_SOURCES = {
   ovulationPain: english('NHS: Ovulation pain', 'https://www.nhs.uk/symptoms/ovulation-pain/'),
   ovulationTiming: {
     de: {
-      title: 'familienplanung.de: Der Eisprung und die fruchtbaren Tage',
-      url: 'https://www.familienplanung.de/verhuetung/verhuetungsthemen/natuerliche-verhuetung-der-eisprung-und-die-fruchtbaren-tage/',
+      title: 'familienplanung.de: Der Schwangerschaftstest',
+      url: 'https://www.familienplanung.de/verhuetung/verhuetungspannen/schwangerschaftstest/',
     },
     en: {
       title: 'NHS: Missed or late periods',
@@ -129,7 +129,7 @@ export const TIP_SOURCES = {
     },
     en: {
       title: 'Iowa State University Extension: Laundry stain removal',
-      url: 'https://blogs.extension.iastate.edu/answerline/?p=1944',
+      url: 'https://blogs.extension.iastate.edu/answerline/2024/05/14/dealing-with-sport-stains/',
     },
   },
   toiletWaste: {
@@ -161,7 +161,7 @@ export const TIP_SOURCES = {
   heat: english('Akin et al. 2001, Obstetrics & Gynecology', 'https://pubmed.ncbi.nlm.nih.gov/11239634/'),
   bowel: english('Bernstein et al. 2014, BMC Women’s Health', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3901893/'),
   sickLeave: english('Schoep et al. 2019, BMJ Open', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6597634/'),
-  migraine: english('MacGregor & Hackshaw 2004, Neurology', 'https://doi.org/10.1212/01.WNL.0000133134.68143.2E'),
+  migraine: english('MacGregor & Hackshaw 2004, Neurology', 'https://pubmed.ncbi.nlm.nih.gov/15277635/'),
   mood: english('Romans et al. 2012, Gender Medicine', 'https://pubmed.ncbi.nlm.nih.gov/23036262/'),
   thinking: english('Jang et al. 2025, PLOS ONE', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11913300/'),
   pmsTherapy: english('Ussher & Perz 2017, PLOS ONE', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5395168/'),

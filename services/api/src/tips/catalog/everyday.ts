@@ -54,12 +54,12 @@ const TALKING_TIPS: readonly BuiltInTip[] = [
     source: 'apologies',
     de: {
       title: 'Entschuldigen ohne Umwege',
-      body: 'Eine Untersuchung mit 755 Personen verglich die Bestandteile einer Entschuldigung. Am meisten zählte, die Verantwortung zu übernehmen, danach das Angebot, den Schaden zu beheben. Um Verzeihung zu bitten brachte am wenigsten.',
+      body: 'Zwei Untersuchungen zu Entschuldigungen fanden, dass verschiedene Bestandteile unterschiedlich bewertet wurden. Eine Entschuldigung braucht keine Ausrede.',
       action: '„Ich habe die Abholung vergessen. Das war mein Fehler, ich fahre jetzt los.“ Kein „aber“, keine Vorgeschichte.',
     },
     en: {
       title: 'Apologize without detours',
-      body: 'A study with 755 people compared the parts of an apology. Taking responsibility counted most, then the offer to repair the damage. Asking for forgiveness counted least.',
+      body: 'Two studies of apologies found that their different components were not valued equally. An apology does not need an excuse.',
       action: '“I forgot the pickup. That was my mistake, I’m leaving now.” No “but”, no backstory.',
     },
   },
@@ -114,12 +114,12 @@ const TALKING_TIPS: readonly BuiltInTip[] = [
     source: 'gratitude',
     de: {
       title: 'Danke, und wofür genau',
-      body: 'Über 65 Paare führten Tagebuch. War eine Seite dankbar, fühlten sich am nächsten Tag beide in der Beziehung wohler.',
+      body: 'In einer Tagebuchstudie mit Paaren hing Dankbarkeit an einem Tag mit mehr Zufriedenheit beider am nächsten Tag zusammen.',
       action: 'Bedank dich heute für etwas Bestimmtes: „Danke, dass du das mit der Versicherung geklärt hast. Ich hätte es vor mir hergeschoben.“',
     },
     en: {
       title: 'Thank you, and what for',
-      body: 'More than 65 couples kept a diary. When one of them felt grateful, both were happier in the relationship the next day.',
+      body: 'In a diary study of couples, gratitude on one day was associated with more relationship satisfaction for both people the next day.',
       action: 'Say thank you for one specific thing today: “Thanks for sorting out the insurance. I would have kept putting it off.”',
     },
   },
@@ -129,12 +129,12 @@ const TALKING_TIPS: readonly BuiltInTip[] = [
     source: 'compliments',
     de: {
       title: 'Das Kompliment, das du nie ausgesprochen hast',
-      body: 'In einem Versuch machten sich Menschen Komplimente, die sich im Schnitt seit zehn Jahren kannten. Die Freude war größer als vorher geschätzt, und peinlich war es seltener.',
+      body: 'In mehreren Experimenten unterschätzten Menschen die Freude, die ein echtes Kompliment auslösen kann, und überschätzten, wie unangenehm es ankommen würde.',
       action: 'Sag heute eins, das du schon lange denkst und bisher für selbstverständlich gehalten hast.',
     },
     en: {
       title: 'The compliment you never said out loud',
-      body: 'In one experiment, people who had known each other for ten years on average exchanged compliments. They caused more joy than expected and were less awkward.',
+      body: 'In several experiments, people underestimated how welcome a genuine compliment could be and overestimated how awkward it would feel.',
       action: 'Say one today that you’ve been thinking for a long time and always took for granted.',
     },
   },
@@ -194,12 +194,12 @@ const HOUSEHOLD_TIPS: readonly BuiltInTip[] = [
     source: 'dishes',
     de: {
       title: 'Bis zum letzten Topf',
-      body: 'Eine US-Studie verglich, wie sich Paare die Hausarbeit teilen. Am stärksten wirkte der Abwasch: Frauen, die ihn mit ihrem Partner teilten, waren am zufriedensten. Blieb er an ihnen hängen, gab es öfter Streit.',
+      body: 'In einer US-Studie hing gemeinsam erledigter Abwasch bei den befragten Frauen mit mehr Zufriedenheit und weniger Konflikten zusammen. Die Studie zeigt einen Zusammenhang, keine Ursache.',
       action: 'Mach die Küche heute ganz fertig, auch die Pfanne, die „noch einweichen muss“, und die Krümel unter dem Toaster.',
     },
     en: {
       title: 'Down to the last pan',
-      body: 'A US study compared how couples share housework. Dishes mattered most: women who shared them with their partner were the most satisfied. Where the dishes were left to them, there was more conflict.',
+      body: 'In a US study, sharing the dishes was associated with greater satisfaction and less conflict for the women surveyed. The study shows an association, not a cause.',
       action: 'Finish the kitchen completely tonight, including the pan that “needs to soak” and the crumbs under the toaster.',
     },
   },
@@ -269,13 +269,13 @@ const HOUSEHOLD_TIPS: readonly BuiltInTip[] = [
     source: 'unnoticedSupport',
     de: {
       title: 'Helfen, ohne es zu erwähnen',
-      body: 'In einer Tagebuchstudie mit Paaren half die Unterstützung am meisten, die der anderen Person gar nicht auffiel. Sichtbare Hilfe kann sich anfühlen, als käme man allein nicht klar.',
-      action: 'Tank das Auto voll oder häng das leere Handy ans Ladegerät. Erzähl nichts davon.',
+      body: 'In einer Tagebuchstudie zu belastenden Lebenssituationen hing unbemerkte Unterstützung mit besserer Bewältigung zusammen. Das heißt nicht, dass Hilfe heimlich oder ungebeten erfolgen sollte.',
+      action: 'Erledige eine bereits vereinbarte gemeinsame Aufgabe, ohne dafür Lob einzufordern.',
     },
     en: {
       title: 'Help without mentioning it',
-      body: 'In a diary study of couples, the support that helped most was the kind the other person didn’t notice. Visible help can feel like a sign of not coping.',
-      action: 'Fill up the car, or plug in the phone that’s out of battery. Don’t bring it up.',
+      body: 'In a diary study of people coping with a major stressor, unnoticed support was associated with better adjustment. That does not mean help should be secret or unwanted.',
+      action: 'Finish an agreed shared chore without expecting praise.',
     },
   },
   {
@@ -303,12 +303,12 @@ const REST_TIPS: readonly BuiltInTip[] = [
     source: 'hotWaterBottle',
     de: {
       title: 'Eine Wärmflasche richtig füllen',
-      body: '60 bis 70 Grad sind heiß genug. Fülle sie höchstens zu zwei Dritteln, drück die Luft heraus und wickle sie in ein Tuch. Nach zwei bis drei Jahren gehört sie ersetzt, weil das Material altert.',
+      body: '60 bis 70 Grad sind für Erwachsene heiß genug, Herstellerangaben beachten. Höchstens zu zwei Dritteln füllen, Luft vorsichtig herausdrücken, Verschluss prüfen und in ein Tuch wickeln. Nach zwei bis drei Jahren oder bei Schäden früher ersetzen. Nicht damit einschlafen.',
       action: 'Schau nach, wie alt eure ist. Oft ist eine kleine Blume eingeprägt: In der Mitte steht das Jahr, die Blätter sind die Monate.',
     },
     en: {
       title: 'How to fill a hot water bottle',
-      body: 'Never with boiling water: let the kettle cool for five minutes first. Fill it no more than two thirds, squeeze out the air and wrap it in a cloth. After two years it should be replaced, because the rubber deteriorates.',
+      body: 'Never use boiling water. Let the kettle cool before filling, and follow the maker’s instructions. Fill no more than two thirds, release air carefully, check the stopper and wrap it in a cloth or cover. Replace after two years or sooner if damaged. Do not sleep with it.',
       action: 'Check how old yours is. Many have a small flower symbol molded into them: the center shows the year, the segments are the months.',
     },
   },
@@ -563,12 +563,12 @@ const TOGETHER_TIPS: readonly BuiltInTip[] = [
     category: TipCategory.GENERAL,
     source: 'thinking',
     de: {
-      title: 'Das Denken bleibt gleich',
+      title: 'Kein belastbarer Zykluseffekt auf das Denken',
       body: 'Eine Auswertung von 102 Studien mit 3.943 Menschen suchte nach Veränderungen von Gedächtnis, Aufmerksamkeit und anderen Fähigkeiten im Lauf des Zyklus. Belastbare Unterschiede fand sie keine.',
       action: 'Beim nächsten Spruch über Hormone am Familientisch hast du eine Zahl.',
     },
     en: {
-      title: 'Thinking stays the same',
+      title: 'No robust cycle effect on thinking',
       body: 'A review of 102 studies with 3,943 people looked for changes in memory, attention and other abilities over the cycle. It found no robust differences.',
       action: 'The next time someone jokes about hormones at the family table, you have a number.',
     },
@@ -578,12 +578,12 @@ const TOGETHER_TIPS: readonly BuiltInTip[] = [
     category: TipCategory.GENERAL,
     de: {
       title: 'Was du hier siehst, bleibt bei dir',
-      body: 'Die Gesundheitsdaten in Lunara wurden mit dir geteilt und mit niemandem sonst. Auch eine gut gemeinte Andeutung am Telefon verrät schon etwas davon.',
+      body: 'Die Gesundheitsdaten wurden für dich freigegeben, nicht für Familie oder Freunde. Auch ein gut gemeinter Hinweis am Telefon kann etwas Privates verraten.',
       action: 'Frag einmal, was Familie und Freunde wissen dürfen, und halte dich daran.',
     },
     en: {
       title: 'What you see here stays with you',
-      body: 'The health data in Lunara was shared with you and with nobody else. Even a well-meant hint on the phone gives something away.',
+      body: 'Health data was shared for you to see, not for family or friends. Even a well-meant hint on the phone can reveal something private.',
       action: 'Ask once what family and friends may know, and stick to it.',
     },
   },

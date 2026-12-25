@@ -15,13 +15,13 @@
         "de": {
           "title": "Die richtige Packung",
           "body": "Binden und Tampons gibt es in so vielen Größen und Stärken, dass die falsche Packung meist ungeöffnet im Schrank bleibt. Ein Foto von der richtigen erspart dir jeden Anruf aus dem Drogeriemarkt.",
-          "callToAction": "Fotografiere die Packung im Bad und frag einmal, ob das die bevorzugte Sorte ist. Beim nächsten Einkauf bringst du genau die mit.",
+          "callToAction": "Frag, welche Sorte bevorzugt wird und ob du ein Foto der Packung machen darfst. Beim nächsten Einkauf kannst du die richtige mitbringen.",
           "source": null
         },
         "en": {
           "title": "The right pack",
           "body": "Pads and tampons come in so many sizes and strengths that the wrong pack usually stays unopened in the cupboard. One photo of the right one saves you every call from the store.",
-          "callToAction": "Take a photo of the pack in the bathroom and ask once whether it’s the preferred kind. Next time you shop, bring exactly that one.",
+          "callToAction": "Ask which kind is preferred and whether a photo of the pack is okay. Next time you shop, you can bring the right one.",
           "source": null
         }
       }
@@ -61,18 +61,18 @@
       "applicableSymptoms": [],
       "translations": {
         "de": {
-          "title": "Alle zwei bis drei Stunden ein Halt",
-          "body": "Eine normale Binde oder ein normaler Tampon ist im Schnitt nach etwa vier Stunden voll, an starken Tagen früher. Bei einer langen Fahrt oder Wanderung zählt dann, wie weit die nächste Toilette weg ist.",
-          "callToAction": "Plane bei Ausflügen alle zwei bis drei Stunden einen Halt mit Toilette ein und sag ihn einfach an. Dann muss niemand darum bitten.",
+          "title": "Pausen mit Toilette",
+          "body": "Wie oft Binden oder Tampons gewechselt werden müssen, hängt von der Blutung und dem Produkt ab. An stärkeren Tagen kann schon nach kurzer Zeit ein Wechsel nötig sein.",
+          "callToAction": "Frag vor einer längeren Fahrt oder Wanderung, welche Pausen passen. Plane Toiletten ein, ohne den Grund mit anderen zu teilen.",
           "source": {
             "title": "gesundheitsinformation.de: Starke Periode",
             "url": "https://www.gesundheitsinformation.de/starke-periode.html"
           }
         },
         "en": {
-          "title": "A stop every two to three hours",
-          "body": "A regular pad or tampon is full after about four hours on average, sooner on heavy days. On a long drive or a hike, what counts then is how far away the next restroom is.",
-          "callToAction": "On trips, plan a stop with a restroom every two to three hours and just announce it. That way nobody has to ask.",
+          "title": "Stops with a restroom",
+          "body": "How often pads or tampons need changing depends on flow and the product. On heavier days, a change may be needed sooner.",
+          "callToAction": "Before a long drive or hike, ask what stops would work. Plan for restrooms without sharing the reason with anyone else.",
           "source": {
             "title": "informedhealth.org: Heavy periods",
             "url": "https://www.informedhealth.org/heavy-periods.html"
@@ -116,8 +116,8 @@
       "translations": {
         "de": {
           "title": "Was „Tag 1“ heißt",
-          "body": "Gezählt wird ab dem ersten Blutungstag. Er ist Tag 1 des Zyklus, und in Arztpraxen wird fast immer nach diesem Datum gefragt. In Lunara bleibt es im Kalender stehen, auch für zurückliegende Monate.",
-          "callToAction": "Erinnere vor dem nächsten Arzttermin kurz daran: „Schreib dir auf, wann deine letzte Periode angefangen hat. Danach fragen sie bestimmt.“",
+          "body": "Der erste Tag der Menstruation ist Tag 1 des Zyklus. In Lunara lässt sich das Datum auch für frühere Monate nachsehen.",
+          "callToAction": "Falls vor einem Arzttermin Hilfe gewünscht ist, könnt ihr den Beginn der letzten Periode im Kalender nachsehen.",
           "source": {
             "title": "NHS: Fertility in the menstrual cycle (englisch)",
             "url": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
@@ -125,8 +125,8 @@
         },
         "en": {
           "title": "What “day 1” means",
-          "body": "Counting starts on the first day of bleeding. That’s day 1 of the cycle, and doctors almost always ask for that date. Lunara keeps it in the calendar, past months included.",
-          "callToAction": "Before the next appointment, a quick reminder: “Write down when your last period started. They’re going to ask.”",
+          "body": "The first day of a period is day 1 of the cycle. Lunara keeps the date in the calendar, including past months.",
+          "callToAction": "If help is wanted before a medical appointment, you can look up the start of the last period together.",
           "source": {
             "title": "NHS: Fertility in the menstrual cycle",
             "url": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
@@ -170,8 +170,8 @@
       "translations": {
         "de": {
           "title": "Drei bis sieben Tage",
-          "body": "So lange dauert die Periode bei den meisten. Am stärksten ist sie in der Regel an den ersten beiden Tagen, danach lässt sie nach.",
-          "callToAction": "Schau, ob diese Woche etwas Anstrengendes ansteht, und schlag einen Termin ein paar Tage später vor. Mit den anderen klärst du das selbst.",
+          "body": "Eine Periode dauert bei den meisten drei bis sieben Tage. Die Dauer kann von Person zu Person und von Zyklus zu Zyklus unterschiedlich sein.",
+          "callToAction": "Falls ein anstrengender Termin ansteht, frag, ob der Termin passt. Nur auf Wunsch beim Verschieben helfen.",
           "source": {
             "title": "gesundheitsinformation.de: Wie funktioniert der weibliche Zyklus?",
             "url": "https://www.gesundheitsinformation.de/wie-funktioniert-der-weibliche-zyklus.html"
@@ -179,11 +179,11 @@
         },
         "en": {
           "title": "Three to seven days",
-          "body": "That’s how long a period lasts for most people. It’s usually heaviest on the first two days and then eases off.",
-          "callToAction": "Check whether something strenuous is planned this week and suggest moving it back a few days. You sort it out with the others.",
+          "body": "A period usually lasts three to seven days. The length can differ between people and between cycles.",
+          "callToAction": "If something strenuous is planned, ask whether the timing works. Help move it only if wanted.",
           "source": {
             "title": "informedhealth.org: How does the menstrual cycle work?",
-            "url": "https://www.informedhealth.org/in-brief-copy_2449.html"
+            "url": "https://www.informedhealth.org/how-does-the-menstrual-cycle-work_2907.html"
           }
         }
       }
@@ -210,7 +210,7 @@
           "callToAction": "If something leaks: soak the sheet in cold water, wash it, make the bed. And don’t make a thing of it.",
           "source": {
             "title": "Iowa State University Extension: Laundry stain removal",
-            "url": "https://blogs.extension.iastate.edu/answerline/?p=1944"
+            "url": "https://blogs.extension.iastate.edu/answerline/2024/05/14/dealing-with-sport-stains/"
           }
         }
       }
@@ -413,14 +413,14 @@
       "translations": {
         "de": {
           "title": "Ein Schoner unter dem Laken",
-          "body": "Mit Sorge um die Matratze schläft man schlecht. Ein wasserdichter, waschbarer Matratzenschoner nimmt sie weg und ist unter dem Laken nicht zu sehen.",
-          "callToAction": "Miss eure Matratze aus, bestell einen und zieh ihn beim nächsten Bettwäschewechsel mit auf.",
+          "body": "Ein waschbarer Matratzenschoner kann die Matratze schützen, wenn die Person das möchte.",
+          "callToAction": "Frag, ob so ein Schoner erwünscht ist, bevor du einen bestellst oder das Bett damit beziehst.",
           "source": null
         },
         "en": {
           "title": "A protector under the sheet",
-          "body": "Worrying about the mattress makes for bad sleep. A waterproof, washable protector takes care of that, and nobody can see it under the sheet.",
-          "callToAction": "Measure your mattress, order one, and put it on the next time you change the bed.",
+          "body": "A washable mattress protector can protect the mattress if the person wants one.",
+          "callToAction": "Ask whether a protector would be welcome before ordering one or putting it on the bed.",
           "source": null
         }
       }
@@ -531,7 +531,7 @@
         "de": {
           "title": "„Vor der Periode“ kann zwei Wochen heißen",
           "body": "PMS beginnt ein paar Tage bis zwei Wochen vor der Blutung und ist spätestens mit ihrem Ende vorbei.",
-          "callToAction": "Steuererklärung und Keller können warten. Schlag dafür von dir aus einen Termin in der Woche nach der Periode vor.",
+          "callToAction": "Wenn etwas Anstrengendes ansteht, frag, wann es gut passt. Nicht aus dem Zyklus auf die Belastbarkeit schließen.",
           "source": {
             "title": "gesundheitsinformation.de: Prämenstruelles Syndrom",
             "url": "https://www.gesundheitsinformation.de/praemenstruelles-syndrom-pms.html"
@@ -540,7 +540,7 @@
         "en": {
           "title": "“Before the period” can mean two weeks",
           "body": "PMS starts a few days to two weeks before bleeding begins, and it’s over by the end of the period at the latest.",
-          "callToAction": "Taxes and the basement can wait. Be the one to suggest a date for them in the week after the period.",
+          "callToAction": "If something demanding is coming up, ask when it would suit them. Do not assume what they can manage from their cycle.",
           "source": {
             "title": "informedhealth.org: Premenstrual syndrome",
             "url": "https://www.informedhealth.org/premenstrual-syndrome.html"
@@ -638,8 +638,8 @@
       "translations": {
         "de": {
           "title": "Eine Frage für die Woche danach",
-          "body": "In einer Studie mit 83 Frauen mit mittlerem bis starkem PMS fühlten sich 84 Prozent verstanden und unterstützt, wenn der Partner oder die Partnerin mit in die Therapie kam. Gingen sie allein hin, waren es 39 Prozent.",
-          "callToAction": "Trag dir für die Woche nach der Periode eine Frage ein: „Was hätte dir letzte Woche geholfen?“ Mit etwas Abstand fällt die Antwort leichter.",
+          "body": "Eine kleine Studie verglich Einzel- und Paartherapie bei prämenstruellen Beschwerden. Von 83 Teilnehmerinnen beendeten 63 die Nachbefragung. Beide Therapieformen zeigten Verbesserungen gegenüber der Warteliste; die Paartherapie zeigte bessere aktive Bewältigung. Das ist kein Versprechen für den Einzelfall.",
+          "callToAction": "Wenn ein Gespräch gewünscht ist: „Was hätte dir geholfen?“ Lasst die Person entscheiden, ob sie darüber reden möchte.",
           "source": {
             "title": "Ussher & Perz 2017, PLOS ONE (englisch)",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5395168/"
@@ -647,8 +647,8 @@
         },
         "en": {
           "title": "A question for the week after",
-          "body": "In a study of 83 women with moderate to severe PMS, 84 percent felt understood and supported when their partner came along to therapy. When they went alone, it was 39 percent.",
-          "callToAction": "Put one question in your calendar for the week after the period: “What would have helped last week?” With some distance it’s easier to answer.",
+          "body": "A small study compared individual and couples therapy for premenstrual complaints. Of 83 participants, 63 completed follow-up. Both therapy groups improved compared with the wait list; the couples group reported better active coping. That does not predict an individual outcome.",
+          "callToAction": "If a conversation is wanted: “What would have helped?” Let the other person decide whether to talk.",
           "source": {
             "title": "Ussher & Perz 2017, PLOS ONE",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5395168/"
@@ -666,7 +666,7 @@
         "de": {
           "title": "Kleine Portionen, dafür öfter",
           "body": "Bei PMS kann es angenehmer sein, alle zwei bis drei Stunden eine kleine Portion zu essen als dreimal am Tag eine große.",
-          "callToAction": "Stell etwas hin, das man im Vorbeigehen essen kann, etwa geschnittenes Obst oder belegte Brote. Iss selbst mit, dann sieht es nicht nach Krankenhaus aus.",
+          "callToAction": "Frag, ob etwas zu essen angenehm wäre. Biete zum Beispiel Obst oder belegte Brote an, ohne einen Essensrhythmus vorzugeben.",
           "source": {
             "title": "NHS: PMS (englisch)",
             "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
@@ -675,7 +675,7 @@
         "en": {
           "title": "Small portions, more often",
           "body": "With PMS, a small portion every two to three hours can feel better than three big meals a day.",
-          "callToAction": "Put out something you can eat in passing, like cut fruit or sandwiches. Have some yourself, so it doesn’t look like a hospital.",
+          "callToAction": "Ask whether something to eat would be welcome. Offer fruit or sandwiches without prescribing an eating schedule.",
           "source": {
             "title": "NHS: PMS",
             "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
@@ -742,8 +742,8 @@
       "translations": {
         "de": {
           "title": "Warum ein Zyklus mal länger dauert",
-          "body": "Die Unterschiede liegen meist in der ersten Hälfte, vor dem Eisprung. In einer Auswertung von 612.613 Zyklen dauerte sie bei den meisten zwischen 10 und 30 Tagen. Die zweite Hälfte schwankt weniger.",
-          "callToAction": "Verschiebt sich die Vorhersage, hat Lunara neue Daten verarbeitet. Plane für Wichtiges vor und nach dem Zeitraum zwei Tage Luft ein.",
+          "body": "In einer Auswertung von 612.613 Zyklen mit geschätztem Eisprung aus einer kommerziellen Fruchtbarkeits-App variierte vor allem die erste Zyklushälfte. Die zweite Hälfte war weniger variabel.",
+          "callToAction": "Lunaras Vorhersage ist eine Schätzung, kein fester Termin.",
           "source": {
             "title": "Bull et al. 2019, npj Digital Medicine (englisch)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/31482137/"
@@ -751,8 +751,8 @@
         },
         "en": {
           "title": "Why a cycle sometimes takes longer",
-          "body": "Most of the difference lies in the first half, before ovulation. In an analysis of 612,613 cycles it usually lasted between 10 and 30 days. The second half varies less.",
-          "callToAction": "When the forecast moves, Lunara has taken in new data. For anything important, leave two spare days before and after the range.",
+          "body": "In an analysis of 612,613 cycles with estimated ovulation from a commercial fertility app, most variation was in the first part of the cycle. The second part varied less.",
+          "callToAction": "Lunara’s forecast is an estimate, not a fixed date.",
           "source": {
             "title": "Bull et al. 2019, npj Digital Medicine",
             "url": "https://pubmed.ncbi.nlm.nih.gov/31482137/"
@@ -770,18 +770,18 @@
       "applicableSymptoms": [],
       "translations": {
         "de": {
-          "title": "28 Tage sind die Ausnahme",
-          "body": "Von 612.613 ausgewerteten Zyklen waren 13 Prozent genau 28 Tage lang. Im Durchschnitt waren es gut 29, und auch bei derselben Person schwankt die Länge um einige Tage.",
-          "callToAction": "Lies Lunaras Zeitraum als Ganzes. Beginnt die Periode am letzten Tag, ist sie genauso pünktlich wie am ersten.",
+          "title": "Ein Zyklus muss keine 28 Tage haben",
+          "body": "In einer Auswertung von 612.613 Zyklen mit geschätztem Eisprung aus einer kommerziellen Fruchtbarkeits-App war der Durchschnitt 29,3 Tage. Die Zykluslänge schwankte auch bei derselben Person.",
+          "callToAction": "Lunaras Zeitraum ist eine Schätzung, keine Frist.",
           "source": {
             "title": "Bull et al. 2019, npj Digital Medicine (englisch)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/31482137/"
           }
         },
         "en": {
-          "title": "28 days is the exception",
-          "body": "Of 612,613 cycles analyzed, 13 percent were exactly 28 days long. The average was a little over 29, and the length varies by a few days even for the same person.",
-          "callToAction": "Read Lunara’s range as a whole. A period that starts on its last day is just as punctual as one that starts on the first.",
+          "title": "A cycle need not be 28 days",
+          "body": "In an analysis of 612,613 cycles with estimated ovulation from a commercial fertility app, the mean was 29.3 days. Cycle length varied within individuals too.",
+          "callToAction": "Lunara’s range is an estimate, not a deadline.",
           "source": {
             "title": "Bull et al. 2019, npj Digital Medicine",
             "url": "https://pubmed.ncbi.nlm.nih.gov/31482137/"
@@ -822,18 +822,18 @@
       "applicableSymptoms": [],
       "translations": {
         "de": {
-          "title": "Wenn sich der Eisprung verschiebt",
-          "body": "Ein Infekt, eine durchwachte Nacht oder großer Stress können den Eisprung um ein paar Tage verschieben. Die nächste Periode kommt dann ebenfalls später.",
-          "callToAction": "Waren die letzten Wochen anstrengend, rechne mit einer Vorhersage, die danebenliegt. „Müsste die nicht längst da sein?“ hilft dann niemandem.",
+          "title": "Wenn die Periode später kommt",
+          "body": "Stress, wenig Schlaf oder Krankheit können eine Periode verschieben. Auch eine Schwangerschaft ist eine mögliche Ursache. Der Kalender kann die Ursache nicht feststellen.",
+          "callToAction": "Bei einer unerwartet ausbleibenden Periode kann ein Schwangerschaftstest sinnvoll sein, falls eine Schwangerschaft möglich ist. Bleibt die Blutung aus, kann eine Praxis beraten.",
           "source": {
-            "title": "familienplanung.de: Der Eisprung und die fruchtbaren Tage",
-            "url": "https://www.familienplanung.de/verhuetung/verhuetungsthemen/natuerliche-verhuetung-der-eisprung-und-die-fruchtbaren-tage/"
+            "title": "familienplanung.de: Der Schwangerschaftstest",
+            "url": "https://www.familienplanung.de/verhuetung/verhuetungspannen/schwangerschaftstest/"
           }
         },
         "en": {
           "title": "When the period takes its time",
-          "body": "Stress, sudden weight loss or too much exercise can make a period come late. An estimate from past cycles knows nothing about that.",
-          "callToAction": "If the last few weeks were rough, expect the forecast to be off. “Shouldn’t it have started by now?” helps nobody then.",
+          "body": "Stress, sudden weight loss or too much exercise can make a period late. Pregnancy is also a possible cause. A calendar estimate cannot identify the cause.",
+          "callToAction": "If pregnancy is possible, an unexpectedly missed period may warrant a pregnancy test. If periods remain absent or become irregular, seek medical advice.",
           "source": {
             "title": "NHS: Missed or late periods",
             "url": "https://www.nhs.uk/symptoms/missed-or-late-periods/"
@@ -881,7 +881,7 @@
       "translations": {
         "de": {
           "title": "Sechs fruchtbare Tage",
-          "body": "Eine Eizelle ist etwa 24 Stunden lang befruchtbar, Spermien überleben bis zu fünf Tage. Zusammen sind das sechs Tage pro Zyklus, deren genaue Lage vorher niemand kennt. Lunara ist keine Verhütungsmethode.",
+          "body": "Rund um den Eisprung liegt ein fruchtbarer Zeitraum von mehreren Tagen. Wann er eintritt, lässt sich im Voraus nicht sicher aus einem Kalender bestimmen. Lunara ist keine Verhütungsmethode.",
           "callToAction": "Frag, ob du bei Verhütung oder Familienplanung etwas übernehmen kannst: den Termin, die Kosten oder das Drandenken. Das bleibt sonst leicht an einer Person hängen.",
           "source": {
             "title": "familienplanung.de: Der Eisprung und die fruchtbaren Tage",
@@ -890,7 +890,7 @@
         },
         "en": {
           "title": "Six fertile days",
-          "body": "Pregnancy is possible on six days per cycle: the five before ovulation and the day itself. Nobody knows in advance exactly when they fall. Lunara is not a contraceptive method.",
+          "body": "The fertile window is usually about six days around ovulation. Its dates cannot be reliably determined in advance from a calendar. Lunara is not a contraceptive method.",
           "callToAction": "Ask whether you can take on part of contraception or family planning: the appointment, the cost or the remembering. Otherwise it easily stays with one person.",
           "source": {
             "title": "Wilcox et al. 2000, BMJ",
@@ -961,8 +961,8 @@
       "applicableSymptoms": [],
       "translations": {
         "de": {
-          "title": "Die zweite Hälfte ist berechenbarer",
-          "body": "Zwischen Eisprung und nächster Periode liegen im Schnitt gut zwölf Tage, bei den meisten zwischen 7 und 17.",
+          "title": "Die zweite Zyklushälfte schwankt weniger",
+          "body": "In einer Auswertung von Zyklen einer kommerziellen Fruchtbarkeits-App lagen im Schnitt gut zwölf Tage zwischen geschätztem Eisprung und nächster Periode. Auch das ist individuell verschieden.",
           "callToAction": "Geh deinen Kalender für die nächsten zwei Wochen durch und such die Aufgaben, die du ganz übernehmen oder jetzt schon erledigen kannst.",
           "source": {
             "title": "Bull et al. 2019, npj Digital Medicine (englisch)",
@@ -970,8 +970,8 @@
           }
         },
         "en": {
-          "title": "The second half is more predictable",
-          "body": "On average there are a little over twelve days between ovulation and the next period, usually between 7 and 17.",
+          "title": "The second part of the cycle varies less",
+          "body": "In an analysis of cycles from a commercial fertility app, the average from estimated ovulation to the next period was just over twelve days. That interval varies between individuals too.",
           "callToAction": "Go through your calendar for the next two weeks and look for things you could take on completely or get done now.",
           "source": {
             "title": "Bull et al. 2019, npj Digital Medicine",
@@ -991,8 +991,8 @@
       "translations": {
         "de": {
           "title": "Ein halbes Grad wärmer",
-          "body": "Nach dem Eisprung liegt die Körpertemperatur 0,3 bis 0,7 Grad höher als davor. Die gewohnte Decke kann dann zu warm sein.",
-          "callToAction": "Leg eine dünne Decke ans Fußende und lass nachts das Fenster einen Spalt offen. Wem kalt wird, der nimmt die dicke.",
+          "body": "Nach einem Eisprung kann die Körperkerntemperatur gegenüber der Zeit davor etwas erhöht sein. Gemessen wurde das vor allem im Ruhezustand. Ob eine Decke angenehm ist, entscheidet die Person selbst.",
+          "callToAction": "Frag, ob eine dünnere oder dickere Decke gewünscht ist. Lass die Raumtemperatur gemeinsam entscheiden.",
           "source": {
             "title": "Baker et al. 2020, Temperature (englisch)",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575238/"
@@ -1000,8 +1000,8 @@
         },
         "en": {
           "title": "Half a degree warmer",
-          "body": "After ovulation, body temperature is 0.3 to 0.7 °C (about 0.5 to 1.3 °F) higher than before. The usual blanket can be too warm then.",
-          "callToAction": "Put a thin blanket at the foot of the bed and leave the window open a crack at night. Whoever gets cold takes the thick one.",
+          "body": "After ovulation, core body temperature can be slightly higher than before, particularly when measured at rest. Whether a blanket feels comfortable is personal.",
+          "callToAction": "Ask whether a lighter or heavier blanket would be welcome. Agree on the room temperature together.",
           "source": {
             "title": "Baker et al. 2020, Temperature",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575238/"
@@ -1136,8 +1136,8 @@
       "translations": {
         "de": {
           "title": "Hand halten",
-          "body": "In einem Versuch mit 22 Paaren bekamen Frauen denselben Hitzereiz am Arm. Allein bewerteten sie den Schmerz im Schnitt mit 52 von 100 Punkten. Hielt der Partner ihre Hand, waren es 25.",
-          "callToAction": "Setz dich dazu und halte deine Hand hin. Wird sie nicht genommen, ist das auch in Ordnung.",
+          "body": "In einem kleinen Laborversuch berichteten Frauen beim Handhalten mit ihrem Partner über weniger Schmerz durch einen Hitzereiz am Arm. Die Studie untersuchte keine Regelschmerzen.",
+          "callToAction": "Halte deine Hand hin, wenn Nähe gewünscht ist. Wird sie nicht genommen, ist das auch in Ordnung.",
           "source": {
             "title": "Goldstein et al. 2018, PNAS (englisch)",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856497/"
@@ -1145,8 +1145,8 @@
         },
         "en": {
           "title": "Holding hands",
-          "body": "In an experiment with 22 couples, women were given the same heat stimulus on the arm. Alone, they rated the pain at 52 out of 100 on average. When their partner held their hand, it was 25.",
-          "callToAction": "Sit down and hold out your hand. If they don’t take it, that’s fine too.",
+          "body": "In a small laboratory experiment, women reported less pain from a heat stimulus on their arm while holding their partner’s hand. The study did not test period pain.",
+          "callToAction": "Offer your hand if closeness is welcome. If they don’t take it, that’s fine too.",
           "source": {
             "title": "Goldstein et al. 2018, PNAS",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856497/"
@@ -1238,20 +1238,20 @@
       "translations": {
         "de": {
           "title": "Licht aus, Ton aus",
-          "body": "Rund um den Beginn der Periode ist Migräne häufiger. In einer Studie mit 155 Frauen war das Risiko am ersten Tag mehr als doppelt so hoch wie sonst. Licht und Lärm sind dann schwer auszuhalten.",
-          "callToAction": "Zieh die Vorhänge zu, mach den Fernseher aus und telefoniere in einem anderen Zimmer.",
+          "body": "Bei Menschen mit Migräne können Anfälle rund um den Beginn der Periode häufiger auftreten. Während einer Migräne können Licht und Geräusche unangenehm sein.",
+          "callToAction": "Frag, ob weniger Licht oder Geräusche helfen würden. Sorge auf Wunsch für Ruhe.",
           "source": {
             "title": "MacGregor & Hackshaw 2004, Neurology (englisch)",
-            "url": "https://doi.org/10.1212/01.WNL.0000133134.68143.2E"
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15277635/"
           }
         },
         "en": {
           "title": "Lights off, sound off",
-          "body": "Migraine is more common around the start of a period. In a study of 155 women, the risk on the first day was more than twice as high as usual. Light and noise are hard to bear then.",
-          "callToAction": "Draw the curtains, turn off the TV, and make your calls in another room.",
+          "body": "People with migraine may experience attacks more often around the start of a period. Light and sound may be uncomfortable during a migraine.",
+          "callToAction": "Ask whether less light or noise would be welcome. Make it quieter if that is wanted.",
           "source": {
             "title": "MacGregor & Hackshaw 2004, Neurology",
-            "url": "https://doi.org/10.1212/01.WNL.0000133134.68143.2E"
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15277635/"
           }
         }
       }
@@ -1270,8 +1270,8 @@
       ],
       "translations": {
         "de": {
-          "title": "Essen, auch ohne Appetit",
-          "body": "Bei Kopfschmerzen lässt man besser keine Mahlzeit aus, auch wenn der Appetit fehlt, und trinkt genug.",
+          "title": "Etwas trinken und essen anbieten",
+          "body": "Bei Kopfschmerzen empfiehlt der NHS ausreichend zu trinken und Mahlzeiten nicht auszulassen. Wiederkehrende oder schlimmer werdende Kopfschmerzen sollten ärztlich abgeklärt werden.",
           "callToAction": "Bring ein Glas Wasser und etwas Einfaches wie Toast oder eine Banane. Stell es hin und hol das Geschirr später ab.",
           "source": {
             "title": "NHS: Headaches (englisch)",
@@ -1279,8 +1279,8 @@
           }
         },
         "en": {
-          "title": "Eat, even without an appetite",
-          "body": "With a headache it’s better not to skip meals, even without an appetite, and to drink enough.",
+          "title": "Offer something to drink and eat",
+          "body": "The NHS advises adequate fluids and not skipping meals when you have a headache. Recurring or worsening headaches should be assessed by a clinician.",
           "callToAction": "Bring a glass of water and something simple like toast or a banana. Put it down and collect the dishes later.",
           "source": {
             "title": "NHS: Headaches",
@@ -1304,8 +1304,8 @@
       "translations": {
         "de": {
           "title": "Heute trägst du",
-          "body": "Bei Kreuzschmerzen hilft Bewegung meist besser als Liegen. Auf schweres Heben verzichtet man besser, solange es stark wehtut.",
-          "callToAction": "„Ich muss noch zum Supermarkt. Kommst du mit? Ich trage.“ Ein kurzer Weg zu Fuß ist für den Rücken oft angenehmer als das Sofa.",
+          "body": "Bei gewöhnlichen Kreuzschmerzen ist leichte Bewegung oft hilfreich. Bei starken akuten Schmerzen schweres Heben vermeiden. Bei neuen Lähmungen, Taubheit im Genitalbereich oder Problemen mit Blase oder Darm sofort ärztliche Hilfe holen.",
+          "callToAction": "„Ich muss zum Supermarkt. Möchtest du mitkommen? Ich trage.“ Ein Nein ist auch in Ordnung.",
           "source": {
             "title": "gesundheitsinformation.de: Rücken- und Kreuzschmerzen",
             "url": "https://www.gesundheitsinformation.de/ruecken-und-kreuzschmerzen.html"
@@ -1313,8 +1313,8 @@
         },
         "en": {
           "title": "You do the carrying today",
-          "body": "With lower back pain, moving usually helps more than lying down. Heavy lifting is best avoided while the pain is strong.",
-          "callToAction": "“I still have to go to the store. Want to walk with me? I’ll carry everything.” A short walk often feels better for the back than the couch.",
+          "body": "Gentle movement can be helpful for ordinary low back pain. Avoid heavy lifting with severe acute pain. Seek immediate medical help for new weakness, numbness around the genitals or problems with bladder or bowel function.",
+          "callToAction": "“I need to go to the store. Want to come? I’ll carry everything.” No is fine too.",
           "source": {
             "title": "informedhealth.org: Low back pain",
             "url": "https://www.informedhealth.org/low-back-pain.html"
@@ -1371,7 +1371,7 @@
         "de": {
           "title": "Die längste Aufgabe",
           "body": "Müdigkeit hat viele mögliche Ursachen. Kommt sie zusammen mit starken Blutungen immer wieder, kann Eisenmangel dahinterstecken. Ein Bluttest zeigt das.",
-          "callToAction": "Such aus allem, was heute noch ansteht, das Längste heraus und erledige es ganz.",
+          "callToAction": "Biete an, eine anstehende Aufgabe zu übernehmen. Bei wiederkehrender Müdigkeit zusammen mit starken Blutungen ist eine ärztliche Abklärung sinnvoll.",
           "source": {
             "title": "gesundheitsinformation.de: Starke Periode",
             "url": "https://www.gesundheitsinformation.de/starke-periode.html"
@@ -1380,7 +1380,7 @@
         "en": {
           "title": "The longest job",
           "body": "Tiredness has many possible causes. If it keeps coming back along with heavy bleeding, iron deficiency may be behind it. A blood test can show that.",
-          "callToAction": "Look at everything still waiting for today, pick the longest job and finish it.",
+          "callToAction": "Offer to take on a pending chore. Recurring fatigue alongside heavy bleeding is worth discussing with a clinician.",
           "source": {
             "title": "informedhealth.org: Heavy periods",
             "url": "https://www.informedhealth.org/heavy-periods.html"
@@ -1430,7 +1430,7 @@
       "translations": {
         "de": {
           "title": "Heute nichts braten",
-          "body": "Bei Übelkeit helfen frische Luft und kleinere Mahlzeiten. Starke Gerüche und fettiges Essen meidet man besser.",
+          "body": "Frische Luft und kleinere Mahlzeiten können bei Übelkeit helfen. Starke Gerüche und fettiges Essen können die Beschwerden verschlimmern.",
           "callToAction": "Mach das Fenster auf und koch etwas, das kaum riecht, zum Beispiel Reis oder Kartoffeln. Den Burger isst du an einem anderen Tag.",
           "source": {
             "title": "NHS: Feeling sick (englisch)",
@@ -1439,7 +1439,7 @@
         },
         "en": {
           "title": "No frying today",
-          "body": "Fresh air and smaller meals help with nausea. Strong smells and greasy food are best avoided.",
+          "body": "Fresh air and smaller meals may help with nausea. Strong smells and greasy food can make symptoms worse.",
           "callToAction": "Open a window and cook something that hardly smells, like rice or potatoes. Have your burger another day.",
           "source": {
             "title": "NHS: Feeling sick",
@@ -1463,7 +1463,7 @@
       "translations": {
         "de": {
           "title": "Kalt und in kleinen Schlucken",
-          "body": "Regelmäßig ein paar Schlucke von etwas Kaltem können bei Übelkeit helfen. Auch Ingwer- oder Pfefferminztee ist einen Versuch wert.",
+          "body": "Kleine Schlucke eines kühlen Getränks können bei Übelkeit helfen. Ingwer- oder Pfefferminztee sind einen Versuch wert. Hält die Übelkeit an oder kehrt sie häufig wieder, sollte sie ärztlich abgeklärt werden.",
           "callToAction": "Stell ein kaltes Getränk hin und frag, ob du Tee aufsetzen sollst. Für später legst du ein paar Salzcracker in Reichweite.",
           "source": {
             "title": "NHS: Feeling sick (englisch)",
@@ -1472,7 +1472,7 @@
         },
         "en": {
           "title": "Cold, in small sips",
-          "body": "Regular sips of something cold can help with nausea. Ginger or peppermint tea is worth a try too.",
+          "body": "Regular sips of a cool drink may help with nausea. Ginger or peppermint tea is worth a try. Persistent or frequently recurring nausea should be assessed by a clinician.",
           "callToAction": "Put out a cold drink and ask whether you should make tea. Leave a few crackers within reach for later.",
           "source": {
             "title": "NHS: Feeling sick",
@@ -1556,7 +1556,7 @@
         "de": {
           "title": "Von der Seite umarmen",
           "body": "Empfindliche Brüste sind vor der Periode häufig. Eine feste Umarmung von vorn kann dann wehtun, ein Rucksackgurt auch.",
-          "callToAction": "Wenn ihr euch umarmt, dann von der Seite. Und den Rucksack nimmst heute du.",
+          "callToAction": "Frag vor einer Umarmung, ob und wie sie angenehm wäre. Biete an, den Rucksack zu tragen.",
           "source": {
             "title": "NHS: PMS (englisch)",
             "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
@@ -1565,7 +1565,7 @@
         "en": {
           "title": "Hug from the side",
           "body": "Tender breasts are common before a period. A tight hug from the front can hurt then, and so can a backpack strap.",
-          "callToAction": "If you hug, do it from the side. And you carry the backpack today.",
+          "callToAction": "Ask before hugging whether and how a hug would feel comfortable. Offer to carry the backpack.",
           "source": {
             "title": "NHS: PMS",
             "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
@@ -1804,7 +1804,7 @@
       "translations": {
         "de": {
           "title": "Entschuldigen ohne Umwege",
-          "body": "Eine Untersuchung mit 755 Personen verglich die Bestandteile einer Entschuldigung. Am meisten zählte, die Verantwortung zu übernehmen, danach das Angebot, den Schaden zu beheben. Um Verzeihung zu bitten brachte am wenigsten.",
+          "body": "Zwei Untersuchungen zu Entschuldigungen fanden, dass verschiedene Bestandteile unterschiedlich bewertet wurden. Eine Entschuldigung braucht keine Ausrede.",
           "callToAction": "„Ich habe die Abholung vergessen. Das war mein Fehler, ich fahre jetzt los.“ Kein „aber“, keine Vorgeschichte.",
           "source": {
             "title": "Lewicki et al. 2016, Negotiation and Conflict Management Research (englisch)",
@@ -1813,7 +1813,7 @@
         },
         "en": {
           "title": "Apologize without detours",
-          "body": "A study with 755 people compared the parts of an apology. Taking responsibility counted most, then the offer to repair the damage. Asking for forgiveness counted least.",
+          "body": "Two studies of apologies found that their different components were not valued equally. An apology does not need an excuse.",
           "callToAction": "“I forgot the pickup. That was my mistake, I’m leaving now.” No “but”, no backstory.",
           "source": {
             "title": "Lewicki et al. 2016, Negotiation and Conflict Management Research",
@@ -1894,7 +1894,7 @@
       "translations": {
         "de": {
           "title": "Danke, und wofür genau",
-          "body": "Über 65 Paare führten Tagebuch. War eine Seite dankbar, fühlten sich am nächsten Tag beide in der Beziehung wohler.",
+          "body": "In einer Tagebuchstudie mit Paaren hing Dankbarkeit an einem Tag mit mehr Zufriedenheit beider am nächsten Tag zusammen.",
           "callToAction": "Bedank dich heute für etwas Bestimmtes: „Danke, dass du das mit der Versicherung geklärt hast. Ich hätte es vor mir hergeschoben.“",
           "source": {
             "title": "Algoe et al. 2010, Personal Relationships (englisch)",
@@ -1903,7 +1903,7 @@
         },
         "en": {
           "title": "Thank you, and what for",
-          "body": "More than 65 couples kept a diary. When one of them felt grateful, both were happier in the relationship the next day.",
+          "body": "In a diary study of couples, gratitude on one day was associated with more relationship satisfaction for both people the next day.",
           "callToAction": "Say thank you for one specific thing today: “Thanks for sorting out the insurance. I would have kept putting it off.”",
           "source": {
             "title": "Algoe et al. 2010, Personal Relationships",
@@ -1921,7 +1921,7 @@
       "translations": {
         "de": {
           "title": "Das Kompliment, das du nie ausgesprochen hast",
-          "body": "In einem Versuch machten sich Menschen Komplimente, die sich im Schnitt seit zehn Jahren kannten. Die Freude war größer als vorher geschätzt, und peinlich war es seltener.",
+          "body": "In mehreren Experimenten unterschätzten Menschen die Freude, die ein echtes Kompliment auslösen kann, und überschätzten, wie unangenehm es ankommen würde.",
           "callToAction": "Sag heute eins, das du schon lange denkst und bisher für selbstverständlich gehalten hast.",
           "source": {
             "title": "Zhao & Epley 2021, Journal of Personality and Social Psychology (englisch)",
@@ -1930,7 +1930,7 @@
         },
         "en": {
           "title": "The compliment you never said out loud",
-          "body": "In one experiment, people who had known each other for ten years on average exchanged compliments. They caused more joy than expected and were less awkward.",
+          "body": "In several experiments, people underestimated how welcome a genuine compliment could be and overestimated how awkward it would feel.",
           "callToAction": "Say one today that you’ve been thinking for a long time and always took for granted.",
           "source": {
             "title": "Zhao & Epley 2021, Journal of Personality and Social Psychology",
@@ -2023,7 +2023,7 @@
       "translations": {
         "de": {
           "title": "Bis zum letzten Topf",
-          "body": "Eine US-Studie verglich, wie sich Paare die Hausarbeit teilen. Am stärksten wirkte der Abwasch: Frauen, die ihn mit ihrem Partner teilten, waren am zufriedensten. Blieb er an ihnen hängen, gab es öfter Streit.",
+          "body": "In einer US-Studie hing gemeinsam erledigter Abwasch bei den befragten Frauen mit mehr Zufriedenheit und weniger Konflikten zusammen. Die Studie zeigt einen Zusammenhang, keine Ursache.",
           "callToAction": "Mach die Küche heute ganz fertig, auch die Pfanne, die „noch einweichen muss“, und die Krümel unter dem Toaster.",
           "source": {
             "title": "Carlson et al. 2018, Socius (englisch)",
@@ -2032,7 +2032,7 @@
         },
         "en": {
           "title": "Down to the last pan",
-          "body": "A US study compared how couples share housework. Dishes mattered most: women who shared them with their partner were the most satisfied. Where the dishes were left to them, there was more conflict.",
+          "body": "In a US study, sharing the dishes was associated with greater satisfaction and less conflict for the women surveyed. The study shows an association, not a cause.",
           "callToAction": "Finish the kitchen completely tonight, including the pan that “needs to soak” and the crumbs under the toaster.",
           "source": {
             "title": "Carlson et al. 2018, Socius",
@@ -2134,8 +2134,8 @@
       "translations": {
         "de": {
           "title": "Helfen, ohne es zu erwähnen",
-          "body": "In einer Tagebuchstudie mit Paaren half die Unterstützung am meisten, die der anderen Person gar nicht auffiel. Sichtbare Hilfe kann sich anfühlen, als käme man allein nicht klar.",
-          "callToAction": "Tank das Auto voll oder häng das leere Handy ans Ladegerät. Erzähl nichts davon.",
+          "body": "In einer Tagebuchstudie zu belastenden Lebenssituationen hing unbemerkte Unterstützung mit besserer Bewältigung zusammen. Das heißt nicht, dass Hilfe heimlich oder ungebeten erfolgen sollte.",
+          "callToAction": "Erledige eine bereits vereinbarte gemeinsame Aufgabe, ohne dafür Lob einzufordern.",
           "source": {
             "title": "Bolger et al. 2000, Journal of Personality and Social Psychology (englisch)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/11138764/"
@@ -2143,8 +2143,8 @@
         },
         "en": {
           "title": "Help without mentioning it",
-          "body": "In a diary study of couples, the support that helped most was the kind the other person didn’t notice. Visible help can feel like a sign of not coping.",
-          "callToAction": "Fill up the car, or plug in the phone that’s out of battery. Don’t bring it up.",
+          "body": "In a diary study of people coping with a major stressor, unnoticed support was associated with better adjustment. That does not mean help should be secret or unwanted.",
+          "callToAction": "Finish an agreed shared chore without expecting praise.",
           "source": {
             "title": "Bolger et al. 2000, Journal of Personality and Social Psychology",
             "url": "https://pubmed.ncbi.nlm.nih.gov/11138764/"
@@ -2182,7 +2182,7 @@
       "translations": {
         "de": {
           "title": "Eine Wärmflasche richtig füllen",
-          "body": "60 bis 70 Grad sind heiß genug. Fülle sie höchstens zu zwei Dritteln, drück die Luft heraus und wickle sie in ein Tuch. Nach zwei bis drei Jahren gehört sie ersetzt, weil das Material altert.",
+          "body": "60 bis 70 Grad sind für Erwachsene heiß genug, Herstellerangaben beachten. Höchstens zu zwei Dritteln füllen, Luft vorsichtig herausdrücken, Verschluss prüfen und in ein Tuch wickeln. Nach zwei bis drei Jahren oder bei Schäden früher ersetzen. Nicht damit einschlafen.",
           "callToAction": "Schau nach, wie alt eure ist. Oft ist eine kleine Blume eingeprägt: In der Mitte steht das Jahr, die Blätter sind die Monate.",
           "source": {
             "title": "aponet.de: Fehler bei der Wärmflasche",
@@ -2191,7 +2191,7 @@
         },
         "en": {
           "title": "How to fill a hot water bottle",
-          "body": "Never with boiling water: let the kettle cool for five minutes first. Fill it no more than two thirds, squeeze out the air and wrap it in a cloth. After two years it should be replaced, because the rubber deteriorates.",
+          "body": "Never use boiling water. Let the kettle cool before filling, and follow the maker’s instructions. Fill no more than two thirds, release air carefully, check the stopper and wrap it in a cloth or cover. Replace after two years or sooner if damaged. Do not sleep with it.",
           "callToAction": "Check how old yours is. Many have a small flower symbol molded into them: the center shows the year, the segments are the months.",
           "source": {
             "title": "Children’s Burns Trust: Hot water bottles",
@@ -2568,7 +2568,7 @@
       "applicableSymptoms": [],
       "translations": {
         "de": {
-          "title": "Das Denken bleibt gleich",
+          "title": "Kein belastbarer Zykluseffekt auf das Denken",
           "body": "Eine Auswertung von 102 Studien mit 3.943 Menschen suchte nach Veränderungen von Gedächtnis, Aufmerksamkeit und anderen Fähigkeiten im Lauf des Zyklus. Belastbare Unterschiede fand sie keine.",
           "callToAction": "Beim nächsten Spruch über Hormone am Familientisch hast du eine Zahl.",
           "source": {
@@ -2577,7 +2577,7 @@
           }
         },
         "en": {
-          "title": "Thinking stays the same",
+          "title": "No robust cycle effect on thinking",
           "body": "A review of 102 studies with 3,943 people looked for changes in memory, attention and other abilities over the cycle. It found no robust differences.",
           "callToAction": "The next time someone jokes about hormones at the family table, you have a number.",
           "source": {
@@ -2596,13 +2596,13 @@
       "translations": {
         "de": {
           "title": "Was du hier siehst, bleibt bei dir",
-          "body": "Die Gesundheitsdaten in Lunara wurden mit dir geteilt und mit niemandem sonst. Auch eine gut gemeinte Andeutung am Telefon verrät schon etwas davon.",
+          "body": "Die Gesundheitsdaten wurden für dich freigegeben, nicht für Familie oder Freunde. Auch ein gut gemeinter Hinweis am Telefon kann etwas Privates verraten.",
           "callToAction": "Frag einmal, was Familie und Freunde wissen dürfen, und halte dich daran.",
           "source": null
         },
         "en": {
           "title": "What you see here stays with you",
-          "body": "The health data in Lunara was shared with you and with nobody else. Even a well-meant hint on the phone gives something away.",
+          "body": "Health data was shared for you to see, not for family or friends. Even a well-meant hint on the phone can reveal something private.",
           "callToAction": "Ask once what family and friends may know, and stick to it.",
           "source": null
         }
