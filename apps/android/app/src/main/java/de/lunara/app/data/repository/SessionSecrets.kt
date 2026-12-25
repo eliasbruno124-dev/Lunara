@@ -13,6 +13,7 @@ class SessionSecrets @Inject constructor(private val store: SecretStore) {
     private var authentikGeneration: Long = 0
     private val gson = Gson()
     private var authentikPersistencePending = false
+    private var authentikRejectedGeneration: Long? = null
     private var refreshRequestPersistencePending = false
 
     var accessToken: String?
@@ -64,7 +65,12 @@ class SessionSecrets @Inject constructor(private val store: SecretStore) {
             if (base != null && state != null) PersistedAuthentikSession(base, state) else null
         }
         val valid = persisted?.takeIf { !it.baseUrl.isNullOrBlank() && !it.stateJson.isNullOrBlank() }
-        return AuthentikSecretSnapshot(authentikGeneration, valid?.baseUrl, valid?.stateJson)
+        return AuthentikSecretSnapshot(
+            authentikGeneration,
+            valid?.baseUrl,
+            valid?.stateJson,
+            valid != null && (valid.reauthenticationRequired || authentikRejectedGeneration == authentikGeneration),
+        )
     }
 
     @Synchronized
@@ -83,12 +89,32 @@ class SessionSecrets @Inject constructor(private val store: SecretStore) {
         if (authentikGeneration != expectedGeneration) return false
         val snapshot = authentikSnapshot()
         val base = snapshot.baseUrl ?: return false
+        if (snapshot.reauthenticationRequired) return false
         require(stateJson.isNotBlank())
         val migratingLegacy = !store.contains(AUTHENTIK_SESSION)
         if (snapshot.stateJson != stateJson || migratingLegacy || authentikPersistencePending) {
             persistAuthentikRecord(gson.toJson(PersistedAuthentikSession(base, stateJson)))
         }
         if (migratingLegacy) clearLegacyAuthentik()
+        return true
+    }
+
+    /**
+     * A definitive provider rejection cannot be retried by queued API calls or by a
+     * restarted process. Keep the provider binding so it cannot fall back to another
+     * authentication method. Only a new interactive sign-in replaces this record.
+     */
+    @Synchronized
+    fun markAuthentikRejectedIfCurrent(expectedGeneration: Long): Boolean {
+        if (authentikGeneration != expectedGeneration) return false
+        val snapshot = authentikSnapshot()
+        val base = snapshot.baseUrl ?: return false
+        val state = snapshot.stateJson ?: return false
+        if (snapshot.reauthenticationRequired && !authentikPersistencePending) return true
+        // Block another exchange in this process even when checked storage fails.
+        authentikRejectedGeneration = authentikGeneration
+        persistAuthentikRecord(gson.toJson(PersistedAuthentikSession(base, state, true)))
+        clearLegacyAuthentik()
         return true
     }
 
@@ -157,9 +183,14 @@ class SessionSecrets @Inject constructor(private val store: SecretStore) {
         val generation: Long,
         val baseUrl: String?,
         val stateJson: String?,
+        val reauthenticationRequired: Boolean = false,
     )
 
-    private data class PersistedAuthentikSession(val baseUrl: String?, val stateJson: String?)
+    private data class PersistedAuthentikSession(
+        val baseUrl: String?,
+        val stateJson: String?,
+        val reauthenticationRequired: Boolean = false,
+    )
 
     private companion object {
         const val ACCESS = "session.access_token"
