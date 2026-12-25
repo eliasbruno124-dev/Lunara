@@ -78,12 +78,12 @@ const FERTILE_WINDOW_TIPS: readonly BuiltInTip[] = [
     source: 'fertileWindow',
     de: {
       title: 'Was das Fenster nicht weiß',
-      body: 'Nur bei etwa 30 Prozent der Frauen liegt das fruchtbare Fenster vollständig zwischen Tag 10 und 17. Lunara schätzt es aus früheren Zyklen und bestätigt keinen Eisprung.',
+      body: 'In einer Studie mit 221 Frauen mit Kinderwunsch lag das fruchtbare Fenster nur bei rund 30 Prozent vollständig zwischen Tag 10 und 17. Lunara schätzt es aus früheren Zyklen und bestätigt keinen Eisprung.',
       action: 'Wenn es für euch auf den Tag ankommt, reicht eine Kalenderschätzung nicht aus. Lasst euch in einer Praxis oder Beratungsstelle erklären, was genauer geht.',
     },
     en: {
       title: 'What the window doesn’t know',
-      body: 'For only about 30 percent of women does the fertile window lie entirely between days 10 and 17. Lunara estimates it from past cycles and does not confirm ovulation.',
+      body: 'In a study of 221 women planning pregnancy, the fertile window lay entirely between days 10 and 17 for only about 30 percent. Lunara estimates it from past cycles and does not confirm ovulation.',
       action: 'If the exact day matters to you, a calendar estimate is not enough. A doctor or counseling service can explain more precise methods.',
     },
   },
@@ -111,13 +111,13 @@ const FERTILE_WINDOW_TIPS: readonly BuiltInTip[] = [
     source: 'ovulationPain',
     de: {
       title: 'Ziehen auf einer Seite',
-      body: 'Manche spüren den Eisprung als dumpfen oder stechenden Schmerz auf einer Seite des Unterbauchs. Er dauert Minuten bis zwei Tage, ein warmes Bad kann ihn lindern.',
-      action: 'Wenn davon die Rede ist, lass Wasser ein. Starke oder ständig wiederkehrende Schmerzen gehören ärztlich abgeklärt.',
+      body: 'Rund um den Eisprung kann eine Seite des Unterbauchs kurz ziehen oder stechen. Es gibt auch andere Ursachen für solche Schmerzen. Die Kalenderschätzung allein sagt nicht, welche es ist.',
+      action: 'Biete bei leichten, bekannten Beschwerden ein warmes Bad an. Bei starken oder wiederkehrenden Schmerzen oder wenn eine Schwangerschaft möglich ist, dringend ärztliche Hilfe holen.',
     },
     en: {
       title: 'Pain on one side',
-      body: 'Some people feel ovulation as a dull or sharp pain on one side of the lower belly. It lasts from minutes to a day or two, and a warm bath can ease it.',
-      action: 'If it comes up, run a bath. Pain that is severe or keeps coming back should be checked by a doctor.',
+      body: 'Twinges or aches on one side of the lower abdomen can happen around ovulation, but there are other causes too. A calendar estimate cannot tell them apart.',
+      action: 'Offer a warm bath for mild, familiar discomfort. Seek urgent medical advice if the pain is severe or recurring, or if pregnancy is possible.',
     },
   },
   {

@@ -59,12 +59,12 @@ export const PREMENSTRUAL_TIPS: readonly BuiltInTip[] = [
     source: 'pms',
     de: {
       title: 'Wenn jeden Monat Tage ausfallen',
-      body: 'Bei 3 bis 8 Prozent der Frauen sind die Beschwerden vor der Periode so stark, dass der Alltag nicht mehr funktioniert. Das heißt PMDS und ist behandelbar. Für die Diagnose hilft ein Tagebuch über zwei bis drei Zyklen.',
+      body: 'Bei etwa 3 bis 8 Prozent der Frauen beeinträchtigen Beschwerden vor der Periode, besonders seelische Beschwerden, den Alltag stark. Das kann PMDS sein und lässt sich behandeln. Ein Tagebuch über zwei bis drei Zyklen kann bei der ärztlichen Abklärung helfen.',
       action: 'Wenn das nach euch klingt, biete etwas Bestimmtes an: den Termin auszumachen oder mitzukommen.',
     },
     en: {
       title: 'When days are lost every month',
-      body: 'For 3 to 8 percent of women, symptoms before the period are so severe that daily life stops working. It’s called PMDD and it can be treated. A diary kept over two or three cycles helps with the diagnosis.',
+      body: 'For around 3 to 8 percent of women, symptoms before a period, especially emotional symptoms, seriously disrupt daily life. This may be PMDD, which can be treated. A diary over two or three cycles can help a clinician assess it.',
       action: 'If that sounds familiar, offer something specific: making the appointment or coming along.',
     },
   },

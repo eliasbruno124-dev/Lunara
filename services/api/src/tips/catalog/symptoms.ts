@@ -11,12 +11,12 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'heat',
     de: {
       title: 'Wärme hilft vielen',
-      body: 'In einer Studie trugen Frauen mit Regelschmerzen zwölf Stunden lang ein 39 Grad warmes Pflaster. 70 Prozent wurden damit ganz schmerzfrei. Mit einem kalten Pflaster und ohne Schmerzmittel waren es 35 Prozent.',
+      body: 'In einer kleinen randomisierten Studie mit 81 Teilnehmerinnen linderte ein Wärmepflaster Regelschmerzen stärker als ein Pflaster ohne Wärme. Ob Wärme angenehm ist und wie viel sie hilft, ist individuell.',
       action: '„Magst du eine Wärmflasche?“ Wenn ja: in ein Tuch wickeln, bringen und die Temperatur selbst prüfen lassen.',
     },
     en: {
       title: 'Heat helps many people',
-      body: 'In one study, women with period pain wore a patch heated to 39 °C (102 °F) for twelve hours. 70 percent became completely pain-free, compared with 35 percent who had an unheated patch and no painkiller.',
+      body: 'In a small randomized trial completed by 81 women, a heated patch provided more relief from period pain than an unheated patch. How comfortable and helpful heat feels varies from person to person.',
       action: '“Would you like a hot water bottle?” If yes: wrap it in a cloth, bring it, and let them check the temperature themselves.',
     },
   },

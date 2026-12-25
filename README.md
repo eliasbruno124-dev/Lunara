@@ -4,8 +4,8 @@
 
 # Lunara
 
-A period tracker for Android and the browser.<br>
-The data stays on your phone or on your own server.
+A private period tracker for Android and the browser.<br>
+Use it on your own or share a little with someone you trust.
 
 [![Latest release](https://img.shields.io/github/v/release/eliasbruno124-dev/Lunara?label=release)](https://github.com/eliasbruno124-dev/Lunara/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -17,16 +17,19 @@ The data stays on your phone or on your own server.
 
 </div>
 
-You record when a period starts and ends. Lunara estimates from that when the next one
-will start, and shows a range of days together with what it is based on. If you like, a
-second person can follow along. You decide with one switch per item what they see.
+Record when your period starts and ends. Lunara estimates when the next one
+may start, shows the range and explains which entries it used. It is just as
+useful on your own as it is with someone else. If you invite a second person,
+you decide what they can see and can pause sharing at any time.
 
 Lunara is not a medical device and not a contraceptive.
 
 ## With or without a server
 
 The Android app works by itself: no account, no server, no internet. Everything is stored
-encrypted on the phone.
+encrypted on the phone. If you already have access to a Lunara web installation,
+you can also use its browser app without an account. It stores entries in an
+encrypted vault protected by a passphrase.
 
 With a small server of your own, the same entries are available on several devices and in
 the browser, also on an iPhone, and you can invite a second person. One app does both, and
@@ -53,7 +56,8 @@ you can move to a server later.
   English. Your own wishes come first. 62 tips name the source they rest on.
   [What a tip has to meet](docs/TIP_QUALITY.md)
 - Offline, both apps keep working and send new entries later.
-- Leaving is easy: periods are exported as CSV or JSON.
+- Period dates can be exported as CSV or JSON. A full account export and deletion
+  are available through the server API, but not yet from the app settings.
 
 ## Installing the server
 
@@ -97,11 +101,16 @@ German and English are included.
 
 ## Privacy
 
-Lunara has no operator who receives data. There are no ads, no analytics and no Google
-services. The database on the phone is encrypted. On the server, notes and messages are
-encrypted as well, the rest of the database is readable for whoever runs the server. Which
-data is stored where and for how long is written down in [PRIVACY.md](PRIVACY.md), the
-technical protection in [SECURITY.md](SECURITY.md).
+There is no central Lunara service, no advertising, analytics or Google services.
+The phone database and the account-free browser vault are encrypted. When you use
+a server, its operator can read the stored data; the connected web app also keeps
+an unencrypted local copy in the browser. Choose a server and device you trust.
+See [PRIVACY.md](PRIVACY.md) for what is stored, shared or deleted and
+[SECURITY.md](SECURITY.md) for the technical details.
+
+Currently, a connection between two accounts cannot be removed independently of
+account deletion. You can pause sharing, but that does not undo what someone has
+already seen.
 
 ## Questions
 
@@ -148,9 +157,10 @@ Please report security problems privately, see [SECURITY.md](SECURITY.md).
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-## Support the Developer
+## Support Lunara
 
-This app is free and open-source, maintained with a lot of love in my spare time. If it brings value to you and your partner, a small donation would mean the world to me.
+I maintain Lunara in my spare time. If you find it useful and would like to
+support its development, you can leave a donation.
 
 <p align="center">
   <a href="https://paypal.me/eliasbruno123">

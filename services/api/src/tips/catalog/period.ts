@@ -58,12 +58,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Schmerzen, die ganze Tage kosten',
       body: 'Etwa 1 von 10 Frauen hat jeden Monat ein bis drei Tage lang so starke Regelschmerzen, dass der normale Alltag nicht geht. Dahinter kann eine behandelbare Ursache wie Endometriose stecken. Ein Termin lohnt sich auch, wenn die Schmerzen mit der Zeit zunehmen.',
-      action: '„Sollen wir das mal abklären lassen? Ich mache den Termin und komme mit, wenn du willst.“ In einer ruhigen Woche lässt sich das besser besprechen als mitten in den Krämpfen.',
+      action: 'Wenn die Schmerzen den Alltag immer wieder unterbrechen, biete Hilfe bei der Terminsuche an. Ob du mitkommst, entscheidet die Person selbst.',
     },
     en: {
       title: 'Pain that costs whole days',
       body: 'About 1 in 10 women have period pain so severe that normal life stops for one to three days every month. There can be a treatable cause such as endometriosis. An appointment is also worth it if the pain gets worse over time.',
-      action: '“Should we get this checked? I’ll make the appointment and come along if you want.” That’s easier to talk about in a calm week than in the middle of a cramp.',
+      action: 'If the pain keeps interfering with everyday life, offer to help find an appointment. Let them decide whether you come along.',
     },
   },
   {
@@ -87,14 +87,14 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     number: 67,
     source: 'heavyPeriods',
     de: {
-      title: 'Anderthalb Schnapsgläser',
-      body: 'So viel Blut geht bei einer Periode im Schnitt verloren, etwa 60 ml. Regelmäßig mehr als 80 ml gelten als zu viel. Ein Zeichen dafür ist, wenn Binde oder Tampon alle ein bis zwei Stunden gewechselt werden müssen. Auf Dauer kann Eisenmangel entstehen, und behandeln lässt es sich auch.',
-      action: 'Wenn du mitbekommst, dass es jeden Monat so ist: „Das muss nicht so bleiben, das lässt sich behandeln. Soll ich dir den Artikel schicken?“',
+      title: 'Wenn die Blutung sehr stark ist',
+      body: 'Müssen Binden oder Tampons alle ein bis zwei Stunden gewechselt werden, kann das ein Zeichen für eine starke Periode sein. Wiederholt starke Blutungen können zu Eisenmangel führen. Das lässt sich ärztlich abklären und behandeln.',
+      action: 'Wenn davon die Rede ist, nimm es ernst und biete an, bei der Terminsuche zu helfen. Nicht drängen.',
     },
     en: {
-      title: 'One and a half shot glasses',
-      body: 'That’s roughly how much blood is lost in an average period, about 60 ml. Regularly losing more than 80 ml counts as heavy. One sign is having to change a pad or tampon every hour or two. Over time it can cause iron deficiency, and it can be treated.',
-      action: 'If you notice it’s like that every month: “It doesn’t have to stay this way, it can be treated. Want me to send you the article?”',
+      title: 'When bleeding is heavy',
+      body: 'Needing to change a pad or tampon every hour or two can be a sign of heavy bleeding. Repeated heavy periods can lead to iron deficiency. A clinician can assess and treat it.',
+      action: 'If it comes up, take it seriously and offer to help make an appointment, without pressure.',
     },
   },
   {
@@ -197,12 +197,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'exercise',
     de: {
       title: 'Eine Runde nach draußen',
-      body: 'Bewegung kann Regelschmerzen lindern. Eine Cochrane-Übersicht fand in zehn Studien mit 754 Frauen einen deutlichen Effekt, stuft das Ergebnis wegen der kleinen Studien aber als unsicher ein.',
+      body: 'Regelmäßige Bewegung über den ganzen Zyklus kann Regelschmerzen lindern. In einer Cochrane-Übersicht war die Evidenz dafür unsicher. Ein Spaziergang ist eine Einladung, keine Behandlungspflicht.',
       action: '„Ich gehe noch eine halbe Stunde raus. Kommst du mit?“ Bei einem Nein gehst du allein und fragst ein andermal wieder.',
     },
     en: {
       title: 'A walk outside',
-      body: 'Exercise can ease period pain. A Cochrane review of ten trials with 754 women found a clear effect, but rates the result as uncertain because the trials were small.',
+      body: 'Regular exercise throughout the cycle may ease period pain. A Cochrane review found only low-certainty evidence. A walk is an invitation, not something anyone has to do.',
       action: '“I’m going out for half an hour. Want to come?” If the answer is no, go by yourself and ask again another time.',
     },
   },
@@ -213,12 +213,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'iron',
     de: {
       title: 'Linsen mit Paprika',
-      body: 'Wer menstruiert, soll 16 mg Eisen am Tag aufnehmen, für Männer sind es 11 mg. Viel davon steckt in Hülsenfrüchten und Vollkorn. Vitamin C im selben Essen verbessert die Aufnahme, Kaffee und schwarzer Tee bremsen sie.',
+      body: 'Bei Blutverlust steigt das Risiko für Eisenmangel. Hülsenfrüchte und Vollkorn liefern Eisen, Vitamin C in derselben Mahlzeit kann die Aufnahme verbessern. Der Bedarf ist individuell.',
       action: 'Koch diese Woche einmal mit Linsen oder Kichererbsen und gib Paprika und Zitrone dazu. Den Kaffee gibt es mit etwas Abstand danach.',
     },
     en: {
       title: 'Chickpeas with peppers',
-      body: 'The NHS puts the daily iron need at 14.8 mg for women aged 19 to 49 and 8.7 mg for men. Good plant sources are beans, chickpeas and nuts. Vitamin C in the same meal helps the body absorb it.',
+      body: 'Heavy bleeding can raise the risk of iron deficiency. Beans, chickpeas and nuts are useful sources of iron. Iron needs vary; suspected deficiency should be assessed rather than guessed from meals.',
       action: 'Cook something with beans or chickpeas this week and add peppers and lemon.',
     },
   },

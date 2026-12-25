@@ -90,7 +90,7 @@
         "de": {
           "title": "Schmerzen, die ganze Tage kosten",
           "body": "Etwa 1 von 10 Frauen hat jeden Monat ein bis drei Tage lang so starke Regelschmerzen, dass der normale Alltag nicht geht. Dahinter kann eine behandelbare Ursache wie Endometriose stecken. Ein Termin lohnt sich auch, wenn die Schmerzen mit der Zeit zunehmen.",
-          "callToAction": "„Sollen wir das mal abklären lassen? Ich mache den Termin und komme mit, wenn du willst.“ In einer ruhigen Woche lässt sich das besser besprechen als mitten in den Krämpfen.",
+          "callToAction": "Wenn die Schmerzen den Alltag immer wieder unterbrechen, biete Hilfe bei der Terminsuche an. Ob du mitkommst, entscheidet die Person selbst.",
           "source": {
             "title": "gesundheitsinformation.de: Regelschmerzen",
             "url": "https://www.gesundheitsinformation.de/regelschmerzen.html"
@@ -99,7 +99,7 @@
         "en": {
           "title": "Pain that costs whole days",
           "body": "About 1 in 10 women have period pain so severe that normal life stops for one to three days every month. There can be a treatable cause such as endometriosis. An appointment is also worth it if the pain gets worse over time.",
-          "callToAction": "“Should we get this checked? I’ll make the appointment and come along if you want.” That’s easier to talk about in a calm week than in the middle of a cramp.",
+          "callToAction": "If the pain keeps interfering with everyday life, offer to help find an appointment. Let them decide whether you come along.",
           "source": {
             "title": "informedhealth.org: Period pain",
             "url": "https://www.informedhealth.org/period-pain.html"
@@ -142,18 +142,18 @@
       "applicableSymptoms": [],
       "translations": {
         "de": {
-          "title": "Anderthalb Schnapsgläser",
-          "body": "So viel Blut geht bei einer Periode im Schnitt verloren, etwa 60 ml. Regelmäßig mehr als 80 ml gelten als zu viel. Ein Zeichen dafür ist, wenn Binde oder Tampon alle ein bis zwei Stunden gewechselt werden müssen. Auf Dauer kann Eisenmangel entstehen, und behandeln lässt es sich auch.",
-          "callToAction": "Wenn du mitbekommst, dass es jeden Monat so ist: „Das muss nicht so bleiben, das lässt sich behandeln. Soll ich dir den Artikel schicken?“",
+          "title": "Wenn die Blutung sehr stark ist",
+          "body": "Müssen Binden oder Tampons alle ein bis zwei Stunden gewechselt werden, kann das ein Zeichen für eine starke Periode sein. Wiederholt starke Blutungen können zu Eisenmangel führen. Das lässt sich ärztlich abklären und behandeln.",
+          "callToAction": "Wenn davon die Rede ist, nimm es ernst und biete an, bei der Terminsuche zu helfen. Nicht drängen.",
           "source": {
             "title": "gesundheitsinformation.de: Starke Periode",
             "url": "https://www.gesundheitsinformation.de/starke-periode.html"
           }
         },
         "en": {
-          "title": "One and a half shot glasses",
-          "body": "That’s roughly how much blood is lost in an average period, about 60 ml. Regularly losing more than 80 ml counts as heavy. One sign is having to change a pad or tampon every hour or two. Over time it can cause iron deficiency, and it can be treated.",
-          "callToAction": "If you notice it’s like that every month: “It doesn’t have to stay this way, it can be treated. Want me to send you the article?”",
+          "title": "When bleeding is heavy",
+          "body": "Needing to change a pad or tampon every hour or two can be a sign of heavy bleeding. Repeated heavy periods can lead to iron deficiency. A clinician can assess and treat it.",
+          "callToAction": "If it comes up, take it seriously and offer to help make an appointment, without pressure.",
           "source": {
             "title": "informedhealth.org: Heavy periods",
             "url": "https://www.informedhealth.org/heavy-periods.html"
@@ -332,7 +332,7 @@
       "translations": {
         "de": {
           "title": "Eine Runde nach draußen",
-          "body": "Bewegung kann Regelschmerzen lindern. Eine Cochrane-Übersicht fand in zehn Studien mit 754 Frauen einen deutlichen Effekt, stuft das Ergebnis wegen der kleinen Studien aber als unsicher ein.",
+          "body": "Regelmäßige Bewegung über den ganzen Zyklus kann Regelschmerzen lindern. In einer Cochrane-Übersicht war die Evidenz dafür unsicher. Ein Spaziergang ist eine Einladung, keine Behandlungspflicht.",
           "callToAction": "„Ich gehe noch eine halbe Stunde raus. Kommst du mit?“ Bei einem Nein gehst du allein und fragst ein andermal wieder.",
           "source": {
             "title": "Armour et al. 2019, Cochrane (englisch)",
@@ -341,7 +341,7 @@
         },
         "en": {
           "title": "A walk outside",
-          "body": "Exercise can ease period pain. A Cochrane review of ten trials with 754 women found a clear effect, but rates the result as uncertain because the trials were small.",
+          "body": "Regular exercise throughout the cycle may ease period pain. A Cochrane review found only low-certainty evidence. A walk is an invitation, not something anyone has to do.",
           "callToAction": "“I’m going out for half an hour. Want to come?” If the answer is no, go by yourself and ask again another time.",
           "source": {
             "title": "Armour et al. 2019, Cochrane",
@@ -359,7 +359,7 @@
       "translations": {
         "de": {
           "title": "Linsen mit Paprika",
-          "body": "Wer menstruiert, soll 16 mg Eisen am Tag aufnehmen, für Männer sind es 11 mg. Viel davon steckt in Hülsenfrüchten und Vollkorn. Vitamin C im selben Essen verbessert die Aufnahme, Kaffee und schwarzer Tee bremsen sie.",
+          "body": "Bei Blutverlust steigt das Risiko für Eisenmangel. Hülsenfrüchte und Vollkorn liefern Eisen, Vitamin C in derselben Mahlzeit kann die Aufnahme verbessern. Der Bedarf ist individuell.",
           "callToAction": "Koch diese Woche einmal mit Linsen oder Kichererbsen und gib Paprika und Zitrone dazu. Den Kaffee gibt es mit etwas Abstand danach.",
           "source": {
             "title": "gesundheit.gv.at: Eisen",
@@ -368,7 +368,7 @@
         },
         "en": {
           "title": "Chickpeas with peppers",
-          "body": "The NHS puts the daily iron need at 14.8 mg for women aged 19 to 49 and 8.7 mg for men. Good plant sources are beans, chickpeas and nuts. Vitamin C in the same meal helps the body absorb it.",
+          "body": "Heavy bleeding can raise the risk of iron deficiency. Beans, chickpeas and nuts are useful sources of iron. Iron needs vary; suspected deficiency should be assessed rather than guessed from meals.",
           "callToAction": "Cook something with beans or chickpeas this week and add peppers and lemon.",
           "source": {
             "title": "NHS: Iron",
@@ -503,7 +503,7 @@
       "translations": {
         "de": {
           "title": "Wenn jeden Monat Tage ausfallen",
-          "body": "Bei 3 bis 8 Prozent der Frauen sind die Beschwerden vor der Periode so stark, dass der Alltag nicht mehr funktioniert. Das heißt PMDS und ist behandelbar. Für die Diagnose hilft ein Tagebuch über zwei bis drei Zyklen.",
+          "body": "Bei etwa 3 bis 8 Prozent der Frauen beeinträchtigen Beschwerden vor der Periode, besonders seelische Beschwerden, den Alltag stark. Das kann PMDS sein und lässt sich behandeln. Ein Tagebuch über zwei bis drei Zyklen kann bei der ärztlichen Abklärung helfen.",
           "callToAction": "Wenn das nach euch klingt, biete etwas Bestimmtes an: den Termin auszumachen oder mitzukommen.",
           "source": {
             "title": "gesundheitsinformation.de: Prämenstruelles Syndrom",
@@ -512,7 +512,7 @@
         },
         "en": {
           "title": "When days are lost every month",
-          "body": "For 3 to 8 percent of women, symptoms before the period are so severe that daily life stops working. It’s called PMDD and it can be treated. A diary kept over two or three cycles helps with the diagnosis.",
+          "body": "For around 3 to 8 percent of women, symptoms before a period, especially emotional symptoms, seriously disrupt daily life. This may be PMDD, which can be treated. A diary over two or three cycles can help a clinician assess it.",
           "callToAction": "If that sounds familiar, offer something specific: making the appointment or coming along.",
           "source": {
             "title": "informedhealth.org: Premenstrual syndrome",
@@ -852,7 +852,7 @@
       "translations": {
         "de": {
           "title": "Was das Fenster nicht weiß",
-          "body": "Nur bei etwa 30 Prozent der Frauen liegt das fruchtbare Fenster vollständig zwischen Tag 10 und 17. Lunara schätzt es aus früheren Zyklen und bestätigt keinen Eisprung.",
+          "body": "In einer Studie mit 221 Frauen mit Kinderwunsch lag das fruchtbare Fenster nur bei rund 30 Prozent vollständig zwischen Tag 10 und 17. Lunara schätzt es aus früheren Zyklen und bestätigt keinen Eisprung.",
           "callToAction": "Wenn es für euch auf den Tag ankommt, reicht eine Kalenderschätzung nicht aus. Lasst euch in einer Praxis oder Beratungsstelle erklären, was genauer geht.",
           "source": {
             "title": "Wilcox et al. 2000, BMJ (englisch)",
@@ -861,7 +861,7 @@
         },
         "en": {
           "title": "What the window doesn’t know",
-          "body": "For only about 30 percent of women does the fertile window lie entirely between days 10 and 17. Lunara estimates it from past cycles and does not confirm ovulation.",
+          "body": "In a study of 221 women planning pregnancy, the fertile window lay entirely between days 10 and 17 for only about 30 percent. Lunara estimates it from past cycles and does not confirm ovulation.",
           "callToAction": "If the exact day matters to you, a calendar estimate is not enough. A doctor or counseling service can explain more precise methods.",
           "source": {
             "title": "Wilcox et al. 2000, BMJ",
@@ -910,8 +910,8 @@
       "translations": {
         "de": {
           "title": "Ziehen auf einer Seite",
-          "body": "Manche spüren den Eisprung als dumpfen oder stechenden Schmerz auf einer Seite des Unterbauchs. Er dauert Minuten bis zwei Tage, ein warmes Bad kann ihn lindern.",
-          "callToAction": "Wenn davon die Rede ist, lass Wasser ein. Starke oder ständig wiederkehrende Schmerzen gehören ärztlich abgeklärt.",
+          "body": "Rund um den Eisprung kann eine Seite des Unterbauchs kurz ziehen oder stechen. Es gibt auch andere Ursachen für solche Schmerzen. Die Kalenderschätzung allein sagt nicht, welche es ist.",
+          "callToAction": "Biete bei leichten, bekannten Beschwerden ein warmes Bad an. Bei starken oder wiederkehrenden Schmerzen oder wenn eine Schwangerschaft möglich ist, dringend ärztliche Hilfe holen.",
           "source": {
             "title": "NHS: Ovulation pain (englisch)",
             "url": "https://www.nhs.uk/symptoms/ovulation-pain/"
@@ -919,8 +919,8 @@
         },
         "en": {
           "title": "Pain on one side",
-          "body": "Some people feel ovulation as a dull or sharp pain on one side of the lower belly. It lasts from minutes to a day or two, and a warm bath can ease it.",
-          "callToAction": "If it comes up, run a bath. Pain that is severe or keeps coming back should be checked by a doctor.",
+          "body": "Twinges or aches on one side of the lower abdomen can happen around ovulation, but there are other causes too. A calendar estimate cannot tell them apart.",
+          "callToAction": "Offer a warm bath for mild, familiar discomfort. Seek urgent medical advice if the pain is severe or recurring, or if pregnancy is possible.",
           "source": {
             "title": "NHS: Ovulation pain",
             "url": "https://www.nhs.uk/symptoms/ovulation-pain/"
@@ -1070,7 +1070,7 @@
       "translations": {
         "de": {
           "title": "Wärme hilft vielen",
-          "body": "In einer Studie trugen Frauen mit Regelschmerzen zwölf Stunden lang ein 39 Grad warmes Pflaster. 70 Prozent wurden damit ganz schmerzfrei. Mit einem kalten Pflaster und ohne Schmerzmittel waren es 35 Prozent.",
+          "body": "In einer kleinen randomisierten Studie mit 81 Teilnehmerinnen linderte ein Wärmepflaster Regelschmerzen stärker als ein Pflaster ohne Wärme. Ob Wärme angenehm ist und wie viel sie hilft, ist individuell.",
           "callToAction": "„Magst du eine Wärmflasche?“ Wenn ja: in ein Tuch wickeln, bringen und die Temperatur selbst prüfen lassen.",
           "source": {
             "title": "Akin et al. 2001, Obstetrics & Gynecology (englisch)",
@@ -1079,7 +1079,7 @@
         },
         "en": {
           "title": "Heat helps many people",
-          "body": "In one study, women with period pain wore a patch heated to 39 °C (102 °F) for twelve hours. 70 percent became completely pain-free, compared with 35 percent who had an unheated patch and no painkiller.",
+          "body": "In a small randomized trial completed by 81 women, a heated patch provided more relief from period pain than an unheated patch. How comfortable and helpful heat feels varies from person to person.",
           "callToAction": "“Would you like a hot water bottle?” If yes: wrap it in a cloth, bring it, and let them check the temperature themselves.",
           "source": {
             "title": "Akin et al. 2001, Obstetrics & Gynecology",

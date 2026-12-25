@@ -74,6 +74,8 @@ export class AccountLifecycleService {
     }
     return this.prisma.$transaction(async (tx) => {
       await lockOidcIdentity(tx, dto.issuer, dto.subject);
+      // Match the lock order of OIDC login and invitation acceptance.
+      await lockUserAuthentication(tx, dto.targetUserId);
       const linked = await tx.externalIdentity.findUnique({
         where: { issuer_subject: { issuer: dto.issuer, subject: dto.subject } },
         select: { userId: true },
@@ -91,7 +93,6 @@ export class AccountLifecycleService {
           throw new ConflictException('Membership changed; retry after reconciliation');
         }
         await lockRelationship(tx, membership.householdId);
-        await lockUserAuthentication(tx, dto.targetUserId);
         if (membership.role === UserRole.TRACKER) {
           const members = await tx.membership.findMany({ where: { householdId: membership.householdId }, select: { userId: true } });
           if (members.length !== 1 || members[0]?.userId !== dto.targetUserId) {
@@ -99,8 +100,6 @@ export class AccountLifecycleService {
           }
           householdDeleted = true;
         }
-      } else {
-        await lockUserAuthentication(tx, dto.targetUserId);
       }
       await tx.user.delete({ where: { id: dto.targetUserId } });
       if (initial && householdDeleted) await tx.household.delete({ where: { id: initial.householdId } });
