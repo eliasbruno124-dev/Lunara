@@ -11,12 +11,12 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'heat',
     de: {
       title: 'Wärme hilft vielen',
-      body: 'In einer Studie trugen Frauen mit Regelschmerzen zwölf Stunden lang ein 39 Grad warmes Pflaster. 70 Prozent wurden damit ganz schmerzfrei. Mit einem kalten Pflaster und ohne Schmerzmittel waren es 35 Prozent.',
+      body: 'In einer kleinen randomisierten Studie mit 81 Teilnehmerinnen linderte ein Wärmepflaster Regelschmerzen stärker als ein Pflaster ohne Wärme. Ob Wärme angenehm ist und wie viel sie hilft, ist individuell.',
       action: '„Magst du eine Wärmflasche?“ Wenn ja: in ein Tuch wickeln, bringen und die Temperatur selbst prüfen lassen.',
     },
     en: {
       title: 'Heat helps many people',
-      body: 'In one study, women with period pain wore a patch heated to 39 °C (102 °F) for twelve hours. 70 percent became completely pain-free, compared with 35 percent who had an unheated patch and no painkiller.',
+      body: 'In a small randomized trial completed by 81 women, a heated patch provided more relief from period pain than an unheated patch. How comfortable and helpful heat feels varies from person to person.',
       action: '“Would you like a hot water bottle?” If yes: wrap it in a cloth, bring it, and let them check the temperature themselves.',
     },
   },
@@ -45,13 +45,13 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'handHolding',
     de: {
       title: 'Hand halten',
-      body: 'In einem Versuch mit 22 Paaren bekamen Frauen denselben Hitzereiz am Arm. Allein bewerteten sie den Schmerz im Schnitt mit 52 von 100 Punkten. Hielt der Partner ihre Hand, waren es 25.',
-      action: 'Setz dich dazu und halte deine Hand hin. Wird sie nicht genommen, ist das auch in Ordnung.',
+      body: 'In einem kleinen Laborversuch berichteten Frauen beim Handhalten mit ihrem Partner über weniger Schmerz durch einen Hitzereiz am Arm. Die Studie untersuchte keine Regelschmerzen.',
+      action: 'Halte deine Hand hin, wenn Nähe gewünscht ist. Wird sie nicht genommen, ist das auch in Ordnung.',
     },
     en: {
       title: 'Holding hands',
-      body: 'In an experiment with 22 couples, women were given the same heat stimulus on the arm. Alone, they rated the pain at 52 out of 100 on average. When their partner held their hand, it was 25.',
-      action: 'Sit down and hold out your hand. If they don’t take it, that’s fine too.',
+      body: 'In a small laboratory experiment, women reported less pain from a heat stimulus on their arm while holding their partner’s hand. The study did not test period pain.',
+      action: 'Offer your hand if closeness is welcome. If they don’t take it, that’s fine too.',
     },
   },
   {
@@ -96,13 +96,13 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'migraine',
     de: {
       title: 'Licht aus, Ton aus',
-      body: 'Rund um den Beginn der Periode ist Migräne häufiger. In einer Studie mit 155 Frauen war das Risiko am ersten Tag mehr als doppelt so hoch wie sonst. Licht und Lärm sind dann schwer auszuhalten.',
-      action: 'Zieh die Vorhänge zu, mach den Fernseher aus und telefoniere in einem anderen Zimmer.',
+      body: 'Bei Menschen mit Migräne können Anfälle rund um den Beginn der Periode häufiger auftreten. Während einer Migräne können Licht und Geräusche unangenehm sein.',
+      action: 'Frag, ob weniger Licht oder Geräusche helfen würden. Sorge auf Wunsch für Ruhe.',
     },
     en: {
       title: 'Lights off, sound off',
-      body: 'Migraine is more common around the start of a period. In a study of 155 women, the risk on the first day was more than twice as high as usual. Light and noise are hard to bear then.',
-      action: 'Draw the curtains, turn off the TV, and make your calls in another room.',
+      body: 'People with migraine may experience attacks more often around the start of a period. Light and sound may be uncomfortable during a migraine.',
+      action: 'Ask whether less light or noise would be welcome. Make it quieter if that is wanted.',
     },
   },
   {
@@ -111,13 +111,13 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     symptoms: ['HEADACHE'],
     source: 'headache',
     de: {
-      title: 'Essen, auch ohne Appetit',
-      body: 'Bei Kopfschmerzen lässt man besser keine Mahlzeit aus, auch wenn der Appetit fehlt, und trinkt genug.',
+      title: 'Etwas trinken und essen anbieten',
+      body: 'Bei Kopfschmerzen empfiehlt der NHS ausreichend zu trinken und Mahlzeiten nicht auszulassen. Wiederkehrende oder schlimmer werdende Kopfschmerzen sollten ärztlich abgeklärt werden.',
       action: 'Bring ein Glas Wasser und etwas Einfaches wie Toast oder eine Banane. Stell es hin und hol das Geschirr später ab.',
     },
     en: {
-      title: 'Eat, even without an appetite',
-      body: 'With a headache it’s better not to skip meals, even without an appetite, and to drink enough.',
+      title: 'Offer something to drink and eat',
+      body: 'The NHS advises adequate fluids and not skipping meals when you have a headache. Recurring or worsening headaches should be assessed by a clinician.',
       action: 'Bring a glass of water and something simple like toast or a banana. Put it down and collect the dishes later.',
     },
   },
@@ -129,13 +129,13 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'backPain',
     de: {
       title: 'Heute trägst du',
-      body: 'Bei Kreuzschmerzen hilft Bewegung meist besser als Liegen. Auf schweres Heben verzichtet man besser, solange es stark wehtut.',
-      action: '„Ich muss noch zum Supermarkt. Kommst du mit? Ich trage.“ Ein kurzer Weg zu Fuß ist für den Rücken oft angenehmer als das Sofa.',
+      body: 'Bei gewöhnlichen Kreuzschmerzen ist leichte Bewegung oft hilfreich. Bei starken akuten Schmerzen schweres Heben vermeiden. Bei neuen Lähmungen, Taubheit im Genitalbereich oder Problemen mit Blase oder Darm sofort ärztliche Hilfe holen.',
+      action: '„Ich muss zum Supermarkt. Möchtest du mitkommen? Ich trage.“ Ein Nein ist auch in Ordnung.',
     },
     en: {
       title: 'You do the carrying today',
-      body: 'With lower back pain, moving usually helps more than lying down. Heavy lifting is best avoided while the pain is strong.',
-      action: '“I still have to go to the store. Want to walk with me? I’ll carry everything.” A short walk often feels better for the back than the couch.',
+      body: 'Gentle movement can be helpful for ordinary low back pain. Avoid heavy lifting with severe acute pain. Seek immediate medical help for new weakness, numbness around the genitals or problems with bladder or bowel function.',
+      action: '“I need to go to the store. Want to come? I’ll carry everything.” No is fine too.',
     },
   },
   {
@@ -164,12 +164,12 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Die längste Aufgabe',
       body: 'Müdigkeit hat viele mögliche Ursachen. Kommt sie zusammen mit starken Blutungen immer wieder, kann Eisenmangel dahinterstecken. Ein Bluttest zeigt das.',
-      action: 'Such aus allem, was heute noch ansteht, das Längste heraus und erledige es ganz.',
+      action: 'Biete an, eine anstehende Aufgabe zu übernehmen. Bei wiederkehrender Müdigkeit zusammen mit starken Blutungen ist eine ärztliche Abklärung sinnvoll.',
     },
     en: {
       title: 'The longest job',
       body: 'Tiredness has many possible causes. If it keeps coming back along with heavy bleeding, iron deficiency may be behind it. A blood test can show that.',
-      action: 'Look at everything still waiting for today, pick the longest job and finish it.',
+      action: 'Offer to take on a pending chore. Recurring fatigue alongside heavy bleeding is worth discussing with a clinician.',
     },
   },
   {
@@ -196,12 +196,12 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'nausea',
     de: {
       title: 'Heute nichts braten',
-      body: 'Bei Übelkeit helfen frische Luft und kleinere Mahlzeiten. Starke Gerüche und fettiges Essen meidet man besser.',
+      body: 'Frische Luft und kleinere Mahlzeiten können bei Übelkeit helfen. Starke Gerüche und fettiges Essen können die Beschwerden verschlimmern.',
       action: 'Mach das Fenster auf und koch etwas, das kaum riecht, zum Beispiel Reis oder Kartoffeln. Den Burger isst du an einem anderen Tag.',
     },
     en: {
       title: 'No frying today',
-      body: 'Fresh air and smaller meals help with nausea. Strong smells and greasy food are best avoided.',
+      body: 'Fresh air and smaller meals may help with nausea. Strong smells and greasy food can make symptoms worse.',
       action: 'Open a window and cook something that hardly smells, like rice or potatoes. Have your burger another day.',
     },
   },
@@ -212,12 +212,12 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     source: 'nausea',
     de: {
       title: 'Kalt und in kleinen Schlucken',
-      body: 'Regelmäßig ein paar Schlucke von etwas Kaltem können bei Übelkeit helfen. Auch Ingwer- oder Pfefferminztee ist einen Versuch wert.',
+      body: 'Kleine Schlucke eines kühlen Getränks können bei Übelkeit helfen. Ingwer- oder Pfefferminztee sind einen Versuch wert. Hält die Übelkeit an oder kehrt sie häufig wieder, sollte sie ärztlich abgeklärt werden.',
       action: 'Stell ein kaltes Getränk hin und frag, ob du Tee aufsetzen sollst. Für später legst du ein paar Salzcracker in Reichweite.',
     },
     en: {
       title: 'Cold, in small sips',
-      body: 'Regular sips of something cold can help with nausea. Ginger or peppermint tea is worth a try too.',
+      body: 'Regular sips of a cool drink may help with nausea. Ginger or peppermint tea is worth a try. Persistent or frequently recurring nausea should be assessed by a clinician.',
       action: 'Put out a cold drink and ask whether you should make tea. Leave a few crackers within reach for later.',
     },
   },
@@ -263,12 +263,12 @@ export const SYMPTOM_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Von der Seite umarmen',
       body: 'Empfindliche Brüste sind vor der Periode häufig. Eine feste Umarmung von vorn kann dann wehtun, ein Rucksackgurt auch.',
-      action: 'Wenn ihr euch umarmt, dann von der Seite. Und den Rucksack nimmst heute du.',
+      action: 'Frag vor einer Umarmung, ob und wie sie angenehm wäre. Biete an, den Rucksack zu tragen.',
     },
     en: {
       title: 'Hug from the side',
       body: 'Tender breasts are common before a period. A tight hug from the front can hurt then, and so can a backpack strap.',
-      action: 'If you hug, do it from the side. And you carry the backpack today.',
+      action: 'Ask before hugging whether and how a hug would feel comfortable. Offer to carry the backpack.',
     },
   },
   {

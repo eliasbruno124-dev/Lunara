@@ -63,18 +63,18 @@ function endsSession(error: unknown): boolean {
  * All tabs share one stored session, and a refresh token is good for one renewal only. A tab that the
  * browser has suspended can keep the lock for good, so the others wait no longer than a renewal takes.
  */
-async function oneTabAtATime<Result>(work: () => Promise<Result>): Promise<Result> {
+async function oneTabAtATime<Result>(work: (exclusive: boolean) => Promise<Result>): Promise<Result> {
   const locks = navigator.locks as LockManager | undefined;
-  if (!locks) return work();
+  if (!locks) return work(false);
   let running = false;
   try {
     return await locks.request('lunara-session-renewal', { signal: AbortSignal.timeout(2 * ANSWER_TIME_MS) }, () => {
       running = true;
-      return work();
+      return work(true);
     });
   } catch (error) {
     if (running) throw error;
-    return work();
+    return work(false);
   }
 }
 
@@ -152,14 +152,14 @@ export class Session {
   private async renew(used: SessionTokens): Promise<void> {
     if (this.tokens !== used) return;
     const { signal } = this.running;
-    const renewal = this.renewal ?? oneTabAtATime(() => this.renewStored(used, signal)).finally(() => {
+    const renewal = this.renewal ?? oneTabAtATime((exclusive) => this.renewStored(used, signal, exclusive)).finally(() => {
       if (this.renewal === renewal) this.renewal = null;
     });
     this.renewal = renewal;
     await renewal;
   }
 
-  private async renewStored(used: SessionTokens, signal: AbortSignal): Promise<void> {
+  private async renewStored(used: SessionTokens, signal: AbortSignal, exclusive: boolean): Promise<void> {
     signal.throwIfAborted();
     const stored = await this.store.load();
     signal.throwIfAborted();
@@ -169,9 +169,16 @@ export class Session {
       this.tokens = stored;
       return;
     }
+    // Lunara's own rotation is idempotent, but the external provider's token
+    // is single-use. Never fall back to an unlocked provider exchange when
+    // the browser suspended another tab or has no Web Locks.
+    if (stored.oidc && !exclusive) throw new ApiError(503, 'Another tab may be renewing the identity provider session');
     try {
       const renewed = await this.trade(stored, async (previous, next) => {
-        if (!(await this.store.replace(previous, next))) this.giveWay();
+        if (!(await this.store.replace(previous, next))) {
+          signal.throwIfAborted();
+          this.giveWay();
+        }
       }, signal);
       signal.throwIfAborted();
       this.tokens = renewed;
@@ -187,7 +194,11 @@ export class Session {
 
   /** New tokens for old ones. The provider comes first, because its token opens the way to Lunara. */
   private async trade(tokens: SessionTokens, keep: Keep, signal?: AbortSignal): Promise<SessionTokens> {
-    const provider = tokens.oidc && await renewProvider(tokens.oidc, signal);
+    signal?.throwIfAborted();
+    // A caller may disappear after the provider consumes its old token. Let
+    // the bounded provider request finish and persist rotation under the lock,
+    // without borrowing or overwriting another account's credentials.
+    const provider = tokens.oidc && await renewProvider(tokens.oidc);
     // The provider accepts the previous token no longer, so the new one is kept even if Lunara does not answer.
     if (provider) await keep(tokens, { ...tokens, oidc: provider.session });
     const answer = await this.send<AuthResponse>('/api/v1/auth/refresh', {

@@ -237,6 +237,49 @@ class SessionSecretsTest {
         assertNotEquals(accountA.generation, secrets.authentikSnapshot().generation)
     }
 
+    @Test
+    fun `definitively rejected provider credentials stay blocked across restart`() {
+        val storage = InMemorySecretStore()
+        val secrets = SessionSecrets(storage)
+        secrets.replaceAuthentik("https://lunara.example/", "synthetic-expired")
+        val generation = secrets.authentikSnapshot().generation
+        assertTrue(secrets.markAuthentikRejectedIfCurrent(generation))
+        val restarted = SessionSecrets(storage)
+        val snapshot = restarted.authentikSnapshot()
+        assertTrue(snapshot.reauthenticationRequired)
+        assertEquals("https://lunara.example/", snapshot.baseUrl)
+        assertEquals("synthetic-expired", snapshot.stateJson)
+        assertFalse(restarted.replaceAuthentikStateIfCurrent(snapshot.generation, "late-success"))
+    }
+
+    @Test
+    fun `new provider login clears rejection and late old rejection cannot poison replacement`() {
+        val secrets = SessionSecrets(InMemorySecretStore())
+        secrets.replaceAuthentik("https://lunara.example/", "synthetic-old")
+        val old = secrets.authentikSnapshot().generation
+        assertTrue(secrets.markAuthentikRejectedIfCurrent(old))
+        secrets.replaceAuthentik("https://lunara.example/", "synthetic-new")
+        assertFalse(secrets.markAuthentikRejectedIfCurrent(old))
+        val current = secrets.authentikSnapshot()
+        assertFalse(current.reauthenticationRequired)
+        assertEquals("synthetic-new", current.stateJson)
+        assertTrue(secrets.replaceAuthentikStateIfCurrent(current.generation, "synthetic-new-rotation"))
+    }
+
+    @Test
+    fun `failed rejection-marker commit blocks replay and retries durable write`() {
+        val storage = InMemorySecretStore()
+        val secrets = SessionSecrets(storage)
+        secrets.replaceAuthentik("https://lunara.example/", "synthetic-rejected")
+        val generation = secrets.authentikSnapshot().generation
+        storage.failNextKey = "gateway.authentik_session.v2"
+        assertTrue(runCatching { secrets.markAuthentikRejectedIfCurrent(generation) }.isFailure)
+        assertTrue(secrets.authentikSnapshot().reauthenticationRequired)
+        assertFalse(secrets.replaceAuthentikStateIfCurrent(generation, "late-success"))
+        assertTrue(secrets.markAuthentikRejectedIfCurrent(generation))
+        assertTrue(SessionSecrets(storage).authentikSnapshot().reauthenticationRequired)
+    }
+
     private class InMemorySecretStore : SecretStore {
         private val values = mutableMapOf<String, ByteArray>()
         private val durableValues = mutableMapOf<String, ByteArray>()

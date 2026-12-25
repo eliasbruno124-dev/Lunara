@@ -341,6 +341,24 @@ describe('a session with an identity provider', () => {
     expect(server.count(`POST ${REFRESH}`)).toBe(1);
   });
 
+  it('does not replay a provider token when the cross-tab lock times out', async () => {
+    standBehindProxy();
+    const { session, onEnded } = await signedInWithProvider();
+    let resume!: () => void;
+    const suspended = navigator.locks.request('lunara-session-renewal', () => new Promise<void>((resolve) => { resume = resolve; }));
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort());
+    passTime(5 * MINUTE);
+    await expect(session.request(PERIODS)).rejects.toMatchObject({ status: 503 });
+    expect(renewals).toEqual([]);
+    expect(onEnded).not.toHaveBeenCalled();
+    await expect(store.load()).resolves.toMatchObject({ oidc: provider.session });
+    timeout.mockRestore();
+    resume();
+    await suspended;
+    await expect(session.request(PERIODS)).resolves.toEqual([]);
+    expect(renewals).toEqual(['provider-refresh']);
+  });
+
   it('renews when the proxy refuses a token earlier than announced', async () => {
     const proxy = standBehindProxy();
     const { session, onEnded } = await signedInWithProvider();

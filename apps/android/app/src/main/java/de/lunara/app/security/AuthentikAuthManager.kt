@@ -196,25 +196,32 @@ class AuthentikAuthManager @Inject constructor(
         if (SessionRecoveryPolicy.normalizedBaseUrl(snapshot.baseUrl) != expectedBase) {
             throw StaleAuthentikSessionException()
         }
+        if (snapshot.reauthenticationRequired) {
+            rememberDefinitiveRejection(snapshot.generation, AuthentikSessionExpiredException())
+        }
         val state = readState(snapshot.stateJson) ?: throw IOException("Stored OIDC session is unreadable")
-        val accessToken = suspendCancellableCoroutine<String> { continuation ->
-            state.performActionWithFreshTokens(
-                authorizationService,
-                NoClientAuthentication.INSTANCE,
-            ) { accessToken, _, failure ->
-                when {
-                    failure != null -> continuation.resumeWithException(
-                        if (failure.type == AuthorizationException.TYPE_OAUTH_TOKEN_ERROR &&
-                            failure.error in setOf("invalid_grant", "invalid_client", "unauthorized_client", "invalid_token")
-                        ) AuthentikSessionExpiredException(failure)
-                        else IOException("Authentik token refresh could not complete", failure),
-                    )
-                    accessToken.isNullOrBlank() -> continuation.resumeWithException(
-                        IOException("OIDC refresh returned no access token"),
-                    )
-                    else -> continuation.resume(accessToken)
+        val accessToken = try {
+            suspendCancellableCoroutine<String> { continuation ->
+                state.performActionWithFreshTokens(
+                    authorizationService,
+                    NoClientAuthentication.INSTANCE,
+                ) { accessToken, _, failure ->
+                    when {
+                        failure != null -> continuation.resumeWithException(
+                            if (failure.type == AuthorizationException.TYPE_OAUTH_TOKEN_ERROR &&
+                                failure.error in setOf("invalid_grant", "invalid_client", "unauthorized_client", "invalid_token")
+                            ) AuthentikSessionExpiredException(failure)
+                            else IOException("Authentik token refresh could not complete", failure),
+                        )
+                        accessToken.isNullOrBlank() -> continuation.resumeWithException(
+                            IOException("OIDC refresh returned no access token"),
+                        )
+                        else -> continuation.resume(accessToken)
+                    }
                 }
             }
+        } catch (failure: AuthentikSessionExpiredException) {
+            rememberDefinitiveRejection(snapshot.generation, failure)
         }
         if (!secrets.replaceAuthentikStateIfCurrent(
             snapshot.generation,
@@ -222,6 +229,22 @@ class AuthentikAuthManager @Inject constructor(
         )) throw StaleAuthentikSessionException()
         // Return this renewal's token, never a new account's token read after releasing the lock.
         accessToken
+    }
+
+    private fun rememberDefinitiveRejection(
+        generation: Long,
+        failure: AuthentikSessionExpiredException,
+    ): Nothing {
+        try {
+            if (!secrets.markAuthentikRejectedIfCurrent(generation)) throw StaleAuthentikSessionException()
+        } catch (stale: StaleAuthentikSessionException) {
+            throw stale
+        } catch (storageFailure: Exception) {
+            // The provider already refused this token. The in-memory marker prevents
+            // replay; a later caller retries the durable marker before reporting expiry.
+            failure.addSuppressed(storageFailure)
+        }
+        throw failure
     }
 
     fun clear() = secrets.clearAuthentik()

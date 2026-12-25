@@ -128,9 +128,9 @@
     {
       "path": "README.md",
       "role": "Documentation or project configuration",
-      "bytes": 6641,
-      "sha256": "0fb46a4781e4921052e6f058b87cb7609d0a79ee38710cd686a88af900e626de",
-      "lines": 160,
+      "bytes": 7144,
+      "sha256": "9e312d15a03ed308d297fc447ffa8c36ed85683b43581766db5f4515d15b1773",
+      "lines": 170,
       "symbols": []
     },
     {
@@ -24704,9 +24704,9 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt",
       "role": "Android data and session coordination",
-      "bytes": 7800,
-      "sha256": "0b4dc8a259cd986af235bf88b967e3b98050b2aa4afac15014d87f3952f63e2d",
-      "lines": 178,
+      "bytes": 9177,
+      "sha256": "3a332fc74f276275b1397907a7f3173adc489f9d99dbd0457862254799323827",
+      "lines": 209,
       "symbols": [
         {
           "name": "SessionSecrets",
@@ -24745,417 +24745,465 @@
           "owner": "SessionSecrets"
         },
         {
-          "name": "refreshRequestPersistencePending",
+          "name": "authentikRejectedGeneration",
           "kind": "Property",
           "line": 16,
           "owner": "SessionSecrets"
         },
         {
+          "name": "refreshRequestPersistencePending",
+          "kind": "Property",
+          "line": 17,
+          "owner": "SessionSecrets"
+        },
+        {
           "name": "accessToken",
           "kind": "Property",
-          "line": 18,
+          "line": 19,
           "owner": "SessionSecrets"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 20,
+          "line": 21,
           "owner": "SessionSecrets.accessToken"
         },
         {
           "name": "refreshToken",
           "kind": "Property",
-          "line": 21,
+          "line": 22,
           "owner": "SessionSecrets"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 23,
+          "line": 24,
           "owner": "SessionSecrets.refreshToken"
         },
         {
           "name": "refreshRequestIdFor",
           "kind": "NamedFunction",
-          "line": 27,
+          "line": 28,
           "owner": "SessionSecrets"
         },
         {
           "name": "refreshToken",
           "kind": "Parameter",
-          "line": 27,
+          "line": 28,
           "owner": "SessionSecrets.refreshRequestIdFor"
         },
         {
           "name": "digest",
           "kind": "Property",
-          "line": 28,
+          "line": 29,
           "owner": "SessionSecrets.refreshRequestIdFor"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 30,
+          "line": 31,
           "owner": "SessionSecrets.refreshRequestIdFor.digest"
         },
         {
           "name": "stored",
           "kind": "Property",
-          "line": 31,
+          "line": 32,
           "owner": "SessionSecrets.refreshRequestIdFor"
         },
         {
           "name": "requestId",
           "kind": "Property",
-          "line": 33,
+          "line": 34,
           "owner": "SessionSecrets.refreshRequestIdFor"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 33,
+          "line": 34,
           "owner": "SessionSecrets.refreshRequestIdFor.requestId"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 39,
+          "line": 40,
           "owner": "SessionSecrets.refreshRequestIdFor"
         },
         {
           "name": "clearRefreshRequestId",
           "kind": "NamedFunction",
-          "line": 43,
+          "line": 44,
           "owner": "SessionSecrets"
         },
         {
           "name": "persistRefreshRequest",
           "kind": "NamedFunction",
-          "line": 45,
+          "line": 46,
           "owner": "SessionSecrets"
         },
         {
           "name": "serialized",
           "kind": "Parameter",
-          "line": 45,
+          "line": 46,
           "owner": "SessionSecrets.persistRefreshRequest"
         },
         {
           "name": "authentikSnapshot",
           "kind": "NamedFunction",
-          "line": 53,
+          "line": 54,
           "owner": "SessionSecrets"
         },
         {
           "name": "persisted",
           "kind": "Property",
-          "line": 54,
+          "line": 55,
           "owner": "SessionSecrets.authentikSnapshot"
         },
         {
           "name": "serialized",
           "kind": "Property",
-          "line": 57,
+          "line": 58,
           "owner": "SessionSecrets.authentikSnapshot.persisted"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 58,
+          "line": 59,
           "owner": "SessionSecrets.authentikSnapshot.persisted"
         },
         {
           "name": "base",
-          "kind": "Property",
-          "line": 60,
-          "owner": "SessionSecrets.authentikSnapshot.persisted"
-        },
-        {
-          "name": "state",
           "kind": "Property",
           "line": 61,
           "owner": "SessionSecrets.authentikSnapshot.persisted"
         },
         {
+          "name": "state",
+          "kind": "Property",
+          "line": 62,
+          "owner": "SessionSecrets.authentikSnapshot.persisted"
+        },
+        {
           "name": "valid",
           "kind": "Property",
-          "line": 66,
+          "line": 67,
           "owner": "SessionSecrets.authentikSnapshot"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 66,
+          "line": 67,
           "owner": "SessionSecrets.authentikSnapshot.valid"
         },
         {
           "name": "replaceAuthentik",
           "kind": "NamedFunction",
-          "line": 71,
+          "line": 77,
           "owner": "SessionSecrets"
         },
         {
           "name": "baseUrl",
           "kind": "Parameter",
-          "line": 71,
+          "line": 77,
           "owner": "SessionSecrets.replaceAuthentik"
         },
         {
           "name": "stateJson",
           "kind": "Parameter",
-          "line": 71,
+          "line": 77,
           "owner": "SessionSecrets.replaceAuthentik"
         },
         {
           "name": "replaceAuthentikStateIfCurrent",
           "kind": "NamedFunction",
-          "line": 82,
+          "line": 88,
           "owner": "SessionSecrets"
         },
         {
           "name": "expectedGeneration",
           "kind": "Parameter",
-          "line": 82,
+          "line": 88,
           "owner": "SessionSecrets.replaceAuthentikStateIfCurrent"
         },
         {
           "name": "stateJson",
           "kind": "Parameter",
-          "line": 82,
+          "line": 88,
           "owner": "SessionSecrets.replaceAuthentikStateIfCurrent"
         },
         {
           "name": "snapshot",
           "kind": "Property",
-          "line": 84,
+          "line": 90,
           "owner": "SessionSecrets.replaceAuthentikStateIfCurrent"
         },
         {
           "name": "base",
           "kind": "Property",
-          "line": 85,
+          "line": 91,
           "owner": "SessionSecrets.replaceAuthentikStateIfCurrent"
         },
         {
           "name": "migratingLegacy",
           "kind": "Property",
-          "line": 87,
+          "line": 94,
           "owner": "SessionSecrets.replaceAuthentikStateIfCurrent"
+        },
+        {
+          "name": "markAuthentikRejectedIfCurrent",
+          "kind": "NamedFunction",
+          "line": 108,
+          "owner": "SessionSecrets"
+        },
+        {
+          "name": "expectedGeneration",
+          "kind": "Parameter",
+          "line": 108,
+          "owner": "SessionSecrets.markAuthentikRejectedIfCurrent"
+        },
+        {
+          "name": "snapshot",
+          "kind": "Property",
+          "line": 110,
+          "owner": "SessionSecrets.markAuthentikRejectedIfCurrent"
+        },
+        {
+          "name": "base",
+          "kind": "Property",
+          "line": 111,
+          "owner": "SessionSecrets.markAuthentikRejectedIfCurrent"
+        },
+        {
+          "name": "state",
+          "kind": "Property",
+          "line": 112,
+          "owner": "SessionSecrets.markAuthentikRejectedIfCurrent"
         },
         {
           "name": "clearAuthentik",
           "kind": "NamedFunction",
-          "line": 96,
+          "line": 122,
           "owner": "SessionSecrets"
         },
         {
           "name": "persistAuthentikRecord",
           "kind": "NamedFunction",
-          "line": 104,
+          "line": 130,
           "owner": "SessionSecrets"
         },
         {
           "name": "serialized",
           "kind": "Parameter",
-          "line": 104,
+          "line": 130,
           "owner": "SessionSecrets.persistAuthentikRecord"
         },
         {
           "name": "clearLegacyAuthentik",
           "kind": "NamedFunction",
-          "line": 113,
+          "line": 139,
           "owner": "SessionSecrets"
         },
         {
           "name": "activeInvitationJson",
           "kind": "Property",
-          "line": 119,
+          "line": 145,
           "owner": "SessionSecrets"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 121,
+          "line": 147,
           "owner": "SessionSecrets.activeInvitationJson"
         },
         {
           "name": "relationshipJson",
           "kind": "Property",
-          "line": 124,
+          "line": 150,
           "owner": "SessionSecrets"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 126,
+          "line": 152,
           "owner": "SessionSecrets.relationshipJson"
         },
         {
           "name": "pendingInvitationCode",
           "kind": "Property",
-          "line": 129,
+          "line": 155,
           "owner": "SessionSecrets"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 131,
+          "line": 157,
           "owner": "SessionSecrets.pendingInvitationCode"
         },
         {
           "name": "gatewayCredentials",
           "kind": "Property",
-          "line": 133,
+          "line": 159,
           "owner": "SessionSecrets"
         },
         {
           "name": "user",
           "kind": "Property",
-          "line": 135,
+          "line": 161,
           "owner": "SessionSecrets.gatewayCredentials"
         },
         {
           "name": "password",
           "kind": "Property",
-          "line": 136,
+          "line": 162,
           "owner": "SessionSecrets.gatewayCredentials"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 139,
+          "line": 165,
           "owner": "SessionSecrets.gatewayCredentials"
         },
         {
           "name": "clearAccountSecrets",
           "kind": "NamedFunction",
-          "line": 145,
+          "line": 171,
           "owner": "SessionSecrets"
         },
         {
           "name": "AuthentikSecretSnapshot",
           "kind": "Class",
-          "line": 156,
+          "line": 182,
           "owner": "SessionSecrets"
         },
         {
           "name": "AuthentikSecretSnapshot",
           "kind": "PrimaryConstructor",
-          "line": 156,
+          "line": 182,
           "owner": "SessionSecrets.AuthentikSecretSnapshot"
         },
         {
           "name": "generation",
           "kind": "Parameter",
-          "line": 157,
+          "line": 183,
           "owner": "SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot"
         },
         {
           "name": "baseUrl",
           "kind": "Parameter",
-          "line": 158,
+          "line": 184,
           "owner": "SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot"
         },
         {
           "name": "stateJson",
           "kind": "Parameter",
-          "line": 159,
+          "line": 185,
+          "owner": "SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot"
+        },
+        {
+          "name": "reauthenticationRequired",
+          "kind": "Parameter",
+          "line": 186,
           "owner": "SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot"
         },
         {
           "name": "PersistedAuthentikSession",
           "kind": "Class",
-          "line": 162,
+          "line": 189,
           "owner": "SessionSecrets"
         },
         {
           "name": "PersistedAuthentikSession",
           "kind": "PrimaryConstructor",
-          "line": 162,
+          "line": 189,
           "owner": "SessionSecrets.PersistedAuthentikSession"
         },
         {
           "name": "baseUrl",
           "kind": "Parameter",
-          "line": 162,
+          "line": 190,
           "owner": "SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession"
         },
         {
           "name": "stateJson",
           "kind": "Parameter",
-          "line": 162,
+          "line": 191,
+          "owner": "SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession"
+        },
+        {
+          "name": "reauthenticationRequired",
+          "kind": "Parameter",
+          "line": 192,
           "owner": "SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession"
         },
         {
           "name": "Companion",
           "kind": "ObjectDeclaration",
-          "line": 164,
+          "line": 195,
           "owner": "SessionSecrets"
         },
         {
           "name": "ACCESS",
           "kind": "Property",
-          "line": 165,
+          "line": 196,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "REFRESH",
           "kind": "Property",
-          "line": 166,
+          "line": 197,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "REFRESH_REQUEST",
           "kind": "Property",
-          "line": 167,
+          "line": 198,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "AUTHENTIK_SESSION",
           "kind": "Property",
-          "line": 168,
+          "line": 199,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "AUTHENTIK_STATE",
           "kind": "Property",
-          "line": 169,
+          "line": 200,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "AUTHENTIK_BASE_URL",
           "kind": "Property",
-          "line": 170,
+          "line": 201,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "ACTIVE_INVITATION",
           "kind": "Property",
-          "line": 171,
+          "line": 202,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "RELATIONSHIP",
           "kind": "Property",
-          "line": 172,
+          "line": 203,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "PENDING_INVITATION",
           "kind": "Property",
-          "line": 173,
+          "line": 204,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "GATEWAY_USER",
           "kind": "Property",
-          "line": 174,
+          "line": 205,
           "owner": "SessionSecrets.Companion"
         },
         {
           "name": "GATEWAY_PASSWORD",
           "kind": "Property",
-          "line": 175,
+          "line": 206,
           "owner": "SessionSecrets.Companion"
         }
       ]
@@ -30764,9 +30812,9 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt",
       "role": "Identity and security",
-      "bytes": 12221,
-      "sha256": "f92311236bed0d7b21d6230fa4dc651dca09e2d8a53bfbd8639acd1c4055c376",
-      "lines": 257,
+      "bytes": 13263,
+      "sha256": "3fefb9b69b1bb8c6402c039fcce32c784814494767d501494583ffc0dbda6ca7",
+      "lines": 280,
       "symbols": [
         {
           "name": "AuthentikAuthorizationException",
@@ -31167,145 +31215,181 @@
         {
           "name": "state",
           "kind": "Property",
-          "line": 199,
+          "line": 202,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>"
         },
         {
           "name": "accessToken",
           "kind": "Property",
-          "line": 200,
+          "line": 203,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 200,
+          "line": 204,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken"
         },
         {
           "name": "continuation",
           "kind": "Parameter",
-          "line": 200,
+          "line": 204,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 204,
+          "line": 208,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken.<anonymous>"
         },
         {
           "name": "accessToken",
           "kind": "Parameter",
-          "line": 204,
+          "line": 208,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken.<anonymous>.<anonymous>"
         },
         {
           "name": "_",
           "kind": "Parameter",
-          "line": 204,
+          "line": 208,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken.<anonymous>.<anonymous>"
         },
         {
           "name": "failure",
           "kind": "Parameter",
-          "line": 204,
+          "line": 208,
           "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken.<anonymous>.<anonymous>"
+        },
+        {
+          "name": "failure",
+          "kind": "Parameter",
+          "line": 223,
+          "owner": "AuthentikAuthManager.freshAccessTokenFor.<anonymous>.accessToken"
+        },
+        {
+          "name": "rememberDefinitiveRejection",
+          "kind": "NamedFunction",
+          "line": 234,
+          "owner": "AuthentikAuthManager"
+        },
+        {
+          "name": "generation",
+          "kind": "Parameter",
+          "line": 235,
+          "owner": "AuthentikAuthManager.rememberDefinitiveRejection"
+        },
+        {
+          "name": "failure",
+          "kind": "Parameter",
+          "line": 236,
+          "owner": "AuthentikAuthManager.rememberDefinitiveRejection"
+        },
+        {
+          "name": "stale",
+          "kind": "Parameter",
+          "line": 240,
+          "owner": "AuthentikAuthManager.rememberDefinitiveRejection"
+        },
+        {
+          "name": "storageFailure",
+          "kind": "Parameter",
+          "line": 242,
+          "owner": "AuthentikAuthManager.rememberDefinitiveRejection"
         },
         {
           "name": "clear",
           "kind": "NamedFunction",
-          "line": 227,
+          "line": 250,
           "owner": "AuthentikAuthManager"
         },
         {
           "name": "readState",
           "kind": "NamedFunction",
-          "line": 229,
+          "line": 252,
           "owner": "AuthentikAuthManager"
         },
         {
           "name": "serialized",
           "kind": "Parameter",
-          "line": 229,
+          "line": 252,
           "owner": "AuthentikAuthManager.readState"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 229,
+          "line": 252,
           "owner": "AuthentikAuthManager.readState"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 230,
+          "line": 253,
           "owner": "AuthentikAuthManager.readState.<anonymous>"
         },
         {
           "name": "canonicalIssuer",
           "kind": "NamedFunction",
-          "line": 233,
+          "line": 256,
           "owner": "AuthentikAuthManager"
         },
         {
           "name": "raw",
           "kind": "Parameter",
-          "line": 233,
+          "line": 256,
           "owner": "AuthentikAuthManager.canonicalIssuer"
         },
         {
           "name": "parsed",
           "kind": "Property",
-          "line": 234,
+          "line": 257,
           "owner": "AuthentikAuthManager.canonicalIssuer"
         },
         {
           "name": "canonicalDiscoveryUrl",
           "kind": "NamedFunction",
-          "line": 240,
+          "line": 263,
           "owner": "AuthentikAuthManager"
         },
         {
           "name": "raw",
           "kind": "Parameter",
-          "line": 240,
+          "line": 263,
           "owner": "AuthentikAuthManager.canonicalDiscoveryUrl"
         },
         {
           "name": "canonicalIssuer",
           "kind": "Parameter",
-          "line": 240,
+          "line": 263,
           "owner": "AuthentikAuthManager.canonicalDiscoveryUrl"
         },
         {
           "name": "expected",
           "kind": "Property",
-          "line": 241,
+          "line": 264,
           "owner": "AuthentikAuthManager.canonicalDiscoveryUrl"
         },
         {
           "name": "parsed",
           "kind": "Property",
-          "line": 242,
+          "line": 265,
           "owner": "AuthentikAuthManager.canonicalDiscoveryUrl"
         },
         {
           "name": "canonicalBaseUrl",
           "kind": "NamedFunction",
-          "line": 250,
+          "line": 273,
           "owner": "AuthentikAuthManager"
         },
         {
           "name": "raw",
           "kind": "Parameter",
-          "line": 250,
+          "line": 273,
           "owner": "AuthentikAuthManager.canonicalBaseUrl"
         },
         {
           "name": "normalized",
           "kind": "Property",
-          "line": 251,
+          "line": 274,
           "owner": "AuthentikAuthManager.canonicalBaseUrl"
         }
       ]
@@ -66608,9 +66692,9 @@
     {
       "path": "apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt",
       "role": "Automated regression",
-      "bytes": 13684,
-      "sha256": "ec336914969dd148a331a0b3701f97e652e9d98a6b01e1bdfaba01ef85a77a6c",
-      "lines": 279,
+      "bytes": 16073,
+      "sha256": "68d2eb4bbdaeb208b024723fd7ceae3aaabac8cf83050ebde98112144257f562",
+      "lines": 322,
       "symbols": [
         {
           "name": "SessionSecretsTest",
@@ -67033,135 +67117,225 @@
           "owner": "SessionSecretsTest.old account refresh cannot overwrite a newer account on the same server"
         },
         {
+          "name": "definitively rejected provider credentials stay blocked across restart",
+          "kind": "NamedFunction",
+          "line": 241,
+          "owner": "SessionSecretsTest"
+        },
+        {
+          "name": "storage",
+          "kind": "Property",
+          "line": 242,
+          "owner": "SessionSecretsTest.definitively rejected provider credentials stay blocked across restart"
+        },
+        {
+          "name": "secrets",
+          "kind": "Property",
+          "line": 243,
+          "owner": "SessionSecretsTest.definitively rejected provider credentials stay blocked across restart"
+        },
+        {
+          "name": "generation",
+          "kind": "Property",
+          "line": 245,
+          "owner": "SessionSecretsTest.definitively rejected provider credentials stay blocked across restart"
+        },
+        {
+          "name": "restarted",
+          "kind": "Property",
+          "line": 247,
+          "owner": "SessionSecretsTest.definitively rejected provider credentials stay blocked across restart"
+        },
+        {
+          "name": "snapshot",
+          "kind": "Property",
+          "line": 248,
+          "owner": "SessionSecretsTest.definitively rejected provider credentials stay blocked across restart"
+        },
+        {
+          "name": "new provider login clears rejection and late old rejection cannot poison replacement",
+          "kind": "NamedFunction",
+          "line": 256,
+          "owner": "SessionSecretsTest"
+        },
+        {
+          "name": "secrets",
+          "kind": "Property",
+          "line": 257,
+          "owner": "SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement"
+        },
+        {
+          "name": "old",
+          "kind": "Property",
+          "line": 259,
+          "owner": "SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement"
+        },
+        {
+          "name": "current",
+          "kind": "Property",
+          "line": 263,
+          "owner": "SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement"
+        },
+        {
+          "name": "failed rejection-marker commit blocks replay and retries durable write",
+          "kind": "NamedFunction",
+          "line": 270,
+          "owner": "SessionSecretsTest"
+        },
+        {
+          "name": "storage",
+          "kind": "Property",
+          "line": 271,
+          "owner": "SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write"
+        },
+        {
+          "name": "secrets",
+          "kind": "Property",
+          "line": 272,
+          "owner": "SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write"
+        },
+        {
+          "name": "generation",
+          "kind": "Property",
+          "line": 274,
+          "owner": "SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 276,
+          "owner": "SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write"
+        },
+        {
           "name": "InMemorySecretStore",
           "kind": "Class",
-          "line": 240,
+          "line": 283,
           "owner": "SessionSecretsTest"
         },
         {
           "name": "values",
           "kind": "Property",
-          "line": 241,
+          "line": 284,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "durableValues",
           "kind": "Property",
-          "line": 242,
+          "line": 285,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "failNextKey",
           "kind": "Property",
-          "line": 243,
+          "line": 286,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "failAfterMemoryNextKey",
           "kind": "Property",
-          "line": 244,
+          "line": 287,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "unreadableKeys",
           "kind": "Property",
-          "line": 245,
+          "line": 288,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "writeAttempts",
           "kind": "Property",
-          "line": 246,
+          "line": 289,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "durableString",
           "kind": "NamedFunction",
-          "line": 249,
+          "line": 292,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 249,
+          "line": 292,
           "owner": "SessionSecretsTest.InMemorySecretStore.durableString"
         },
         {
           "name": "contains",
           "kind": "NamedFunction",
-          "line": 251,
+          "line": 294,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 251,
+          "line": 294,
           "owner": "SessionSecretsTest.InMemorySecretStore.contains"
         },
         {
           "name": "putString",
           "kind": "NamedFunction",
-          "line": 252,
+          "line": 295,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 252,
+          "line": 295,
           "owner": "SessionSecretsTest.InMemorySecretStore.putString"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 252,
+          "line": 295,
           "owner": "SessionSecretsTest.InMemorySecretStore.putString"
         },
         {
           "name": "getString",
           "kind": "NamedFunction",
-          "line": 253,
+          "line": 296,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 253,
+          "line": 296,
           "owner": "SessionSecretsTest.InMemorySecretStore.getString"
         },
         {
           "name": "putBytes",
           "kind": "NamedFunction",
-          "line": 254,
+          "line": 297,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 254,
+          "line": 297,
           "owner": "SessionSecretsTest.InMemorySecretStore.putBytes"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 254,
+          "line": 297,
           "owner": "SessionSecretsTest.InMemorySecretStore.putBytes"
         },
         {
           "name": "getBytes",
           "kind": "NamedFunction",
-          "line": 270,
+          "line": 313,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 270,
+          "line": 313,
           "owner": "SessionSecretsTest.InMemorySecretStore.getBytes"
         },
         {
           "name": "clear",
           "kind": "NamedFunction",
-          "line": 272,
+          "line": 315,
           "owner": "SessionSecretsTest.InMemorySecretStore"
         }
       ]
@@ -78380,9 +78554,9 @@
     {
       "path": "apps/web/src/__tests__/session.test.ts",
       "role": "Automated regression",
-      "bytes": 16546,
-      "sha256": "ded5007366ab2fa7dd797dd375c3ef2cf4d8e562db03cb1143890111a7e72228",
-      "lines": 386,
+      "bytes": 17432,
+      "sha256": "c1f336c2e7b74bc18a391df0c45151aecaf518d25f388cf036b3c4fbf51ca4f8",
+      "lines": 404,
       "symbols": [
         {
           "name": "ORIGIN",
@@ -79069,57 +79243,87 @@
           "owner": ""
         },
         {
-          "name": "proxy",
-          "kind": "VariableDeclaration",
-          "line": 345,
-          "owner": ""
-        },
-        {
           "name": "{ session, onEnded }",
           "kind": "VariableDeclaration",
           "line": 346,
           "owner": ""
         },
         {
-          "name": "{ session }",
+          "name": "resume",
           "kind": "VariableDeclaration",
-          "line": 355,
+          "line": 347,
+          "owner": ""
+        },
+        {
+          "name": "suspended",
+          "kind": "VariableDeclaration",
+          "line": 348,
+          "owner": ""
+        },
+        {
+          "name": "resolve",
+          "kind": "Parameter",
+          "line": 348,
+          "owner": "suspended"
+        },
+        {
+          "name": "timeout",
+          "kind": "VariableDeclaration",
+          "line": 349,
+          "owner": ""
+        },
+        {
+          "name": "proxy",
+          "kind": "VariableDeclaration",
+          "line": 363,
           "owner": ""
         },
         {
           "name": "{ session, onEnded }",
           "kind": "VariableDeclaration",
-          "line": 366,
+          "line": 364,
+          "owner": ""
+        },
+        {
+          "name": "{ session }",
+          "kind": "VariableDeclaration",
+          "line": 373,
+          "owner": ""
+        },
+        {
+          "name": "{ session, onEnded }",
+          "kind": "VariableDeclaration",
+          "line": 384,
           "owner": ""
         },
         {
           "name": "_",
           "kind": "Parameter",
-          "line": 376,
+          "line": 394,
           "owner": ""
         },
         {
           "name": "answer",
           "kind": "Parameter",
-          "line": 376,
+          "line": 394,
           "owner": ""
         },
         {
           "name": "{ session, onEnded }",
           "kind": "VariableDeclaration",
-          "line": 378,
+          "line": 396,
           "owner": ""
         },
         {
           "name": "failure",
           "kind": "VariableDeclaration",
-          "line": 380,
+          "line": 398,
           "owner": ""
         },
         {
           "name": "error",
           "kind": "Parameter",
-          "line": 380,
+          "line": 398,
           "owner": "failure"
         }
       ]
@@ -94118,9 +94322,9 @@
     {
       "path": "apps/web/src/session.ts",
       "role": "Web application",
-      "bytes": 9939,
-      "sha256": "a3f7045db5bec8f93122668da25586d75f8da48c6ec07a0ffab4c4e7ec35d3f9",
-      "lines": 245,
+      "bytes": 10655,
+      "sha256": "cf2008e56c553d6e950a7373a4f3cca9c0d54cbd288bc177345f373edf76b4cc",
+      "lines": 256,
       "symbols": [
         {
           "name": "RESERVE_MS",
@@ -94247,6 +94451,12 @@
           "kind": "Parameter",
           "line": 66,
           "owner": "oneTabAtATime"
+        },
+        {
+          "name": "exclusive",
+          "kind": "Parameter",
+          "line": 66,
+          "owner": "oneTabAtATime.work"
         },
         {
           "name": "locks",
@@ -94465,6 +94675,12 @@
           "owner": "Session.renew"
         },
         {
+          "name": "exclusive",
+          "kind": "Parameter",
+          "line": 155,
+          "owner": "Session.renew.renewal"
+        },
+        {
           "name": "renewStored",
           "kind": "MethodDeclaration",
           "line": 162,
@@ -94483,6 +94699,12 @@
           "owner": "Session.renewStored"
         },
         {
+          "name": "exclusive",
+          "kind": "Parameter",
+          "line": 162,
+          "owner": "Session.renewStored"
+        },
+        {
           "name": "stored",
           "kind": "VariableDeclaration",
           "line": 164,
@@ -94491,175 +94713,175 @@
         {
           "name": "renewed",
           "kind": "VariableDeclaration",
-          "line": 173,
+          "line": 177,
           "owner": "Session.renewStored"
         },
         {
           "name": "previous",
           "kind": "Parameter",
-          "line": 173,
+          "line": 177,
           "owner": "Session.renewStored.renewed"
         },
         {
           "name": "next",
           "kind": "Parameter",
-          "line": 173,
+          "line": 177,
           "owner": "Session.renewStored.renewed"
         },
         {
           "name": "error",
           "kind": "VariableDeclaration",
-          "line": 178,
+          "line": 185,
           "owner": "Session.renewStored"
         },
         {
           "name": "ended",
           "kind": "VariableDeclaration",
-          "line": 181,
+          "line": 188,
           "owner": "Session.renewStored"
         },
         {
           "name": "trade",
           "kind": "MethodDeclaration",
-          "line": 189,
+          "line": 196,
           "owner": "Session"
         },
         {
           "name": "tokens",
           "kind": "Parameter",
-          "line": 189,
+          "line": 196,
           "owner": "Session.trade"
         },
         {
           "name": "keep",
           "kind": "Parameter",
-          "line": 189,
+          "line": 196,
           "owner": "Session.trade"
         },
         {
           "name": "signal",
           "kind": "Parameter",
-          "line": 189,
+          "line": 196,
           "owner": "Session.trade"
         },
         {
           "name": "provider",
           "kind": "VariableDeclaration",
-          "line": 190,
+          "line": 201,
           "owner": "Session.trade"
         },
         {
           "name": "answer",
           "kind": "VariableDeclaration",
-          "line": 193,
+          "line": 204,
           "owner": "Session.trade"
         },
         {
           "name": "renewed",
           "kind": "VariableDeclaration",
-          "line": 201,
+          "line": 212,
           "owner": "Session.trade"
         },
         {
           "name": "take",
           "kind": "MethodDeclaration",
-          "line": 207,
+          "line": 218,
           "owner": "Session"
         },
         {
           "name": "own",
           "kind": "Parameter",
-          "line": 207,
+          "line": 218,
           "owner": "Session.take"
         },
         {
           "name": "stored",
           "kind": "VariableDeclaration",
-          "line": 209,
+          "line": 220,
           "owner": "Session.take"
         },
         {
           "name": "revoke",
           "kind": "MethodDeclaration",
-          "line": 215,
+          "line": 226,
           "owner": "Session"
         },
         {
           "name": "tokens",
           "kind": "Parameter",
-          "line": 215,
+          "line": 226,
           "owner": "Session.revoke"
         },
         {
           "name": "{ refreshToken, ...credentials }",
           "kind": "VariableDeclaration",
-          "line": 216,
+          "line": 227,
           "owner": "Session.revoke"
         },
         {
           "name": "isSameSession",
           "kind": "MethodDeclaration",
-          "line": 220,
+          "line": 231,
           "owner": "Session"
         },
         {
           "name": "stored",
           "kind": "Parameter",
-          "line": 220,
+          "line": 231,
           "owner": "Session.isSameSession"
         },
         {
           "name": "own",
           "kind": "Parameter",
-          "line": 220,
+          "line": 231,
           "owner": "Session.isSameSession"
         },
         {
           "name": "giveWay",
           "kind": "MethodDeclaration",
-          "line": 224,
+          "line": 235,
           "owner": "Session"
         },
         {
           "name": "send",
           "kind": "MethodDeclaration",
-          "line": 230,
+          "line": 241,
           "owner": "Session"
         },
         {
           "name": "path",
           "kind": "Parameter",
-          "line": 231,
+          "line": 242,
           "owner": "Session.send"
         },
         {
           "name": "{ method = 'GET', body, keepalive = false }",
           "kind": "Parameter",
-          "line": 232,
+          "line": 243,
           "owner": "Session.send"
         },
         {
           "name": "{ accessToken, oidc }",
           "kind": "Parameter",
-          "line": 233,
+          "line": 244,
           "owner": "Session.send"
         },
         {
           "name": "signal",
           "kind": "Parameter",
-          "line": 234,
+          "line": 245,
           "owner": "Session.send"
         },
         {
           "name": "url",
           "kind": "VariableDeclaration",
-          "line": 236,
+          "line": 247,
           "owner": "Session.send"
         },
         {
           "name": "headers",
           "kind": "VariableDeclaration",
-          "line": 238,
+          "line": 249,
           "owner": "Session.send"
         }
       ]
@@ -100119,9 +100341,9 @@
     {
       "path": "docs/TIP_QUALITY.md",
       "role": "Documentation or project configuration",
-      "bytes": 17820,
-      "sha256": "a2a00f99f091b108ac8284714e590276fdf4f8c01705c6bb70fcf42ea9f9ca03",
-      "lines": 134,
+      "bytes": 18680,
+      "sha256": "09de335e6f385478dbf5eff5e8604646a42abf66bf810878240410f45d377975",
+      "lines": 139,
       "symbols": []
     },
     {
@@ -100135,8 +100357,8 @@
     {
       "path": "docs/partner-tips.seed.json",
       "role": "Documentation or project configuration",
-      "bytes": 124049,
-      "sha256": "aa659205791b79210e44526ca8aa0a146b7cb6dbd5c4e11f47a3339cc133ebf1",
+      "bytes": 124107,
+      "sha256": "2cff588eb7c080fd92a875478e09df7b5f0e52678359b379754eb1005efccec3",
       "lines": 2613,
       "symbols": []
     },
@@ -109434,9 +109656,9 @@
     {
       "path": "services/api/src/common/database/database-coordination.ts",
       "role": "API: common",
-      "bytes": 4173,
-      "sha256": "661adb7809e36a3b8e4937017aa25f7dd47842f98264c9cb13a9528abf8b1f87",
-      "lines": 120,
+      "bytes": 4328,
+      "sha256": "ee744c1ad928ac2138f1b1013628b206084cc1a480dc5cbfac6e41372d7569c1",
+      "lines": 124,
       "symbols": [
         {
           "name": "SERVER_STATE_ID",
@@ -109561,67 +109783,67 @@
         {
           "name": "lockUserAuthentication",
           "kind": "FunctionDeclaration",
-          "line": 69,
+          "line": 73,
           "owner": ""
         },
         {
           "name": "database",
           "kind": "Parameter",
-          "line": 70,
+          "line": 74,
           "owner": "lockUserAuthentication"
         },
         {
           "name": "userId",
           "kind": "Parameter",
-          "line": 71,
+          "line": 75,
           "owner": "lockUserAuthentication"
         },
         {
           "name": "lockMembership",
           "kind": "FunctionDeclaration",
-          "line": 81,
+          "line": 85,
           "owner": ""
         },
         {
           "name": "database",
           "kind": "Parameter",
-          "line": 82,
+          "line": 86,
           "owner": "lockMembership"
         },
         {
           "name": "membershipId",
           "kind": "Parameter",
-          "line": 83,
+          "line": 87,
           "owner": "lockMembership"
         },
         {
           "name": "userId",
           "kind": "Parameter",
-          "line": 84,
+          "line": 88,
           "owner": "lockMembership"
         },
         {
           "name": "assertCurrentTrackerMembership",
           "kind": "FunctionDeclaration",
-          "line": 100,
+          "line": 104,
           "owner": ""
         },
         {
           "name": "database",
           "kind": "Parameter",
-          "line": 101,
+          "line": 105,
           "owner": "assertCurrentTrackerMembership"
         },
         {
           "name": "user",
           "kind": "Parameter",
-          "line": 102,
+          "line": 106,
           "owner": "assertCurrentTrackerMembership"
         },
         {
           "name": "membership",
           "kind": "VariableDeclaration",
-          "line": 105,
+          "line": 109,
           "owner": "assertCurrentTrackerMembership"
         }
       ]
@@ -111714,9 +111936,9 @@
     {
       "path": "services/api/src/data-management/account-lifecycle.controller.ts",
       "role": "API: data-management",
-      "bytes": 6628,
-      "sha256": "07da70a7e707d12ddefd8909a3923fa489dbc832abb43baaacb2a0e94b471a29",
-      "lines": 132,
+      "bytes": 6622,
+      "sha256": "a779e334fc954b433d63e1550e7fdbeb99e7d8d1f3716d0296199739cd95d764",
+      "lines": 131,
       "symbols": [
         {
           "name": "LifecycleIdentityDto",
@@ -111865,86 +112087,227 @@
         {
           "name": "linked",
           "kind": "VariableDeclaration",
-          "line": 77,
+          "line": 79,
           "owner": "AccountLifecycleService.delete"
         },
         {
           "name": "account",
           "kind": "VariableDeclaration",
-          "line": 82,
+          "line": 84,
           "owner": "AccountLifecycleService.delete"
         },
         {
           "name": "initial",
           "kind": "VariableDeclaration",
-          "line": 85,
+          "line": 87,
           "owner": "AccountLifecycleService.delete"
         },
         {
           "name": "householdDeleted",
           "kind": "VariableDeclaration",
-          "line": 86,
+          "line": 88,
           "owner": "AccountLifecycleService.delete"
         },
         {
           "name": "membership",
           "kind": "VariableDeclaration",
-          "line": 89,
+          "line": 91,
           "owner": "AccountLifecycleService.delete"
         },
         {
           "name": "members",
           "kind": "VariableDeclaration",
-          "line": 96,
+          "line": 97,
           "owner": "AccountLifecycleService.delete"
         },
         {
           "name": "AccountLifecycleController",
           "kind": "ClassDeclaration",
-          "line": 117,
+          "line": 116,
           "owner": ""
         },
         {
           "name": "lifecycle",
           "kind": "Parameter",
-          "line": 118,
+          "line": 117,
           "owner": "AccountLifecycleController"
         },
         {
           "name": "preview",
           "kind": "MethodDeclaration",
-          "line": 121,
+          "line": 120,
           "owner": "AccountLifecycleController"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 121,
+          "line": 120,
           "owner": "AccountLifecycleController.preview"
         },
         {
           "name": "dto",
           "kind": "Parameter",
-          "line": 121,
+          "line": 120,
           "owner": "AccountLifecycleController.preview"
         },
         {
           "name": "delete",
           "kind": "MethodDeclaration",
-          "line": 127,
+          "line": 126,
           "owner": "AccountLifecycleController"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 127,
+          "line": 126,
           "owner": "AccountLifecycleController.delete"
         },
         {
           "name": "dto",
           "kind": "Parameter",
-          "line": 127,
+          "line": 126,
           "owner": "AccountLifecycleController.delete"
+        }
+      ]
+    },
+    {
+      "path": "services/api/src/data-management/account-lock-order.spec.ts",
+      "role": "Automated regression",
+      "bytes": 3747,
+      "sha256": "21908480f0c5216f0db3f8581b9a20c1465b6cbff1abbdb8db6197a26c6e5a72",
+      "lines": 66,
+      "symbols": [
+        {
+          "name": "tracker",
+          "kind": "VariableDeclaration",
+          "line": 7,
+          "owner": ""
+        },
+        {
+          "name": "stopBeforeWrite",
+          "kind": "VariableDeclaration",
+          "line": 13,
+          "owner": ""
+        },
+        {
+          "name": "fixture",
+          "kind": "FunctionDeclaration",
+          "line": 15,
+          "owner": ""
+        },
+        {
+          "name": "stopAfter",
+          "kind": "Parameter",
+          "line": 15,
+          "owner": "fixture"
+        },
+        {
+          "name": "locks",
+          "kind": "VariableDeclaration",
+          "line": 16,
+          "owner": "fixture"
+        },
+        {
+          "name": "membership",
+          "kind": "VariableDeclaration",
+          "line": 17,
+          "owner": "fixture"
+        },
+        {
+          "name": "tx",
+          "kind": "VariableDeclaration",
+          "line": 18,
+          "owner": "fixture"
+        },
+        {
+          "name": "query",
+          "kind": "Parameter",
+          "line": 19,
+          "owner": "fixture.tx"
+        },
+        {
+          "name": "args",
+          "kind": "Parameter",
+          "line": 19,
+          "owner": "fixture.tx"
+        },
+        {
+          "name": "sql",
+          "kind": "VariableDeclaration",
+          "line": 20,
+          "owner": "fixture.tx"
+        },
+        {
+          "name": "key",
+          "kind": "VariableDeclaration",
+          "line": 21,
+          "owner": "fixture.tx"
+        },
+        {
+          "name": "name",
+          "kind": "VariableDeclaration",
+          "line": 22,
+          "owner": "fixture.tx"
+        },
+        {
+          "name": "prisma",
+          "kind": "VariableDeclaration",
+          "line": 32,
+          "owner": "fixture"
+        },
+        {
+          "name": "operation",
+          "kind": "Parameter",
+          "line": 33,
+          "owner": "fixture.prisma"
+        },
+        {
+          "name": "client",
+          "kind": "Parameter",
+          "line": 33,
+          "owner": "fixture.prisma.operation"
+        },
+        {
+          "name": "{ locks, prisma }",
+          "kind": "VariableDeclaration",
+          "line": 44,
+          "owner": ""
+        },
+        {
+          "name": "auth",
+          "kind": "VariableDeclaration",
+          "line": 45,
+          "owner": ""
+        },
+        {
+          "name": "service",
+          "kind": "VariableDeclaration",
+          "line": 46,
+          "owner": ""
+        },
+        {
+          "name": "{ locks, prisma }",
+          "kind": "VariableDeclaration",
+          "line": 52,
+          "owner": ""
+        },
+        {
+          "name": "service",
+          "kind": "VariableDeclaration",
+          "line": 53,
+          "owner": ""
+        },
+        {
+          "name": "{ locks, prisma }",
+          "kind": "VariableDeclaration",
+          "line": 59,
+          "owner": ""
+        },
+        {
+          "name": "service",
+          "kind": "VariableDeclaration",
+          "line": 60,
+          "owner": ""
         }
       ]
     },
@@ -112596,9 +112959,9 @@
     {
       "path": "services/api/src/data-management/data-management.service.ts",
       "role": "API: data-management",
-      "bytes": 24496,
-      "sha256": "82aabb70ec3d36a3322d8582c22d4a45d9fa06ce376834150b72915927dc6af6",
-      "lines": 627,
+      "bytes": 24578,
+      "sha256": "f488d08655510641c5f7be8db0bc9950217849aff40a37d0606dcace4e7d8e44",
+      "lines": 628,
       "symbols": [
         {
           "name": "ImportPeriod",
@@ -112855,143 +113218,131 @@
         {
           "name": "membership",
           "kind": "VariableDeclaration",
-          "line": 264,
+          "line": 266,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "account",
           "kind": "VariableDeclaration",
-          "line": 271,
+          "line": 272,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "valid",
           "kind": "VariableDeclaration",
-          "line": 275,
+          "line": 276,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "linked",
           "kind": "VariableDeclaration",
-          "line": 282,
+          "line": 283,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "session",
           "kind": "VariableDeclaration",
-          "line": 290,
+          "line": 291,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "members",
           "kind": "VariableDeclaration",
-          "line": 304,
+          "line": 305,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "memberUserIds",
           "kind": "VariableDeclaration",
-          "line": 308,
+          "line": 309,
           "owner": "DataManagementService.deleteAccount"
         },
         {
           "name": "member",
           "kind": "Parameter",
-          "line": 308,
+          "line": 309,
           "owner": "DataManagementService.deleteAccount.memberUserIds"
         },
         {
           "name": "buildBundle",
           "kind": "MethodDeclaration",
-          "line": 337,
+          "line": 338,
           "owner": "DataManagementService"
         },
         {
           "name": "user",
           "kind": "Parameter",
-          "line": 337,
+          "line": 338,
           "owner": "DataManagementService.buildBundle"
         },
         {
           "name": "[account, profile, periods, logs, sharing, care]",
           "kind": "VariableDeclaration",
-          "line": 338,
+          "line": 339,
           "owner": "DataManagementService.buildBundle"
         },
         {
           "name": "period",
           "kind": "Parameter",
-          "line": 359,
+          "line": 360,
           "owner": "DataManagementService.buildBundle"
         },
         {
           "name": "log",
           "kind": "Parameter",
-          "line": 368,
+          "line": 369,
           "owner": "DataManagementService.buildBundle"
         },
         {
           "name": "importPreview",
           "kind": "MethodDeclaration",
-          "line": 372,
+          "line": 373,
           "owner": "DataManagementService"
         },
         {
           "name": "periods",
-          "kind": "Parameter",
-          "line": 373,
-          "owner": "DataManagementService.importPreview"
-        },
-        {
-          "name": "dailyLogs",
           "kind": "Parameter",
           "line": 374,
           "owner": "DataManagementService.importPreview"
         },
         {
-          "name": "periodPlan",
+          "name": "dailyLogs",
           "kind": "Parameter",
           "line": 375,
           "owner": "DataManagementService.importPreview"
         },
         {
-          "name": "logPlan",
+          "name": "periodPlan",
           "kind": "Parameter",
           "line": 376,
           "owner": "DataManagementService.importPreview"
         },
         {
+          "name": "logPlan",
+          "kind": "Parameter",
+          "line": 377,
+          "owner": "DataManagementService.importPreview"
+        },
+        {
           "name": "planPeriodImport",
           "kind": "MethodDeclaration",
-          "line": 393,
+          "line": 394,
           "owner": "DataManagementService"
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 394,
+          "line": 395,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
           "name": "stored",
           "kind": "Parameter",
-          "line": 395,
+          "line": 396,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
           "name": "knownIds",
-          "kind": "VariableDeclaration",
-          "line": 397,
-          "owner": "DataManagementService.planPeriodImport"
-        },
-        {
-          "name": "item",
-          "kind": "Parameter",
-          "line": 397,
-          "owner": "DataManagementService.planPeriodImport.knownIds"
-        },
-        {
-          "name": "active",
           "kind": "VariableDeclaration",
           "line": 398,
           "owner": "DataManagementService.planPeriodImport"
@@ -112999,8 +113350,14 @@
         {
           "name": "item",
           "kind": "Parameter",
+          "line": 398,
+          "owner": "DataManagementService.planPeriodImport.knownIds"
+        },
+        {
+          "name": "active",
+          "kind": "VariableDeclaration",
           "line": 399,
-          "owner": "DataManagementService.planPeriodImport.active"
+          "owner": "DataManagementService.planPeriodImport"
         },
         {
           "name": "item",
@@ -113009,91 +113366,85 @@
           "owner": "DataManagementService.planPeriodImport.active"
         },
         {
-          "name": "knownStarts",
-          "kind": "VariableDeclaration",
-          "line": 404,
-          "owner": "DataManagementService.planPeriodImport"
-        },
-        {
           "name": "item",
           "kind": "Parameter",
-          "line": 404,
-          "owner": "DataManagementService.planPeriodImport.knownStarts"
+          "line": 401,
+          "owner": "DataManagementService.planPeriodImport.active"
         },
         {
-          "name": "incomingIds",
+          "name": "knownStarts",
           "kind": "VariableDeclaration",
           "line": 405,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
-          "name": "incomingStarts",
+          "name": "item",
+          "kind": "Parameter",
+          "line": 405,
+          "owner": "DataManagementService.planPeriodImport.knownStarts"
+        },
+        {
+          "name": "incomingIds",
           "kind": "VariableDeclaration",
           "line": 406,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
-          "name": "create",
+          "name": "incomingStarts",
           "kind": "VariableDeclaration",
           "line": 407,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
-          "name": "duplicates",
+          "name": "create",
           "kind": "VariableDeclaration",
           "line": 408,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
-          "name": "conflicts",
+          "name": "duplicates",
           "kind": "VariableDeclaration",
           "line": 409,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
+          "name": "conflicts",
+          "kind": "VariableDeclaration",
+          "line": 410,
+          "owner": "DataManagementService.planPeriodImport"
+        },
+        {
           "name": "period",
           "kind": "VariableDeclaration",
-          "line": 411,
+          "line": 412,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
           "name": "existing",
           "kind": "Parameter",
-          "line": 423,
+          "line": 424,
           "owner": "DataManagementService.planPeriodImport"
         },
         {
           "name": "planDailyLogImport",
           "kind": "MethodDeclaration",
-          "line": 436,
+          "line": 437,
           "owner": "DataManagementService"
         },
         {
           "name": "logs",
           "kind": "Parameter",
-          "line": 437,
+          "line": 438,
           "owner": "DataManagementService.planDailyLogImport"
         },
         {
           "name": "stored",
           "kind": "Parameter",
-          "line": 438,
+          "line": 439,
           "owner": "DataManagementService.planDailyLogImport"
         },
         {
           "name": "knownIds",
-          "kind": "VariableDeclaration",
-          "line": 440,
-          "owner": "DataManagementService.planDailyLogImport"
-        },
-        {
-          "name": "item",
-          "kind": "Parameter",
-          "line": 440,
-          "owner": "DataManagementService.planDailyLogImport.knownIds"
-        },
-        {
-          "name": "knownDates",
           "kind": "VariableDeclaration",
           "line": 441,
           "owner": "DataManagementService.planDailyLogImport"
@@ -113101,427 +113452,439 @@
         {
           "name": "item",
           "kind": "Parameter",
+          "line": 441,
+          "owner": "DataManagementService.planDailyLogImport.knownIds"
+        },
+        {
+          "name": "knownDates",
+          "kind": "VariableDeclaration",
           "line": 442,
+          "owner": "DataManagementService.planDailyLogImport"
+        },
+        {
+          "name": "item",
+          "kind": "Parameter",
+          "line": 443,
           "owner": "DataManagementService.planDailyLogImport.knownDates"
         },
         {
           "name": "create",
           "kind": "VariableDeclaration",
-          "line": 444,
+          "line": 445,
           "owner": "DataManagementService.planDailyLogImport"
         },
         {
           "name": "duplicates",
           "kind": "VariableDeclaration",
-          "line": 445,
+          "line": 446,
           "owner": "DataManagementService.planDailyLogImport"
         },
         {
           "name": "log",
           "kind": "VariableDeclaration",
-          "line": 446,
+          "line": 447,
           "owner": "DataManagementService.planDailyLogImport"
         },
         {
           "name": "periodRangesOverlap",
           "kind": "MethodDeclaration",
-          "line": 461,
+          "line": 462,
           "owner": "DataManagementService"
         },
         {
           "name": "left",
           "kind": "Parameter",
-          "line": 462,
+          "line": 463,
           "owner": "DataManagementService.periodRangesOverlap"
         },
         {
           "name": "right",
           "kind": "Parameter",
-          "line": 463,
+          "line": 464,
           "owner": "DataManagementService.periodRangesOverlap"
         },
         {
           "name": "parsePeriods",
           "kind": "MethodDeclaration",
-          "line": 471,
+          "line": 472,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 471,
+          "line": 472,
           "owner": "DataManagementService.parsePeriods"
         },
         {
           "name": "raw",
           "kind": "Parameter",
-          "line": 474,
+          "line": 475,
           "owner": "DataManagementService.parsePeriods"
         },
         {
           "name": "item",
-          "kind": "VariableDeclaration",
-          "line": 476,
-          "owner": "DataManagementService.parsePeriods"
-        },
-        {
-          "name": "startDate",
           "kind": "VariableDeclaration",
           "line": 477,
           "owner": "DataManagementService.parsePeriods"
         },
         {
-          "name": "endDate",
+          "name": "startDate",
           "kind": "VariableDeclaration",
           "line": 478,
           "owner": "DataManagementService.parsePeriods"
         },
         {
+          "name": "endDate",
+          "kind": "VariableDeclaration",
+          "line": 479,
+          "owner": "DataManagementService.parsePeriods"
+        },
+        {
           "name": "parseDailyLogs",
           "kind": "MethodDeclaration",
-          "line": 486,
+          "line": 487,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 486,
+          "line": 487,
           "owner": "DataManagementService.parseDailyLogs"
         },
         {
           "name": "raw",
           "kind": "Parameter",
-          "line": 489,
+          "line": 490,
           "owner": "DataManagementService.parseDailyLogs"
         },
         {
           "name": "item",
-          "kind": "VariableDeclaration",
-          "line": 491,
-          "owner": "DataManagementService.parseDailyLogs"
-        },
-        {
-          "name": "note",
           "kind": "VariableDeclaration",
           "line": 492,
           "owner": "DataManagementService.parseDailyLogs"
         },
         {
+          "name": "note",
+          "kind": "VariableDeclaration",
+          "line": 493,
+          "owner": "DataManagementService.parseDailyLogs"
+        },
+        {
           "name": "symptoms",
           "kind": "VariableDeclaration",
-          "line": 494,
+          "line": 495,
           "owner": "DataManagementService.parseDailyLogs"
         },
         {
           "name": "symptom",
           "kind": "Parameter",
-          "line": 495,
+          "line": 496,
           "owner": "DataManagementService.parseDailyLogs.symptoms"
         },
         {
           "name": "symptom",
           "kind": "Parameter",
-          "line": 500,
+          "line": 501,
           "owner": "DataManagementService.parseDailyLogs"
         },
         {
           "name": "encryptExport",
           "kind": "MethodDeclaration",
-          "line": 516,
+          "line": 517,
           "owner": "DataManagementService"
         },
         {
           "name": "plainText",
           "kind": "Parameter",
-          "line": 516,
+          "line": 517,
           "owner": "DataManagementService.encryptExport"
         },
         {
           "name": "password",
           "kind": "Parameter",
-          "line": 516,
+          "line": 517,
           "owner": "DataManagementService.encryptExport"
         },
         {
           "name": "salt",
           "kind": "VariableDeclaration",
-          "line": 517,
+          "line": 518,
           "owner": "DataManagementService.encryptExport"
         },
         {
           "name": "iv",
           "kind": "VariableDeclaration",
-          "line": 518,
-          "owner": "DataManagementService.encryptExport"
-        },
-        {
-          "name": "key",
-          "kind": "VariableDeclaration",
           "line": 519,
           "owner": "DataManagementService.encryptExport"
         },
         {
-          "name": "cipher",
+          "name": "key",
           "kind": "VariableDeclaration",
           "line": 520,
           "owner": "DataManagementService.encryptExport"
         },
         {
-          "name": "encrypted",
+          "name": "cipher",
           "kind": "VariableDeclaration",
           "line": 521,
           "owner": "DataManagementService.encryptExport"
         },
         {
-          "name": "tag",
+          "name": "encrypted",
           "kind": "VariableDeclaration",
           "line": 522,
           "owner": "DataManagementService.encryptExport"
         },
         {
+          "name": "tag",
+          "kind": "VariableDeclaration",
+          "line": 523,
+          "owner": "DataManagementService.encryptExport"
+        },
+        {
           "name": "periodCsv",
           "kind": "MethodDeclaration",
-          "line": 526,
+          "line": 527,
           "owner": "DataManagementService"
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 526,
+          "line": 527,
           "owner": "DataManagementService.periodCsv"
         },
         {
           "name": "item",
           "kind": "Parameter",
-          "line": 529,
+          "line": 530,
           "owner": "DataManagementService.periodCsv"
         },
         {
           "name": "dailyLogCsv",
           "kind": "MethodDeclaration",
-          "line": 533,
+          "line": 534,
           "owner": "DataManagementService"
         },
         {
           "name": "logs",
           "kind": "Parameter",
-          "line": 533,
+          "line": 534,
           "owner": "DataManagementService.dailyLogCsv"
         },
         {
           "name": "headers",
           "kind": "VariableDeclaration",
-          "line": 534,
+          "line": 535,
           "owner": "DataManagementService.dailyLogCsv"
         },
         {
           "name": "item",
           "kind": "Parameter",
-          "line": 537,
+          "line": 538,
           "owner": "DataManagementService.dailyLogCsv"
         },
         {
           "name": "key",
           "kind": "Parameter",
-          "line": 537,
+          "line": 538,
           "owner": "DataManagementService.dailyLogCsv"
         },
         {
           "name": "csv",
           "kind": "PropertyDeclaration",
-          "line": 541,
+          "line": 542,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 541,
+          "line": 542,
           "owner": "DataManagementService.csv"
         },
         {
           "name": "raw",
           "kind": "VariableDeclaration",
-          "line": 542,
+          "line": 543,
           "owner": "DataManagementService.csv"
         },
         {
           "name": "string",
           "kind": "VariableDeclaration",
-          "line": 550,
+          "line": 551,
           "owner": "DataManagementService.csv"
         },
         {
           "name": "importChange",
           "kind": "MethodDeclaration",
-          "line": 554,
+          "line": 555,
           "owner": "DataManagementService"
         },
         {
           "name": "tx",
           "kind": "Parameter",
-          "line": 555,
+          "line": 556,
           "owner": "DataManagementService.importChange"
         },
         {
           "name": "user",
           "kind": "Parameter",
-          "line": 556,
+          "line": 557,
           "owner": "DataManagementService.importChange"
         },
         {
           "name": "entityType",
           "kind": "Parameter",
-          "line": 557,
+          "line": 558,
           "owner": "DataManagementService.importChange"
         },
         {
           "name": "entityId",
           "kind": "Parameter",
-          "line": 558,
+          "line": 559,
           "owner": "DataManagementService.importChange"
         },
         {
           "name": "requiredDate",
           "kind": "MethodDeclaration",
-          "line": 572,
+          "line": 573,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 572,
+          "line": 573,
           "owner": "DataManagementService.requiredDate"
         },
         {
           "name": "field",
           "kind": "Parameter",
-          "line": 572,
+          "line": 573,
           "owner": "DataManagementService.requiredDate"
         },
         {
           "name": "parseDate",
           "kind": "MethodDeclaration",
-          "line": 578,
+          "line": 579,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 578,
+          "line": 579,
           "owner": "DataManagementService.parseDate"
         },
         {
           "name": "date",
           "kind": "VariableDeclaration",
-          "line": 580,
+          "line": 581,
           "owner": "DataManagementService.parseDate"
         },
         {
           "name": "optionalUuid",
           "kind": "MethodDeclaration",
-          "line": 585,
+          "line": 586,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 585,
+          "line": 586,
           "owner": "DataManagementService.optionalUuid"
         },
         {
           "name": "flow",
           "kind": "MethodDeclaration",
-          "line": 593,
+          "line": 594,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 593,
+          "line": 594,
           "owner": "DataManagementService.flow"
         },
         {
           "name": "boundedInteger",
           "kind": "MethodDeclaration",
-          "line": 601,
+          "line": 602,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 601,
+          "line": 602,
           "owner": "DataManagementService.boundedInteger"
         },
         {
           "name": "min",
           "kind": "Parameter",
-          "line": 601,
+          "line": 602,
           "owner": "DataManagementService.boundedInteger"
         },
         {
           "name": "max",
           "kind": "Parameter",
-          "line": 601,
+          "line": 602,
           "owner": "DataManagementService.boundedInteger"
         },
         {
           "name": "boundedNumber",
           "kind": "MethodDeclaration",
-          "line": 607,
+          "line": 608,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 607,
+          "line": 608,
           "owner": "DataManagementService.boundedNumber"
         },
         {
           "name": "min",
           "kind": "Parameter",
-          "line": 607,
+          "line": 608,
           "owner": "DataManagementService.boundedNumber"
         },
         {
           "name": "max",
           "kind": "Parameter",
-          "line": 607,
+          "line": 608,
           "owner": "DataManagementService.boundedNumber"
         },
         {
           "name": "optionalString",
           "kind": "MethodDeclaration",
-          "line": 613,
+          "line": 614,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 613,
+          "line": 614,
           "owner": "DataManagementService.optionalString"
         },
         {
           "name": "field",
           "kind": "Parameter",
-          "line": 613,
+          "line": 614,
           "owner": "DataManagementService.optionalString"
         },
         {
           "name": "date",
           "kind": "MethodDeclaration",
-          "line": 619,
+          "line": 620,
           "owner": "DataManagementService"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 619,
+          "line": 620,
           "owner": "DataManagementService.date"
         },
         {
           "name": "today",
           "kind": "MethodDeclaration",
-          "line": 623,
+          "line": 624,
           "owner": "DataManagementService"
         }
       ]
@@ -122844,8 +123207,8 @@
     {
       "path": "services/api/src/tips/catalog/cycle.ts",
       "role": "API: tips",
-      "bytes": 10804,
-      "sha256": "997fe9219b8cf389aa0721a8a88bc1127ed74e07f99edfd9fdab6a10b7375817",
+      "bytes": 11051,
+      "sha256": "50a27d71e13aa7ed262628de8b5ba2cb183d0aff8e3b380493df19d583016a6d",
       "lines": 212,
       "symbols": [
         {
@@ -122877,8 +123240,8 @@
     {
       "path": "services/api/src/tips/catalog/everyday.ts",
       "role": "API: tips",
-      "bytes": 29261,
-      "sha256": "ec1ba257091c9717f28ce3cbd0c6003a77ffdb2d070c167b3b6df0a259ed696c",
+      "bytes": 29229,
+      "sha256": "bceefeaba900b61dc5a554eafc8beb16a8bb82ebcd547586e1b619a46eb96bbd",
       "lines": 600,
       "symbols": [
         {
@@ -122943,8 +123306,8 @@
     {
       "path": "services/api/src/tips/catalog/period.ts",
       "role": "API: tips",
-      "bytes": 14332,
-      "sha256": "6f9be09ae4a1f2f7efcfb20514793102709a126593eaa977921215b7faeee1cb",
+      "bytes": 13522,
+      "sha256": "ac610fefd002fc19eb984a2b77821e49d076fe23105ed9cac8be96d06b16f071",
       "lines": 256,
       "symbols": [
         {
@@ -122964,8 +123327,8 @@
     {
       "path": "services/api/src/tips/catalog/premenstrual.ts",
       "role": "API: tips",
-      "bytes": 9921,
-      "sha256": "de13914351ecabdda031babd3ec8c081bfbd052e3a23bf17aeffbed310f99301",
+      "bytes": 10082,
+      "sha256": "38eb28c41719f61ed5ce973b080c38d11d7d7d93416b15770a43eb7d2419b416",
       "lines": 196,
       "symbols": [
         {
@@ -122985,8 +123348,8 @@
     {
       "path": "services/api/src/tips/catalog/sources.ts",
       "role": "API: tips",
-      "bytes": 8771,
-      "sha256": "cbacb36bb5fb5ffe332acf02c95bb125bb930e6dea56f12ceec55d504fe75c9a",
+      "bytes": 8759,
+      "sha256": "21d224235ec9e864f038a636482378db2e6a3be99288d002881269311bb06bb4",
       "lines": 188,
       "symbols": [
         {
@@ -123036,8 +123399,8 @@
     {
       "path": "services/api/src/tips/catalog/symptoms.ts",
       "role": "API: tips",
-      "bytes": 16022,
-      "sha256": "14373e164413c689323b35323ceafa16f5bcdb51f337161daa9e180c594520c9",
+      "bytes": 16535,
+      "sha256": "e06a953506af7afb6ac80f0989d8cb421dafe88d1bb1fd34900a15ffb92b0dec",
       "lines": 352,
       "symbols": [
         {

@@ -12,12 +12,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Die richtige Packung',
       body: 'Binden und Tampons gibt es in so vielen Größen und Stärken, dass die falsche Packung meist ungeöffnet im Schrank bleibt. Ein Foto von der richtigen erspart dir jeden Anruf aus dem Drogeriemarkt.',
-      action: 'Fotografiere die Packung im Bad und frag einmal, ob das die bevorzugte Sorte ist. Beim nächsten Einkauf bringst du genau die mit.',
+      action: 'Frag, welche Sorte bevorzugt wird und ob du ein Foto der Packung machen darfst. Beim nächsten Einkauf kannst du die richtige mitbringen.',
     },
     en: {
       title: 'The right pack',
       body: 'Pads and tampons come in so many sizes and strengths that the wrong pack usually stays unopened in the cupboard. One photo of the right one saves you every call from the store.',
-      action: 'Take a photo of the pack in the bathroom and ask once whether it’s the preferred kind. Next time you shop, bring exactly that one.',
+      action: 'Ask which kind is preferred and whether a photo of the pack is okay. Next time you shop, you can bring the right one.',
     },
   },
   {
@@ -41,14 +41,14 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     number: 34,
     source: 'heavyPeriods',
     de: {
-      title: 'Alle zwei bis drei Stunden ein Halt',
-      body: 'Eine normale Binde oder ein normaler Tampon ist im Schnitt nach etwa vier Stunden voll, an starken Tagen früher. Bei einer langen Fahrt oder Wanderung zählt dann, wie weit die nächste Toilette weg ist.',
-      action: 'Plane bei Ausflügen alle zwei bis drei Stunden einen Halt mit Toilette ein und sag ihn einfach an. Dann muss niemand darum bitten.',
+      title: 'Pausen mit Toilette',
+      body: 'Wie oft Binden oder Tampons gewechselt werden müssen, hängt von der Blutung und dem Produkt ab. An stärkeren Tagen kann schon nach kurzer Zeit ein Wechsel nötig sein.',
+      action: 'Frag vor einer längeren Fahrt oder Wanderung, welche Pausen passen. Plane Toiletten ein, ohne den Grund mit anderen zu teilen.',
     },
     en: {
-      title: 'A stop every two to three hours',
-      body: 'A regular pad or tampon is full after about four hours on average, sooner on heavy days. On a long drive or a hike, what counts then is how far away the next restroom is.',
-      action: 'On trips, plan a stop with a restroom every two to three hours and just announce it. That way nobody has to ask.',
+      title: 'Stops with a restroom',
+      body: 'How often pads or tampons need changing depends on flow and the product. On heavier days, a change may be needed sooner.',
+      action: 'Before a long drive or hike, ask what stops would work. Plan for restrooms without sharing the reason with anyone else.',
     },
   },
   {
@@ -58,12 +58,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Schmerzen, die ganze Tage kosten',
       body: 'Etwa 1 von 10 Frauen hat jeden Monat ein bis drei Tage lang so starke Regelschmerzen, dass der normale Alltag nicht geht. Dahinter kann eine behandelbare Ursache wie Endometriose stecken. Ein Termin lohnt sich auch, wenn die Schmerzen mit der Zeit zunehmen.',
-      action: '„Sollen wir das mal abklären lassen? Ich mache den Termin und komme mit, wenn du willst.“ In einer ruhigen Woche lässt sich das besser besprechen als mitten in den Krämpfen.',
+      action: 'Wenn die Schmerzen den Alltag immer wieder unterbrechen, biete Hilfe bei der Terminsuche an. Ob du mitkommst, entscheidet die Person selbst.',
     },
     en: {
       title: 'Pain that costs whole days',
       body: 'About 1 in 10 women have period pain so severe that normal life stops for one to three days every month. There can be a treatable cause such as endometriosis. An appointment is also worth it if the pain gets worse over time.',
-      action: '“Should we get this checked? I’ll make the appointment and come along if you want.” That’s easier to talk about in a calm week than in the middle of a cramp.',
+      action: 'If the pain keeps interfering with everyday life, offer to help find an appointment. Let them decide whether you come along.',
     },
   },
   {
@@ -73,13 +73,13 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'cycleDays',
     de: {
       title: 'Was „Tag 1“ heißt',
-      body: 'Gezählt wird ab dem ersten Blutungstag. Er ist Tag 1 des Zyklus, und in Arztpraxen wird fast immer nach diesem Datum gefragt. In Lunara bleibt es im Kalender stehen, auch für zurückliegende Monate.',
-      action: 'Erinnere vor dem nächsten Arzttermin kurz daran: „Schreib dir auf, wann deine letzte Periode angefangen hat. Danach fragen sie bestimmt.“',
+      body: 'Der erste Tag der Menstruation ist Tag 1 des Zyklus. In Lunara lässt sich das Datum auch für frühere Monate nachsehen.',
+      action: 'Falls vor einem Arzttermin Hilfe gewünscht ist, könnt ihr den Beginn der letzten Periode im Kalender nachsehen.',
     },
     en: {
       title: 'What “day 1” means',
-      body: 'Counting starts on the first day of bleeding. That’s day 1 of the cycle, and doctors almost always ask for that date. Lunara keeps it in the calendar, past months included.',
-      action: 'Before the next appointment, a quick reminder: “Write down when your last period started. They’re going to ask.”',
+      body: 'The first day of a period is day 1 of the cycle. Lunara keeps the date in the calendar, including past months.',
+      action: 'If help is wanted before a medical appointment, you can look up the start of the last period together.',
     },
   },
   {
@@ -87,14 +87,14 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     number: 67,
     source: 'heavyPeriods',
     de: {
-      title: 'Anderthalb Schnapsgläser',
-      body: 'So viel Blut geht bei einer Periode im Schnitt verloren, etwa 60 ml. Regelmäßig mehr als 80 ml gelten als zu viel. Ein Zeichen dafür ist, wenn Binde oder Tampon alle ein bis zwei Stunden gewechselt werden müssen. Auf Dauer kann Eisenmangel entstehen, und behandeln lässt es sich auch.',
-      action: 'Wenn du mitbekommst, dass es jeden Monat so ist: „Das muss nicht so bleiben, das lässt sich behandeln. Soll ich dir den Artikel schicken?“',
+      title: 'Wenn die Blutung sehr stark ist',
+      body: 'Müssen Binden oder Tampons alle ein bis zwei Stunden gewechselt werden, kann das ein Zeichen für eine starke Periode sein. Wiederholt starke Blutungen können zu Eisenmangel führen. Das lässt sich ärztlich abklären und behandeln.',
+      action: 'Wenn davon die Rede ist, nimm es ernst und biete an, bei der Terminsuche zu helfen. Nicht drängen.',
     },
     en: {
-      title: 'One and a half shot glasses',
-      body: 'That’s roughly how much blood is lost in an average period, about 60 ml. Regularly losing more than 80 ml counts as heavy. One sign is having to change a pad or tampon every hour or two. Over time it can cause iron deficiency, and it can be treated.',
-      action: 'If you notice it’s like that every month: “It doesn’t have to stay this way, it can be treated. Want me to send you the article?”',
+      title: 'When bleeding is heavy',
+      body: 'Needing to change a pad or tampon every hour or two can be a sign of heavy bleeding. Repeated heavy periods can lead to iron deficiency. A clinician can assess and treat it.',
+      action: 'If it comes up, take it seriously and offer to help make an appointment, without pressure.',
     },
   },
   {
@@ -103,13 +103,13 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'cycle',
     de: {
       title: 'Drei bis sieben Tage',
-      body: 'So lange dauert die Periode bei den meisten. Am stärksten ist sie in der Regel an den ersten beiden Tagen, danach lässt sie nach.',
-      action: 'Schau, ob diese Woche etwas Anstrengendes ansteht, und schlag einen Termin ein paar Tage später vor. Mit den anderen klärst du das selbst.',
+      body: 'Eine Periode dauert bei den meisten drei bis sieben Tage. Die Dauer kann von Person zu Person und von Zyklus zu Zyklus unterschiedlich sein.',
+      action: 'Falls ein anstrengender Termin ansteht, frag, ob der Termin passt. Nur auf Wunsch beim Verschieben helfen.',
     },
     en: {
       title: 'Three to seven days',
-      body: 'That’s how long a period lasts for most people. It’s usually heaviest on the first two days and then eases off.',
-      action: 'Check whether something strenuous is planned this week and suggest moving it back a few days. You sort it out with the others.',
+      body: 'A period usually lasts three to seven days. The length can differ between people and between cycles.',
+      action: 'If something strenuous is planned, ask whether the timing works. Help move it only if wanted.',
     },
   },
   {
@@ -197,12 +197,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'exercise',
     de: {
       title: 'Eine Runde nach draußen',
-      body: 'Bewegung kann Regelschmerzen lindern. Eine Cochrane-Übersicht fand in zehn Studien mit 754 Frauen einen deutlichen Effekt, stuft das Ergebnis wegen der kleinen Studien aber als unsicher ein.',
+      body: 'Regelmäßige Bewegung über den ganzen Zyklus kann Regelschmerzen lindern. In einer Cochrane-Übersicht war die Evidenz dafür unsicher. Ein Spaziergang ist eine Einladung, keine Behandlungspflicht.',
       action: '„Ich gehe noch eine halbe Stunde raus. Kommst du mit?“ Bei einem Nein gehst du allein und fragst ein andermal wieder.',
     },
     en: {
       title: 'A walk outside',
-      body: 'Exercise can ease period pain. A Cochrane review of ten trials with 754 women found a clear effect, but rates the result as uncertain because the trials were small.',
+      body: 'Regular exercise throughout the cycle may ease period pain. A Cochrane review found only low-certainty evidence. A walk is an invitation, not something anyone has to do.',
       action: '“I’m going out for half an hour. Want to come?” If the answer is no, go by yourself and ask again another time.',
     },
   },
@@ -213,12 +213,12 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     source: 'iron',
     de: {
       title: 'Linsen mit Paprika',
-      body: 'Wer menstruiert, soll 16 mg Eisen am Tag aufnehmen, für Männer sind es 11 mg. Viel davon steckt in Hülsenfrüchten und Vollkorn. Vitamin C im selben Essen verbessert die Aufnahme, Kaffee und schwarzer Tee bremsen sie.',
+      body: 'Bei Blutverlust steigt das Risiko für Eisenmangel. Hülsenfrüchte und Vollkorn liefern Eisen, Vitamin C in derselben Mahlzeit kann die Aufnahme verbessern. Der Bedarf ist individuell.',
       action: 'Koch diese Woche einmal mit Linsen oder Kichererbsen und gib Paprika und Zitrone dazu. Den Kaffee gibt es mit etwas Abstand danach.',
     },
     en: {
       title: 'Chickpeas with peppers',
-      body: 'The NHS puts the daily iron need at 14.8 mg for women aged 19 to 49 and 8.7 mg for men. Good plant sources are beans, chickpeas and nuts. Vitamin C in the same meal helps the body absorb it.',
+      body: 'Heavy bleeding can raise the risk of iron deficiency. Beans, chickpeas and nuts are useful sources of iron. Iron needs vary; suspected deficiency should be assessed rather than guessed from meals.',
       action: 'Cook something with beans or chickpeas this week and add peppers and lemon.',
     },
   },
@@ -243,13 +243,13 @@ export const PERIOD_TIPS: readonly BuiltInTip[] = [
     offers: ['household'],
     de: {
       title: 'Ein Schoner unter dem Laken',
-      body: 'Mit Sorge um die Matratze schläft man schlecht. Ein wasserdichter, waschbarer Matratzenschoner nimmt sie weg und ist unter dem Laken nicht zu sehen.',
-      action: 'Miss eure Matratze aus, bestell einen und zieh ihn beim nächsten Bettwäschewechsel mit auf.',
+      body: 'Ein waschbarer Matratzenschoner kann die Matratze schützen, wenn die Person das möchte.',
+      action: 'Frag, ob so ein Schoner erwünscht ist, bevor du einen bestellst oder das Bett damit beziehst.',
     },
     en: {
       title: 'A protector under the sheet',
-      body: 'Worrying about the mattress makes for bad sleep. A waterproof, washable protector takes care of that, and nobody can see it under the sheet.',
-      action: 'Measure your mattress, order one, and put it on the next time you change the bed.',
+      body: 'A washable mattress protector can protect the mattress if the person wants one.',
+      action: 'Ask whether a protector would be welcome before ordering one or putting it on the bed.',
     },
   },
 ];

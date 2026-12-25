@@ -59,12 +59,12 @@ export const PREMENSTRUAL_TIPS: readonly BuiltInTip[] = [
     source: 'pms',
     de: {
       title: 'Wenn jeden Monat Tage ausfallen',
-      body: 'Bei 3 bis 8 Prozent der Frauen sind die Beschwerden vor der Periode so stark, dass der Alltag nicht mehr funktioniert. Das heißt PMDS und ist behandelbar. Für die Diagnose hilft ein Tagebuch über zwei bis drei Zyklen.',
+      body: 'Bei etwa 3 bis 8 Prozent der Frauen beeinträchtigen Beschwerden vor der Periode, besonders seelische Beschwerden, den Alltag stark. Das kann PMDS sein und lässt sich behandeln. Ein Tagebuch über zwei bis drei Zyklen kann bei der ärztlichen Abklärung helfen.',
       action: 'Wenn das nach euch klingt, biete etwas Bestimmtes an: den Termin auszumachen oder mitzukommen.',
     },
     en: {
       title: 'When days are lost every month',
-      body: 'For 3 to 8 percent of women, symptoms before the period are so severe that daily life stops working. It’s called PMDD and it can be treated. A diary kept over two or three cycles helps with the diagnosis.',
+      body: 'For around 3 to 8 percent of women, symptoms before a period, especially emotional symptoms, seriously disrupt daily life. This may be PMDD, which can be treated. A diary over two or three cycles can help a clinician assess it.',
       action: 'If that sounds familiar, offer something specific: making the appointment or coming along.',
     },
   },
@@ -75,12 +75,12 @@ export const PREMENSTRUAL_TIPS: readonly BuiltInTip[] = [
     de: {
       title: '„Vor der Periode“ kann zwei Wochen heißen',
       body: 'PMS beginnt ein paar Tage bis zwei Wochen vor der Blutung und ist spätestens mit ihrem Ende vorbei.',
-      action: 'Steuererklärung und Keller können warten. Schlag dafür von dir aus einen Termin in der Woche nach der Periode vor.',
+      action: 'Wenn etwas Anstrengendes ansteht, frag, wann es gut passt. Nicht aus dem Zyklus auf die Belastbarkeit schließen.',
     },
     en: {
       title: '“Before the period” can mean two weeks',
       body: 'PMS starts a few days to two weeks before bleeding begins, and it’s over by the end of the period at the latest.',
-      action: 'Taxes and the basement can wait. Be the one to suggest a date for them in the week after the period.',
+      action: 'If something demanding is coming up, ask when it would suit them. Do not assume what they can manage from their cycle.',
     },
   },
   {
@@ -137,13 +137,13 @@ export const PREMENSTRUAL_TIPS: readonly BuiltInTip[] = [
     source: 'pmsTherapy',
     de: {
       title: 'Eine Frage für die Woche danach',
-      body: 'In einer Studie mit 83 Frauen mit mittlerem bis starkem PMS fühlten sich 84 Prozent verstanden und unterstützt, wenn der Partner oder die Partnerin mit in die Therapie kam. Gingen sie allein hin, waren es 39 Prozent.',
-      action: 'Trag dir für die Woche nach der Periode eine Frage ein: „Was hätte dir letzte Woche geholfen?“ Mit etwas Abstand fällt die Antwort leichter.',
+      body: 'Eine kleine Studie verglich Einzel- und Paartherapie bei prämenstruellen Beschwerden. Von 83 Teilnehmerinnen beendeten 63 die Nachbefragung. Beide Therapieformen zeigten Verbesserungen gegenüber der Warteliste; die Paartherapie zeigte bessere aktive Bewältigung. Das ist kein Versprechen für den Einzelfall.',
+      action: 'Wenn ein Gespräch gewünscht ist: „Was hätte dir geholfen?“ Lasst die Person entscheiden, ob sie darüber reden möchte.',
     },
     en: {
       title: 'A question for the week after',
-      body: 'In a study of 83 women with moderate to severe PMS, 84 percent felt understood and supported when their partner came along to therapy. When they went alone, it was 39 percent.',
-      action: 'Put one question in your calendar for the week after the period: “What would have helped last week?” With some distance it’s easier to answer.',
+      body: 'A small study compared individual and couples therapy for premenstrual complaints. Of 83 participants, 63 completed follow-up. Both therapy groups improved compared with the wait list; the couples group reported better active coping. That does not predict an individual outcome.',
+      action: 'If a conversation is wanted: “What would have helped?” Let the other person decide whether to talk.',
     },
   },
   {
@@ -154,12 +154,12 @@ export const PREMENSTRUAL_TIPS: readonly BuiltInTip[] = [
     de: {
       title: 'Kleine Portionen, dafür öfter',
       body: 'Bei PMS kann es angenehmer sein, alle zwei bis drei Stunden eine kleine Portion zu essen als dreimal am Tag eine große.',
-      action: 'Stell etwas hin, das man im Vorbeigehen essen kann, etwa geschnittenes Obst oder belegte Brote. Iss selbst mit, dann sieht es nicht nach Krankenhaus aus.',
+      action: 'Frag, ob etwas zu essen angenehm wäre. Biete zum Beispiel Obst oder belegte Brote an, ohne einen Essensrhythmus vorzugeben.',
     },
     en: {
       title: 'Small portions, more often',
       body: 'With PMS, a small portion every two to three hours can feel better than three big meals a day.',
-      action: 'Put out something you can eat in passing, like cut fruit or sandwiches. Have some yourself, so it doesn’t look like a hospital.',
+      action: 'Ask whether something to eat would be welcome. Offer fruit or sandwiches without prescribing an eating schedule.',
     },
   },
   {

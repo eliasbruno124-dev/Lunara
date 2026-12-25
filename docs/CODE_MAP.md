@@ -4,7 +4,7 @@ Generated from source. Run `npm run code-map:check` before relying on line links
 
 All non-ignored repository files, excluding generated maps and APK artifacts. Kotlin PSI and TypeScript syntax inventory; not a resolved call graph. Generated API client files are hashed but declarations are omitted.
 
-Files: 840. Parsed declarations: 20470. Full hashes and symbols: [code-map.json](code-map.json).
+Files: 841. Parsed declarations: 20529. Full hashes and symbols: [code-map.json](code-map.json).
 
 ## Android: from the start to a screen
 
@@ -243,7 +243,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/android/app/src/main/java/de/lunara/app/data/repository/SessionCredentialGate.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionCredentialGate.kt) | Android data and session coordination | 15 |
 | [apps/android/app/src/main/java/de/lunara/app/data/repository/SessionGuard.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionGuard.kt) | Android data and session coordination | 24 |
 | [apps/android/app/src/main/java/de/lunara/app/data/repository/SessionRecoveryPolicy.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionRecoveryPolicy.kt) | Android data and session coordination | 34 |
-| [apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt) | Android data and session coordination | 75 |
+| [apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt) | Android data and session coordination | 83 |
 | [apps/android/app/src/main/java/de/lunara/app/data/repository/SharingRepository.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/SharingRepository.kt) | Android data and session coordination | 14 |
 | [apps/android/app/src/main/java/de/lunara/app/data/repository/StableGeneration.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/StableGeneration.kt) | Android data and session coordination | 10 |
 | [apps/android/app/src/main/java/de/lunara/app/data/repository/WishesRepository.kt](../apps/android/app/src/main/java/de/lunara/app/data/repository/WishesRepository.kt) | Android data and session coordination | 34 |
@@ -265,7 +265,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/android/app/src/main/java/de/lunara/app/notifications/NotificationRescheduleReceiver.kt](../apps/android/app/src/main/java/de/lunara/app/notifications/NotificationRescheduleReceiver.kt) | Notifications | 11 |
 | [apps/android/app/src/main/java/de/lunara/app/notifications/NotificationScheduler.kt](../apps/android/app/src/main/java/de/lunara/app/notifications/NotificationScheduler.kt) | Notifications | 66 |
 | [apps/android/app/src/main/java/de/lunara/app/notifications/NotificationWorker.kt](../apps/android/app/src/main/java/de/lunara/app/notifications/NotificationWorker.kt) | Notifications | 57 |
-| [apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt) | Identity and security | 90 |
+| [apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt) | Identity and security | 96 |
 | [apps/android/app/src/main/java/de/lunara/app/security/DurableSessionRenewal.kt](../apps/android/app/src/main/java/de/lunara/app/security/DurableSessionRenewal.kt) | Identity and security | 9 |
 | [apps/android/app/src/main/java/de/lunara/app/security/OidcRedirectPolicy.kt](../apps/android/app/src/main/java/de/lunara/app/security/OidcRedirectPolicy.kt) | Identity and security | 16 |
 | [apps/android/app/src/main/java/de/lunara/app/security/PasswordPolicy.kt](../apps/android/app/src/main/java/de/lunara/app/security/PasswordPolicy.kt) | Identity and security | 11 |
@@ -435,7 +435,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/android/app/src/test/java/de/lunara/app/data/repository/SessionApiTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionApiTest.kt) | Automated regression | 78 |
 | [apps/android/app/src/test/java/de/lunara/app/data/repository/SessionCredentialGateTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionCredentialGateTest.kt) | Automated regression | 13 |
 | [apps/android/app/src/test/java/de/lunara/app/data/repository/SessionRecoveryPolicyTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionRecoveryPolicyTest.kt) | Automated regression | 37 |
-| [apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt) | Automated regression | 92 |
+| [apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt) | Automated regression | 107 |
 | [apps/android/app/src/test/java/de/lunara/app/data/repository/StableGenerationTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/StableGenerationTest.kt) | Automated regression | 23 |
 | [apps/android/app/src/test/java/de/lunara/app/data/repository/WishRequestTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/repository/WishRequestTest.kt) | Automated regression | 5 |
 | [apps/android/app/src/test/java/de/lunara/app/data/sync/EntryPayloadsTest.kt](../apps/android/app/src/test/java/de/lunara/app/data/sync/EntryPayloadsTest.kt) | Automated regression | 11 |
@@ -520,7 +520,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/web/src/__tests__/server-session.test.ts](../apps/web/src/__tests__/server-session.test.ts) | Automated regression | 25 |
 | [apps/web/src/__tests__/service-worker-policy.test.ts](../apps/web/src/__tests__/service-worker-policy.test.ts) | Automated regression | 1 |
 | [apps/web/src/__tests__/session-store.test.ts](../apps/web/src/__tests__/session-store.test.ts) | Automated regression | 12 |
-| [apps/web/src/__tests__/session.test.ts](../apps/web/src/__tests__/session.test.ts) | Automated regression | 123 |
+| [apps/web/src/__tests__/session.test.ts](../apps/web/src/__tests__/session.test.ts) | Automated regression | 128 |
 | [apps/web/src/__tests__/support/browser.ts](../apps/web/src/__tests__/support/browser.ts) | Automated regression | 37 |
 | [apps/web/src/__tests__/support/database.ts](../apps/web/src/__tests__/support/database.ts) | Automated regression | 7 |
 | [apps/web/src/__tests__/support/fake-server.ts](../apps/web/src/__tests__/support/fake-server.ts) | Automated regression | 127 |
@@ -586,7 +586,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/web/src/period-transfer.ts](../apps/web/src/period-transfer.ts) | Web application | 103 |
 | [apps/web/src/prediction-freshness.ts](../apps/web/src/prediction-freshness.ts) | Web application | 8 |
 | [apps/web/src/session-store.ts](../apps/web/src/session-store.ts) | Web application | 39 |
-| [apps/web/src/session.ts](../apps/web/src/session.ts) | Web application | 90 |
+| [apps/web/src/session.ts](../apps/web/src/session.ts) | Web application | 93 |
 | [apps/web/src/styles/base.css](../apps/web/src/styles/base.css) | Web application | 0 |
 | [apps/web/src/styles/controls.css](../apps/web/src/styles/controls.css) | Web application | 0 |
 | [apps/web/src/styles/cycle.css](../apps/web/src/styles/cycle.css) | Web application | 0 |
@@ -872,6 +872,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [services/api/src/daily-logs/daily-logs.service.spec.ts](../services/api/src/daily-logs/daily-logs.service.spec.ts) | Automated regression | 59 |
 | [services/api/src/daily-logs/daily-logs.service.ts](../services/api/src/daily-logs/daily-logs.service.ts) | API: daily-logs | 81 |
 | [services/api/src/data-management/account-lifecycle.controller.ts](../services/api/src/data-management/account-lifecycle.controller.ts) | API: data-management | 38 |
+| [services/api/src/data-management/account-lock-order.spec.ts](../services/api/src/data-management/account-lock-order.spec.ts) | Automated regression | 22 |
 | [services/api/src/data-management/data-management.controller.ts](../services/api/src/data-management/data-management.controller.ts) | API: data-management | 11 |
 | [services/api/src/data-management/data-management.dto.ts](../services/api/src/data-management/data-management.dto.ts) | API: data-management | 12 |
 | [services/api/src/data-management/data-management.five-day.spec.ts](../services/api/src/data-management/data-management.five-day.spec.ts) | Automated regression | 32 |
@@ -5584,75 +5585,83 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Property | SessionSecrets.authentikGeneration | [13](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L13) |
 | Property | SessionSecrets.gson | [14](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L14) |
 | Property | SessionSecrets.authentikPersistencePending | [15](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L15) |
-| Property | SessionSecrets.refreshRequestPersistencePending | [16](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L16) |
-| Property | SessionSecrets.accessToken | [18](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L18) |
-| Parameter | SessionSecrets.accessToken.value | [20](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L20) |
-| Property | SessionSecrets.refreshToken | [21](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L21) |
-| Parameter | SessionSecrets.refreshToken.value | [23](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L23) |
-| NamedFunction | SessionSecrets.refreshRequestIdFor | [27](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L27) |
-| Parameter | SessionSecrets.refreshRequestIdFor.refreshToken | [27](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L27) |
-| Property | SessionSecrets.refreshRequestIdFor.digest | [28](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L28) |
-| FunctionLiteral | SessionSecrets.refreshRequestIdFor.digest.&lt;anonymous> | [30](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L30) |
-| Property | SessionSecrets.refreshRequestIdFor.stored | [31](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L31) |
-| Property | SessionSecrets.refreshRequestIdFor.requestId | [33](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L33) |
-| FunctionLiteral | SessionSecrets.refreshRequestIdFor.requestId.&lt;anonymous> | [33](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L33) |
-| FunctionLiteral | SessionSecrets.refreshRequestIdFor.&lt;anonymous> | [39](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L39) |
-| NamedFunction | SessionSecrets.clearRefreshRequestId | [43](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L43) |
-| NamedFunction | SessionSecrets.persistRefreshRequest | [45](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L45) |
-| Parameter | SessionSecrets.persistRefreshRequest.serialized | [45](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L45) |
-| NamedFunction | SessionSecrets.authentikSnapshot | [53](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L53) |
-| Property | SessionSecrets.authentikSnapshot.persisted | [54](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L54) |
-| Property | SessionSecrets.authentikSnapshot.persisted.serialized | [57](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L57) |
-| FunctionLiteral | SessionSecrets.authentikSnapshot.persisted.&lt;anonymous> | [58](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L58) |
-| Property | SessionSecrets.authentikSnapshot.persisted.base | [60](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L60) |
-| Property | SessionSecrets.authentikSnapshot.persisted.state | [61](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L61) |
-| Property | SessionSecrets.authentikSnapshot.valid | [66](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L66) |
-| FunctionLiteral | SessionSecrets.authentikSnapshot.valid.&lt;anonymous> | [66](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L66) |
-| NamedFunction | SessionSecrets.replaceAuthentik | [71](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L71) |
-| Parameter | SessionSecrets.replaceAuthentik.baseUrl | [71](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L71) |
-| Parameter | SessionSecrets.replaceAuthentik.stateJson | [71](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L71) |
-| NamedFunction | SessionSecrets.replaceAuthentikStateIfCurrent | [82](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L82) |
-| Parameter | SessionSecrets.replaceAuthentikStateIfCurrent.expectedGeneration | [82](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L82) |
-| Parameter | SessionSecrets.replaceAuthentikStateIfCurrent.stateJson | [82](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L82) |
-| Property | SessionSecrets.replaceAuthentikStateIfCurrent.snapshot | [84](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L84) |
-| Property | SessionSecrets.replaceAuthentikStateIfCurrent.base | [85](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L85) |
-| Property | SessionSecrets.replaceAuthentikStateIfCurrent.migratingLegacy | [87](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L87) |
-| NamedFunction | SessionSecrets.clearAuthentik | [96](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L96) |
-| NamedFunction | SessionSecrets.persistAuthentikRecord | [104](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L104) |
-| Parameter | SessionSecrets.persistAuthentikRecord.serialized | [104](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L104) |
-| NamedFunction | SessionSecrets.clearLegacyAuthentik | [113](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L113) |
-| Property | SessionSecrets.activeInvitationJson | [119](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L119) |
-| Parameter | SessionSecrets.activeInvitationJson.value | [121](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L121) |
-| Property | SessionSecrets.relationshipJson | [124](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L124) |
-| Parameter | SessionSecrets.relationshipJson.value | [126](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L126) |
-| Property | SessionSecrets.pendingInvitationCode | [129](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L129) |
-| Parameter | SessionSecrets.pendingInvitationCode.value | [131](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L131) |
-| Property | SessionSecrets.gatewayCredentials | [133](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L133) |
-| Property | SessionSecrets.gatewayCredentials.user | [135](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L135) |
-| Property | SessionSecrets.gatewayCredentials.password | [136](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L136) |
-| Parameter | SessionSecrets.gatewayCredentials.value | [139](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L139) |
-| NamedFunction | SessionSecrets.clearAccountSecrets | [145](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L145) |
-| Class | SessionSecrets.AuthentikSecretSnapshot | [156](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L156) |
-| PrimaryConstructor | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot | [156](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L156) |
-| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.generation | [157](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L157) |
-| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.baseUrl | [158](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L158) |
-| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.stateJson | [159](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L159) |
-| Class | SessionSecrets.PersistedAuthentikSession | [162](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L162) |
-| PrimaryConstructor | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession | [162](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L162) |
-| Parameter | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession.baseUrl | [162](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L162) |
-| Parameter | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession.stateJson | [162](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L162) |
-| ObjectDeclaration | SessionSecrets.Companion | [164](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L164) |
-| Property | SessionSecrets.Companion.ACCESS | [165](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L165) |
-| Property | SessionSecrets.Companion.REFRESH | [166](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L166) |
-| Property | SessionSecrets.Companion.REFRESH_REQUEST | [167](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L167) |
-| Property | SessionSecrets.Companion.AUTHENTIK_SESSION | [168](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L168) |
-| Property | SessionSecrets.Companion.AUTHENTIK_STATE | [169](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L169) |
-| Property | SessionSecrets.Companion.AUTHENTIK_BASE_URL | [170](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L170) |
-| Property | SessionSecrets.Companion.ACTIVE_INVITATION | [171](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L171) |
-| Property | SessionSecrets.Companion.RELATIONSHIP | [172](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L172) |
-| Property | SessionSecrets.Companion.PENDING_INVITATION | [173](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L173) |
-| Property | SessionSecrets.Companion.GATEWAY_USER | [174](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L174) |
-| Property | SessionSecrets.Companion.GATEWAY_PASSWORD | [175](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L175) |
+| Property | SessionSecrets.authentikRejectedGeneration | [16](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L16) |
+| Property | SessionSecrets.refreshRequestPersistencePending | [17](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L17) |
+| Property | SessionSecrets.accessToken | [19](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L19) |
+| Parameter | SessionSecrets.accessToken.value | [21](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L21) |
+| Property | SessionSecrets.refreshToken | [22](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L22) |
+| Parameter | SessionSecrets.refreshToken.value | [24](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L24) |
+| NamedFunction | SessionSecrets.refreshRequestIdFor | [28](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L28) |
+| Parameter | SessionSecrets.refreshRequestIdFor.refreshToken | [28](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L28) |
+| Property | SessionSecrets.refreshRequestIdFor.digest | [29](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L29) |
+| FunctionLiteral | SessionSecrets.refreshRequestIdFor.digest.&lt;anonymous> | [31](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L31) |
+| Property | SessionSecrets.refreshRequestIdFor.stored | [32](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L32) |
+| Property | SessionSecrets.refreshRequestIdFor.requestId | [34](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L34) |
+| FunctionLiteral | SessionSecrets.refreshRequestIdFor.requestId.&lt;anonymous> | [34](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L34) |
+| FunctionLiteral | SessionSecrets.refreshRequestIdFor.&lt;anonymous> | [40](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L40) |
+| NamedFunction | SessionSecrets.clearRefreshRequestId | [44](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L44) |
+| NamedFunction | SessionSecrets.persistRefreshRequest | [46](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L46) |
+| Parameter | SessionSecrets.persistRefreshRequest.serialized | [46](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L46) |
+| NamedFunction | SessionSecrets.authentikSnapshot | [54](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L54) |
+| Property | SessionSecrets.authentikSnapshot.persisted | [55](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L55) |
+| Property | SessionSecrets.authentikSnapshot.persisted.serialized | [58](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L58) |
+| FunctionLiteral | SessionSecrets.authentikSnapshot.persisted.&lt;anonymous> | [59](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L59) |
+| Property | SessionSecrets.authentikSnapshot.persisted.base | [61](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L61) |
+| Property | SessionSecrets.authentikSnapshot.persisted.state | [62](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L62) |
+| Property | SessionSecrets.authentikSnapshot.valid | [67](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L67) |
+| FunctionLiteral | SessionSecrets.authentikSnapshot.valid.&lt;anonymous> | [67](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L67) |
+| NamedFunction | SessionSecrets.replaceAuthentik | [77](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L77) |
+| Parameter | SessionSecrets.replaceAuthentik.baseUrl | [77](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L77) |
+| Parameter | SessionSecrets.replaceAuthentik.stateJson | [77](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L77) |
+| NamedFunction | SessionSecrets.replaceAuthentikStateIfCurrent | [88](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L88) |
+| Parameter | SessionSecrets.replaceAuthentikStateIfCurrent.expectedGeneration | [88](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L88) |
+| Parameter | SessionSecrets.replaceAuthentikStateIfCurrent.stateJson | [88](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L88) |
+| Property | SessionSecrets.replaceAuthentikStateIfCurrent.snapshot | [90](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L90) |
+| Property | SessionSecrets.replaceAuthentikStateIfCurrent.base | [91](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L91) |
+| Property | SessionSecrets.replaceAuthentikStateIfCurrent.migratingLegacy | [94](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L94) |
+| NamedFunction | SessionSecrets.markAuthentikRejectedIfCurrent | [108](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L108) |
+| Parameter | SessionSecrets.markAuthentikRejectedIfCurrent.expectedGeneration | [108](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L108) |
+| Property | SessionSecrets.markAuthentikRejectedIfCurrent.snapshot | [110](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L110) |
+| Property | SessionSecrets.markAuthentikRejectedIfCurrent.base | [111](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L111) |
+| Property | SessionSecrets.markAuthentikRejectedIfCurrent.state | [112](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L112) |
+| NamedFunction | SessionSecrets.clearAuthentik | [122](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L122) |
+| NamedFunction | SessionSecrets.persistAuthentikRecord | [130](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L130) |
+| Parameter | SessionSecrets.persistAuthentikRecord.serialized | [130](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L130) |
+| NamedFunction | SessionSecrets.clearLegacyAuthentik | [139](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L139) |
+| Property | SessionSecrets.activeInvitationJson | [145](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L145) |
+| Parameter | SessionSecrets.activeInvitationJson.value | [147](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L147) |
+| Property | SessionSecrets.relationshipJson | [150](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L150) |
+| Parameter | SessionSecrets.relationshipJson.value | [152](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L152) |
+| Property | SessionSecrets.pendingInvitationCode | [155](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L155) |
+| Parameter | SessionSecrets.pendingInvitationCode.value | [157](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L157) |
+| Property | SessionSecrets.gatewayCredentials | [159](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L159) |
+| Property | SessionSecrets.gatewayCredentials.user | [161](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L161) |
+| Property | SessionSecrets.gatewayCredentials.password | [162](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L162) |
+| Parameter | SessionSecrets.gatewayCredentials.value | [165](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L165) |
+| NamedFunction | SessionSecrets.clearAccountSecrets | [171](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L171) |
+| Class | SessionSecrets.AuthentikSecretSnapshot | [182](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L182) |
+| PrimaryConstructor | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot | [182](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L182) |
+| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.generation | [183](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L183) |
+| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.baseUrl | [184](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L184) |
+| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.stateJson | [185](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L185) |
+| Parameter | SessionSecrets.AuthentikSecretSnapshot.AuthentikSecretSnapshot.reauthenticationRequired | [186](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L186) |
+| Class | SessionSecrets.PersistedAuthentikSession | [189](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L189) |
+| PrimaryConstructor | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession | [189](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L189) |
+| Parameter | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession.baseUrl | [190](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L190) |
+| Parameter | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession.stateJson | [191](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L191) |
+| Parameter | SessionSecrets.PersistedAuthentikSession.PersistedAuthentikSession.reauthenticationRequired | [192](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L192) |
+| ObjectDeclaration | SessionSecrets.Companion | [195](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L195) |
+| Property | SessionSecrets.Companion.ACCESS | [196](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L196) |
+| Property | SessionSecrets.Companion.REFRESH | [197](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L197) |
+| Property | SessionSecrets.Companion.REFRESH_REQUEST | [198](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L198) |
+| Property | SessionSecrets.Companion.AUTHENTIK_SESSION | [199](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L199) |
+| Property | SessionSecrets.Companion.AUTHENTIK_STATE | [200](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L200) |
+| Property | SessionSecrets.Companion.AUTHENTIK_BASE_URL | [201](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L201) |
+| Property | SessionSecrets.Companion.ACTIVE_INVITATION | [202](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L202) |
+| Property | SessionSecrets.Companion.RELATIONSHIP | [203](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L203) |
+| Property | SessionSecrets.Companion.PENDING_INVITATION | [204](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L204) |
+| Property | SessionSecrets.Companion.GATEWAY_USER | [205](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L205) |
+| Property | SessionSecrets.Companion.GATEWAY_PASSWORD | [206](../apps/android/app/src/main/java/de/lunara/app/data/repository/SessionSecrets.kt#L206) |
 
 </details>
 
@@ -6797,30 +6806,36 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Property | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.snapshot | [192](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L192) |
 | Property | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.expectedBase | [193](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L193) |
 | FunctionLiteral | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.expectedBase.&lt;anonymous> | [193](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L193) |
-| Property | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.state | [199](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L199) |
-| Property | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken | [200](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L200) |
-| FunctionLiteral | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous> | [200](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L200) |
-| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.continuation | [200](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L200) |
-| FunctionLiteral | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous> | [204](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L204) |
-| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous>.accessToken | [204](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L204) |
-| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous>._ | [204](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L204) |
-| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous>.failure | [204](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L204) |
-| NamedFunction | AuthentikAuthManager.clear | [227](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L227) |
-| NamedFunction | AuthentikAuthManager.readState | [229](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L229) |
-| Parameter | AuthentikAuthManager.readState.serialized | [229](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L229) |
-| FunctionLiteral | AuthentikAuthManager.readState.&lt;anonymous> | [229](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L229) |
-| FunctionLiteral | AuthentikAuthManager.readState.&lt;anonymous>.&lt;anonymous> | [230](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L230) |
-| NamedFunction | AuthentikAuthManager.canonicalIssuer | [233](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L233) |
-| Parameter | AuthentikAuthManager.canonicalIssuer.raw | [233](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L233) |
-| Property | AuthentikAuthManager.canonicalIssuer.parsed | [234](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L234) |
-| NamedFunction | AuthentikAuthManager.canonicalDiscoveryUrl | [240](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L240) |
-| Parameter | AuthentikAuthManager.canonicalDiscoveryUrl.raw | [240](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L240) |
-| Parameter | AuthentikAuthManager.canonicalDiscoveryUrl.canonicalIssuer | [240](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L240) |
-| Property | AuthentikAuthManager.canonicalDiscoveryUrl.expected | [241](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L241) |
-| Property | AuthentikAuthManager.canonicalDiscoveryUrl.parsed | [242](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L242) |
-| NamedFunction | AuthentikAuthManager.canonicalBaseUrl | [250](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L250) |
-| Parameter | AuthentikAuthManager.canonicalBaseUrl.raw | [250](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L250) |
-| Property | AuthentikAuthManager.canonicalBaseUrl.normalized | [251](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L251) |
+| Property | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.state | [202](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L202) |
+| Property | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken | [203](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L203) |
+| FunctionLiteral | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous> | [204](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L204) |
+| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.continuation | [204](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L204) |
+| FunctionLiteral | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous> | [208](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L208) |
+| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous>.accessToken | [208](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L208) |
+| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous>._ | [208](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L208) |
+| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.&lt;anonymous>.&lt;anonymous>.failure | [208](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L208) |
+| Parameter | AuthentikAuthManager.freshAccessTokenFor.&lt;anonymous>.accessToken.failure | [223](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L223) |
+| NamedFunction | AuthentikAuthManager.rememberDefinitiveRejection | [234](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L234) |
+| Parameter | AuthentikAuthManager.rememberDefinitiveRejection.generation | [235](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L235) |
+| Parameter | AuthentikAuthManager.rememberDefinitiveRejection.failure | [236](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L236) |
+| Parameter | AuthentikAuthManager.rememberDefinitiveRejection.stale | [240](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L240) |
+| Parameter | AuthentikAuthManager.rememberDefinitiveRejection.storageFailure | [242](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L242) |
+| NamedFunction | AuthentikAuthManager.clear | [250](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L250) |
+| NamedFunction | AuthentikAuthManager.readState | [252](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L252) |
+| Parameter | AuthentikAuthManager.readState.serialized | [252](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L252) |
+| FunctionLiteral | AuthentikAuthManager.readState.&lt;anonymous> | [252](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L252) |
+| FunctionLiteral | AuthentikAuthManager.readState.&lt;anonymous>.&lt;anonymous> | [253](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L253) |
+| NamedFunction | AuthentikAuthManager.canonicalIssuer | [256](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L256) |
+| Parameter | AuthentikAuthManager.canonicalIssuer.raw | [256](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L256) |
+| Property | AuthentikAuthManager.canonicalIssuer.parsed | [257](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L257) |
+| NamedFunction | AuthentikAuthManager.canonicalDiscoveryUrl | [263](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L263) |
+| Parameter | AuthentikAuthManager.canonicalDiscoveryUrl.raw | [263](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L263) |
+| Parameter | AuthentikAuthManager.canonicalDiscoveryUrl.canonicalIssuer | [263](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L263) |
+| Property | AuthentikAuthManager.canonicalDiscoveryUrl.expected | [264](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L264) |
+| Property | AuthentikAuthManager.canonicalDiscoveryUrl.parsed | [265](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L265) |
+| NamedFunction | AuthentikAuthManager.canonicalBaseUrl | [273](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L273) |
+| Parameter | AuthentikAuthManager.canonicalBaseUrl.raw | [273](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L273) |
+| Property | AuthentikAuthManager.canonicalBaseUrl.normalized | [274](../apps/android/app/src/main/java/de/lunara/app/security/AuthentikAuthManager.kt#L274) |
 
 </details>
 
@@ -13677,28 +13692,43 @@ Reminders come from the phone and need a current answer of the server, for a par
 | NamedFunction | SessionSecretsTest.old account refresh cannot overwrite a newer account on the same server | [229](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L229) |
 | Property | SessionSecretsTest.old account refresh cannot overwrite a newer account on the same server.secrets | [230](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L230) |
 | Property | SessionSecretsTest.old account refresh cannot overwrite a newer account on the same server.accountA | [232](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L232) |
-| Class | SessionSecretsTest.InMemorySecretStore | [240](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L240) |
-| Property | SessionSecretsTest.InMemorySecretStore.values | [241](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L241) |
-| Property | SessionSecretsTest.InMemorySecretStore.durableValues | [242](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L242) |
-| Property | SessionSecretsTest.InMemorySecretStore.failNextKey | [243](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L243) |
-| Property | SessionSecretsTest.InMemorySecretStore.failAfterMemoryNextKey | [244](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L244) |
-| Property | SessionSecretsTest.InMemorySecretStore.unreadableKeys | [245](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L245) |
-| Property | SessionSecretsTest.InMemorySecretStore.writeAttempts | [246](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L246) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.durableString | [249](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L249) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.durableString.key | [249](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L249) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.contains | [251](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L251) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.contains.key | [251](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L251) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.putString | [252](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L252) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.putString.key | [252](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L252) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.putString.value | [252](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L252) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.getString | [253](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L253) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.getString.key | [253](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L253) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.putBytes | [254](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L254) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.putBytes.key | [254](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L254) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.putBytes.value | [254](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L254) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.getBytes | [270](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L270) |
-| Parameter | SessionSecretsTest.InMemorySecretStore.getBytes.key | [270](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L270) |
-| NamedFunction | SessionSecretsTest.InMemorySecretStore.clear | [272](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L272) |
+| NamedFunction | SessionSecretsTest.definitively rejected provider credentials stay blocked across restart | [241](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L241) |
+| Property | SessionSecretsTest.definitively rejected provider credentials stay blocked across restart.storage | [242](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L242) |
+| Property | SessionSecretsTest.definitively rejected provider credentials stay blocked across restart.secrets | [243](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L243) |
+| Property | SessionSecretsTest.definitively rejected provider credentials stay blocked across restart.generation | [245](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L245) |
+| Property | SessionSecretsTest.definitively rejected provider credentials stay blocked across restart.restarted | [247](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L247) |
+| Property | SessionSecretsTest.definitively rejected provider credentials stay blocked across restart.snapshot | [248](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L248) |
+| NamedFunction | SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement | [256](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L256) |
+| Property | SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement.secrets | [257](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L257) |
+| Property | SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement.old | [259](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L259) |
+| Property | SessionSecretsTest.new provider login clears rejection and late old rejection cannot poison replacement.current | [263](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L263) |
+| NamedFunction | SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write | [270](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L270) |
+| Property | SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write.storage | [271](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L271) |
+| Property | SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write.secrets | [272](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L272) |
+| Property | SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write.generation | [274](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L274) |
+| FunctionLiteral | SessionSecretsTest.failed rejection-marker commit blocks replay and retries durable write.&lt;anonymous> | [276](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L276) |
+| Class | SessionSecretsTest.InMemorySecretStore | [283](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L283) |
+| Property | SessionSecretsTest.InMemorySecretStore.values | [284](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L284) |
+| Property | SessionSecretsTest.InMemorySecretStore.durableValues | [285](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L285) |
+| Property | SessionSecretsTest.InMemorySecretStore.failNextKey | [286](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L286) |
+| Property | SessionSecretsTest.InMemorySecretStore.failAfterMemoryNextKey | [287](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L287) |
+| Property | SessionSecretsTest.InMemorySecretStore.unreadableKeys | [288](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L288) |
+| Property | SessionSecretsTest.InMemorySecretStore.writeAttempts | [289](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L289) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.durableString | [292](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L292) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.durableString.key | [292](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L292) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.contains | [294](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L294) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.contains.key | [294](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L294) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.putString | [295](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L295) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.putString.key | [295](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L295) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.putString.value | [295](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L295) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.getString | [296](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L296) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.getString.key | [296](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L296) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.putBytes | [297](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L297) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.putBytes.key | [297](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L297) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.putBytes.value | [297](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L297) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.getBytes | [313](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L313) |
+| Parameter | SessionSecretsTest.InMemorySecretStore.getBytes.key | [313](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L313) |
+| NamedFunction | SessionSecretsTest.InMemorySecretStore.clear | [315](../apps/android/app/src/test/java/de/lunara/app/data/repository/SessionSecretsTest.kt#L315) |
 
 </details>
 
@@ -16112,15 +16142,20 @@ Reminders come from the phone and need a current answer of the server, for a par
 | FunctionDeclaration | signedInWithProvider | [327](../apps/web/src/__tests__/session.test.ts#L327) |
 | VariableDeclaration | signedInWithProvider.tab | [328](../apps/web/src/__tests__/session.test.ts#L328) |
 | VariableDeclaration | { session } | [335](../apps/web/src/__tests__/session.test.ts#L335) |
-| VariableDeclaration | proxy | [345](../apps/web/src/__tests__/session.test.ts#L345) |
 | VariableDeclaration | { session, onEnded } | [346](../apps/web/src/__tests__/session.test.ts#L346) |
-| VariableDeclaration | { session } | [355](../apps/web/src/__tests__/session.test.ts#L355) |
-| VariableDeclaration | { session, onEnded } | [366](../apps/web/src/__tests__/session.test.ts#L366) |
-| Parameter | _ | [376](../apps/web/src/__tests__/session.test.ts#L376) |
-| Parameter | answer | [376](../apps/web/src/__tests__/session.test.ts#L376) |
-| VariableDeclaration | { session, onEnded } | [378](../apps/web/src/__tests__/session.test.ts#L378) |
-| VariableDeclaration | failure | [380](../apps/web/src/__tests__/session.test.ts#L380) |
-| Parameter | failure.error | [380](../apps/web/src/__tests__/session.test.ts#L380) |
+| VariableDeclaration | resume | [347](../apps/web/src/__tests__/session.test.ts#L347) |
+| VariableDeclaration | suspended | [348](../apps/web/src/__tests__/session.test.ts#L348) |
+| Parameter | suspended.resolve | [348](../apps/web/src/__tests__/session.test.ts#L348) |
+| VariableDeclaration | timeout | [349](../apps/web/src/__tests__/session.test.ts#L349) |
+| VariableDeclaration | proxy | [363](../apps/web/src/__tests__/session.test.ts#L363) |
+| VariableDeclaration | { session, onEnded } | [364](../apps/web/src/__tests__/session.test.ts#L364) |
+| VariableDeclaration | { session } | [373](../apps/web/src/__tests__/session.test.ts#L373) |
+| VariableDeclaration | { session, onEnded } | [384](../apps/web/src/__tests__/session.test.ts#L384) |
+| Parameter | _ | [394](../apps/web/src/__tests__/session.test.ts#L394) |
+| Parameter | answer | [394](../apps/web/src/__tests__/session.test.ts#L394) |
+| VariableDeclaration | { session, onEnded } | [396](../apps/web/src/__tests__/session.test.ts#L396) |
+| VariableDeclaration | failure | [398](../apps/web/src/__tests__/session.test.ts#L398) |
+| Parameter | failure.error | [398](../apps/web/src/__tests__/session.test.ts#L398) |
 
 </details>
 
@@ -19071,6 +19106,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Parameter | endsSession.error | [58](../apps/web/src/session.ts#L58) |
 | FunctionDeclaration | oneTabAtATime | [66](../apps/web/src/session.ts#L66) |
 | Parameter | oneTabAtATime.work | [66](../apps/web/src/session.ts#L66) |
+| Parameter | oneTabAtATime.work.exclusive | [66](../apps/web/src/session.ts#L66) |
 | VariableDeclaration | oneTabAtATime.locks | [67](../apps/web/src/session.ts#L67) |
 | VariableDeclaration | oneTabAtATime.running | [69](../apps/web/src/session.ts#L69) |
 | VariableDeclaration | oneTabAtATime.error | [75](../apps/web/src/session.ts#L75) |
@@ -19107,39 +19143,41 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Parameter | Session.renew.used | [152](../apps/web/src/session.ts#L152) |
 | VariableDeclaration | Session.renew.{ signal } | [154](../apps/web/src/session.ts#L154) |
 | VariableDeclaration | Session.renew.renewal | [155](../apps/web/src/session.ts#L155) |
+| Parameter | Session.renew.renewal.exclusive | [155](../apps/web/src/session.ts#L155) |
 | MethodDeclaration | Session.renewStored | [162](../apps/web/src/session.ts#L162) |
 | Parameter | Session.renewStored.used | [162](../apps/web/src/session.ts#L162) |
 | Parameter | Session.renewStored.signal | [162](../apps/web/src/session.ts#L162) |
+| Parameter | Session.renewStored.exclusive | [162](../apps/web/src/session.ts#L162) |
 | VariableDeclaration | Session.renewStored.stored | [164](../apps/web/src/session.ts#L164) |
-| VariableDeclaration | Session.renewStored.renewed | [173](../apps/web/src/session.ts#L173) |
-| Parameter | Session.renewStored.renewed.previous | [173](../apps/web/src/session.ts#L173) |
-| Parameter | Session.renewStored.renewed.next | [173](../apps/web/src/session.ts#L173) |
-| VariableDeclaration | Session.renewStored.error | [178](../apps/web/src/session.ts#L178) |
-| VariableDeclaration | Session.renewStored.ended | [181](../apps/web/src/session.ts#L181) |
-| MethodDeclaration | Session.trade | [189](../apps/web/src/session.ts#L189) |
-| Parameter | Session.trade.tokens | [189](../apps/web/src/session.ts#L189) |
-| Parameter | Session.trade.keep | [189](../apps/web/src/session.ts#L189) |
-| Parameter | Session.trade.signal | [189](../apps/web/src/session.ts#L189) |
-| VariableDeclaration | Session.trade.provider | [190](../apps/web/src/session.ts#L190) |
-| VariableDeclaration | Session.trade.answer | [193](../apps/web/src/session.ts#L193) |
-| VariableDeclaration | Session.trade.renewed | [201](../apps/web/src/session.ts#L201) |
-| MethodDeclaration | Session.take | [207](../apps/web/src/session.ts#L207) |
-| Parameter | Session.take.own | [207](../apps/web/src/session.ts#L207) |
-| VariableDeclaration | Session.take.stored | [209](../apps/web/src/session.ts#L209) |
-| MethodDeclaration | Session.revoke | [215](../apps/web/src/session.ts#L215) |
-| Parameter | Session.revoke.tokens | [215](../apps/web/src/session.ts#L215) |
-| VariableDeclaration | Session.revoke.{ refreshToken, ...credentials } | [216](../apps/web/src/session.ts#L216) |
-| MethodDeclaration | Session.isSameSession | [220](../apps/web/src/session.ts#L220) |
-| Parameter | Session.isSameSession.stored | [220](../apps/web/src/session.ts#L220) |
-| Parameter | Session.isSameSession.own | [220](../apps/web/src/session.ts#L220) |
-| MethodDeclaration | Session.giveWay | [224](../apps/web/src/session.ts#L224) |
-| MethodDeclaration | Session.send | [230](../apps/web/src/session.ts#L230) |
-| Parameter | Session.send.path | [231](../apps/web/src/session.ts#L231) |
-| Parameter | Session.send.{ method = 'GET', body, keepalive = false } | [232](../apps/web/src/session.ts#L232) |
-| Parameter | Session.send.{ accessToken, oidc } | [233](../apps/web/src/session.ts#L233) |
-| Parameter | Session.send.signal | [234](../apps/web/src/session.ts#L234) |
-| VariableDeclaration | Session.send.url | [236](../apps/web/src/session.ts#L236) |
-| VariableDeclaration | Session.send.headers | [238](../apps/web/src/session.ts#L238) |
+| VariableDeclaration | Session.renewStored.renewed | [177](../apps/web/src/session.ts#L177) |
+| Parameter | Session.renewStored.renewed.previous | [177](../apps/web/src/session.ts#L177) |
+| Parameter | Session.renewStored.renewed.next | [177](../apps/web/src/session.ts#L177) |
+| VariableDeclaration | Session.renewStored.error | [185](../apps/web/src/session.ts#L185) |
+| VariableDeclaration | Session.renewStored.ended | [188](../apps/web/src/session.ts#L188) |
+| MethodDeclaration | Session.trade | [196](../apps/web/src/session.ts#L196) |
+| Parameter | Session.trade.tokens | [196](../apps/web/src/session.ts#L196) |
+| Parameter | Session.trade.keep | [196](../apps/web/src/session.ts#L196) |
+| Parameter | Session.trade.signal | [196](../apps/web/src/session.ts#L196) |
+| VariableDeclaration | Session.trade.provider | [201](../apps/web/src/session.ts#L201) |
+| VariableDeclaration | Session.trade.answer | [204](../apps/web/src/session.ts#L204) |
+| VariableDeclaration | Session.trade.renewed | [212](../apps/web/src/session.ts#L212) |
+| MethodDeclaration | Session.take | [218](../apps/web/src/session.ts#L218) |
+| Parameter | Session.take.own | [218](../apps/web/src/session.ts#L218) |
+| VariableDeclaration | Session.take.stored | [220](../apps/web/src/session.ts#L220) |
+| MethodDeclaration | Session.revoke | [226](../apps/web/src/session.ts#L226) |
+| Parameter | Session.revoke.tokens | [226](../apps/web/src/session.ts#L226) |
+| VariableDeclaration | Session.revoke.{ refreshToken, ...credentials } | [227](../apps/web/src/session.ts#L227) |
+| MethodDeclaration | Session.isSameSession | [231](../apps/web/src/session.ts#L231) |
+| Parameter | Session.isSameSession.stored | [231](../apps/web/src/session.ts#L231) |
+| Parameter | Session.isSameSession.own | [231](../apps/web/src/session.ts#L231) |
+| MethodDeclaration | Session.giveWay | [235](../apps/web/src/session.ts#L235) |
+| MethodDeclaration | Session.send | [241](../apps/web/src/session.ts#L241) |
+| Parameter | Session.send.path | [242](../apps/web/src/session.ts#L242) |
+| Parameter | Session.send.{ method = 'GET', body, keepalive = false } | [243](../apps/web/src/session.ts#L243) |
+| Parameter | Session.send.{ accessToken, oidc } | [244](../apps/web/src/session.ts#L244) |
+| Parameter | Session.send.signal | [245](../apps/web/src/session.ts#L245) |
+| VariableDeclaration | Session.send.url | [247](../apps/web/src/session.ts#L247) |
+| VariableDeclaration | Session.send.headers | [249](../apps/web/src/session.ts#L249) |
 
 </details>
 
@@ -21953,17 +21991,17 @@ Reminders come from the phone and need a current answer of the server, for a par
 | FunctionDeclaration | lockUserPeriods | [61](../services/api/src/common/database/database-coordination.ts#L61) |
 | Parameter | lockUserPeriods.database | [62](../services/api/src/common/database/database-coordination.ts#L62) |
 | Parameter | lockUserPeriods.userId | [63](../services/api/src/common/database/database-coordination.ts#L63) |
-| FunctionDeclaration | lockUserAuthentication | [69](../services/api/src/common/database/database-coordination.ts#L69) |
-| Parameter | lockUserAuthentication.database | [70](../services/api/src/common/database/database-coordination.ts#L70) |
-| Parameter | lockUserAuthentication.userId | [71](../services/api/src/common/database/database-coordination.ts#L71) |
-| FunctionDeclaration | lockMembership | [81](../services/api/src/common/database/database-coordination.ts#L81) |
-| Parameter | lockMembership.database | [82](../services/api/src/common/database/database-coordination.ts#L82) |
-| Parameter | lockMembership.membershipId | [83](../services/api/src/common/database/database-coordination.ts#L83) |
-| Parameter | lockMembership.userId | [84](../services/api/src/common/database/database-coordination.ts#L84) |
-| FunctionDeclaration | assertCurrentTrackerMembership | [100](../services/api/src/common/database/database-coordination.ts#L100) |
-| Parameter | assertCurrentTrackerMembership.database | [101](../services/api/src/common/database/database-coordination.ts#L101) |
-| Parameter | assertCurrentTrackerMembership.user | [102](../services/api/src/common/database/database-coordination.ts#L102) |
-| VariableDeclaration | assertCurrentTrackerMembership.membership | [105](../services/api/src/common/database/database-coordination.ts#L105) |
+| FunctionDeclaration | lockUserAuthentication | [73](../services/api/src/common/database/database-coordination.ts#L73) |
+| Parameter | lockUserAuthentication.database | [74](../services/api/src/common/database/database-coordination.ts#L74) |
+| Parameter | lockUserAuthentication.userId | [75](../services/api/src/common/database/database-coordination.ts#L75) |
+| FunctionDeclaration | lockMembership | [85](../services/api/src/common/database/database-coordination.ts#L85) |
+| Parameter | lockMembership.database | [86](../services/api/src/common/database/database-coordination.ts#L86) |
+| Parameter | lockMembership.membershipId | [87](../services/api/src/common/database/database-coordination.ts#L87) |
+| Parameter | lockMembership.userId | [88](../services/api/src/common/database/database-coordination.ts#L88) |
+| FunctionDeclaration | assertCurrentTrackerMembership | [104](../services/api/src/common/database/database-coordination.ts#L104) |
+| Parameter | assertCurrentTrackerMembership.database | [105](../services/api/src/common/database/database-coordination.ts#L105) |
+| Parameter | assertCurrentTrackerMembership.user | [106](../services/api/src/common/database/database-coordination.ts#L106) |
+| VariableDeclaration | assertCurrentTrackerMembership.membership | [109](../services/api/src/common/database/database-coordination.ts#L109) |
 
 </details>
 
@@ -22441,20 +22479,50 @@ Reminders come from the phone and need a current answer of the server, for a par
 | MethodDeclaration | AccountLifecycleService.delete | [71](../services/api/src/data-management/account-lifecycle.controller.ts#L71) |
 | Parameter | AccountLifecycleService.delete.dto | [71](../services/api/src/data-management/account-lifecycle.controller.ts#L71) |
 | Parameter | AccountLifecycleService.delete.tx | [75](../services/api/src/data-management/account-lifecycle.controller.ts#L75) |
-| VariableDeclaration | AccountLifecycleService.delete.linked | [77](../services/api/src/data-management/account-lifecycle.controller.ts#L77) |
-| VariableDeclaration | AccountLifecycleService.delete.account | [82](../services/api/src/data-management/account-lifecycle.controller.ts#L82) |
-| VariableDeclaration | AccountLifecycleService.delete.initial | [85](../services/api/src/data-management/account-lifecycle.controller.ts#L85) |
-| VariableDeclaration | AccountLifecycleService.delete.householdDeleted | [86](../services/api/src/data-management/account-lifecycle.controller.ts#L86) |
-| VariableDeclaration | AccountLifecycleService.delete.membership | [89](../services/api/src/data-management/account-lifecycle.controller.ts#L89) |
-| VariableDeclaration | AccountLifecycleService.delete.members | [96](../services/api/src/data-management/account-lifecycle.controller.ts#L96) |
-| ClassDeclaration | AccountLifecycleController | [117](../services/api/src/data-management/account-lifecycle.controller.ts#L117) |
-| Parameter | AccountLifecycleController.lifecycle | [118](../services/api/src/data-management/account-lifecycle.controller.ts#L118) |
-| MethodDeclaration | AccountLifecycleController.preview | [121](../services/api/src/data-management/account-lifecycle.controller.ts#L121) |
-| Parameter | AccountLifecycleController.preview.key | [121](../services/api/src/data-management/account-lifecycle.controller.ts#L121) |
-| Parameter | AccountLifecycleController.preview.dto | [121](../services/api/src/data-management/account-lifecycle.controller.ts#L121) |
-| MethodDeclaration | AccountLifecycleController.delete | [127](../services/api/src/data-management/account-lifecycle.controller.ts#L127) |
-| Parameter | AccountLifecycleController.delete.key | [127](../services/api/src/data-management/account-lifecycle.controller.ts#L127) |
-| Parameter | AccountLifecycleController.delete.dto | [127](../services/api/src/data-management/account-lifecycle.controller.ts#L127) |
+| VariableDeclaration | AccountLifecycleService.delete.linked | [79](../services/api/src/data-management/account-lifecycle.controller.ts#L79) |
+| VariableDeclaration | AccountLifecycleService.delete.account | [84](../services/api/src/data-management/account-lifecycle.controller.ts#L84) |
+| VariableDeclaration | AccountLifecycleService.delete.initial | [87](../services/api/src/data-management/account-lifecycle.controller.ts#L87) |
+| VariableDeclaration | AccountLifecycleService.delete.householdDeleted | [88](../services/api/src/data-management/account-lifecycle.controller.ts#L88) |
+| VariableDeclaration | AccountLifecycleService.delete.membership | [91](../services/api/src/data-management/account-lifecycle.controller.ts#L91) |
+| VariableDeclaration | AccountLifecycleService.delete.members | [97](../services/api/src/data-management/account-lifecycle.controller.ts#L97) |
+| ClassDeclaration | AccountLifecycleController | [116](../services/api/src/data-management/account-lifecycle.controller.ts#L116) |
+| Parameter | AccountLifecycleController.lifecycle | [117](../services/api/src/data-management/account-lifecycle.controller.ts#L117) |
+| MethodDeclaration | AccountLifecycleController.preview | [120](../services/api/src/data-management/account-lifecycle.controller.ts#L120) |
+| Parameter | AccountLifecycleController.preview.key | [120](../services/api/src/data-management/account-lifecycle.controller.ts#L120) |
+| Parameter | AccountLifecycleController.preview.dto | [120](../services/api/src/data-management/account-lifecycle.controller.ts#L120) |
+| MethodDeclaration | AccountLifecycleController.delete | [126](../services/api/src/data-management/account-lifecycle.controller.ts#L126) |
+| Parameter | AccountLifecycleController.delete.key | [126](../services/api/src/data-management/account-lifecycle.controller.ts#L126) |
+| Parameter | AccountLifecycleController.delete.dto | [126](../services/api/src/data-management/account-lifecycle.controller.ts#L126) |
+
+</details>
+
+<details>
+<summary>services/api/src/data-management/account-lock-order.spec.ts</summary>
+
+| Kind | Owner / name | Source |
+|---|---|---|
+| VariableDeclaration | tracker | [7](../services/api/src/data-management/account-lock-order.spec.ts#L7) |
+| VariableDeclaration | stopBeforeWrite | [13](../services/api/src/data-management/account-lock-order.spec.ts#L13) |
+| FunctionDeclaration | fixture | [15](../services/api/src/data-management/account-lock-order.spec.ts#L15) |
+| Parameter | fixture.stopAfter | [15](../services/api/src/data-management/account-lock-order.spec.ts#L15) |
+| VariableDeclaration | fixture.locks | [16](../services/api/src/data-management/account-lock-order.spec.ts#L16) |
+| VariableDeclaration | fixture.membership | [17](../services/api/src/data-management/account-lock-order.spec.ts#L17) |
+| VariableDeclaration | fixture.tx | [18](../services/api/src/data-management/account-lock-order.spec.ts#L18) |
+| Parameter | fixture.tx.query | [19](../services/api/src/data-management/account-lock-order.spec.ts#L19) |
+| Parameter | fixture.tx.args | [19](../services/api/src/data-management/account-lock-order.spec.ts#L19) |
+| VariableDeclaration | fixture.tx.sql | [20](../services/api/src/data-management/account-lock-order.spec.ts#L20) |
+| VariableDeclaration | fixture.tx.key | [21](../services/api/src/data-management/account-lock-order.spec.ts#L21) |
+| VariableDeclaration | fixture.tx.name | [22](../services/api/src/data-management/account-lock-order.spec.ts#L22) |
+| VariableDeclaration | fixture.prisma | [32](../services/api/src/data-management/account-lock-order.spec.ts#L32) |
+| Parameter | fixture.prisma.operation | [33](../services/api/src/data-management/account-lock-order.spec.ts#L33) |
+| Parameter | fixture.prisma.operation.client | [33](../services/api/src/data-management/account-lock-order.spec.ts#L33) |
+| VariableDeclaration | { locks, prisma } | [44](../services/api/src/data-management/account-lock-order.spec.ts#L44) |
+| VariableDeclaration | auth | [45](../services/api/src/data-management/account-lock-order.spec.ts#L45) |
+| VariableDeclaration | service | [46](../services/api/src/data-management/account-lock-order.spec.ts#L46) |
+| VariableDeclaration | { locks, prisma } | [52](../services/api/src/data-management/account-lock-order.spec.ts#L52) |
+| VariableDeclaration | service | [53](../services/api/src/data-management/account-lock-order.spec.ts#L53) |
+| VariableDeclaration | { locks, prisma } | [59](../services/api/src/data-management/account-lock-order.spec.ts#L59) |
+| VariableDeclaration | service | [60](../services/api/src/data-management/account-lock-order.spec.ts#L60) |
 
 </details>
 
@@ -22645,118 +22713,118 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Parameter | DataManagementService.deleteAccount.dto | [258](../services/api/src/data-management/data-management.service.ts#L258) |
 | VariableDeclaration | DataManagementService.deleteAccount.externalProof | [259](../services/api/src/data-management/data-management.service.ts#L259) |
 | Parameter | DataManagementService.deleteAccount.tx | [262](../services/api/src/data-management/data-management.service.ts#L262) |
-| VariableDeclaration | DataManagementService.deleteAccount.membership | [264](../services/api/src/data-management/data-management.service.ts#L264) |
-| VariableDeclaration | DataManagementService.deleteAccount.account | [271](../services/api/src/data-management/data-management.service.ts#L271) |
-| VariableDeclaration | DataManagementService.deleteAccount.valid | [275](../services/api/src/data-management/data-management.service.ts#L275) |
-| VariableDeclaration | DataManagementService.deleteAccount.linked | [282](../services/api/src/data-management/data-management.service.ts#L282) |
-| VariableDeclaration | DataManagementService.deleteAccount.session | [290](../services/api/src/data-management/data-management.service.ts#L290) |
-| VariableDeclaration | DataManagementService.deleteAccount.members | [304](../services/api/src/data-management/data-management.service.ts#L304) |
-| VariableDeclaration | DataManagementService.deleteAccount.memberUserIds | [308](../services/api/src/data-management/data-management.service.ts#L308) |
-| Parameter | DataManagementService.deleteAccount.memberUserIds.member | [308](../services/api/src/data-management/data-management.service.ts#L308) |
-| MethodDeclaration | DataManagementService.buildBundle | [337](../services/api/src/data-management/data-management.service.ts#L337) |
-| Parameter | DataManagementService.buildBundle.user | [337](../services/api/src/data-management/data-management.service.ts#L337) |
-| VariableDeclaration | DataManagementService.buildBundle.[account, profile, periods, logs, sharing, care] | [338](../services/api/src/data-management/data-management.service.ts#L338) |
-| Parameter | DataManagementService.buildBundle.period | [359](../services/api/src/data-management/data-management.service.ts#L359) |
-| Parameter | DataManagementService.buildBundle.log | [368](../services/api/src/data-management/data-management.service.ts#L368) |
-| MethodDeclaration | DataManagementService.importPreview | [372](../services/api/src/data-management/data-management.service.ts#L372) |
-| Parameter | DataManagementService.importPreview.periods | [373](../services/api/src/data-management/data-management.service.ts#L373) |
-| Parameter | DataManagementService.importPreview.dailyLogs | [374](../services/api/src/data-management/data-management.service.ts#L374) |
-| Parameter | DataManagementService.importPreview.periodPlan | [375](../services/api/src/data-management/data-management.service.ts#L375) |
-| Parameter | DataManagementService.importPreview.logPlan | [376](../services/api/src/data-management/data-management.service.ts#L376) |
-| MethodDeclaration | DataManagementService.planPeriodImport | [393](../services/api/src/data-management/data-management.service.ts#L393) |
-| Parameter | DataManagementService.planPeriodImport.periods | [394](../services/api/src/data-management/data-management.service.ts#L394) |
-| Parameter | DataManagementService.planPeriodImport.stored | [395](../services/api/src/data-management/data-management.service.ts#L395) |
-| VariableDeclaration | DataManagementService.planPeriodImport.knownIds | [397](../services/api/src/data-management/data-management.service.ts#L397) |
-| Parameter | DataManagementService.planPeriodImport.knownIds.item | [397](../services/api/src/data-management/data-management.service.ts#L397) |
-| VariableDeclaration | DataManagementService.planPeriodImport.active | [398](../services/api/src/data-management/data-management.service.ts#L398) |
-| Parameter | DataManagementService.planPeriodImport.active.item | [399](../services/api/src/data-management/data-management.service.ts#L399) |
+| VariableDeclaration | DataManagementService.deleteAccount.membership | [266](../services/api/src/data-management/data-management.service.ts#L266) |
+| VariableDeclaration | DataManagementService.deleteAccount.account | [272](../services/api/src/data-management/data-management.service.ts#L272) |
+| VariableDeclaration | DataManagementService.deleteAccount.valid | [276](../services/api/src/data-management/data-management.service.ts#L276) |
+| VariableDeclaration | DataManagementService.deleteAccount.linked | [283](../services/api/src/data-management/data-management.service.ts#L283) |
+| VariableDeclaration | DataManagementService.deleteAccount.session | [291](../services/api/src/data-management/data-management.service.ts#L291) |
+| VariableDeclaration | DataManagementService.deleteAccount.members | [305](../services/api/src/data-management/data-management.service.ts#L305) |
+| VariableDeclaration | DataManagementService.deleteAccount.memberUserIds | [309](../services/api/src/data-management/data-management.service.ts#L309) |
+| Parameter | DataManagementService.deleteAccount.memberUserIds.member | [309](../services/api/src/data-management/data-management.service.ts#L309) |
+| MethodDeclaration | DataManagementService.buildBundle | [338](../services/api/src/data-management/data-management.service.ts#L338) |
+| Parameter | DataManagementService.buildBundle.user | [338](../services/api/src/data-management/data-management.service.ts#L338) |
+| VariableDeclaration | DataManagementService.buildBundle.[account, profile, periods, logs, sharing, care] | [339](../services/api/src/data-management/data-management.service.ts#L339) |
+| Parameter | DataManagementService.buildBundle.period | [360](../services/api/src/data-management/data-management.service.ts#L360) |
+| Parameter | DataManagementService.buildBundle.log | [369](../services/api/src/data-management/data-management.service.ts#L369) |
+| MethodDeclaration | DataManagementService.importPreview | [373](../services/api/src/data-management/data-management.service.ts#L373) |
+| Parameter | DataManagementService.importPreview.periods | [374](../services/api/src/data-management/data-management.service.ts#L374) |
+| Parameter | DataManagementService.importPreview.dailyLogs | [375](../services/api/src/data-management/data-management.service.ts#L375) |
+| Parameter | DataManagementService.importPreview.periodPlan | [376](../services/api/src/data-management/data-management.service.ts#L376) |
+| Parameter | DataManagementService.importPreview.logPlan | [377](../services/api/src/data-management/data-management.service.ts#L377) |
+| MethodDeclaration | DataManagementService.planPeriodImport | [394](../services/api/src/data-management/data-management.service.ts#L394) |
+| Parameter | DataManagementService.planPeriodImport.periods | [395](../services/api/src/data-management/data-management.service.ts#L395) |
+| Parameter | DataManagementService.planPeriodImport.stored | [396](../services/api/src/data-management/data-management.service.ts#L396) |
+| VariableDeclaration | DataManagementService.planPeriodImport.knownIds | [398](../services/api/src/data-management/data-management.service.ts#L398) |
+| Parameter | DataManagementService.planPeriodImport.knownIds.item | [398](../services/api/src/data-management/data-management.service.ts#L398) |
+| VariableDeclaration | DataManagementService.planPeriodImport.active | [399](../services/api/src/data-management/data-management.service.ts#L399) |
 | Parameter | DataManagementService.planPeriodImport.active.item | [400](../services/api/src/data-management/data-management.service.ts#L400) |
-| VariableDeclaration | DataManagementService.planPeriodImport.knownStarts | [404](../services/api/src/data-management/data-management.service.ts#L404) |
-| Parameter | DataManagementService.planPeriodImport.knownStarts.item | [404](../services/api/src/data-management/data-management.service.ts#L404) |
-| VariableDeclaration | DataManagementService.planPeriodImport.incomingIds | [405](../services/api/src/data-management/data-management.service.ts#L405) |
-| VariableDeclaration | DataManagementService.planPeriodImport.incomingStarts | [406](../services/api/src/data-management/data-management.service.ts#L406) |
-| VariableDeclaration | DataManagementService.planPeriodImport.create | [407](../services/api/src/data-management/data-management.service.ts#L407) |
-| VariableDeclaration | DataManagementService.planPeriodImport.duplicates | [408](../services/api/src/data-management/data-management.service.ts#L408) |
-| VariableDeclaration | DataManagementService.planPeriodImport.conflicts | [409](../services/api/src/data-management/data-management.service.ts#L409) |
-| VariableDeclaration | DataManagementService.planPeriodImport.period | [411](../services/api/src/data-management/data-management.service.ts#L411) |
-| Parameter | DataManagementService.planPeriodImport.existing | [423](../services/api/src/data-management/data-management.service.ts#L423) |
-| MethodDeclaration | DataManagementService.planDailyLogImport | [436](../services/api/src/data-management/data-management.service.ts#L436) |
-| Parameter | DataManagementService.planDailyLogImport.logs | [437](../services/api/src/data-management/data-management.service.ts#L437) |
-| Parameter | DataManagementService.planDailyLogImport.stored | [438](../services/api/src/data-management/data-management.service.ts#L438) |
-| VariableDeclaration | DataManagementService.planDailyLogImport.knownIds | [440](../services/api/src/data-management/data-management.service.ts#L440) |
-| Parameter | DataManagementService.planDailyLogImport.knownIds.item | [440](../services/api/src/data-management/data-management.service.ts#L440) |
-| VariableDeclaration | DataManagementService.planDailyLogImport.knownDates | [441](../services/api/src/data-management/data-management.service.ts#L441) |
-| Parameter | DataManagementService.planDailyLogImport.knownDates.item | [442](../services/api/src/data-management/data-management.service.ts#L442) |
-| VariableDeclaration | DataManagementService.planDailyLogImport.create | [444](../services/api/src/data-management/data-management.service.ts#L444) |
-| VariableDeclaration | DataManagementService.planDailyLogImport.duplicates | [445](../services/api/src/data-management/data-management.service.ts#L445) |
-| VariableDeclaration | DataManagementService.planDailyLogImport.log | [446](../services/api/src/data-management/data-management.service.ts#L446) |
-| MethodDeclaration | DataManagementService.periodRangesOverlap | [461](../services/api/src/data-management/data-management.service.ts#L461) |
-| Parameter | DataManagementService.periodRangesOverlap.left | [462](../services/api/src/data-management/data-management.service.ts#L462) |
-| Parameter | DataManagementService.periodRangesOverlap.right | [463](../services/api/src/data-management/data-management.service.ts#L463) |
-| MethodDeclaration | DataManagementService.parsePeriods | [471](../services/api/src/data-management/data-management.service.ts#L471) |
-| Parameter | DataManagementService.parsePeriods.value | [471](../services/api/src/data-management/data-management.service.ts#L471) |
-| Parameter | DataManagementService.parsePeriods.raw | [474](../services/api/src/data-management/data-management.service.ts#L474) |
-| VariableDeclaration | DataManagementService.parsePeriods.item | [476](../services/api/src/data-management/data-management.service.ts#L476) |
-| VariableDeclaration | DataManagementService.parsePeriods.startDate | [477](../services/api/src/data-management/data-management.service.ts#L477) |
-| VariableDeclaration | DataManagementService.parsePeriods.endDate | [478](../services/api/src/data-management/data-management.service.ts#L478) |
-| MethodDeclaration | DataManagementService.parseDailyLogs | [486](../services/api/src/data-management/data-management.service.ts#L486) |
-| Parameter | DataManagementService.parseDailyLogs.value | [486](../services/api/src/data-management/data-management.service.ts#L486) |
-| Parameter | DataManagementService.parseDailyLogs.raw | [489](../services/api/src/data-management/data-management.service.ts#L489) |
-| VariableDeclaration | DataManagementService.parseDailyLogs.item | [491](../services/api/src/data-management/data-management.service.ts#L491) |
-| VariableDeclaration | DataManagementService.parseDailyLogs.note | [492](../services/api/src/data-management/data-management.service.ts#L492) |
-| VariableDeclaration | DataManagementService.parseDailyLogs.symptoms | [494](../services/api/src/data-management/data-management.service.ts#L494) |
-| Parameter | DataManagementService.parseDailyLogs.symptoms.symptom | [495](../services/api/src/data-management/data-management.service.ts#L495) |
-| Parameter | DataManagementService.parseDailyLogs.symptom | [500](../services/api/src/data-management/data-management.service.ts#L500) |
-| MethodDeclaration | DataManagementService.encryptExport | [516](../services/api/src/data-management/data-management.service.ts#L516) |
-| Parameter | DataManagementService.encryptExport.plainText | [516](../services/api/src/data-management/data-management.service.ts#L516) |
-| Parameter | DataManagementService.encryptExport.password | [516](../services/api/src/data-management/data-management.service.ts#L516) |
-| VariableDeclaration | DataManagementService.encryptExport.salt | [517](../services/api/src/data-management/data-management.service.ts#L517) |
-| VariableDeclaration | DataManagementService.encryptExport.iv | [518](../services/api/src/data-management/data-management.service.ts#L518) |
-| VariableDeclaration | DataManagementService.encryptExport.key | [519](../services/api/src/data-management/data-management.service.ts#L519) |
-| VariableDeclaration | DataManagementService.encryptExport.cipher | [520](../services/api/src/data-management/data-management.service.ts#L520) |
-| VariableDeclaration | DataManagementService.encryptExport.encrypted | [521](../services/api/src/data-management/data-management.service.ts#L521) |
-| VariableDeclaration | DataManagementService.encryptExport.tag | [522](../services/api/src/data-management/data-management.service.ts#L522) |
-| MethodDeclaration | DataManagementService.periodCsv | [526](../services/api/src/data-management/data-management.service.ts#L526) |
-| Parameter | DataManagementService.periodCsv.periods | [526](../services/api/src/data-management/data-management.service.ts#L526) |
-| Parameter | DataManagementService.periodCsv.item | [529](../services/api/src/data-management/data-management.service.ts#L529) |
-| MethodDeclaration | DataManagementService.dailyLogCsv | [533](../services/api/src/data-management/data-management.service.ts#L533) |
-| Parameter | DataManagementService.dailyLogCsv.logs | [533](../services/api/src/data-management/data-management.service.ts#L533) |
-| VariableDeclaration | DataManagementService.dailyLogCsv.headers | [534](../services/api/src/data-management/data-management.service.ts#L534) |
-| Parameter | DataManagementService.dailyLogCsv.item | [537](../services/api/src/data-management/data-management.service.ts#L537) |
-| Parameter | DataManagementService.dailyLogCsv.key | [537](../services/api/src/data-management/data-management.service.ts#L537) |
-| PropertyDeclaration | DataManagementService.csv | [541](../services/api/src/data-management/data-management.service.ts#L541) |
-| Parameter | DataManagementService.csv.value | [541](../services/api/src/data-management/data-management.service.ts#L541) |
-| VariableDeclaration | DataManagementService.csv.raw | [542](../services/api/src/data-management/data-management.service.ts#L542) |
-| VariableDeclaration | DataManagementService.csv.string | [550](../services/api/src/data-management/data-management.service.ts#L550) |
-| MethodDeclaration | DataManagementService.importChange | [554](../services/api/src/data-management/data-management.service.ts#L554) |
-| Parameter | DataManagementService.importChange.tx | [555](../services/api/src/data-management/data-management.service.ts#L555) |
-| Parameter | DataManagementService.importChange.user | [556](../services/api/src/data-management/data-management.service.ts#L556) |
-| Parameter | DataManagementService.importChange.entityType | [557](../services/api/src/data-management/data-management.service.ts#L557) |
-| Parameter | DataManagementService.importChange.entityId | [558](../services/api/src/data-management/data-management.service.ts#L558) |
-| MethodDeclaration | DataManagementService.requiredDate | [572](../services/api/src/data-management/data-management.service.ts#L572) |
-| Parameter | DataManagementService.requiredDate.value | [572](../services/api/src/data-management/data-management.service.ts#L572) |
-| Parameter | DataManagementService.requiredDate.field | [572](../services/api/src/data-management/data-management.service.ts#L572) |
-| MethodDeclaration | DataManagementService.parseDate | [578](../services/api/src/data-management/data-management.service.ts#L578) |
-| Parameter | DataManagementService.parseDate.value | [578](../services/api/src/data-management/data-management.service.ts#L578) |
-| VariableDeclaration | DataManagementService.parseDate.date | [580](../services/api/src/data-management/data-management.service.ts#L580) |
-| MethodDeclaration | DataManagementService.optionalUuid | [585](../services/api/src/data-management/data-management.service.ts#L585) |
-| Parameter | DataManagementService.optionalUuid.value | [585](../services/api/src/data-management/data-management.service.ts#L585) |
-| MethodDeclaration | DataManagementService.flow | [593](../services/api/src/data-management/data-management.service.ts#L593) |
-| Parameter | DataManagementService.flow.value | [593](../services/api/src/data-management/data-management.service.ts#L593) |
-| MethodDeclaration | DataManagementService.boundedInteger | [601](../services/api/src/data-management/data-management.service.ts#L601) |
-| Parameter | DataManagementService.boundedInteger.value | [601](../services/api/src/data-management/data-management.service.ts#L601) |
-| Parameter | DataManagementService.boundedInteger.min | [601](../services/api/src/data-management/data-management.service.ts#L601) |
-| Parameter | DataManagementService.boundedInteger.max | [601](../services/api/src/data-management/data-management.service.ts#L601) |
-| MethodDeclaration | DataManagementService.boundedNumber | [607](../services/api/src/data-management/data-management.service.ts#L607) |
-| Parameter | DataManagementService.boundedNumber.value | [607](../services/api/src/data-management/data-management.service.ts#L607) |
-| Parameter | DataManagementService.boundedNumber.min | [607](../services/api/src/data-management/data-management.service.ts#L607) |
-| Parameter | DataManagementService.boundedNumber.max | [607](../services/api/src/data-management/data-management.service.ts#L607) |
-| MethodDeclaration | DataManagementService.optionalString | [613](../services/api/src/data-management/data-management.service.ts#L613) |
-| Parameter | DataManagementService.optionalString.value | [613](../services/api/src/data-management/data-management.service.ts#L613) |
-| Parameter | DataManagementService.optionalString.field | [613](../services/api/src/data-management/data-management.service.ts#L613) |
-| MethodDeclaration | DataManagementService.date | [619](../services/api/src/data-management/data-management.service.ts#L619) |
-| Parameter | DataManagementService.date.value | [619](../services/api/src/data-management/data-management.service.ts#L619) |
-| MethodDeclaration | DataManagementService.today | [623](../services/api/src/data-management/data-management.service.ts#L623) |
+| Parameter | DataManagementService.planPeriodImport.active.item | [401](../services/api/src/data-management/data-management.service.ts#L401) |
+| VariableDeclaration | DataManagementService.planPeriodImport.knownStarts | [405](../services/api/src/data-management/data-management.service.ts#L405) |
+| Parameter | DataManagementService.planPeriodImport.knownStarts.item | [405](../services/api/src/data-management/data-management.service.ts#L405) |
+| VariableDeclaration | DataManagementService.planPeriodImport.incomingIds | [406](../services/api/src/data-management/data-management.service.ts#L406) |
+| VariableDeclaration | DataManagementService.planPeriodImport.incomingStarts | [407](../services/api/src/data-management/data-management.service.ts#L407) |
+| VariableDeclaration | DataManagementService.planPeriodImport.create | [408](../services/api/src/data-management/data-management.service.ts#L408) |
+| VariableDeclaration | DataManagementService.planPeriodImport.duplicates | [409](../services/api/src/data-management/data-management.service.ts#L409) |
+| VariableDeclaration | DataManagementService.planPeriodImport.conflicts | [410](../services/api/src/data-management/data-management.service.ts#L410) |
+| VariableDeclaration | DataManagementService.planPeriodImport.period | [412](../services/api/src/data-management/data-management.service.ts#L412) |
+| Parameter | DataManagementService.planPeriodImport.existing | [424](../services/api/src/data-management/data-management.service.ts#L424) |
+| MethodDeclaration | DataManagementService.planDailyLogImport | [437](../services/api/src/data-management/data-management.service.ts#L437) |
+| Parameter | DataManagementService.planDailyLogImport.logs | [438](../services/api/src/data-management/data-management.service.ts#L438) |
+| Parameter | DataManagementService.planDailyLogImport.stored | [439](../services/api/src/data-management/data-management.service.ts#L439) |
+| VariableDeclaration | DataManagementService.planDailyLogImport.knownIds | [441](../services/api/src/data-management/data-management.service.ts#L441) |
+| Parameter | DataManagementService.planDailyLogImport.knownIds.item | [441](../services/api/src/data-management/data-management.service.ts#L441) |
+| VariableDeclaration | DataManagementService.planDailyLogImport.knownDates | [442](../services/api/src/data-management/data-management.service.ts#L442) |
+| Parameter | DataManagementService.planDailyLogImport.knownDates.item | [443](../services/api/src/data-management/data-management.service.ts#L443) |
+| VariableDeclaration | DataManagementService.planDailyLogImport.create | [445](../services/api/src/data-management/data-management.service.ts#L445) |
+| VariableDeclaration | DataManagementService.planDailyLogImport.duplicates | [446](../services/api/src/data-management/data-management.service.ts#L446) |
+| VariableDeclaration | DataManagementService.planDailyLogImport.log | [447](../services/api/src/data-management/data-management.service.ts#L447) |
+| MethodDeclaration | DataManagementService.periodRangesOverlap | [462](../services/api/src/data-management/data-management.service.ts#L462) |
+| Parameter | DataManagementService.periodRangesOverlap.left | [463](../services/api/src/data-management/data-management.service.ts#L463) |
+| Parameter | DataManagementService.periodRangesOverlap.right | [464](../services/api/src/data-management/data-management.service.ts#L464) |
+| MethodDeclaration | DataManagementService.parsePeriods | [472](../services/api/src/data-management/data-management.service.ts#L472) |
+| Parameter | DataManagementService.parsePeriods.value | [472](../services/api/src/data-management/data-management.service.ts#L472) |
+| Parameter | DataManagementService.parsePeriods.raw | [475](../services/api/src/data-management/data-management.service.ts#L475) |
+| VariableDeclaration | DataManagementService.parsePeriods.item | [477](../services/api/src/data-management/data-management.service.ts#L477) |
+| VariableDeclaration | DataManagementService.parsePeriods.startDate | [478](../services/api/src/data-management/data-management.service.ts#L478) |
+| VariableDeclaration | DataManagementService.parsePeriods.endDate | [479](../services/api/src/data-management/data-management.service.ts#L479) |
+| MethodDeclaration | DataManagementService.parseDailyLogs | [487](../services/api/src/data-management/data-management.service.ts#L487) |
+| Parameter | DataManagementService.parseDailyLogs.value | [487](../services/api/src/data-management/data-management.service.ts#L487) |
+| Parameter | DataManagementService.parseDailyLogs.raw | [490](../services/api/src/data-management/data-management.service.ts#L490) |
+| VariableDeclaration | DataManagementService.parseDailyLogs.item | [492](../services/api/src/data-management/data-management.service.ts#L492) |
+| VariableDeclaration | DataManagementService.parseDailyLogs.note | [493](../services/api/src/data-management/data-management.service.ts#L493) |
+| VariableDeclaration | DataManagementService.parseDailyLogs.symptoms | [495](../services/api/src/data-management/data-management.service.ts#L495) |
+| Parameter | DataManagementService.parseDailyLogs.symptoms.symptom | [496](../services/api/src/data-management/data-management.service.ts#L496) |
+| Parameter | DataManagementService.parseDailyLogs.symptom | [501](../services/api/src/data-management/data-management.service.ts#L501) |
+| MethodDeclaration | DataManagementService.encryptExport | [517](../services/api/src/data-management/data-management.service.ts#L517) |
+| Parameter | DataManagementService.encryptExport.plainText | [517](../services/api/src/data-management/data-management.service.ts#L517) |
+| Parameter | DataManagementService.encryptExport.password | [517](../services/api/src/data-management/data-management.service.ts#L517) |
+| VariableDeclaration | DataManagementService.encryptExport.salt | [518](../services/api/src/data-management/data-management.service.ts#L518) |
+| VariableDeclaration | DataManagementService.encryptExport.iv | [519](../services/api/src/data-management/data-management.service.ts#L519) |
+| VariableDeclaration | DataManagementService.encryptExport.key | [520](../services/api/src/data-management/data-management.service.ts#L520) |
+| VariableDeclaration | DataManagementService.encryptExport.cipher | [521](../services/api/src/data-management/data-management.service.ts#L521) |
+| VariableDeclaration | DataManagementService.encryptExport.encrypted | [522](../services/api/src/data-management/data-management.service.ts#L522) |
+| VariableDeclaration | DataManagementService.encryptExport.tag | [523](../services/api/src/data-management/data-management.service.ts#L523) |
+| MethodDeclaration | DataManagementService.periodCsv | [527](../services/api/src/data-management/data-management.service.ts#L527) |
+| Parameter | DataManagementService.periodCsv.periods | [527](../services/api/src/data-management/data-management.service.ts#L527) |
+| Parameter | DataManagementService.periodCsv.item | [530](../services/api/src/data-management/data-management.service.ts#L530) |
+| MethodDeclaration | DataManagementService.dailyLogCsv | [534](../services/api/src/data-management/data-management.service.ts#L534) |
+| Parameter | DataManagementService.dailyLogCsv.logs | [534](../services/api/src/data-management/data-management.service.ts#L534) |
+| VariableDeclaration | DataManagementService.dailyLogCsv.headers | [535](../services/api/src/data-management/data-management.service.ts#L535) |
+| Parameter | DataManagementService.dailyLogCsv.item | [538](../services/api/src/data-management/data-management.service.ts#L538) |
+| Parameter | DataManagementService.dailyLogCsv.key | [538](../services/api/src/data-management/data-management.service.ts#L538) |
+| PropertyDeclaration | DataManagementService.csv | [542](../services/api/src/data-management/data-management.service.ts#L542) |
+| Parameter | DataManagementService.csv.value | [542](../services/api/src/data-management/data-management.service.ts#L542) |
+| VariableDeclaration | DataManagementService.csv.raw | [543](../services/api/src/data-management/data-management.service.ts#L543) |
+| VariableDeclaration | DataManagementService.csv.string | [551](../services/api/src/data-management/data-management.service.ts#L551) |
+| MethodDeclaration | DataManagementService.importChange | [555](../services/api/src/data-management/data-management.service.ts#L555) |
+| Parameter | DataManagementService.importChange.tx | [556](../services/api/src/data-management/data-management.service.ts#L556) |
+| Parameter | DataManagementService.importChange.user | [557](../services/api/src/data-management/data-management.service.ts#L557) |
+| Parameter | DataManagementService.importChange.entityType | [558](../services/api/src/data-management/data-management.service.ts#L558) |
+| Parameter | DataManagementService.importChange.entityId | [559](../services/api/src/data-management/data-management.service.ts#L559) |
+| MethodDeclaration | DataManagementService.requiredDate | [573](../services/api/src/data-management/data-management.service.ts#L573) |
+| Parameter | DataManagementService.requiredDate.value | [573](../services/api/src/data-management/data-management.service.ts#L573) |
+| Parameter | DataManagementService.requiredDate.field | [573](../services/api/src/data-management/data-management.service.ts#L573) |
+| MethodDeclaration | DataManagementService.parseDate | [579](../services/api/src/data-management/data-management.service.ts#L579) |
+| Parameter | DataManagementService.parseDate.value | [579](../services/api/src/data-management/data-management.service.ts#L579) |
+| VariableDeclaration | DataManagementService.parseDate.date | [581](../services/api/src/data-management/data-management.service.ts#L581) |
+| MethodDeclaration | DataManagementService.optionalUuid | [586](../services/api/src/data-management/data-management.service.ts#L586) |
+| Parameter | DataManagementService.optionalUuid.value | [586](../services/api/src/data-management/data-management.service.ts#L586) |
+| MethodDeclaration | DataManagementService.flow | [594](../services/api/src/data-management/data-management.service.ts#L594) |
+| Parameter | DataManagementService.flow.value | [594](../services/api/src/data-management/data-management.service.ts#L594) |
+| MethodDeclaration | DataManagementService.boundedInteger | [602](../services/api/src/data-management/data-management.service.ts#L602) |
+| Parameter | DataManagementService.boundedInteger.value | [602](../services/api/src/data-management/data-management.service.ts#L602) |
+| Parameter | DataManagementService.boundedInteger.min | [602](../services/api/src/data-management/data-management.service.ts#L602) |
+| Parameter | DataManagementService.boundedInteger.max | [602](../services/api/src/data-management/data-management.service.ts#L602) |
+| MethodDeclaration | DataManagementService.boundedNumber | [608](../services/api/src/data-management/data-management.service.ts#L608) |
+| Parameter | DataManagementService.boundedNumber.value | [608](../services/api/src/data-management/data-management.service.ts#L608) |
+| Parameter | DataManagementService.boundedNumber.min | [608](../services/api/src/data-management/data-management.service.ts#L608) |
+| Parameter | DataManagementService.boundedNumber.max | [608](../services/api/src/data-management/data-management.service.ts#L608) |
+| MethodDeclaration | DataManagementService.optionalString | [614](../services/api/src/data-management/data-management.service.ts#L614) |
+| Parameter | DataManagementService.optionalString.value | [614](../services/api/src/data-management/data-management.service.ts#L614) |
+| Parameter | DataManagementService.optionalString.field | [614](../services/api/src/data-management/data-management.service.ts#L614) |
+| MethodDeclaration | DataManagementService.date | [620](../services/api/src/data-management/data-management.service.ts#L620) |
+| Parameter | DataManagementService.date.value | [620](../services/api/src/data-management/data-management.service.ts#L620) |
+| MethodDeclaration | DataManagementService.today | [624](../services/api/src/data-management/data-management.service.ts#L624) |
 
 </details>
 

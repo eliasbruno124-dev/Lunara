@@ -260,6 +260,8 @@ export class DataManagementService {
       ? await this.oidcVerifier.verifyFreshAuthentication(dto.oidcAccessToken)
       : undefined;
     await this.prisma.$transaction(async (tx) => {
+      // Invitation acceptance takes these same locks. Take authentication first.
+      await lockUserAuthentication(tx, user.userId);
       await lockMembership(tx, user.membershipId, user.userId);
       const membership = await tx.membership.findUnique({ where: { id: user.membershipId } });
       if (!membership || membership.userId !== user.userId ||
@@ -267,7 +269,6 @@ export class DataManagementService {
         throw new ForbiddenException('Account membership changed; sign in again');
       }
       await lockRelationship(tx, user.householdId);
-      await lockUserAuthentication(tx, user.userId);
       const account = await tx.user.findUniqueOrThrow({ where: { id: user.userId } });
       if (account.disabledAt) throw new UnauthorizedException('Account is disabled');
       if (account.passwordHash) {

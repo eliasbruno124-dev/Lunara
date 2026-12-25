@@ -65,7 +65,11 @@ export async function lockUserPeriods(
   await database.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${`lunara:periods:${userId}`}, 0))`;
 }
 
-/** Serializes password changes, identity linking and session creation per user. */
+/**
+ * Serializes password changes, identity linking and session creation per user.
+ * If the operation also locks a membership, acquire authentication first,
+ * after any external identity lock and before membership and relationship.
+ */
 export async function lockUserAuthentication(
   database: Prisma.TransactionClient,
   userId: string,
