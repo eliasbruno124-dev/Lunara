@@ -1,5 +1,7 @@
 # Signing in with Authentik
 
+> The screenshots in this guide show version 1.7.0; the steps still apply, although the colors and styling have since changed.
+
 If you already run [Authentik](https://goauthentik.io) for other applications, you and
 your partner can sign in to Lunara with those accounts, in the browser and in the Android
 app. This is optional. The Lunara password keeps working.

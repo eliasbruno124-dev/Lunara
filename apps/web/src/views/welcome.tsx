@@ -56,20 +56,8 @@ function Frame({ children }: { children: ComponentChildren }) {
           <span lang={other.language}>{other.label}</span>
         </Button>
       </header>
-      <SampleCycle />
       <main id="main-content" class="entry-main" tabIndex={-1}>{children}</main>
       <footer class="small muted"><p>{t('medicalLimits')}</p></footer>
-    </div>
-  );
-}
-
-/** Decoration: a cycle the way Lunara draws it, recorded days filled and estimated ones hatched. */
-function SampleCycle() {
-  return (
-    <div class="strip-days entry-strip" aria-hidden="true">
-      {Array.from({ length: 28 }, (_, day) => (
-        <span key={day} class={`strip-day ${day < 5 ? 'recorded' : day >= 24 ? 'ahead expected' : day < 14 ? '' : 'ahead'}`} />
-      ))}
     </div>
   );
 }

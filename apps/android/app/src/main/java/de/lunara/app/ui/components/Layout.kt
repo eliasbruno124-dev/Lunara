@@ -2,6 +2,7 @@ package de.lunara.app.ui.components
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -62,7 +64,7 @@ fun Page(
     }
 }
 
-/** Sections are separated by a line, never by boxes or shadows. */
+/** Ordinary sections are separated by a quiet line; a focal panel may be raised. */
 @Composable
 fun Rule(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(1.dp).background(LunaraTheme.colors.line))
@@ -82,6 +84,25 @@ fun Section(
             content = content,
         )
     }
+}
+
+/** A single quiet focal surface, with no elevation or decorative graphics. */
+@Composable
+internal fun QuietPanel(
+    modifier: Modifier = Modifier,
+    spacing: Dp = 8.dp,
+    topGap: Dp = 24.dp,
+    inset: Dp = 12.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = LunaraTheme.colors
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier.fillMaxWidth().padding(top = topGap)
+            .background(colors.raised, shape).border(1.dp, colors.line, shape).padding(inset),
+        verticalArrangement = Arrangement.spacedBy(spacing),
+        content = content,
+    )
 }
 
 /** The name of a section with one action at the end of the line, or below where the line is too short for both. */

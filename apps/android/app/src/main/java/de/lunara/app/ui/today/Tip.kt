@@ -19,7 +19,7 @@ import de.lunara.app.ui.components.LineIcon
 import de.lunara.app.ui.components.LunaraButton
 import de.lunara.app.ui.components.LunaraIcons
 import de.lunara.app.ui.components.Muted
-import de.lunara.app.ui.components.Section
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.components.SectionHead
 import de.lunara.app.ui.components.TextLink
 import de.lunara.app.ui.components.announced
@@ -61,7 +61,7 @@ internal fun TipSection(
     modifier: Modifier = Modifier,
 ) {
     val possible = online && !busy
-    Section(modifier.testTag("partner-action-card")) {
+    QuietPanel(modifier.testTag("partner-action-card"), inset = 16.dp) {
         SectionHead(
             label = if (tip.personal) stringResource(R.string.tip_personal, name) else stringResource(R.string.tip_today),
             action = stringResource(R.string.tip_next),

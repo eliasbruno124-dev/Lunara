@@ -22,107 +22,6 @@
   --rim: color-mix(in srgb, var(--fertile) 70%, transparent);
 }
 
-/* The current cycle, one cell per day */
-.strip {
-  margin-top: 1.75rem;
-}
-
-.strip-days {
-  display: flex;
-  gap: 2px;
-  height: 2.75rem;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-
-.strip-days:focus-visible {
-  outline-offset: 0.75rem;
-  border-radius: 1px;
-}
-
-.strip-day {
-  position: relative;
-  flex: 1;
-  border: 1px solid var(--rim, var(--well));
-  border-radius: 2px;
-  background: var(--fill, var(--well));
-}
-
-.strip-day.ahead {
-  border-color: var(--rim, var(--line));
-  background: var(--fill, none);
-}
-
-.strip-day.today::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: -0.5rem;
-  bottom: -0.5rem;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: var(--ink);
-  /* Keeps the line visible on a filled day. */
-  box-shadow: 0 0 0 1px var(--paper);
-}
-
-.strip-day.shown:not(.today)::before {
-  content: '';
-  position: absolute;
-  right: -1px;
-  bottom: -0.4375rem;
-  left: -1px;
-  height: 3px;
-  background: var(--ink);
-}
-
-.strip-scale {
-  position: relative;
-  height: 1.375rem;
-  margin-top: 0.625rem;
-  color: var(--ink-soft);
-  font-size: var(--text-s);
-  line-height: 1.375rem;
-  white-space: nowrap;
-}
-
-.strip-scale span {
-  position: absolute;
-}
-
-.strip-start {
-  left: 0;
-}
-
-.strip-end {
-  right: 0;
-}
-
-.strip-today {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-@media (min-width: 40rem) {
-  .strip-days {
-    gap: 3px;
-    height: 4rem;
-  }
-
-  .strip-day {
-    border-radius: 3px;
-  }
-}
-
-/* Sixty days still have to fit. */
-@media (max-width: 16rem) {
-  .strip-days {
-    gap: 0;
-  }
-}
-
 /* Past cycles, all to the same scale */
 .bars {
   --date: 4.5rem;
@@ -310,143 +209,69 @@ button.bar-row:focus-visible {
 }
 
 .month-days th {
+  position: relative;
   padding: 0 0 0.375rem;
   color: var(--ink-soft);
   font-size: var(--text-s);
   font-weight: 400;
 }
 
-.month-days td {
-  padding: 0;
-}
-
+.month-days td { padding: 1px; }
 .day {
-  position: relative;
+  display: grid; justify-items: center; align-content: center; gap: 0.125rem;
+  width: 100%; min-height: 3rem; padding: 0.125rem 0;
+  border: 1px solid transparent; border-radius: var(--radius-s);
+  background: transparent; color: var(--ink); cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.day:hover, .day[aria-pressed='true'] { background: var(--well); }
+.day.is-today { border: 2px solid var(--ink); font-weight: 650; }
+.day[aria-pressed='true']:not(.is-today) { border: 2px solid var(--edge); }
+.day:focus-visible { outline-offset: -2px; }
+@media (min-width: 40rem) { .day { min-height: 3.5rem; } }
+
+/* The interactive cycle uses actual dates rather than many narrow bars. The
+   existing mark patterns stay in a compact swatch beneath each date. */
+.cycle-dates {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.25rem;
   display: grid;
-  place-items: center;
-  width: 100%;
-  height: 3rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  cursor: pointer;
+  gap: 0.75rem;
 }
-
-/*
- * The band behind the number. Neighbouring days of the same kind join up, and each
- * one shows its part of a hatching as wide as the month, so the lines do not break.
- */
-.day::before {
-  --start: 0.125rem;
-
-  content: '';
-  position: absolute;
-  inset: 0.25rem 0.125rem 0.25rem var(--start);
-  border: 1px solid var(--rim, transparent);
-  border-radius: 0.5rem;
-  background: var(--fill, none) calc(var(--column, 0) * -100cqw / 7 - var(--start)) 0 / 100cqw 100% border-box;
+.cycle-dates-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
 }
+.cycle-today-reset { min-height: 2rem; }
+.cycle-date-scroll { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; }
+.cycle-date-grid { width: 100%; table-layout: fixed; }
+.cycle-date-grid caption { text-align: left; padding-block: 0.25rem; }
+.cycle-date-grid th { position: relative; color: var(--ink-soft); font-size: var(--text-s); font-weight: 500; padding-block: 0.25rem; }
 
-.month-days td:nth-child(2) {
-  --column: 1;
+.cycle-date-grid td { padding: 1px; }
+.cycle-date {
+  width: 100%; min-height: 2.5rem; padding: 0.125rem 0; border: 1px solid transparent;
+  border-radius: var(--radius-s); background: transparent; color: var(--ink);
+  display: grid; justify-items: center; align-content: center; gap: 0.125rem; cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
-
-.month-days td:nth-child(3) {
-  --column: 2;
+.cycle-date:hover, .cycle-date.is-shown { background: var(--well); }
+.cycle-date.is-today { border: 2px solid var(--ink); font-weight: 650; }
+.cycle-date.is-shown:not(.is-today) { border: 2px solid var(--edge); }
+.cycle-date:focus-visible { outline-offset: -2px; }
+.cycle-date-month { font-size: 0.625rem; line-height: 1; color: var(--ink-soft); }
+.cycle-date-mark {
+  height: 0.5rem; width: min(1.25rem, 75%); border-radius: 2px;
+  background: var(--fill, transparent); border: 1px solid var(--rim, transparent);
 }
-
-.month-days td:nth-child(4) {
-  --column: 3;
-}
-
-.month-days td:nth-child(5) {
-  --column: 4;
-}
-
-.month-days td:nth-child(6) {
-  --column: 5;
-}
-
-.month-days td:nth-child(7) {
-  --column: 6;
-}
-
-.day:not(.recorded, .assumed, .expected, .fertile):hover::before {
-  background: var(--well);
-}
-
-.day.joins-previous::before {
-  --start: 0px;
-
-  border-left: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.day.joins-next::before {
-  right: 0;
-  border-right: 0;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.day-number {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.875rem;
-}
-
-.day.recorded {
-  color: var(--on-period);
-  font-weight: 600;
-}
-
-/* Digits stay readable on hatching */
-.day.expected .day-number,
-.day.fertile .day-number {
-  background: var(--paper);
-}
-
-.day.is-today .day-number {
-  box-shadow: 0 0 0 2px currentColor;
-  font-weight: 650;
-}
-
-.day[aria-pressed='true']::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-}
-
-.day:focus-visible {
-  z-index: 1;
-}
-
+.cycle-dates .legend { margin-top: 0.25rem; }
 @media (min-width: 40rem) {
-  .day {
-    height: 3.75rem;
-  }
-}
-
-@media (max-width: 16rem) {
-  .month-days th {
-    font-size: 0.6875rem;
-  }
-
-  .day {
-    font-size: 0.75rem;
-  }
-
-  .day-number {
-    min-width: 1.25rem;
-    height: 1.25rem;
-  }
+  .cycle-date-grid { max-width: 30rem; }
+  .cycle-dates { max-width: 34rem; }
 }
 
 .legend {

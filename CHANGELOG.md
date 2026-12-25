@@ -2,6 +2,11 @@
 
 ## 1.7.1 (not released yet)
 
+- Android and web: handle rejected Authentik refresh credentials more reliably, and coordinate web session renewal between tabs.
+- Account deletion and invitation acceptance use a consistent database lock order.
+- Partner tips retain their original identities and sources; statements have been checked, qualified or corrected in both languages.
+- A warmer, calmer interface for Android and web, with dated weeks instead of the cycle strip, consistent calendar marks, clearer controls and accessible keyboard navigation. The README uses actual screenshots with demonstration data.
+
 ### For operators
 
 - Running from source: if a migration fails, `scripts/update.sh` and `scripts/lunara-admin.sh migrate` start the old version again. Until now Compose repeated the failed migration first and gave up, so the server stayed off.

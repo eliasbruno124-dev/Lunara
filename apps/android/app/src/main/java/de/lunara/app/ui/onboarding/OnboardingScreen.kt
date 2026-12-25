@@ -40,7 +40,6 @@ import de.lunara.app.ui.components.Rule
 import de.lunara.app.ui.components.SubPage
 import de.lunara.app.ui.components.TextLink
 import de.lunara.app.ui.components.Title
-import de.lunara.app.ui.cycle.SampleStrip
 import de.lunara.app.ui.theme.LunaraType
 
 /** What needs the activity: its language, the camera and the browser. */
@@ -69,8 +68,7 @@ private fun WelcomePage(language: String, actions: OnboardingActions, onLanguage
             val (other, name) = if (language == AppLanguage.GERMAN) AppLanguage.ENGLISH to "English" else AppLanguage.GERMAN to "Deutsch"
             TextLink(name, { onLanguage(other) })
         }
-        SampleStrip(Modifier.padding(top = 24.dp, bottom = 32.dp))
-        Title(stringResource(R.string.welcome_title))
+        Title(stringResource(R.string.welcome_title), Modifier.padding(top = 32.dp))
         Text(stringResource(R.string.welcome_question), Modifier.padding(top = 24.dp, bottom = 12.dp), style = LunaraType.label)
         Column {
             Rule()

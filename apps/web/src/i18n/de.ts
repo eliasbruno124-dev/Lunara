@@ -80,7 +80,7 @@ export const de: Record<keyof typeof en, string> = {
 
   // Heute
   noPeriods: 'Noch keine Periode eingetragen',
-  noPeriodsHelp: 'Trag den Beginn deiner letzten Periode ein. Ab dem zweiten Eintrag schätzt Lunara, wann die nächste beginnt.',
+  noPeriodsHelp: 'Wenn du möchtest, trag den Beginn deiner letzten Periode ein. Ab dem zweiten Eintrag schätzt Lunara, wann die nächste beginnt.',
   periodStartsToday: 'Periode beginnt heute',
   periodEndsToday: 'Periode endet heute',
   periodStartsHere: 'Beginn eintragen',

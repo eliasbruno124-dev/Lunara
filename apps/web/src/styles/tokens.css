@@ -6,24 +6,24 @@
   color-scheme: light dark;
 
   /* Surfaces and lines */
-  --paper: light-dark(#ffffff, #10191c);
-  --raised: light-dark(#ffffff, #172327);
-  --well: light-dark(#eff2f2, #1d2a2f);
-  --line: light-dark(#dbe1e2, #2a393e);
-  --edge: light-dark(#839196, #5f737b);
+  --paper: light-dark(#faf6ef, #202821);
+  --raised: light-dark(#fffdf8, #29342c);
+  --well: light-dark(#ebe6da, #333e34);
+  --line: light-dark(#d8d1c3, #485347);
+  --edge: light-dark(#777e71, #899589);
 
   /* Text */
-  --ink: light-dark(#12242a, #e8eeee);
-  --ink-soft: light-dark(#4a5c63, #aebdc1);
-  --ink-faint: light-dark(#66767c, #8b9ca1);
-  --on-ink: light-dark(#ffffff, #10191c);
-  --ink-hover: light-dark(#26404a, #ffffff);
+  --ink: light-dark(#273d31, #ebefe7);
+  --ink-soft: light-dark(#4c6052, #c1cbbd);
+  --ink-faint: light-dark(#606d61, #a9b5a7);
+  --on-ink: light-dark(#fffdf8, #202821);
+  --ink-hover: light-dark(#3a5143, #fffdf8);
 
   /* Data. Red is bleeding, blue is the fertility estimate, nothing else uses them. */
   --period: light-dark(#b3203c, #e5536f);
   --on-period: light-dark(#ffffff, #10191c);
   --period-soft: light-dark(#ecc3ca, #6a3040);
-  --fertile: light-dark(#2b6cb0, #5b9be6);
+  --fertile: light-dark(#25619e, #5b9be6);
 
   /* Errors and destructive actions */
   --alert: light-dark(#9a3412, #f5a27a);
@@ -37,8 +37,8 @@
   --text-title: 2.375rem;
 
   --control: 3rem;
-  --radius: 0.625rem;
-  --radius-s: 0.25rem;
+  --radius: 0.875rem;
+  --radius-s: 0.375rem;
   --gutter: 1.25rem;
   --page: 65rem;
   --quick: 120ms ease-out;

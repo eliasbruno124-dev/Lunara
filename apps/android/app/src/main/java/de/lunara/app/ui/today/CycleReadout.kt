@@ -21,6 +21,7 @@ import de.lunara.app.R
 import de.lunara.app.data.remote.dto.PredictionDto
 import de.lunara.app.ui.components.Label
 import de.lunara.app.ui.components.Muted
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.components.TextLink
 import de.lunara.app.ui.components.Title
 import de.lunara.app.ui.components.tighten
@@ -56,7 +57,7 @@ internal fun CycleReadout(
     val strip = currentCycle(periods, prediction, today, expectedStart)?.takeIf { it.size > 1 }
     val chosen = strip?.firstOrNull { it.date.toString() == explored && it.position != DayPosition.TODAY }
     val date = chosen?.date ?: today
-    Column(modifier.fillMaxWidth()) {
+    QuietPanel(modifier, spacing = 0.dp, topGap = 0.dp) {
         Row(Modifier.fillMaxWidth()) {
             Label(dates.weekday(date), Modifier.weight(1f).alignByBaseline(), heading = false)
             if (chosen != null) {

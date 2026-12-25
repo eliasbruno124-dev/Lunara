@@ -7,8 +7,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#FAF6EF",
+  "theme_color": "#FAF6EF",
   "categories": ["health", "lifestyle"],
   "icons": [
     {

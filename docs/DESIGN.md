@@ -11,35 +11,36 @@ explains it follows below.
 
 | Screen | Question | Order |
 | --- | --- | --- |
-| Today | Where am I in my cycle? | Cycle day, the strip, the button for the start or end of a period, the forecast, the last cycles |
-| Today, for a partner | What has been shared with me? | Cycle day, the strip, what was shared today, the forecast, the tip, a question |
+| Today | Where am I in my cycle? | Cycle day, actual dates grouped into weeks, the button for the start or end of a period, the forecast, the last cycles |
+| Today, for a partner | What has been shared with me? | Cycle day, actual dates grouped into weeks, what was shared today, the forecast, the tip, a question |
 | Calendar | On which days? | One month, the selected day, the legend |
 | History | How regular is it? | Usual length of cycle and period, then every cycle as a bar to scale |
 | Settings | Where do I change this? | A list of pages, one topic each |
 
-Sections are separated by space and a thin line. There are no cards, shadows or
-gradients, and at most one filled button is visible at a time. Everything else that can
+Sections are separated by space and a thin line. Quiet raised surfaces give Today, the selected calendar day, the history summary, settings groups and tips a clear focal point; the account-free web entry option is another contained choice. Avoid a dashboard of competing cards, shadows and gradients. At most one
+filled button is visible at a time. Everything else that can
 be tapped is an outlined button or an underlined link.
 
 ## Colors
 
-The interface is dark ink on plain paper. Red and blue are reserved for data: red is
+Warm paper, soft stone and deep evergreen give the interface a calm, grounded feeling.
+Dark mode uses a warmer charcoal green rather than pure black. Red and blue are reserved for data: red is
 bleeding, blue is the estimate of the fertile days. No button, link or heading uses
 them, so a colored area always carries information.
 
 | Name | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `paper` | `#ffffff` | `#10191c` | background |
-| `raised` | `#ffffff` | `#172327` | dialogs and text fields |
-| `well` | `#eff2f2` | `#1d2a2f` | quiet areas, for example the rest of a cycle |
-| `line` | `#dbe1e2` | `#2a393e` | lines between sections |
-| `edge` | `#839196` | `#5f737b` | borders of controls |
-| `ink` | `#12242a` | `#e8eeee` | text, filled buttons |
-| `ink-soft` | `#4a5c63` | `#aebdc1` | explanations |
-| `ink-faint` | `#66767c` | `#8b9ca1` | labels beside a chart |
+| `paper` | `#faf6ef` | `#202821` | background |
+| `raised` | `#fffdf8` | `#29342c` | dialogs, text fields and quiet focal surfaces |
+| `well` | `#ebe6da` | `#333e34` | quiet areas, for example the rest of a cycle |
+| `line` | `#d8d1c3` | `#485347` | lines between sections |
+| `edge` | `#777e71` | `#899589` | borders of controls |
+| `ink` | `#273d31` | `#ebefe7` | text, filled buttons |
+| `ink-soft` | `#4c6052` | `#c1cbbd` | explanations |
+| `ink-faint` | `#606d61` | `#a9b5a7` | labels beside a chart |
 | `period` | `#b3203c` | `#e5536f` | bleeding |
 | `period-soft` | `#ecc3ca` | `#6a3040` | a period with an assumed end |
-| `fertile` | `#2b6cb0` | `#5b9be6` | fertile days, estimated |
+| `fertile` | `#25619e` | `#5b9be6` | fertile days, estimated |
 | `alert` | `#9a3412` | `#f5a27a` | errors and actions that delete something |
 
 The values are in `apps/web/src/styles/tokens.css` and
@@ -49,7 +50,7 @@ both files. They also check the contrast in both themes: at least 4.5:1 for text
 
 ## Marks for days
 
-A day looks the same in the strip, the calendar, the history and the legend.
+A day uses the same mark in the Today date grid, the calendar, the history and the legend. The Today grid aligns with real weekdays, shows month boundaries, frames today and the selected date, and has one keyboard tab stop with arrows and week navigation. The date number is separate from the small mark, not covered by a band. History retains proportional bars because it compares actual durations.
 
 | Mark | Meaning |
 | --- | --- |
@@ -90,6 +91,7 @@ of Android, and digits in columns have the same width.
 - German uses "du" and avoids gendered words. English is written for readers in several
   countries, so dates name the month.
 - No exclamation marks, no praise, no emoji.
+- Invite an entry when someone is ready. Avoid pressure, streaks, aesthetic assumptions or judgments about a person’s body.
 
 The texts are in `apps/web/src/i18n/{de,en}.ts` and in `res/values/strings.xml` (German)
 and `res/values-en/strings.xml` of the Android app. A test compares the ones that both
