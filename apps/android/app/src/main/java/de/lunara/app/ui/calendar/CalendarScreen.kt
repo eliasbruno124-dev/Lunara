@@ -23,7 +23,7 @@ import de.lunara.app.ui.components.Label
 import de.lunara.app.ui.components.LunaraButton
 import de.lunara.app.ui.components.Muted
 import de.lunara.app.ui.components.Page
-import de.lunara.app.ui.components.Section
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.cycle.DayMark
 import de.lunara.app.ui.cycle.DayReader
 import de.lunara.app.ui.cycle.DayStatus
@@ -95,7 +95,7 @@ internal fun CalendarScreen(state: CalendarState, actions: CalendarActions?, mod
             },
         )
         Legend(days, Modifier.padding(top = 16.dp))
-        Section(Modifier.testTag("calendar-day"), spacing = 0.dp) {
+        QuietPanel(Modifier.testTag("calendar-day"), spacing = 8.dp) {
             if (day == null) Muted(stringResource(R.string.choose_day)) else DayPanel(day, state, days[day], dates, actions)
             if (state.notices.isNotEmpty()) {
                 Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

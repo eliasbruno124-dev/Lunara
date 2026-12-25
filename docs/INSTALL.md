@@ -1,5 +1,7 @@
 # Installing the server
 
+> The screenshots in this guide show version 1.7.0; the steps still apply, although the colors and styling have since changed.
+
 This guide leads from an empty computer to a running Lunara server with two connected
 people. For a single Android phone you do not need any of it, see
 [Using Lunara](SETUP.md#1-on-one-phone-without-a-server).
@@ -207,7 +209,7 @@ docker compose up -d
 ```
 
 This installs the newest version. To stay on one version, add for example
-`LUNARA_VERSION=1.7.0` to `.env`. Each start adapts the database to the installed
+`LUNARA_VERSION=1.7.1` to `.env`. Each start adapts the database to the installed
 version. An older version cannot be trusted with it afterwards. To go back, enter the old
 version in `.env` and restore the backup from before the update.
 

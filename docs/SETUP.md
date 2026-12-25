@@ -1,5 +1,7 @@
 # Using Lunara
 
+> The screenshots in this guide show version 1.7.0; the steps still apply, although the colors and styling have since changed.
+
 This guide is for the people who use the apps: starting with or without a server,
 inviting a second person, choosing what they see, keeping a backup and moving to a new
 phone. Setting up the server is described in [INSTALL.md](INSTALL.md).

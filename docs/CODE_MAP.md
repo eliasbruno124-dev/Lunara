@@ -4,7 +4,7 @@ Generated from source. Run `npm run code-map:check` before relying on line links
 
 All non-ignored repository files, excluding generated maps and APK artifacts. Kotlin PSI and TypeScript syntax inventory; not a resolved call graph. Generated API client files are hashed but declarations are omitted.
 
-Files: 841. Parsed declarations: 20529. Full hashes and symbols: [code-map.json](code-map.json).
+Files: 850. Parsed declarations: 20476. Full hashes and symbols: [code-map.json](code-map.json).
 
 ## Android: from the start to a screen
 
@@ -63,12 +63,12 @@ Both apps derive the same marks from periods and forecast: recorded, end assumed
 
 - [dayStatusReader](../apps/web/src/cycle/cycle-model.ts#L46) — What a day is
 - [currentCycleStrip](../apps/web/src/cycle/cycle-model.ts#L99) — The days of the current cycle
-- [CycleStrip](../apps/web/src/ui/cycle-strip.tsx#L21) — Strip
+- [CycleStrip](../apps/web/src/ui/cycle-strip.tsx#L16) — Strip
 - [MonthGrid](../apps/web/src/ui/month-grid.tsx#L36) — Calendar
 - [DayReader](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt#L66) — What a day is
 - [currentCycle](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt#L118) — The days of the current cycle
-- [CycleStrip](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L65) — Strip
-- [MonthGrid](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L90) — Calendar
+- [CycleStrip](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L46) — Strip
+- [MonthGrid](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L87) — Calendar
 
 ## Forecast
 
@@ -283,7 +283,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/Fields.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/Fields.kt) | Android presentation | 63 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/Icons.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/Icons.kt) | Android presentation | 24 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/Insets.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/Insets.kt) | Android presentation | 5 |
-| [apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt) | Android presentation | 47 |
+| [apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt) | Android presentation | 55 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/PrivateKeyboard.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/PrivateKeyboard.kt) | Android presentation | 12 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/QrCode.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/QrCode.kt) | Android presentation | 12 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/SubPage.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/SubPage.kt) | Android presentation | 41 |
@@ -292,12 +292,12 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/android/app/src/main/java/de/lunara/app/ui/components/Words.kt](../apps/android/app/src/main/java/de/lunara/app/ui/components/Words.kt) | Android presentation | 48 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleBars.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleBars.kt) | Android presentation | 116 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt) | Android presentation | 155 |
-| [apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt) | Android presentation | 93 |
+| [apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt) | Android presentation | 50 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/Forecast.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/Forecast.kt) | Android presentation | 41 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/Legend.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/Legend.kt) | Android presentation | 11 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/LifePhase.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/LifePhase.kt) | Android presentation | 13 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/Marks.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/Marks.kt) | Android presentation | 25 |
-| [apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt) | Android presentation | 135 |
+| [apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt) | Android presentation | 106 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/cycle/PeriodRules.kt](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/PeriodRules.kt) | Android presentation | 26 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/format/DateText.kt](../apps/android/app/src/main/java/de/lunara/app/ui/format/DateText.kt) | Android presentation | 52 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt) | Android presentation | 33 |
@@ -356,7 +356,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/android/app/src/main/java/de/lunara/app/ui/settings/PartnerPage.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/PartnerPage.kt) | Android presentation | 75 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/settings/RemindersPage.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/RemindersPage.kt) | Android presentation | 58 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/settings/Remote.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/Remote.kt) | Android presentation | 16 |
-| [apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt) | Android presentation | 36 |
+| [apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt) | Android presentation | 37 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsSection.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsSection.kt) | Android presentation | 18 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/settings/SharedWithMePage.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SharedWithMePage.kt) | Android presentation | 18 |
 | [apps/android/app/src/main/java/de/lunara/app/ui/settings/WishesPage.kt](../apps/android/app/src/main/java/de/lunara/app/ui/settings/WishesPage.kt) | Android presentation | 113 |
@@ -538,7 +538,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/web/src/__tests__/views/history.test.tsx](../apps/web/src/__tests__/views/history.test.tsx) | Automated regression | 11 |
 | [apps/web/src/__tests__/views/partner.test.tsx](../apps/web/src/__tests__/views/partner.test.tsx) | Automated regression | 28 |
 | [apps/web/src/__tests__/views/settings.test.tsx](../apps/web/src/__tests__/views/settings.test.tsx) | Automated regression | 44 |
-| [apps/web/src/__tests__/views/today.test.tsx](../apps/web/src/__tests__/views/today.test.tsx) | Automated regression | 33 |
+| [apps/web/src/__tests__/views/today.test.tsx](../apps/web/src/__tests__/views/today.test.tsx) | Automated regression | 34 |
 | [apps/web/src/account-storage.ts](../apps/web/src/account-storage.ts) | Web application | 78 |
 | [apps/web/src/api.ts](../apps/web/src/api.ts) | Web application | 66 |
 | [apps/web/src/app/companion.ts](../apps/web/src/app/companion.ts) | Web application | 38 |
@@ -600,14 +600,14 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/web/src/ui/context.tsx](../apps/web/src/ui/context.tsx) | Android presentation | 14 |
 | [apps/web/src/ui/controls.tsx](../apps/web/src/ui/controls.tsx) | Android presentation | 49 |
 | [apps/web/src/ui/cycle-bars.tsx](../apps/web/src/ui/cycle-bars.tsx) | Android presentation | 20 |
-| [apps/web/src/ui/cycle-strip.tsx](../apps/web/src/ui/cycle-strip.tsx) | Android presentation | 26 |
+| [apps/web/src/ui/cycle-strip.tsx](../apps/web/src/ui/cycle-strip.tsx) | Android presentation | 40 |
 | [apps/web/src/ui/dialog.tsx](../apps/web/src/ui/dialog.tsx) | Android presentation | 14 |
 | [apps/web/src/ui/file-button.tsx](../apps/web/src/ui/file-button.tsx) | Android presentation | 7 |
 | [apps/web/src/ui/focus.ts](../apps/web/src/ui/focus.ts) | Android presentation | 15 |
 | [apps/web/src/ui/icon.tsx](../apps/web/src/ui/icon.tsx) | Android presentation | 6 |
 | [apps/web/src/ui/legend.tsx](../apps/web/src/ui/legend.tsx) | Android presentation | 3 |
 | [apps/web/src/ui/media-query.ts](../apps/web/src/ui/media-query.ts) | Android presentation | 5 |
-| [apps/web/src/ui/month-grid.tsx](../apps/web/src/ui/month-grid.tsx) | Android presentation | 63 |
+| [apps/web/src/ui/month-grid.tsx](../apps/web/src/ui/month-grid.tsx) | Android presentation | 61 |
 | [apps/web/src/ui/toast.tsx](../apps/web/src/ui/toast.tsx) | Android presentation | 2 |
 | [apps/web/src/vault-storage.ts](../apps/web/src/vault-storage.ts) | Web application | 18 |
 | [apps/web/src/views/app.tsx](../apps/web/src/views/app.tsx) | Web application | 4 |
@@ -640,7 +640,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [apps/web/src/views/shell.tsx](../apps/web/src/views/shell.tsx) | Web application | 12 |
 | [apps/web/src/views/sync-status.tsx](../apps/web/src/views/sync-status.tsx) | Web application | 27 |
 | [apps/web/src/views/tracker-today.tsx](../apps/web/src/views/tracker-today.tsx) | Web application | 31 |
-| [apps/web/src/views/welcome.tsx](../apps/web/src/views/welcome.tsx) | Web application | 16 |
+| [apps/web/src/views/welcome.tsx](../apps/web/src/views/welcome.tsx) | Web application | 13 |
 | [apps/web/src/vite-env.d.ts](../apps/web/src/vite-env.d.ts) | Web application | 1 |
 | [apps/web/tsconfig.json](../apps/web/tsconfig.json) | Web application | 0 |
 | [apps/web/vite.config.ts](../apps/web/vite.config.ts) | Web application | 8 |
@@ -655,6 +655,7 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [docs/TIP_QUALITY.md](../docs/TIP_QUALITY.md) | Documentation or project configuration | 0 |
 | [docs/code-map-flows.json](../docs/code-map-flows.json) | Documentation or project configuration | 0 |
 | [docs/partner-tips.seed.json](../docs/partner-tips.seed.json) | Documentation or project configuration | 0 |
+| [docs/screenshots/README.md](../docs/screenshots/README.md) | Documentation or project configuration | 0 |
 | [docs/screenshots/android-calendar.png](../docs/screenshots/android-calendar.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/android-sharing.png](../docs/screenshots/android-sharing.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/android-start.png](../docs/screenshots/android-start.png) | Documentation or project configuration | 0 |
@@ -666,6 +667,14 @@ Reminders come from the phone and need a current answer of the server, for a par
 | [docs/screenshots/authentik/6-review.png](../docs/screenshots/authentik/6-review.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/overview-dark.png](../docs/screenshots/overview-dark.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/overview-light.png](../docs/screenshots/overview-light.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-dark-calendar.png](../docs/screenshots/warm-dark-calendar.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-dark-history.png](../docs/screenshots/warm-dark-history.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-dark-partner-tip.png](../docs/screenshots/warm-dark-partner-tip.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-dark-today-recorded.png](../docs/screenshots/warm-dark-today-recorded.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-light-calendar.png](../docs/screenshots/warm-light-calendar.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-light-history.png](../docs/screenshots/warm-light-history.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-light-partner-tip.png](../docs/screenshots/warm-light-partner-tip.png) | Documentation or project configuration | 0 |
+| [docs/screenshots/warm-light-today-recorded.png](../docs/screenshots/warm-light-today-recorded.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/web-authentik-confirm.png](../docs/screenshots/web-authentik-confirm.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/web-authentik-connect.png](../docs/screenshots/web-authentik-connect.png) | Documentation or project configuration | 0 |
 | [docs/screenshots/web-setup.png](../docs/screenshots/web-setup.png) | Documentation or project configuration | 0 |
@@ -7474,53 +7483,61 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| Property | Gutter | [32](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L32) |
-| Property | PageWidth | [35](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L35) |
-| Property | LARGE_TEXT | [38](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L38) |
-| NamedFunction | hasLargeText | [41](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L41) |
-| NamedFunction | Page | [45](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L45) |
-| Parameter | Page.modifier | [46](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L46) |
-| Parameter | Page.scroll | [47](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L47) |
-| Parameter | Page.content | [48](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L48) |
-| FunctionLiteral | Page.&lt;anonymous> | [50](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L50) |
-| FunctionLiteral | Page.&lt;anonymous>.&lt;anonymous> | [51](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L51) |
-| NamedFunction | Rule | [67](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L67) |
-| Parameter | Rule.modifier | [67](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L67) |
-| NamedFunction | Section | [72](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L72) |
-| Parameter | Section.modifier | [73](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L73) |
-| Parameter | Section.spacing | [74](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L74) |
-| Parameter | Section.content | [75](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L75) |
-| FunctionLiteral | Section.&lt;anonymous> | [77](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L77) |
-| NamedFunction | SectionHead | [90](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L90) |
-| Parameter | SectionHead.label | [90](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L90) |
-| Parameter | SectionHead.action | [90](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L90) |
-| Parameter | SectionHead.onAction | [90](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L90) |
-| Parameter | SectionHead.modifier | [90](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L90) |
-| Parameter | SectionHead.enabled | [90](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L90) |
-| FunctionLiteral | SectionHead.&lt;anonymous> | [91](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L91) |
-| NamedFunction | Notice | [99](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L99) |
-| Parameter | Notice.modifier | [99](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L99) |
-| Parameter | Notice.spacing | [99](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L99) |
-| Parameter | Notice.content | [99](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L99) |
-| NamedFunction | bleed | [114](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L114) |
-| Parameter | bleed.horizontal | [114](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L114) |
-| FunctionLiteral | bleed.&lt;anonymous> | [114](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L114) |
-| Parameter | bleed.&lt;anonymous>.measurable | [114](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L114) |
-| Parameter | bleed.&lt;anonymous>.constraints | [114](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L114) |
-| Property | bleed.&lt;anonymous>.extra | [115](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L115) |
-| Property | bleed.&lt;anonymous>.placeable | [116](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L116) |
-| FunctionLiteral | bleed.&lt;anonymous>.&lt;anonymous> | [117](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L117) |
-| NamedFunction | tighten | [121](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L121) |
-| Parameter | tighten.vertical | [121](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L121) |
-| FunctionLiteral | tighten.&lt;anonymous> | [121](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L121) |
-| Parameter | tighten.&lt;anonymous>.measurable | [121](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L121) |
-| Parameter | tighten.&lt;anonymous>.constraints | [121](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L121) |
-| Property | tighten.&lt;anonymous>.extra | [122](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L122) |
-| Property | tighten.&lt;anonymous>.placeable | [123](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L123) |
-| Property | tighten.&lt;anonymous>.baselines | [125](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L125) |
-| FunctionLiteral | tighten.&lt;anonymous>.baselines.&lt;anonymous> | [125](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L125) |
-| FunctionLiteral | tighten.&lt;anonymous>.&lt;anonymous> | [129](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L129) |
-| FunctionLiteral | tighten.&lt;anonymous>.&lt;anonymous> | [130](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L130) |
+| Property | Gutter | [34](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L34) |
+| Property | PageWidth | [37](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L37) |
+| Property | LARGE_TEXT | [40](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L40) |
+| NamedFunction | hasLargeText | [43](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L43) |
+| NamedFunction | Page | [47](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L47) |
+| Parameter | Page.modifier | [48](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L48) |
+| Parameter | Page.scroll | [49](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L49) |
+| Parameter | Page.content | [50](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L50) |
+| FunctionLiteral | Page.&lt;anonymous> | [52](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L52) |
+| FunctionLiteral | Page.&lt;anonymous>.&lt;anonymous> | [53](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L53) |
+| NamedFunction | Rule | [69](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L69) |
+| Parameter | Rule.modifier | [69](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L69) |
+| NamedFunction | Section | [74](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L74) |
+| Parameter | Section.modifier | [75](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L75) |
+| Parameter | Section.spacing | [76](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L76) |
+| Parameter | Section.content | [77](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L77) |
+| FunctionLiteral | Section.&lt;anonymous> | [79](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L79) |
+| NamedFunction | QuietPanel | [91](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L91) |
+| Parameter | QuietPanel.modifier | [92](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L92) |
+| Parameter | QuietPanel.spacing | [93](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L93) |
+| Parameter | QuietPanel.topGap | [94](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L94) |
+| Parameter | QuietPanel.inset | [95](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L95) |
+| Parameter | QuietPanel.content | [96](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L96) |
+| Property | QuietPanel.colors | [98](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L98) |
+| Property | QuietPanel.shape | [99](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L99) |
+| NamedFunction | SectionHead | [111](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L111) |
+| Parameter | SectionHead.label | [111](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L111) |
+| Parameter | SectionHead.action | [111](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L111) |
+| Parameter | SectionHead.onAction | [111](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L111) |
+| Parameter | SectionHead.modifier | [111](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L111) |
+| Parameter | SectionHead.enabled | [111](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L111) |
+| FunctionLiteral | SectionHead.&lt;anonymous> | [112](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L112) |
+| NamedFunction | Notice | [120](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L120) |
+| Parameter | Notice.modifier | [120](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L120) |
+| Parameter | Notice.spacing | [120](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L120) |
+| Parameter | Notice.content | [120](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L120) |
+| NamedFunction | bleed | [135](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L135) |
+| Parameter | bleed.horizontal | [135](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L135) |
+| FunctionLiteral | bleed.&lt;anonymous> | [135](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L135) |
+| Parameter | bleed.&lt;anonymous>.measurable | [135](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L135) |
+| Parameter | bleed.&lt;anonymous>.constraints | [135](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L135) |
+| Property | bleed.&lt;anonymous>.extra | [136](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L136) |
+| Property | bleed.&lt;anonymous>.placeable | [137](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L137) |
+| FunctionLiteral | bleed.&lt;anonymous>.&lt;anonymous> | [138](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L138) |
+| NamedFunction | tighten | [142](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L142) |
+| Parameter | tighten.vertical | [142](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L142) |
+| FunctionLiteral | tighten.&lt;anonymous> | [142](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L142) |
+| Parameter | tighten.&lt;anonymous>.measurable | [142](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L142) |
+| Parameter | tighten.&lt;anonymous>.constraints | [142](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L142) |
+| Property | tighten.&lt;anonymous>.extra | [143](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L143) |
+| Property | tighten.&lt;anonymous>.placeable | [144](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L144) |
+| Property | tighten.&lt;anonymous>.baselines | [146](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L146) |
+| FunctionLiteral | tighten.&lt;anonymous>.baselines.&lt;anonymous> | [146](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L146) |
+| FunctionLiteral | tighten.&lt;anonymous>.&lt;anonymous> | [150](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L150) |
+| FunctionLiteral | tighten.&lt;anonymous>.&lt;anonymous> | [151](../apps/android/app/src/main/java/de/lunara/app/ui/components/Layout.kt#L151) |
 
 </details>
 
@@ -8028,99 +8045,56 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| Property | Overshoot | [55](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L55) |
-| Property | CellHeight | [56](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L56) |
-| Property | CellGap | [57](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L57) |
-| Property | SAMPLE_DAYS | [58](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L58) |
-| NamedFunction | CycleStrip | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L65) |
-| Parameter | CycleStrip.days | [66](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L66) |
-| Parameter | CycleStrip.shown | [67](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L67) |
-| Parameter | CycleStrip.dates | [68](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L68) |
-| Parameter | CycleStrip.describe | [69](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L69) |
-| Parameter | CycleStrip.onShow | [70](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L70) |
-| Parameter | CycleStrip.modifier | [71](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L71) |
-| Property | CycleStrip.colors | [73](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L73) |
-| Property | CycleStrip.haptics | [74](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L74) |
-| Property | CycleStrip.label | [75](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L75) |
-| Property | CycleStrip.description | [76](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L76) |
-| Property | CycleStrip.current | [77](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L77) |
-| Property | CycleStrip.focused | [78](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L78) |
-| FunctionLiteral | CycleStrip.focused.&lt;anonymous> | [78](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L78) |
-| Property | CycleStrip.show | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L79) |
-| FunctionLiteral | CycleStrip.show.&lt;anonymous> | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L79) |
-| Parameter | CycleStrip.show.&lt;anonymous>.index | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L79) |
-| Property | CycleStrip.show.&lt;anonymous>.day | [80](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L80) |
-| FunctionLiteral | CycleStrip.&lt;anonymous> | [87](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L87) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [93](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L93) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [101](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L101) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.target | [101](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L101) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [103](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L103) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [104](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L104) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.event | [104](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L104) |
-| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.step | [105](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L105) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [114](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L114) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [115](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L115) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [117](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L117) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [118](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L118) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.change | [118](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L118) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>._ | [118](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L118) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [120](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L120) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [122](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L122) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [123](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L123) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.index | [123](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L123) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.day | [123](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L123) |
-| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.cell | [124](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L124) |
-| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.mark | [125](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L125) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [135](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L135) |
-| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [136](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L136) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.index | [136](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L136) |
-| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.day | [136](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L136) |
-| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.cell | [137](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L137) |
-| NamedFunction | cell | [156](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L156) |
-| Parameter | cell.index | [156](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L156) |
-| Parameter | cell.count | [156](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L156) |
-| Parameter | cell.top | [156](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L156) |
-| Parameter | cell.height | [156](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L156) |
-| Property | cell.gap | [157](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L157) |
-| Property | cell.width | [158](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L158) |
-| Property | cell.left | [159](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L159) |
-| NamedFunction | SampleStrip | [165](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L165) |
-| Parameter | SampleStrip.modifier | [165](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L165) |
-| Property | SampleStrip.colors | [166](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L166) |
-| FunctionLiteral | SampleStrip.&lt;anonymous> | [168](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L168) |
-| FunctionLiteral | SampleStrip.&lt;anonymous>.&lt;anonymous> | [169](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L169) |
-| Parameter | SampleStrip.&lt;anonymous>.&lt;anonymous>.day | [169](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L169) |
-| Property | SampleStrip.&lt;anonymous>.&lt;anonymous>.bounds | [170](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L170) |
-| NamedFunction | drawToday | [182](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L182) |
-| Parameter | drawToday.x | [182](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L182) |
-| Parameter | drawToday.width | [182](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L182) |
-| Parameter | drawToday.color | [182](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L182) |
-| NamedFunction | StripScale | [187](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L187) |
-| Parameter | StripScale.days | [187](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L187) |
-| Parameter | StripScale.dates | [187](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L187) |
-| Parameter | StripScale.modifier | [187](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L187) |
-| Property | StripScale.colors | [188](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L188) |
-| Property | StripScale.today | [189](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L189) |
-| FunctionLiteral | StripScale.today.&lt;anonymous> | [189](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L189) |
-| Property | StripScale.expected | [190](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L190) |
-| FunctionLiteral | StripScale.expected.&lt;anonymous> | [190](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L190) |
-| FunctionLiteral | StripScale.&lt;anonymous> | [192](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L192) |
-| FunctionLiteral | StripScale.&lt;anonymous> | [204](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L204) |
-| FunctionLiteral | StripScale.&lt;anonymous> | [205](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L205) |
-| Parameter | StripScale.&lt;anonymous>.measurables | [205](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L205) |
-| Parameter | StripScale.&lt;anonymous>.constraints | [205](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L205) |
-| Property | StripScale.&lt;anonymous>.texts | [206](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L206) |
-| FunctionLiteral | StripScale.&lt;anonymous>.texts.&lt;anonymous> | [206](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L206) |
-| Property | StripScale.&lt;anonymous>.width | [207](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L207) |
-| Property | StripScale.&lt;anonymous>.space | [208](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L208) |
-| Property | StripScale.&lt;anonymous>.position | [209](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L209) |
-| FunctionLiteral | StripScale.&lt;anonymous>.&lt;anonymous> | [210](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L210) |
-| FunctionLiteral | StripScale.&lt;anonymous>.&lt;anonymous> | [210](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L210) |
-| Property | StripScale.&lt;anonymous>.&lt;anonymous>.now | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L211) |
-| Property | StripScale.&lt;anonymous>.&lt;anonymous>.nowAt | [212](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L212) |
-| FunctionLiteral | StripScale.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [214](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L214) |
-| FunctionLiteral | StripScale.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [216](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L216) |
-| FunctionLiteral | StripScale.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [217](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L217) |
+| NamedFunction | CycleStrip | [46](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L46) |
+| Parameter | CycleStrip.days | [47](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L47) |
+| Parameter | CycleStrip.shown | [48](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L48) |
+| Parameter | CycleStrip.dates | [49](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L49) |
+| Parameter | CycleStrip.describe | [50](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L50) |
+| Parameter | CycleStrip.onShow | [51](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L51) |
+| Parameter | CycleStrip.modifier | [52](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L52) |
+| Property | CycleStrip.colors | [54](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L54) |
+| Property | CycleStrip.today | [55](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L55) |
+| FunctionLiteral | CycleStrip.today.&lt;anonymous> | [55](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L55) |
+| Property | CycleStrip.shape | [56](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L56) |
+| Property | CycleStrip.label | [57](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L57) |
+| Property | CycleStrip.todayText | [58](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L58) |
+| FunctionLiteral | CycleStrip.&lt;anonymous> | [59](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L59) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [60](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L60) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [62](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L62) |
+| Property | CycleStrip.&lt;anonymous>.firstMonth | [64](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L64) |
+| Property | CycleStrip.&lt;anonymous>.lastMonth | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L65) |
+| Property | CycleStrip.&lt;anonymous>.range | [66](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L66) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [68](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L68) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [68](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L68) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [69](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L69) |
+| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.weekday | [69](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L69) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [70](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L70) |
+| Property | CycleStrip.&lt;anonymous>.offset | [75](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L75) |
+| Property | CycleStrip.&lt;anonymous>.weeks | [76](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L76) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [77](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L77) |
+| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.week | [77](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L77) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [78](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L78) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L79) |
+| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.weekday | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L79) |
+| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.index | [80](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L80) |
+| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.day | [81](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L81) |
+| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.isToday | [85](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L85) |
+| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.isShown | [86](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L86) |
+| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.description | [87](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L87) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [92](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L92) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [93](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L93) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [98](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L98) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [99](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L99) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [101](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L101) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [103](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L103) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [103](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L103) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [104](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L104) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous> | [111](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L111) |
+| Parameter | CycleStrip.&lt;anonymous>.&lt;anonymous>.mark | [112](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L112) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [113](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L113) |
+| Property | CycleStrip.&lt;anonymous>.&lt;anonymous>.text | [114](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L114) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [120](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L120) |
+| FunctionLiteral | CycleStrip.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [121](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt#L121) |
 
 </details>
 
@@ -8251,141 +8225,112 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| Class | CalendarMonths | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L65) |
-| PrimaryConstructor | CalendarMonths.CalendarMonths | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L65) |
-| Parameter | CalendarMonths.CalendarMonths.last | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L65) |
-| Property | CalendarMonths.count | [66](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L66) |
-| NamedFunction | CalendarMonths.get | [68](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L68) |
-| Parameter | CalendarMonths.get.page | [68](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L68) |
-| NamedFunction | CalendarMonths.pageOf | [70](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L70) |
-| Parameter | CalendarMonths.pageOf.month | [70](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L70) |
-| ObjectDeclaration | CalendarMonths.Companion | [72](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L72) |
-| Property | CalendarMonths.Companion.FIRST | [73](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L73) |
-| Class | MonthDays | [78](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L78) |
-| PrimaryConstructor | MonthDays.MonthDays | [78](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L78) |
-| Parameter | MonthDays.MonthDays.mark | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L79) |
-| Parameter | MonthDays.MonthDays.describe | [81](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L81) |
-| Parameter | MonthDays.MonthDays.selected | [82](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L82) |
-| Parameter | MonthDays.MonthDays.enabled | [84](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L84) |
-| FunctionLiteral | MonthDays.MonthDays.enabled.&lt;anonymous> | [84](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L84) |
-| Parameter | MonthDays.MonthDays.onSelect | [85](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L85) |
-| NamedFunction | MonthGrid | [90](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L90) |
-| Parameter | MonthGrid.month | [91](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L91) |
-| Parameter | MonthGrid.lastMonth | [92](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L92) |
-| Parameter | MonthGrid.today | [93](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L93) |
-| Parameter | MonthGrid.dates | [94](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L94) |
-| Parameter | MonthGrid.days | [95](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L95) |
-| Parameter | MonthGrid.onMonth | [96](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L96) |
-| Parameter | MonthGrid.modifier | [97](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L97) |
-| Parameter | MonthGrid.onToday | [98](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L98) |
-| FunctionLiteral | MonthGrid.onToday.&lt;anonymous> | [98](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L98) |
-| Property | MonthGrid.months | [100](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L100) |
-| Property | MonthGrid.pager | [101](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L101) |
-| FunctionLiteral | MonthGrid.pager.&lt;anonymous> | [101](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L101) |
-| FunctionLiteral | MonthGrid.&lt;anonymous> | [103](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L103) |
-| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous> | [110](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L110) |
-| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous> | [112](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L112) |
-| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [113](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L113) |
-| Parameter | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.day | [113](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L113) |
-| Property | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.name | [114](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L114) |
-| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [117](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L117) |
-| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous> | [129](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L129) |
-| Parameter | MonthGrid.&lt;anonymous>.&lt;anonymous>.page | [129](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L129) |
-| NamedFunction | PagerSync | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
-| Parameter | PagerSync.pager | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
-| Parameter | PagerSync.months | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
-| Parameter | PagerSync.month | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
-| Parameter | PagerSync.onMonth | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
-| Property | PagerSync.wanted | [141](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L141) |
-| Property | PagerSync.report | [142](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L142) |
-| Property | PagerSync.reached | [143](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L143) |
-| FunctionLiteral | PagerSync.reached.&lt;anonymous> | [143](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L143) |
-| FunctionLiteral | PagerSync.&lt;anonymous> | [144](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L144) |
-| Property | PagerSync.&lt;anonymous>.page | [145](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L145) |
-| FunctionLiteral | PagerSync.&lt;anonymous> | [153](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L153) |
-| FunctionLiteral | PagerSync.&lt;anonymous>.&lt;anonymous> | [154](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L154) |
-| FunctionLiteral | PagerSync.&lt;anonymous>.&lt;anonymous> | [155](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L155) |
-| Parameter | PagerSync.&lt;anonymous>.&lt;anonymous>.rest | [155](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L155) |
-| NamedFunction | MonthHead | [161](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L161) |
-| Parameter | MonthHead.title | [162](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L162) |
-| Parameter | MonthHead.showToday | [163](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L163) |
-| Parameter | MonthHead.canGoBack | [164](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L164) |
-| Parameter | MonthHead.canGoForward | [165](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L165) |
-| Parameter | MonthHead.onToday | [166](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L166) |
-| Parameter | MonthHead.onTurn | [167](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L167) |
-| FunctionLiteral | MonthHead.&lt;anonymous> | [170](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L170) |
-| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous> | [171](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L171) |
-| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous> | [172](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L172) |
-| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [184](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L184) |
-| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [191](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L191) |
-| NamedFunction | Weeks | [200](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L200) |
-| Parameter | Weeks.month | [200](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L200) |
-| Parameter | Weeks.today | [200](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L200) |
-| Parameter | Weeks.days | [200](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L200) |
-| Property | Weeks.monday | [201](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L201) |
-| FunctionLiteral | Weeks.monday.&lt;anonymous> | [201](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L201) |
-| Property | Weeks.weeks | [202](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L202) |
-| FunctionLiteral | Weeks.&lt;anonymous> | [203](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L203) |
-| FunctionLiteral | Weeks.&lt;anonymous>.&lt;anonymous> | [204](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L204) |
-| Parameter | Weeks.&lt;anonymous>.&lt;anonymous>.week | [204](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L204) |
-| NamedFunction | Week | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L211) |
-| Parameter | Week.monday | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L211) |
-| Parameter | Week.month | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L211) |
-| Parameter | Week.today | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L211) |
-| Parameter | Week.days | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L211) |
-| Property | Week.colors | [212](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L212) |
-| Property | Week.dates | [213](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L213) |
-| FunctionLiteral | Week.dates.&lt;anonymous> | [213](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L213) |
-| Property | Week.bands | [214](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L214) |
-| FunctionLiteral | Week.bands.&lt;anonymous> | [214](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L214) |
-| Property | Week.opensLeft | [216](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L216) |
-| Property | Week.opensRight | [217](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L217) |
-| FunctionLiteral | Week.&lt;anonymous> | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
-| FunctionLiteral | Week.&lt;anonymous> | [220](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L220) |
-| FunctionLiteral | Week.&lt;anonymous>.&lt;anonymous> | [221](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L221) |
-| Parameter | Week.&lt;anonymous>.&lt;anonymous>.column | [221](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L221) |
-| Parameter | Week.&lt;anonymous>.&lt;anonymous>.date | [221](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L221) |
-| Class | Band | [231](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L231) |
-| PrimaryConstructor | Band.Band | [231](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L231) |
-| Parameter | Band.Band.mark | [231](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L231) |
-| Parameter | Band.Band.blocked | [231](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L231) |
-| NamedFunction | bandAt | [233](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L233) |
-| Parameter | bandAt.date | [233](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L233) |
-| Parameter | bandAt.month | [233](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L233) |
-| FunctionLiteral | bandAt.&lt;anonymous> | [234](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L234) |
-| NamedFunction | Day | [237](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L237) |
-| Parameter | Day.date | [237](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L237) |
-| Parameter | Day.mark | [237](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L237) |
-| Parameter | Day.today | [237](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L237) |
-| Parameter | Day.days | [237](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L237) |
-| Parameter | Day.modifier | [237](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L237) |
-| Property | Day.colors | [238](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L238) |
-| Property | Day.description | [239](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L239) |
-| Property | Day.enabled | [240](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L240) |
-| Property | Day.selected | [241](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L241) |
-| Property | Day.color | [242](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L242) |
-| FunctionLiteral | Day.&lt;anonymous> | [251](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L251) |
-| FunctionLiteral | Day.&lt;anonymous> | [254](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L254) |
-| FunctionLiteral | Day.&lt;anonymous> | [256](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L256) |
-| Property | Day.&lt;anonymous>.emphasized | [257](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L257) |
-| FunctionLiteral | Day.&lt;anonymous>.&lt;anonymous> | [265](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L265) |
-| FunctionLiteral | Day.&lt;anonymous>.&lt;anonymous> | [267](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L267) |
-| NamedFunction | drawBands | [280](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L280) |
-| Parameter | drawBands.bands | [280](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L280) |
-| Parameter | drawBands.opensLeft | [280](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L280) |
-| Parameter | drawBands.opensRight | [280](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L280) |
-| Parameter | drawBands.colors | [280](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L280) |
-| Property | drawBands.blocked | [281](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L281) |
-| Property | drawBands.cell | [282](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L282) |
-| Property | drawBands.gap | [283](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L283) |
-| Property | drawBands.beyond | [284](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L284) |
-| Property | drawBands.from | [285](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L285) |
-| Property | drawBands.band | [287](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L287) |
-| Property | drawBands.to | [288](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L288) |
-| Property | drawBands.left | [291](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L291) |
-| Property | drawBands.right | [292](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L292) |
-| Property | drawBands.bounds | [293](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L293) |
-| FunctionLiteral | drawBands.&lt;anonymous> | [294](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L294) |
+| Class | CalendarMonths | [62](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L62) |
+| PrimaryConstructor | CalendarMonths.CalendarMonths | [62](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L62) |
+| Parameter | CalendarMonths.CalendarMonths.last | [62](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L62) |
+| Property | CalendarMonths.count | [63](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L63) |
+| NamedFunction | CalendarMonths.get | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L65) |
+| Parameter | CalendarMonths.get.page | [65](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L65) |
+| NamedFunction | CalendarMonths.pageOf | [67](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L67) |
+| Parameter | CalendarMonths.pageOf.month | [67](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L67) |
+| ObjectDeclaration | CalendarMonths.Companion | [69](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L69) |
+| Property | CalendarMonths.Companion.FIRST | [70](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L70) |
+| Class | MonthDays | [75](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L75) |
+| PrimaryConstructor | MonthDays.MonthDays | [75](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L75) |
+| Parameter | MonthDays.MonthDays.mark | [76](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L76) |
+| Parameter | MonthDays.MonthDays.describe | [78](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L78) |
+| Parameter | MonthDays.MonthDays.selected | [79](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L79) |
+| Parameter | MonthDays.MonthDays.enabled | [81](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L81) |
+| FunctionLiteral | MonthDays.MonthDays.enabled.&lt;anonymous> | [81](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L81) |
+| Parameter | MonthDays.MonthDays.onSelect | [82](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L82) |
+| NamedFunction | MonthGrid | [87](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L87) |
+| Parameter | MonthGrid.month | [88](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L88) |
+| Parameter | MonthGrid.lastMonth | [89](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L89) |
+| Parameter | MonthGrid.today | [90](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L90) |
+| Parameter | MonthGrid.dates | [91](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L91) |
+| Parameter | MonthGrid.days | [92](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L92) |
+| Parameter | MonthGrid.onMonth | [93](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L93) |
+| Parameter | MonthGrid.modifier | [94](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L94) |
+| Parameter | MonthGrid.onToday | [95](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L95) |
+| FunctionLiteral | MonthGrid.onToday.&lt;anonymous> | [95](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L95) |
+| Property | MonthGrid.months | [97](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L97) |
+| Property | MonthGrid.pager | [98](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L98) |
+| FunctionLiteral | MonthGrid.pager.&lt;anonymous> | [98](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L98) |
+| FunctionLiteral | MonthGrid.&lt;anonymous> | [100](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L100) |
+| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous> | [107](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L107) |
+| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous> | [109](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L109) |
+| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [110](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L110) |
+| Parameter | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.day | [110](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L110) |
+| Property | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.name | [111](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L111) |
+| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [114](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L114) |
+| FunctionLiteral | MonthGrid.&lt;anonymous>.&lt;anonymous> | [126](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L126) |
+| Parameter | MonthGrid.&lt;anonymous>.&lt;anonymous>.page | [126](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L126) |
+| NamedFunction | PagerSync | [137](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L137) |
+| Parameter | PagerSync.pager | [137](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L137) |
+| Parameter | PagerSync.months | [137](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L137) |
+| Parameter | PagerSync.month | [137](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L137) |
+| Parameter | PagerSync.onMonth | [137](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L137) |
+| Property | PagerSync.wanted | [138](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L138) |
+| Property | PagerSync.report | [139](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L139) |
+| Property | PagerSync.reached | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
+| FunctionLiteral | PagerSync.reached.&lt;anonymous> | [140](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L140) |
+| FunctionLiteral | PagerSync.&lt;anonymous> | [141](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L141) |
+| Property | PagerSync.&lt;anonymous>.page | [142](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L142) |
+| FunctionLiteral | PagerSync.&lt;anonymous> | [150](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L150) |
+| FunctionLiteral | PagerSync.&lt;anonymous>.&lt;anonymous> | [151](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L151) |
+| FunctionLiteral | PagerSync.&lt;anonymous>.&lt;anonymous> | [152](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L152) |
+| Parameter | PagerSync.&lt;anonymous>.&lt;anonymous>.rest | [152](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L152) |
+| NamedFunction | MonthHead | [158](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L158) |
+| Parameter | MonthHead.title | [159](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L159) |
+| Parameter | MonthHead.showToday | [160](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L160) |
+| Parameter | MonthHead.canGoBack | [161](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L161) |
+| Parameter | MonthHead.canGoForward | [162](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L162) |
+| Parameter | MonthHead.onToday | [163](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L163) |
+| Parameter | MonthHead.onTurn | [164](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L164) |
+| FunctionLiteral | MonthHead.&lt;anonymous> | [167](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L167) |
+| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous> | [168](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L168) |
+| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous> | [169](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L169) |
+| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [181](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L181) |
+| FunctionLiteral | MonthHead.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [188](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L188) |
+| NamedFunction | Weeks | [197](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L197) |
+| Parameter | Weeks.month | [197](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L197) |
+| Parameter | Weeks.today | [197](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L197) |
+| Parameter | Weeks.days | [197](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L197) |
+| Property | Weeks.monday | [198](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L198) |
+| FunctionLiteral | Weeks.monday.&lt;anonymous> | [198](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L198) |
+| Property | Weeks.weeks | [199](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L199) |
+| FunctionLiteral | Weeks.&lt;anonymous> | [200](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L200) |
+| FunctionLiteral | Weeks.&lt;anonymous>.&lt;anonymous> | [201](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L201) |
+| Parameter | Weeks.&lt;anonymous>.&lt;anonymous>.week | [201](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L201) |
+| NamedFunction | Week | [208](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L208) |
+| Parameter | Week.monday | [208](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L208) |
+| Parameter | Week.month | [208](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L208) |
+| Parameter | Week.today | [208](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L208) |
+| Parameter | Week.days | [208](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L208) |
+| FunctionLiteral | Week.&lt;anonymous> | [209](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L209) |
+| FunctionLiteral | Week.&lt;anonymous>.&lt;anonymous> | [210](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L210) |
+| Parameter | Week.&lt;anonymous>.&lt;anonymous>.column | [210](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L210) |
+| Property | Week.&lt;anonymous>.&lt;anonymous>.date | [211](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L211) |
+| NamedFunction | Day | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
+| Parameter | Day.date | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
+| Parameter | Day.mark | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
+| Parameter | Day.today | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
+| Parameter | Day.days | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
+| Parameter | Day.modifier | [219](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L219) |
+| Property | Day.colors | [220](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L220) |
+| Property | Day.description | [221](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L221) |
+| Property | Day.enabled | [222](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L222) |
+| Property | Day.selected | [223](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L223) |
+| Property | Day.color | [224](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L224) |
+| Property | Day.markerColors | [225](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L225) |
+| Property | Day.isToday | [226](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L226) |
+| FunctionLiteral | Day.&lt;anonymous> | [230](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L230) |
+| FunctionLiteral | Day.&lt;anonymous> | [232](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L232) |
+| FunctionLiteral | Day.&lt;anonymous> | [236](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L236) |
+| FunctionLiteral | Day.&lt;anonymous>.&lt;anonymous> | [238](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L238) |
+| FunctionLiteral | Day.&lt;anonymous>.&lt;anonymous> | [239](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L239) |
+| FunctionLiteral | Day.&lt;anonymous>.&lt;anonymous> | [239](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L239) |
+| FunctionLiteral | Day.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [240](../apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt#L240) |
 
 </details>
 
@@ -8488,39 +8433,39 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| Class | HistoryState | [35](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L35) |
-| PrimaryConstructor | HistoryState.HistoryState | [35](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L35) |
-| Parameter | HistoryState.HistoryState.today | [35](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L35) |
-| Parameter | HistoryState.HistoryState.periods | [35](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L35) |
-| NamedFunction | HistoryScreen | [39](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L39) |
-| Parameter | HistoryScreen.state | [39](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L39) |
-| Parameter | HistoryScreen.onEdit | [39](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L39) |
-| Parameter | HistoryScreen.modifier | [39](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L39) |
-| DestructuringDeclarationEntry | HistoryScreen.today | [40](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L40) |
-| DestructuringDeclarationEntry | HistoryScreen.periods | [40](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L40) |
-| Property | HistoryScreen.dates | [41](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L41) |
-| Property | HistoryScreen.cycles | [42](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L42) |
-| Property | HistoryScreen.lengths | [43](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L43) |
-| Property | HistoryScreen.bleeding | [44](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L44) |
-| FunctionLiteral | HistoryScreen.&lt;anonymous> | [45](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L45) |
-| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous> | [49](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L49) |
-| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [51](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L51) |
-| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous> | [55](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L55) |
-| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [56](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L56) |
+| Class | HistoryState | [36](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L36) |
+| PrimaryConstructor | HistoryState.HistoryState | [36](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L36) |
+| Parameter | HistoryState.HistoryState.today | [36](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L36) |
+| Parameter | HistoryState.HistoryState.periods | [36](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L36) |
+| NamedFunction | HistoryScreen | [40](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L40) |
+| Parameter | HistoryScreen.state | [40](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L40) |
+| Parameter | HistoryScreen.onEdit | [40](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L40) |
+| Parameter | HistoryScreen.modifier | [40](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L40) |
+| DestructuringDeclarationEntry | HistoryScreen.today | [41](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L41) |
+| DestructuringDeclarationEntry | HistoryScreen.periods | [41](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L41) |
+| Property | HistoryScreen.dates | [42](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L42) |
+| Property | HistoryScreen.cycles | [43](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L43) |
+| Property | HistoryScreen.lengths | [44](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L44) |
+| Property | HistoryScreen.bleeding | [45](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L45) |
+| FunctionLiteral | HistoryScreen.&lt;anonymous> | [46](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L46) |
+| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous> | [50](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L50) |
+| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [52](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L52) |
+| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous> | [56](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L56) |
 | FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [57](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L57) |
-| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous> | [66](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L66) |
-| NamedFunction | Length | [74](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L74) |
-| Parameter | Length.label | [74](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L74) |
-| Parameter | Length.summary | [74](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L74) |
-| Parameter | Length.dates | [74](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L74) |
-| DestructuringDeclarationEntry | Length.count | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
-| DestructuringDeclarationEntry | Length.median | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
-| DestructuringDeclarationEntry | Length.shortest | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
-| DestructuringDeclarationEntry | Length.longest | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
-| FunctionLiteral | Length.&lt;anonymous> | [76](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L76) |
-| NamedFunction | typicalDays | [91](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L91) |
-| Parameter | typicalDays.days | [91](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L91) |
-| Parameter | typicalDays.dates | [91](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L91) |
+| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [58](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L58) |
+| FunctionLiteral | HistoryScreen.&lt;anonymous>.&lt;anonymous> | [67](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L67) |
+| NamedFunction | Length | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
+| Parameter | Length.label | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
+| Parameter | Length.summary | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
+| Parameter | Length.dates | [75](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L75) |
+| DestructuringDeclarationEntry | Length.count | [76](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L76) |
+| DestructuringDeclarationEntry | Length.median | [76](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L76) |
+| DestructuringDeclarationEntry | Length.shortest | [76](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L76) |
+| DestructuringDeclarationEntry | Length.longest | [76](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L76) |
+| FunctionLiteral | Length.&lt;anonymous> | [77](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L77) |
+| NamedFunction | typicalDays | [92](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L92) |
+| Parameter | typicalDays.days | [92](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L92) |
+| Parameter | typicalDays.dates | [92](../apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt#L92) |
 
 </details>
 
@@ -10165,67 +10110,67 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| Class | OnboardingPlatform | [47](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L47) |
-| PrimaryConstructor | OnboardingPlatform.OnboardingPlatform | [47](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L47) |
-| Parameter | OnboardingPlatform.OnboardingPlatform.offersHttp | [49](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L49) |
-| Parameter | OnboardingPlatform.OnboardingPlatform.useLanguage | [50](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L50) |
-| FunctionLiteral | OnboardingPlatform.OnboardingPlatform.useLanguage.&lt;anonymous> | [50](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L50) |
-| Parameter | OnboardingPlatform.OnboardingPlatform.scan | [51](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L51) |
-| FunctionLiteral | OnboardingPlatform.OnboardingPlatform.scan.&lt;anonymous> | [51](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L51) |
-| NamedFunction | OnboardingScreen | [55](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L55) |
-| Parameter | OnboardingScreen.state | [55](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L55) |
-| Parameter | OnboardingScreen.actions | [55](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L55) |
-| Parameter | OnboardingScreen.platform | [55](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L55) |
-| Parameter | OnboardingScreen.modifier | [55](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L55) |
-| NamedFunction | WelcomePage | [65](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L65) |
-| Parameter | WelcomePage.language | [65](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L65) |
-| Parameter | WelcomePage.actions | [65](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L65) |
-| Parameter | WelcomePage.onLanguage | [65](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L65) |
-| Parameter | WelcomePage.modifier | [65](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L65) |
-| FunctionLiteral | WelcomePage.&lt;anonymous> | [66](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L66) |
-| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous> | [67](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L67) |
-| DestructuringDeclarationEntry | WelcomePage.&lt;anonymous>.&lt;anonymous>.other | [69](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L69) |
-| DestructuringDeclarationEntry | WelcomePage.&lt;anonymous>.&lt;anonymous>.name | [69](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L69) |
-| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [70](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L70) |
-| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous> | [75](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L75) |
-| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [84](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L84) |
-| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [89](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L89) |
-| NamedFunction | LocalPage | [98](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L98) |
-| Parameter | LocalPage.state | [98](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L98) |
-| Parameter | LocalPage.actions | [98](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L98) |
-| Parameter | LocalPage.modifier | [98](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L98) |
-| FunctionLiteral | LocalPage.&lt;anonymous> | [99](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L99) |
-| FunctionLiteral | LocalPage.&lt;anonymous>.&lt;anonymous> | [103](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L103) |
-| NamedFunction | ServerPage | [115](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L115) |
-| Parameter | ServerPage.state | [115](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L115) |
-| Parameter | ServerPage.actions | [115](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L115) |
-| Parameter | ServerPage.platform | [115](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L115) |
-| Parameter | ServerPage.modifier | [115](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L115) |
-| Property | ServerPage.title | [116](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L116) |
-| FunctionLiteral | ServerPage.&lt;anonymous> | [117](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L117) |
-| FunctionLiteral | ServerPage.&lt;anonymous>.&lt;anonymous> | [129](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L129) |
-| NamedFunction | AddressField | [144](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L144) |
-| Parameter | AddressField.state | [144](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L144) |
-| Parameter | AddressField.actions | [144](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L144) |
-| FunctionLiteral | AddressField.&lt;anonymous> | [151](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L151) |
-| FunctionLiteral | AddressField.&lt;anonymous> | [155](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L155) |
-| ObjectDeclaration | HiddenGatewayPassword | [161](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L161) |
-| NamedFunction | HiddenGatewayPassword.filter | [162](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L162) |
-| Parameter | HiddenGatewayPassword.filter.text | [162](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L162) |
-| Property | HiddenGatewayPassword.filter.password | [163](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L163) |
-| Property | HiddenGatewayPassword.filter.hidden | [164](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L164) |
-| NamedFunction | gatewayPassword | [169](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L169) |
-| Parameter | gatewayPassword.address | [169](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L169) |
-| Property | gatewayPassword.userInfo | [170](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L170) |
-| FunctionLiteral | gatewayPassword.userInfo.&lt;anonymous> | [170](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L170) |
-| Property | gatewayPassword.end | [171](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L171) |
-| Property | gatewayPassword.start | [172](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L172) |
-| FunctionLiteral | gatewayPassword.&lt;anonymous> | [173](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L173) |
-| NamedFunction | GatewayHelp | [177](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L177) |
-| Property | GatewayHelp.open | [178](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L178) |
-| FunctionLiteral | GatewayHelp.open.&lt;anonymous> | [178](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L178) |
-| FunctionLiteral | GatewayHelp.&lt;anonymous> | [179](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L179) |
-| FunctionLiteral | GatewayHelp.&lt;anonymous>.&lt;anonymous> | [180](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L180) |
+| Class | OnboardingPlatform | [46](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L46) |
+| PrimaryConstructor | OnboardingPlatform.OnboardingPlatform | [46](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L46) |
+| Parameter | OnboardingPlatform.OnboardingPlatform.offersHttp | [48](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L48) |
+| Parameter | OnboardingPlatform.OnboardingPlatform.useLanguage | [49](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L49) |
+| FunctionLiteral | OnboardingPlatform.OnboardingPlatform.useLanguage.&lt;anonymous> | [49](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L49) |
+| Parameter | OnboardingPlatform.OnboardingPlatform.scan | [50](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L50) |
+| FunctionLiteral | OnboardingPlatform.OnboardingPlatform.scan.&lt;anonymous> | [50](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L50) |
+| NamedFunction | OnboardingScreen | [54](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L54) |
+| Parameter | OnboardingScreen.state | [54](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L54) |
+| Parameter | OnboardingScreen.actions | [54](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L54) |
+| Parameter | OnboardingScreen.platform | [54](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L54) |
+| Parameter | OnboardingScreen.modifier | [54](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L54) |
+| NamedFunction | WelcomePage | [64](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L64) |
+| Parameter | WelcomePage.language | [64](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L64) |
+| Parameter | WelcomePage.actions | [64](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L64) |
+| Parameter | WelcomePage.onLanguage | [64](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L64) |
+| Parameter | WelcomePage.modifier | [64](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L64) |
+| FunctionLiteral | WelcomePage.&lt;anonymous> | [65](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L65) |
+| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous> | [66](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L66) |
+| DestructuringDeclarationEntry | WelcomePage.&lt;anonymous>.&lt;anonymous>.other | [68](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L68) |
+| DestructuringDeclarationEntry | WelcomePage.&lt;anonymous>.&lt;anonymous>.name | [68](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L68) |
+| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [69](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L69) |
+| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous> | [73](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L73) |
+| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [82](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L82) |
+| FunctionLiteral | WelcomePage.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [87](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L87) |
+| NamedFunction | LocalPage | [96](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L96) |
+| Parameter | LocalPage.state | [96](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L96) |
+| Parameter | LocalPage.actions | [96](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L96) |
+| Parameter | LocalPage.modifier | [96](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L96) |
+| FunctionLiteral | LocalPage.&lt;anonymous> | [97](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L97) |
+| FunctionLiteral | LocalPage.&lt;anonymous>.&lt;anonymous> | [101](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L101) |
+| NamedFunction | ServerPage | [113](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L113) |
+| Parameter | ServerPage.state | [113](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L113) |
+| Parameter | ServerPage.actions | [113](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L113) |
+| Parameter | ServerPage.platform | [113](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L113) |
+| Parameter | ServerPage.modifier | [113](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L113) |
+| Property | ServerPage.title | [114](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L114) |
+| FunctionLiteral | ServerPage.&lt;anonymous> | [115](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L115) |
+| FunctionLiteral | ServerPage.&lt;anonymous>.&lt;anonymous> | [127](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L127) |
+| NamedFunction | AddressField | [142](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L142) |
+| Parameter | AddressField.state | [142](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L142) |
+| Parameter | AddressField.actions | [142](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L142) |
+| FunctionLiteral | AddressField.&lt;anonymous> | [149](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L149) |
+| FunctionLiteral | AddressField.&lt;anonymous> | [153](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L153) |
+| ObjectDeclaration | HiddenGatewayPassword | [159](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L159) |
+| NamedFunction | HiddenGatewayPassword.filter | [160](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L160) |
+| Parameter | HiddenGatewayPassword.filter.text | [160](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L160) |
+| Property | HiddenGatewayPassword.filter.password | [161](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L161) |
+| Property | HiddenGatewayPassword.filter.hidden | [162](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L162) |
+| NamedFunction | gatewayPassword | [167](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L167) |
+| Parameter | gatewayPassword.address | [167](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L167) |
+| Property | gatewayPassword.userInfo | [168](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L168) |
+| FunctionLiteral | gatewayPassword.userInfo.&lt;anonymous> | [168](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L168) |
+| Property | gatewayPassword.end | [169](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L169) |
+| Property | gatewayPassword.start | [170](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L170) |
+| FunctionLiteral | gatewayPassword.&lt;anonymous> | [171](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L171) |
+| NamedFunction | GatewayHelp | [175](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L175) |
+| Property | GatewayHelp.open | [176](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L176) |
+| FunctionLiteral | GatewayHelp.open.&lt;anonymous> | [176](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L176) |
+| FunctionLiteral | GatewayHelp.&lt;anonymous> | [177](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L177) |
+| FunctionLiteral | GatewayHelp.&lt;anonymous>.&lt;anonymous> | [178](../apps/android/app/src/main/java/de/lunara/app/ui/onboarding/OnboardingScreen.kt#L178) |
 
 </details>
 
@@ -11476,42 +11421,43 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| NamedFunction | SettingsList | [25](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L25) |
-| Parameter | SettingsList.sections | [25](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L25) |
-| Parameter | SettingsList.onOpen | [25](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L25) |
-| Parameter | SettingsList.modifier | [25](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L25) |
-| FunctionLiteral | SettingsList.&lt;anonymous> | [26](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L26) |
-| FunctionLiteral | SettingsList.&lt;anonymous>.&lt;anonymous> | [28](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L28) |
-| FunctionLiteral | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [29](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L29) |
-| Parameter | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.section | [29](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L29) |
-| FunctionLiteral | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [34](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L34) |
-| NamedFunction | SettingsPage | [44](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L44) |
-| Parameter | SettingsPage.title | [44](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L44) |
-| Parameter | SettingsPage.onBack | [44](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L44) |
-| Parameter | SettingsPage.modifier | [44](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L44) |
-| Parameter | SettingsPage.content | [44](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L44) |
-| Class | SwitchItem | [48](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L48) |
-| PrimaryConstructor | SwitchItem.SwitchItem | [48](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L48) |
-| Parameter | SwitchItem.SwitchItem.label | [49](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L49) |
-| Parameter | SwitchItem.SwitchItem.checked | [50](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L50) |
-| Parameter | SwitchItem.SwitchItem.help | [51](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L51) |
-| Parameter | SwitchItem.SwitchItem.enabled | [52](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L52) |
-| Parameter | SwitchItem.SwitchItem.tag | [53](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L53) |
-| Parameter | SwitchItem.SwitchItem.onChange | [54](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L54) |
-| NamedFunction | Switches | [59](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L59) |
-| Parameter | Switches.items | [59](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L59) |
-| Parameter | Switches.modifier | [59](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L59) |
-| Parameter | Switches.title | [59](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L59) |
-| Parameter | Switches.text | [59](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L59) |
-| FunctionLiteral | Switches.&lt;anonymous> | [60](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L60) |
-| FunctionLiteral | Switches.&lt;anonymous>.&lt;anonymous> | [61](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L61) |
+| NamedFunction | SettingsList | [26](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L26) |
+| Parameter | SettingsList.sections | [26](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L26) |
+| Parameter | SettingsList.onOpen | [26](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L26) |
+| Parameter | SettingsList.modifier | [26](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L26) |
+| FunctionLiteral | SettingsList.&lt;anonymous> | [27](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L27) |
+| FunctionLiteral | SettingsList.&lt;anonymous>.&lt;anonymous> | [29](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L29) |
+| FunctionLiteral | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [30](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L30) |
+| Parameter | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.index | [30](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L30) |
+| Parameter | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.section | [30](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L30) |
+| FunctionLiteral | SettingsList.&lt;anonymous>.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [35](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L35) |
+| NamedFunction | SettingsPage | [45](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L45) |
+| Parameter | SettingsPage.title | [45](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L45) |
+| Parameter | SettingsPage.onBack | [45](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L45) |
+| Parameter | SettingsPage.modifier | [45](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L45) |
+| Parameter | SettingsPage.content | [45](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L45) |
+| Class | SwitchItem | [49](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L49) |
+| PrimaryConstructor | SwitchItem.SwitchItem | [49](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L49) |
+| Parameter | SwitchItem.SwitchItem.label | [50](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L50) |
+| Parameter | SwitchItem.SwitchItem.checked | [51](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L51) |
+| Parameter | SwitchItem.SwitchItem.help | [52](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L52) |
+| Parameter | SwitchItem.SwitchItem.enabled | [53](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L53) |
+| Parameter | SwitchItem.SwitchItem.tag | [54](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L54) |
+| Parameter | SwitchItem.SwitchItem.onChange | [55](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L55) |
+| NamedFunction | Switches | [60](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L60) |
+| Parameter | Switches.items | [60](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L60) |
+| Parameter | Switches.modifier | [60](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L60) |
+| Parameter | Switches.title | [60](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L60) |
+| Parameter | Switches.text | [60](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L60) |
+| FunctionLiteral | Switches.&lt;anonymous> | [61](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L61) |
 | FunctionLiteral | Switches.&lt;anonymous>.&lt;anonymous> | [62](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L62) |
 | FunctionLiteral | Switches.&lt;anonymous>.&lt;anonymous> | [63](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L63) |
-| Parameter | Switches.&lt;anonymous>.&lt;anonymous>.index | [63](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L63) |
-| Parameter | Switches.&lt;anonymous>.&lt;anonymous>.item | [63](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L63) |
-| NamedFunction | NotLoaded | [72](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L72) |
-| Parameter | NotLoaded.failed | [72](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L72) |
-| Parameter | NotLoaded.onRetry | [72](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L72) |
+| FunctionLiteral | Switches.&lt;anonymous>.&lt;anonymous> | [64](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L64) |
+| Parameter | Switches.&lt;anonymous>.&lt;anonymous>.index | [64](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L64) |
+| Parameter | Switches.&lt;anonymous>.&lt;anonymous>.item | [64](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L64) |
+| NamedFunction | NotLoaded | [73](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L73) |
+| Parameter | NotLoaded.failed | [73](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L73) |
+| Parameter | NotLoaded.onRetry | [73](../apps/android/app/src/main/java/de/lunara/app/ui/settings/SettingsList.kt#L73) |
 
 </details>
 
@@ -12032,49 +11978,49 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| NamedFunction | CycleReadout | [45](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L45) |
-| Parameter | CycleReadout.today | [46](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L46) |
-| Parameter | CycleReadout.periods | [47](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L47) |
-| Parameter | CycleReadout.prediction | [48](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L48) |
-| Parameter | CycleReadout.expectedStart | [49](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L49) |
-| Parameter | CycleReadout.dates | [50](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L50) |
-| Parameter | CycleReadout.modifier | [51](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L51) |
-| Parameter | CycleReadout.more | [53](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L53) |
-| Property | CycleReadout.explored | [55](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L55) |
-| FunctionLiteral | CycleReadout.explored.&lt;anonymous> | [55](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L55) |
-| Property | CycleReadout.strip | [56](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L56) |
-| FunctionLiteral | CycleReadout.strip.&lt;anonymous> | [56](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L56) |
-| Property | CycleReadout.chosen | [57](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L57) |
-| FunctionLiteral | CycleReadout.chosen.&lt;anonymous> | [57](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L57) |
-| Property | CycleReadout.date | [58](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L58) |
-| FunctionLiteral | CycleReadout.&lt;anonymous> | [59](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L59) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [60](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L60) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [65](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L65) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [72](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L72) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [75](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L75) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [83](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L83) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [85](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L85) |
-| Parameter | CycleReadout.&lt;anonymous>.&lt;anonymous>.day | [85](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L85) |
-| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [88](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L88) |
-| NamedFunction | twoLines | [96](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L96) |
-| FunctionLiteral | twoLines.&lt;anonymous> | [96](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L96) |
-| NamedFunction | headline | [99](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L99) |
-| Parameter | headline.periods | [99](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L99) |
-| Parameter | headline.date | [99](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L99) |
-| Parameter | headline.today | [99](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L99) |
-| Property | headline.day | [100](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L100) |
-| Property | headline.since | [102](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L102) |
-| NamedFunction | lastPeriod | [107](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L107) |
-| Parameter | lastPeriod.periods | [107](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L107) |
-| Parameter | lastPeriod.today | [107](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L107) |
-| Parameter | lastPeriod.dates | [107](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L107) |
-| FunctionLiteral | lastPeriod.&lt;anonymous> | [108](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L108) |
-| Parameter | lastPeriod.&lt;anonymous>.ongoing | [108](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L108) |
-| Property | lastPeriod.latest | [115](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L115) |
-| FunctionLiteral | lastPeriod.latest.&lt;anonymous> | [115](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L115) |
-| FunctionLiteral | lastPeriod.latest.&lt;anonymous> | [115](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L115) |
-| Property | lastPeriod.end | [116](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L116) |
-| NamedFunction | text | [121](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L121) |
+| NamedFunction | CycleReadout | [46](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L46) |
+| Parameter | CycleReadout.today | [47](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L47) |
+| Parameter | CycleReadout.periods | [48](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L48) |
+| Parameter | CycleReadout.prediction | [49](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L49) |
+| Parameter | CycleReadout.expectedStart | [50](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L50) |
+| Parameter | CycleReadout.dates | [51](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L51) |
+| Parameter | CycleReadout.modifier | [52](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L52) |
+| Parameter | CycleReadout.more | [54](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L54) |
+| Property | CycleReadout.explored | [56](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L56) |
+| FunctionLiteral | CycleReadout.explored.&lt;anonymous> | [56](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L56) |
+| Property | CycleReadout.strip | [57](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L57) |
+| FunctionLiteral | CycleReadout.strip.&lt;anonymous> | [57](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L57) |
+| Property | CycleReadout.chosen | [58](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L58) |
+| FunctionLiteral | CycleReadout.chosen.&lt;anonymous> | [58](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L58) |
+| Property | CycleReadout.date | [59](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L59) |
+| FunctionLiteral | CycleReadout.&lt;anonymous> | [60](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L60) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [61](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L61) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [66](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L66) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [73](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L73) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous>.&lt;anonymous> | [76](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L76) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [84](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L84) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [86](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L86) |
+| Parameter | CycleReadout.&lt;anonymous>.&lt;anonymous>.day | [86](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L86) |
+| FunctionLiteral | CycleReadout.&lt;anonymous>.&lt;anonymous> | [89](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L89) |
+| NamedFunction | twoLines | [97](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L97) |
+| FunctionLiteral | twoLines.&lt;anonymous> | [97](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L97) |
+| NamedFunction | headline | [100](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L100) |
+| Parameter | headline.periods | [100](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L100) |
+| Parameter | headline.date | [100](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L100) |
+| Parameter | headline.today | [100](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L100) |
+| Property | headline.day | [101](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L101) |
+| Property | headline.since | [103](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L103) |
+| NamedFunction | lastPeriod | [108](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L108) |
+| Parameter | lastPeriod.periods | [108](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L108) |
+| Parameter | lastPeriod.today | [108](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L108) |
+| Parameter | lastPeriod.dates | [108](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L108) |
+| FunctionLiteral | lastPeriod.&lt;anonymous> | [109](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L109) |
+| Parameter | lastPeriod.&lt;anonymous>.ongoing | [109](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L109) |
+| Property | lastPeriod.latest | [116](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L116) |
+| FunctionLiteral | lastPeriod.latest.&lt;anonymous> | [116](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L116) |
+| FunctionLiteral | lastPeriod.latest.&lt;anonymous> | [116](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L116) |
+| Property | lastPeriod.end | [117](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L117) |
+| NamedFunction | text | [122](../apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt#L122) |
 
 </details>
 
@@ -16788,25 +16734,25 @@ Reminders come from the phone and need a current answer of the server, for a par
 | VariableDeclaration | { screen } | [46](../apps/web/src/__tests__/views/partner.test.tsx#L46) |
 | VariableDeclaration | { screen } | [55](../apps/web/src/__tests__/views/partner.test.tsx#L55) |
 | VariableDeclaration | next | [60](../apps/web/src/__tests__/views/partner.test.tsx#L60) |
-| VariableDeclaration | { lunara, screen } | [69](../apps/web/src/__tests__/views/partner.test.tsx#L69) |
-| VariableDeclaration | { screen } | [81](../apps/web/src/__tests__/views/partner.test.tsx#L81) |
-| VariableDeclaration | { screen } | [89](../apps/web/src/__tests__/views/partner.test.tsx#L89) |
-| VariableDeclaration | { lunara, screen } | [95](../apps/web/src/__tests__/views/partner.test.tsx#L95) |
-| Parameter | name | [96](../apps/web/src/__tests__/views/partner.test.tsx#L96) |
-| VariableDeclaration | { screen } | [107](../apps/web/src/__tests__/views/partner.test.tsx#L107) |
-| VariableDeclaration | link | [108](../apps/web/src/__tests__/views/partner.test.tsx#L108) |
-| VariableDeclaration | { screen } | [118](../apps/web/src/__tests__/views/partner.test.tsx#L118) |
-| VariableDeclaration | { screen } | [125](../apps/web/src/__tests__/views/partner.test.tsx#L125) |
-| VariableDeclaration | { screen } | [132](../apps/web/src/__tests__/views/partner.test.tsx#L132) |
-| VariableDeclaration | { screen } | [141](../apps/web/src/__tests__/views/partner.test.tsx#L141) |
-| VariableDeclaration | field | [142](../apps/web/src/__tests__/views/partner.test.tsx#L142) |
-| VariableDeclaration | { screen } | [151](../apps/web/src/__tests__/views/partner.test.tsx#L151) |
-| FunctionDeclaration | openSettings | [157](../apps/web/src/__tests__/views/partner.test.tsx#L157) |
-| VariableDeclaration | openSettings.{ lunara, screen } | [158](../apps/web/src/__tests__/views/partner.test.tsx#L158) |
-| VariableDeclaration | screen | [166](../apps/web/src/__tests__/views/partner.test.tsx#L166) |
-| VariableDeclaration | { calendarAccess: _access, checkInsEnabled: _questions, ...older } | [173](../apps/web/src/__tests__/views/partner.test.tsx#L173) |
-| VariableDeclaration | screen | [175](../apps/web/src/__tests__/views/partner.test.tsx#L175) |
-| VariableDeclaration | screen | [180](../apps/web/src/__tests__/views/partner.test.tsx#L180) |
+| VariableDeclaration | { lunara, screen } | [70](../apps/web/src/__tests__/views/partner.test.tsx#L70) |
+| VariableDeclaration | { screen } | [82](../apps/web/src/__tests__/views/partner.test.tsx#L82) |
+| VariableDeclaration | { screen } | [90](../apps/web/src/__tests__/views/partner.test.tsx#L90) |
+| VariableDeclaration | { lunara, screen } | [96](../apps/web/src/__tests__/views/partner.test.tsx#L96) |
+| Parameter | name | [97](../apps/web/src/__tests__/views/partner.test.tsx#L97) |
+| VariableDeclaration | { screen } | [108](../apps/web/src/__tests__/views/partner.test.tsx#L108) |
+| VariableDeclaration | link | [109](../apps/web/src/__tests__/views/partner.test.tsx#L109) |
+| VariableDeclaration | { screen } | [119](../apps/web/src/__tests__/views/partner.test.tsx#L119) |
+| VariableDeclaration | { screen } | [126](../apps/web/src/__tests__/views/partner.test.tsx#L126) |
+| VariableDeclaration | { screen } | [133](../apps/web/src/__tests__/views/partner.test.tsx#L133) |
+| VariableDeclaration | { screen } | [142](../apps/web/src/__tests__/views/partner.test.tsx#L142) |
+| VariableDeclaration | field | [143](../apps/web/src/__tests__/views/partner.test.tsx#L143) |
+| VariableDeclaration | { screen } | [152](../apps/web/src/__tests__/views/partner.test.tsx#L152) |
+| FunctionDeclaration | openSettings | [158](../apps/web/src/__tests__/views/partner.test.tsx#L158) |
+| VariableDeclaration | openSettings.{ lunara, screen } | [159](../apps/web/src/__tests__/views/partner.test.tsx#L159) |
+| VariableDeclaration | screen | [167](../apps/web/src/__tests__/views/partner.test.tsx#L167) |
+| VariableDeclaration | { calendarAccess: _access, checkInsEnabled: _questions, ...older } | [174](../apps/web/src/__tests__/views/partner.test.tsx#L174) |
+| VariableDeclaration | screen | [176](../apps/web/src/__tests__/views/partner.test.tsx#L176) |
+| VariableDeclaration | screen | [181](../apps/web/src/__tests__/views/partner.test.tsx#L181) |
 
 </details>
 
@@ -16892,14 +16838,15 @@ Reminders come from the phone and need a current answer of the server, for a par
 | VariableDeclaration | { screen } | [123](../apps/web/src/__tests__/views/today.test.tsx#L123) |
 | VariableDeclaration | { screen } | [131](../apps/web/src/__tests__/views/today.test.tsx#L131) |
 | VariableDeclaration | { screen } | [138](../apps/web/src/__tests__/views/today.test.tsx#L138) |
-| VariableDeclaration | strip | [139](../apps/web/src/__tests__/views/today.test.tsx#L139) |
-| VariableDeclaration | entry | [155](../apps/web/src/__tests__/views/today.test.tsx#L155) |
-| VariableDeclaration | { lunara, screen } | [156](../apps/web/src/__tests__/views/today.test.tsx#L156) |
-| VariableDeclaration | [date, heading] | [157](../apps/web/src/__tests__/views/today.test.tsx#L157) |
-| VariableDeclaration | question | [169](../apps/web/src/__tests__/views/today.test.tsx#L169) |
-| VariableDeclaration | { screen } | [176](../apps/web/src/__tests__/views/today.test.tsx#L176) |
-| VariableDeclaration | { screen } | [188](../apps/web/src/__tests__/views/today.test.tsx#L188) |
-| VariableDeclaration | { lunara, screen } | [197](../apps/web/src/__tests__/views/today.test.tsx#L197) |
+| VariableDeclaration | grid | [139](../apps/web/src/__tests__/views/today.test.tsx#L139) |
+| VariableDeclaration | selected | [140](../apps/web/src/__tests__/views/today.test.tsx#L140) |
+| VariableDeclaration | entry | [160](../apps/web/src/__tests__/views/today.test.tsx#L160) |
+| VariableDeclaration | { lunara, screen } | [161](../apps/web/src/__tests__/views/today.test.tsx#L161) |
+| VariableDeclaration | [date, heading] | [162](../apps/web/src/__tests__/views/today.test.tsx#L162) |
+| VariableDeclaration | question | [174](../apps/web/src/__tests__/views/today.test.tsx#L174) |
+| VariableDeclaration | { screen } | [181](../apps/web/src/__tests__/views/today.test.tsx#L181) |
+| VariableDeclaration | { screen } | [193](../apps/web/src/__tests__/views/today.test.tsx#L193) |
+| VariableDeclaration | { lunara, screen } | [202](../apps/web/src/__tests__/views/today.test.tsx#L202) |
 
 </details>
 
@@ -19369,32 +19316,46 @@ Reminders come from the phone and need a current answer of the server, for a par
 
 | Kind | Owner / name | Source |
 |---|---|---|
-| VariableDeclaration | LABEL_SHARE | [7](../apps/web/src/ui/cycle-strip.tsx#L7) |
-| InterfaceDeclaration | CycleStripProps | [9](../apps/web/src/ui/cycle-strip.tsx#L9) |
-| Parameter | CycleStripProps.day | [13](../apps/web/src/ui/cycle-strip.tsx#L13) |
-| Parameter | CycleStripProps.index | [14](../apps/web/src/ui/cycle-strip.tsx#L14) |
-| FunctionDeclaration | CycleStrip | [21](../apps/web/src/ui/cycle-strip.tsx#L21) |
-| Parameter | CycleStrip.{ days, shown, describe, onExplore } | [21](../apps/web/src/ui/cycle-strip.tsx#L21) |
-| VariableDeclaration | CycleStrip.{ language, state: { today }, t } | [22](../apps/web/src/ui/cycle-strip.tsx#L22) |
-| VariableDeclaration | CycleStrip.cells | [23](../apps/web/src/ui/cycle-strip.tsx#L23) |
-| VariableDeclaration | CycleStrip.todayIndex | [24](../apps/web/src/ui/cycle-strip.tsx#L24) |
-| Parameter | CycleStrip.todayIndex.day | [24](../apps/web/src/ui/cycle-strip.tsx#L24) |
-| VariableDeclaration | CycleStrip.expected | [25](../apps/web/src/ui/cycle-strip.tsx#L25) |
-| Parameter | CycleStrip.expected.day | [25](../apps/web/src/ui/cycle-strip.tsx#L25) |
-| VariableDeclaration | CycleStrip.todayAt | [26](../apps/web/src/ui/cycle-strip.tsx#L26) |
-| VariableDeclaration | CycleStrip.dayAt | [28](../apps/web/src/ui/cycle-strip.tsx#L28) |
-| Parameter | CycleStrip.dayAt.clientX | [28](../apps/web/src/ui/cycle-strip.tsx#L28) |
-| VariableDeclaration | CycleStrip.dayAt.{ left, width } | [29](../apps/web/src/ui/cycle-strip.tsx#L29) |
-| VariableDeclaration | CycleStrip.move | [32](../apps/web/src/ui/cycle-strip.tsx#L32) |
-| Parameter | CycleStrip.move.index | [32](../apps/web/src/ui/cycle-strip.tsx#L32) |
-| VariableDeclaration | CycleStrip.keys | [33](../apps/web/src/ui/cycle-strip.tsx#L33) |
-| Parameter | CycleStrip.event | [50](../apps/web/src/ui/cycle-strip.tsx#L50) |
-| Parameter | CycleStrip.event | [53](../apps/web/src/ui/cycle-strip.tsx#L53) |
-| Parameter | CycleStrip.event | [54](../apps/web/src/ui/cycle-strip.tsx#L54) |
-| Parameter | CycleStrip.event | [58](../apps/web/src/ui/cycle-strip.tsx#L58) |
-| VariableDeclaration | CycleStrip.action | [59](../apps/web/src/ui/cycle-strip.tsx#L59) |
-| Parameter | CycleStrip.day | [65](../apps/web/src/ui/cycle-strip.tsx#L65) |
-| Parameter | CycleStrip.index | [65](../apps/web/src/ui/cycle-strip.tsx#L65) |
+| InterfaceDeclaration | CycleStripProps | [8](../apps/web/src/ui/cycle-strip.tsx#L8) |
+| Parameter | CycleStripProps.day | [11](../apps/web/src/ui/cycle-strip.tsx#L11) |
+| Parameter | CycleStripProps.index | [12](../apps/web/src/ui/cycle-strip.tsx#L12) |
+| FunctionDeclaration | CycleStrip | [16](../apps/web/src/ui/cycle-strip.tsx#L16) |
+| Parameter | CycleStrip.{ days, shown, describe, onExplore } | [16](../apps/web/src/ui/cycle-strip.tsx#L16) |
+| VariableDeclaration | CycleStrip.{ language, t } | [17](../apps/web/src/ui/cycle-strip.tsx#L17) |
+| VariableDeclaration | CycleStrip.grid | [18](../apps/web/src/ui/cycle-strip.tsx#L18) |
+| VariableDeclaration | CycleStrip.focusNext | [19](../apps/web/src/ui/cycle-strip.tsx#L19) |
+| VariableDeclaration | CycleStrip.todayIndex | [20](../apps/web/src/ui/cycle-strip.tsx#L20) |
+| Parameter | CycleStrip.todayIndex.day | [20](../apps/web/src/ui/cycle-strip.tsx#L20) |
+| VariableDeclaration | CycleStrip.offset | [21](../apps/web/src/ui/cycle-strip.tsx#L21) |
+| VariableDeclaration | CycleStrip.firstMonth | [22](../apps/web/src/ui/cycle-strip.tsx#L22) |
+| VariableDeclaration | CycleStrip.lastMonth | [23](../apps/web/src/ui/cycle-strip.tsx#L23) |
+| VariableDeclaration | CycleStrip.range | [24](../apps/web/src/ui/cycle-strip.tsx#L24) |
+| VariableDeclaration | CycleStrip.weeks | [25](../apps/web/src/ui/cycle-strip.tsx#L25) |
+| VariableDeclaration | CycleStrip.move | [33](../apps/web/src/ui/cycle-strip.tsx#L33) |
+| Parameter | CycleStrip.move.index | [33](../apps/web/src/ui/cycle-strip.tsx#L33) |
+| VariableDeclaration | CycleStrip.move.next | [34](../apps/web/src/ui/cycle-strip.tsx#L34) |
+| VariableDeclaration | CycleStrip.keys | [39](../apps/web/src/ui/cycle-strip.tsx#L39) |
+| Parameter | CycleStrip.keys.index | [39](../apps/web/src/ui/cycle-strip.tsx#L39) |
+| Parameter | CycleStrip.keys.index | [40](../apps/web/src/ui/cycle-strip.tsx#L40) |
+| Parameter | CycleStrip.keys.index | [41](../apps/web/src/ui/cycle-strip.tsx#L41) |
+| Parameter | CycleStrip.keys.index | [42](../apps/web/src/ui/cycle-strip.tsx#L42) |
+| Parameter | CycleStrip.keys.index | [43](../apps/web/src/ui/cycle-strip.tsx#L43) |
+| Parameter | CycleStrip.keys.index | [44](../apps/web/src/ui/cycle-strip.tsx#L44) |
+| Parameter | CycleStrip.keys.index | [45](../apps/web/src/ui/cycle-strip.tsx#L45) |
+| Parameter | CycleStrip.{ short, long } | [60](../apps/web/src/ui/cycle-strip.tsx#L60) |
+| Parameter | CycleStrip._ | [61](../apps/web/src/ui/cycle-strip.tsx#L61) |
+| Parameter | CycleStrip.row | [61](../apps/web/src/ui/cycle-strip.tsx#L61) |
+| Parameter | CycleStrip._ | [61](../apps/web/src/ui/cycle-strip.tsx#L61) |
+| Parameter | CycleStrip.column | [61](../apps/web/src/ui/cycle-strip.tsx#L61) |
+| VariableDeclaration | CycleStrip.index | [62](../apps/web/src/ui/cycle-strip.tsx#L62) |
+| VariableDeclaration | CycleStrip.day | [63](../apps/web/src/ui/cycle-strip.tsx#L63) |
+| VariableDeclaration | CycleStrip.crossedMonth | [65](../apps/web/src/ui/cycle-strip.tsx#L65) |
+| Parameter | CycleStrip.event | [70](../apps/web/src/ui/cycle-strip.tsx#L70) |
+| VariableDeclaration | CycleStrip.action | [71](../apps/web/src/ui/cycle-strip.tsx#L71) |
+| Parameter | CycleStrip.day | [84](../apps/web/src/ui/cycle-strip.tsx#L84) |
+| Parameter | CycleStrip.day | [84](../apps/web/src/ui/cycle-strip.tsx#L84) |
+| Parameter | CycleStrip.day | [85](../apps/web/src/ui/cycle-strip.tsx#L85) |
+| Parameter | CycleStrip.day | [85](../apps/web/src/ui/cycle-strip.tsx#L85) |
 
 </details>
 
@@ -19559,11 +19520,9 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Parameter | MonthGrid.{ isoDate, day } | [110](../apps/web/src/ui/month-grid.tsx#L110) |
 | Parameter | MonthGrid.column | [110](../apps/web/src/ui/month-grid.tsx#L110) |
 | VariableDeclaration | MonthGrid.{ mark } | [112](../apps/web/src/ui/month-grid.tsx#L112) |
-| VariableDeclaration | MonthGrid.joins | [113](../apps/web/src/ui/month-grid.tsx#L113) |
-| Parameter | MonthGrid.joins.neighbour | [113](../apps/web/src/ui/month-grid.tsx#L113) |
-| VariableDeclaration | MonthGrid.shape | [114](../apps/web/src/ui/month-grid.tsx#L114) |
-| Parameter | MonthGrid.event | [128](../apps/web/src/ui/month-grid.tsx#L128) |
-| VariableDeclaration | MonthGrid.target | [129](../apps/web/src/ui/month-grid.tsx#L129) |
+| VariableDeclaration | MonthGrid.shape | [113](../apps/web/src/ui/month-grid.tsx#L113) |
+| Parameter | MonthGrid.event | [125](../apps/web/src/ui/month-grid.tsx#L125) |
+| VariableDeclaration | MonthGrid.target | [126](../apps/web/src/ui/month-grid.tsx#L126) |
 
 </details>
 
@@ -20355,11 +20314,8 @@ Reminders come from the phone and need a current answer of the server, for a par
 | Parameter | Frame.{ children } | [46](../apps/web/src/views/welcome.tsx#L46) |
 | VariableDeclaration | Frame.{ language, lunara, t } | [47](../apps/web/src/views/welcome.tsx#L47) |
 | VariableDeclaration | Frame.other | [48](../apps/web/src/views/welcome.tsx#L48) |
-| FunctionDeclaration | SampleCycle | [67](../apps/web/src/views/welcome.tsx#L67) |
-| Parameter | SampleCycle._ | [70](../apps/web/src/views/welcome.tsx#L70) |
-| Parameter | SampleCycle.day | [70](../apps/web/src/views/welcome.tsx#L70) |
-| FunctionDeclaration | Splash | [77](../apps/web/src/views/welcome.tsx#L77) |
-| VariableDeclaration | Splash.{ t } | [78](../apps/web/src/views/welcome.tsx#L78) |
+| FunctionDeclaration | Splash | [65](../apps/web/src/views/welcome.tsx#L65) |
+| VariableDeclaration | Splash.{ t } | [66](../apps/web/src/views/welcome.tsx#L66) |
 
 </details>
 

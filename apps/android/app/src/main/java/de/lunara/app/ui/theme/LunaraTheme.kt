@@ -25,8 +25,8 @@ object LunaraTheme {
 }
 
 /** Corners of controls. Marks in the calendar use smaller ones. */
-internal val ControlShape = RoundedCornerShape(10.dp)
-internal val DialogShape = RoundedCornerShape(20.dp)
+internal val ControlShape = RoundedCornerShape(14.dp)
+internal val DialogShape = RoundedCornerShape(24.dp)
 
 @Composable
 fun LunaraTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {

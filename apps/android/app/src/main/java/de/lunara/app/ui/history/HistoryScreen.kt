@@ -19,6 +19,7 @@ import de.lunara.app.ui.components.LunaraButton
 import de.lunara.app.ui.components.Muted
 import de.lunara.app.ui.components.Page
 import de.lunara.app.ui.components.Section
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.components.Title
 import de.lunara.app.ui.cycle.CycleBars
 import de.lunara.app.ui.cycle.LengthSummary
@@ -52,7 +53,7 @@ internal fun HistoryScreen(state: HistoryState, onEdit: ((RecordedPeriod?) -> Un
             }
         }
         if (lengths != null || bleeding != null) {
-            Section(spacing = 24.dp) {
+            QuietPanel(spacing = 24.dp) {
                 lengths?.let { Length(stringResource(R.string.cycle_length), it, dates) }
                 bleeding?.let { Length(stringResource(R.string.bleeding_length), it, dates) }
             }

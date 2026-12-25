@@ -1,85 +1,88 @@
-import { useRef } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import type { CycleStripDay } from '../cycle/cycle-model';
-import { formatDay, formatRange } from '../i18n/format';
+import { parseIsoDate } from '../date';
+import { formatDay, formatMonth, weekdayNames } from '../i18n/format';
 import { useLunara } from './context';
-
-/** Labels need this much of the width. Closer together, the outer one gives way to "today". */
-const LABEL_SHARE = 0.2;
+import { Legend } from './legend';
 
 interface CycleStripProps {
   days: readonly CycleStripDay[];
-  /** The day whose details are shown above the strip. */
   shown: number;
   describe: (day: CycleStripDay) => string;
   onExplore: (index: number | null) => void;
 }
 
-/**
- * One cell per day of the current cycle. Filled days are recorded, hatched
- * days are estimates. Pointer and arrow keys move through the days.
- */
+/** Dates in their actual weekdays, with one keyboard tab stop across the cycle. */
 export function CycleStrip({ days, shown, describe, onExplore }: CycleStripProps) {
-  const { language, state: { today }, t } = useLunara();
-  const cells = useRef<HTMLDivElement>(null);
+  const { language, t } = useLunara();
+  const grid = useRef<HTMLDivElement>(null);
+  const focusNext = useRef<string | null>(null);
   const todayIndex = days.findIndex((day) => day.position === 'today');
-  const expected = days.filter((day) => day.mark === 'expected');
-  const todayAt = (todayIndex + 0.5) / days.length;
+  const offset = (parseIsoDate(days[0]!.date).getUTCDay() + 6) % 7;
+  const firstMonth = days[0]!.date.slice(0, 7);
+  const lastMonth = days.at(-1)!.date.slice(0, 7);
+  const range = firstMonth === lastMonth ? formatMonth(firstMonth, language) : `${formatMonth(firstMonth, language)} – ${formatMonth(lastMonth, language)}`;
+  const weeks = Math.ceil((offset + days.length) / 7);
 
-  const dayAt = (clientX: number): number => {
-    const { left, width } = cells.current!.getBoundingClientRect();
-    return Math.min(days.length - 1, Math.max(0, Math.floor(((clientX - left) / width) * days.length)));
+  useEffect(() => {
+    if (!focusNext.current) return;
+    grid.current?.querySelector<HTMLButtonElement>(`[data-cycle-date="${focusNext.current}"]`)?.focus();
+    focusNext.current = null;
+  });
+
+  const move = (index: number) => {
+    const next = Math.min(days.length - 1, Math.max(0, index));
+    if (next === shown) return;
+    focusNext.current = days[next]!.date;
+    onExplore(next);
   };
-  const move = (index: number) => onExplore(Math.min(days.length - 1, Math.max(0, index)));
-  const keys: Record<string, () => void> = {
-    ArrowLeft: () => move(shown - 1),
-    ArrowDown: () => move(shown - 1),
-    ArrowRight: () => move(shown + 1),
-    ArrowUp: () => move(shown + 1),
-    PageDown: () => move(shown - 7),
-    PageUp: () => move(shown + 7),
-    Home: () => move(0),
-    End: () => move(days.length - 1),
-    Escape: () => onExplore(null),
+  const keys: Record<string, (index: number) => number> = {
+    ArrowLeft: (index) => index - 1,
+    ArrowRight: (index) => index + 1,
+    ArrowUp: (index) => index - 7,
+    ArrowDown: (index) => index + 7,
+    PageUp: (index) => index - 7,
+    PageDown: (index) => index + 7,
+    Home: () => 0,
+    End: () => days.length - 1,
+    Escape: () => todayIndex,
   };
 
   return (
-    <div class="strip">
-      <div
-        ref={cells} class="strip-days" role="slider" tabIndex={0} aria-label={t('stripLabel')}
-        aria-valuemin={1} aria-valuemax={days.length} aria-valuenow={shown + 1} aria-valuetext={describe(days[shown]!)}
-        onPointerMove={(event) => {
-          if (event.pointerType === 'mouse' || event.pressure > 0) onExplore(dayAt(event.clientX));
-        }}
-        onPointerDown={(event) => onExplore(dayAt(event.clientX))}
-        onPointerLeave={(event) => {
-          if (event.pointerType === 'mouse') onExplore(null);
-        }}
-        onBlur={() => onExplore(null)}
-        onKeyDown={(event) => {
-          const action = keys[event.key];
-          if (!action) return;
-          event.preventDefault();
-          action();
-        }}
-      >
-        {days.map((day, index) => (
-          <span
-            key={day.date}
-            class={`strip-day ${day.position}${day.mark ? ` ${day.mark}` : ''}${index === shown ? ' shown' : ''}`}
-          />
-        ))}
+    <div ref={grid} class="cycle-dates" role="group" aria-label={t('stripLabel')}>
+      <div class="cycle-dates-head">
+        <p class="label small">{t('stripLabel')}</p>
+        <button type="button" class="link small cycle-today-reset" aria-label={t('showToday')} onClick={() => move(todayIndex)}>{t('today')}</button>
       </div>
-      <div class="strip-scale" aria-hidden="true">
-        {todayAt > LABEL_SHARE ? <span class="strip-start">{formatDay(days[0]!.date, language, { today, short: true })}</span> : null}
-        <span class="strip-today" style={{ left: `${todayAt * 100}%`, transform: `translateX(-${todayAt * 100}%)` }}>
-          {t('today')}
-        </span>
-        {expected.length && todayAt < 1 - LABEL_SHARE * 1.4 ? (
-          <span class="strip-end">
-            {formatRange(expected[0]!.date, expected.at(-1)!.date, language, { today, short: true })}
-          </span>
-        ) : null}
+      <div class="cycle-date-scroll">
+      <table class="cycle-date-grid">
+        <caption class="label small">{range}</caption>
+        <thead><tr>{weekdayNames(language).map(({ short, long }) => <th key={long} scope="col" abbr={long}><span aria-hidden="true">{short}</span><span class="visually-hidden">{long}</span></th>)}</tr></thead>
+        <tbody>{Array.from({ length: weeks }, (_, row) => <tr key={row}>{Array.from({ length: 7 }, (_, column) => {
+          const index = row * 7 + column - offset;
+          const day = days[index];
+          if (!day) return <td key={column} />;
+          const crossedMonth = index > 0 && day.date.slice(8) === '01';
+          return <td key={column}>
+            <button type="button" class={`cycle-date${day.position === 'today' ? ' is-today' : ''}${index === shown ? ' is-shown' : ''}`}
+              data-cycle-date={day.date} tabIndex={index === shown ? 0 : -1} aria-pressed={index === shown}
+              aria-label={describe(day)} {...(day.position === 'today' ? { 'aria-current': 'date' as const } : {})}
+              onClick={() => onExplore(index)} onKeyDown={(event) => {
+                const action = keys[event.key];
+                if (!action) return;
+                event.preventDefault();
+                move(action(index));
+              }}>
+              <span>{Number(day.date.slice(8))}</span>
+              {crossedMonth ? <span class="cycle-date-month" aria-hidden="true">{formatDay(day.date, language, { today: days[todayIndex]!.date, short: true }).replace(/^\d+\.?\s*/, '')}</span> : null}
+              <span class={`cycle-date-mark${day.mark ? ` ${day.mark}` : ''}`} aria-hidden="true" />
+            </button>
+          </td>;
+        })}</tr>)}</tbody>
+      </table>
       </div>
+      <Legend recorded={days.some((day) => day.mark === 'recorded')} assumed={days.some((day) => day.mark === 'assumed')}
+        expected={days.some((day) => day.mark === 'expected')} fertile={days.some((day) => day.mark === 'fertile')} />
     </div>
   );
 }

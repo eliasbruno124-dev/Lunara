@@ -136,16 +136,21 @@ describe('the estimate', () => {
 describe('the strip of the current cycle', () => {
   it('tells every day in words to people who use the keyboard', async () => {
     const { screen } = await open([period('2026-12-10', null)], RANGE);
-    const strip = screen.find('[role="slider"]', 'Days of the current cycle');
-    expect(strip.getAttribute('aria-valuetext')).toBe('Tuesday 22 December, Cycle day 13, No period recorded');
-    await screen.key(strip, 'Home');
-    expect(strip.getAttribute('aria-valuetext')).toBe('Thursday 10 December, Cycle day 1, Period recorded');
+    const grid = screen.find('[role="group"]', 'Days of the current cycle');
+    const selected = () => grid.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')!;
+    expect(selected().getAttribute('aria-label')).toBe('Tuesday 22 December, Cycle day 13, No period recorded');
+    expect(selected().getAttribute('aria-current')).toBe('date');
+    expect(grid.querySelectorAll('button[data-cycle-date][tabindex="0"]')).toHaveLength(1);
+    await screen.key(selected(), 'Home');
+    expect(selected().getAttribute('aria-label')).toBe('Thursday 10 December, Cycle day 1, Period recorded');
     expect(screen.heading).toBe('Cycle day 1');
-    await screen.key(strip, 'ArrowRight');
-    expect(strip.getAttribute('aria-valuetext')).toContain('Period assumed, end not recorded');
-    await screen.key(strip, 'End');
-    expect(strip.getAttribute('aria-valuetext')).toBe('Wednesday 6 January, Cycle day 28, The next period could start here (estimate)');
-    await screen.key(strip, 'Escape');
+    await screen.key(selected(), 'ArrowRight');
+    expect(selected().getAttribute('aria-label')).toContain('Period assumed, end not recorded');
+    await screen.key(selected(), 'ArrowDown');
+    expect(selected().getAttribute('data-cycle-date')).toBe('2026-12-18');
+    await screen.key(selected(), 'End');
+    expect(selected().getAttribute('aria-label')).toBe('Wednesday 6 January, Cycle day 28, The next period could start here (estimate)');
+    await screen.key(selected(), 'Escape');
     expect(screen.heading).toBe('Cycle day 13');
   });
 });

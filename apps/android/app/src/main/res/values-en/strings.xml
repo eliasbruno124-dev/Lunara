@@ -86,7 +86,7 @@
 
     <!-- Heute -->
     <string name="no_periods">No period recorded yet</string>
-    <string name="no_periods_help">Record the start of your last period. From the second entry on, Lunara estimates when the next one starts.</string>
+    <string name="no_periods_help">When you’re ready, record the start of your last period. From the second entry on, Lunara estimates when the next one starts.</string>
     <string name="period_starts_today">Period starts today</string>
     <string name="period_ends_today">Period ends today</string>
     <string name="another_day">Another day</string>

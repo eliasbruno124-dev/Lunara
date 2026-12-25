@@ -15,6 +15,7 @@ import de.lunara.app.ui.components.LinkRow
 import de.lunara.app.ui.components.LunaraButton
 import de.lunara.app.ui.components.Muted
 import de.lunara.app.ui.components.Page
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.components.Rule
 import de.lunara.app.ui.components.SubHeading
 import de.lunara.app.ui.components.SubPage
@@ -25,9 +26,9 @@ import de.lunara.app.ui.components.Title
 internal fun SettingsList(sections: List<SettingsSection>, onOpen: (SettingsSection) -> Unit, modifier: Modifier = Modifier) {
     Page(modifier.testTag("settings-screen")) {
         Title(stringResource(R.string.settings))
-        Column(Modifier.padding(top = 16.dp)) {
-            sections.forEach { section ->
-                Rule()
+        QuietPanel(topGap = 20.dp, spacing = 0.dp) {
+            sections.forEachIndexed { index, section ->
+                if (index > 0) Rule()
                 LinkRow(
                     title = stringResource(section.title),
                     summary = stringResource(section.summary),

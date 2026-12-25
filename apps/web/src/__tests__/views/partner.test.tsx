@@ -61,7 +61,8 @@ describe('today for the partner', () => {
     expect(next.heading).toBe('Cycle day 17');
     // Nobody has told the name yet, and "Ask The other person" is no sentence.
     expect(next.names('h2')).toContain('Ask a question');
-    expect(next.text).not.toMatch(/Alex is sharing|estimate\)|calm/u);
+    expect(next.text).not.toMatch(/Alex is sharing|Second half of the cycle|calm/u);
+    expect(next.text).toContain("Expected period (estimate)"); // The explicit calendar legend is not yesterday's phase.
     next.close();
   });
 
@@ -93,7 +94,7 @@ describe('today for the partner', () => {
 
   it('offers no entry that only the tracking person can make', async () => {
     const { lunara, screen } = await open();
-    expect(screen.names('button').filter((name) => /period|entry/iu.test(name))).toEqual([]);
+    expect(screen.names('button:not([data-cycle-date])').filter((name) => /period|entry/iu.test(name))).toEqual([]);
     lunara.navigation.go('history');
     await screen.settled();
     expect(screen.heading).toBe('History');

@@ -28,9 +28,9 @@ RUN npm ci --omit=dev \
     && npm run prisma:generate --workspace=@lunara/api
 
 FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS runtime
-LABEL org.opencontainers.image.version="1.7.0-node-24.24.0"
+LABEL org.opencontainers.image.version="1.7.1-node-24.24.0"
 ENV NODE_ENV=production \
-    APP_VERSION=1.7.0 \
+    APP_VERSION=1.7.1 \
     PORT=3000
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends perl-base openssl ca-certificates libstdc++6 \

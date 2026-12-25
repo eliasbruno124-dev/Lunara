@@ -32,7 +32,7 @@ described below. Two owners of the same stack overwrite each other's configurati
 ```bash
 git clone https://github.com/eliasbruno124-dev/Lunara.git
 cd Lunara
-git checkout v1.7.0
+git checkout v1.7.1
 ```
 
 The image contains the APK, so the build needs `artifacts/lunara-release.apk`. A release

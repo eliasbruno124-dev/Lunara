@@ -110,11 +110,8 @@ export function MonthGrid({ month, selected, statusOf, describe, onSelect, onMon
               {week.map(({ isoDate, day }, column) => {
                 if (!isoDate) return <td key={column} />;
                 const { mark } = statusOf(isoDate);
-                const joins = (neighbour: string) => mark !== null && inMonth(neighbour) && statusOf(neighbour).mark === mark;
                 const shape = [
                   mark ?? '',
-                  joins(addDays(isoDate, -1)) ? 'joins-previous' : '',
-                  joins(addDays(isoDate, 1)) ? 'joins-next' : '',
                   isoDate === today ? 'is-today' : '',
                 ].filter(Boolean).join(' ');
                 return (
@@ -133,6 +130,7 @@ export function MonthGrid({ month, selected, statusOf, describe, onSelect, onMon
                       }}
                     >
                       <span class="day-number">{day}</span>
+                      <span class={`cycle-date-mark${mark ? ` ${mark}` : ''}`} aria-hidden="true" />
                     </button>
                   </td>
                 );

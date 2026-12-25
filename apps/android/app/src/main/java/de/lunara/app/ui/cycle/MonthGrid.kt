@@ -1,6 +1,7 @@
 package de.lunara.app.ui.cycle
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,12 +15,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,10 +32,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -52,7 +50,6 @@ import de.lunara.app.ui.components.LunaraButton
 import de.lunara.app.ui.components.LunaraIcons
 import de.lunara.app.ui.format.DateText
 import de.lunara.app.ui.theme.ControlShape
-import de.lunara.app.ui.theme.LunaraColors
 import de.lunara.app.ui.theme.LunaraTheme
 import de.lunara.app.ui.theme.LunaraType
 import java.time.DayOfWeek
@@ -209,29 +206,14 @@ private fun Weeks(month: YearMonth, today: LocalDate, days: MonthDays) {
 
 @Composable
 private fun Week(monday: LocalDate, month: YearMonth, today: LocalDate, days: MonthDays) {
-    val colors = LunaraTheme.colors
-    val dates = List(7) { monday.plusDays(it.toLong()) }
-    val bands = dates.map { days.bandAt(it, month) }
-    // A band that goes on in the week before or after stays open at that side.
-    val opensLeft = bands.first() != null && bands.first() == days.bandAt(monday.minusDays(1), month)
-    val opensRight = bands.last() != null && bands.last() == days.bandAt(monday.plusDays(7), month)
-    Row(
-        Modifier.fillMaxWidth().drawBehind { drawBands(bands, opensLeft, opensRight, colors) },
-    ) {
-        dates.forEachIndexed { column, date ->
-            if (YearMonth.from(date) == month) {
-                Day(date, bands[column]?.mark, today, days, Modifier.weight(1f))
-            } else {
-                Spacer(Modifier.weight(1f))
-            }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        repeat(7) { column ->
+            val date = monday.plusDays(column.toLong())
+            if (YearMonth.from(date) == month) Day(date, days.mark(date), today, days, Modifier.weight(1f))
+            else Spacer(Modifier.weight(1f))
         }
     }
 }
-
-private data class Band(val mark: DayMark, val blocked: Boolean)
-
-private fun MonthDays.bandAt(date: LocalDate, month: YearMonth): Band? =
-    if (YearMonth.from(date) == month) mark(date)?.let { Band(it, blocked = !enabled(date)) } else null
 
 @Composable
 private fun Day(date: LocalDate, mark: DayMark?, today: LocalDate, days: MonthDays, modifier: Modifier) {
@@ -239,60 +221,23 @@ private fun Day(date: LocalDate, mark: DayMark?, today: LocalDate, days: MonthDa
     val description = days.describe(date)
     val enabled = days.enabled(date)
     val selected = date == days.selected
-    val color = when {
-        !enabled -> colors.inkFaint.copy(alpha = 0.7f)
-        mark == DayMark.RECORDED -> colors.onPeriod
-        else -> colors.ink
-    }
-    Box(
-        modifier
-            .heightIn(min = 48.dp)
-            .clip(ControlShape)
+    val color = if (enabled) colors.ink else colors.inkFaint.copy(alpha = 0.7f)
+    val markerColors = if (enabled) colors else colors.copy(period = colors.line, periodSoft = colors.well, fertile = colors.line)
+    val isToday = date == today
+    Column(
+        modifier.heightIn(min = 48.dp).clip(ControlShape)
+            .background(if (selected) colors.well else colors.paper)
             .selectable(selected, enabled, Role.Button) { days.onSelect(date) }
-            .then(if (selected) Modifier.border(2.dp, colors.ink, ControlShape) else Modifier)
-            .testTag("day-$date")
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
+            .then(if (isToday || selected) Modifier.border(2.dp, if (isToday) colors.ink else colors.edge, ControlShape) else Modifier)
+            .testTag("day-$date").semantics { contentDescription = description }
+            .padding(vertical = 3.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
-        val emphasized = date == today || mark == DayMark.RECORDED
-        Box(
-            Modifier
-                .padding(vertical = 10.dp)
-                .sizeIn(minWidth = 28.dp, minHeight = 28.dp)
-                // Digits stay readable on hatching.
-                .then(if (mark == DayMark.EXPECTED || mark == DayMark.FERTILE) Modifier.background(colors.paper, CircleShape) else Modifier)
-                .then(if (date == today) Modifier.border(2.dp, color, CircleShape) else Modifier)
-                .clearAndSetSemantics {},
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                date.dayOfMonth.toString(),
-                Modifier.padding(horizontal = 4.dp),
-                color = color,
-                style = if (emphasized) LunaraType.strong else LunaraType.body,
-                maxLines = 1,
-            )
+        Text(date.dayOfMonth.toString(), color = color, style = if (isToday) LunaraType.strong else LunaraType.body,
+            modifier = Modifier.clearAndSetSemantics {})
+        Canvas(Modifier.size(width = 18.dp, height = 8.dp).clearAndSetSemantics {}) {
+            mark?.let { drawMark(it, markerColors, Rect(Offset.Zero, size), 2.dp) }
         }
-    }
-}
-
-/** Neighbouring days of the same kind share one band. */
-private fun DrawScope.drawBands(bands: List<Band?>, opensLeft: Boolean, opensRight: Boolean, colors: LunaraColors) {
-    val blocked = colors.copy(period = colors.line, periodSoft = colors.well)
-    val cell = size.width / bands.size
-    val gap = 2.dp.toPx()
-    val beyond = 16.dp.toPx()
-    var from = 0
-    while (from < bands.size) {
-        val band = bands[from]
-        var to = from
-        while (to < bands.lastIndex && bands[to + 1] == band) to++
-        if (band != null) {
-            val left = if (from == 0 && opensLeft) -beyond else from * cell + gap
-            val right = if (to == bands.lastIndex && opensRight) size.width + beyond else (to + 1) * cell - gap
-            val bounds = Rect(left, 4.dp.toPx(), right, size.height - 4.dp.toPx())
-            clipRect { drawMark(band.mark, if (band.blocked) blocked else colors, bounds, 8.dp) }
-        }
-        from = to + 1
     }
 }

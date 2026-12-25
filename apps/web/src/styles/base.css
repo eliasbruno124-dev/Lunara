@@ -19,7 +19,7 @@ body {
   color: var(--ink);
   font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   font-size: var(--text-m);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   /* A pasted address in a note has no spaces, and it must not push anything off the screen. */
@@ -120,8 +120,8 @@ a:hover {
 /* Recurring text roles */
 .title {
   font-size: var(--text-title);
-  font-weight: 650;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.025em;
 }
 

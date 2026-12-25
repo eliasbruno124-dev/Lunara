@@ -79,7 +79,7 @@ export const en = {
 
   // Today
   noPeriods: 'No period recorded yet',
-  noPeriodsHelp: 'Record the start of your last period. From the second entry on, Lunara estimates when the next one starts.',
+  noPeriodsHelp: 'When you’re ready, record the start of your last period. From the second entry on, Lunara estimates when the next one starts.',
   periodStartsToday: 'Period starts today',
   periodEndsToday: 'Period ends today',
   periodStartsHere: 'Record start',

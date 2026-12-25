@@ -86,7 +86,7 @@
 
     <!-- Heute -->
     <string name="no_periods">Noch keine Periode eingetragen</string>
-    <string name="no_periods_help">Trag den Beginn deiner letzten Periode ein. Ab dem zweiten Eintrag schätzt Lunara, wann die nächste beginnt.</string>
+    <string name="no_periods_help">Wenn du möchtest, trag den Beginn deiner letzten Periode ein. Ab dem zweiten Eintrag schätzt Lunara, wann die nächste beginnt.</string>
     <string name="period_starts_today">Periode beginnt heute</string>
     <string name="period_ends_today">Periode endet heute</string>
     <string name="another_day">Anderer Tag</string>
