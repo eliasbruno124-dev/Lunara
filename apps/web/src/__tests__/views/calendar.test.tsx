@@ -54,7 +54,7 @@ describe('a day in the calendar', () => {
       prediction: { ...ESTIMATE, fertilityEstimate: true, fertileWindowFrom: '2026-09-10', fertileWindowTo: '2026-09-18' },
     });
     expect(describeDay(screen, '2026-09-04')).toBe('Friday, 4 September 2026, Cycle day 4, Period recorded');
-    expect(describeDay(screen, '2026-09-05')).toBe('Saturday, 5 September 2026, Cycle day 5, No period recorded');
+    expect(describeDay(screen, '2026-09-05')).toBe('Saturday, 5 September 2026, Cycle day 5, No period recorded on this day');
     expect(describeDay(screen, TODAY)).toBe('Monday, 14 September 2026, Cycle day 14, Fertile window (rough estimate), Today');
     expect(describeDay(screen, '2026-09-28')).toBe('Monday, 28 September 2026, Expected period (estimate)');
   });

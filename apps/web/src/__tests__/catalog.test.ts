@@ -43,8 +43,8 @@ describe.each(['de', 'en'] as const)('the writing in %s', (language) => {
   });
 
   it('marks every estimate as one', () => {
-    const word = language === 'de' ? /[Ss]chätz/u : /estimate/u;
-    for (const key of ['dayExpected', 'dayStartPossible', 'dayFertile', 'legendExpected', 'legendFertile', 'phaseFollicular', 'phaseOvulation', 'phaseLuteal', 'phasePremenstrual', 'fertilityLimits'] as const) {
+    const word = language === 'de' ? /[Ss]chätz/u : /[Ee]stimate/u;
+    for (const key of ['dayExpected', 'estimateLabel', 'dayFertile', 'legendExpected', 'legendFertile', 'phaseFollicular', 'phaseOvulation', 'phaseLuteal', 'phasePremenstrual', 'fertilityLimits'] as const) {
       expect(catalogs[language][key]).toMatch(word);
     }
     expect(catalogs[language].fertilityLimits).toMatch(language === 'de' ? /Verhütung/u : /contraception/u);

@@ -230,48 +230,9 @@ button.bar-row:focus-visible {
 .day:focus-visible { outline-offset: -2px; }
 @media (min-width: 40rem) { .day { min-height: 3.5rem; } }
 
-/* The interactive cycle uses actual dates rather than many narrow bars. The
-   existing mark patterns stay in a compact swatch beneath each date. */
-.cycle-dates {
-  min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: 1.25rem;
-  display: grid;
-  gap: 0.75rem;
-}
-.cycle-dates-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 0.75rem;
-}
-.cycle-today-reset { min-height: 2rem; }
-.cycle-date-scroll { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; }
-.cycle-date-grid { width: 100%; table-layout: fixed; }
-.cycle-date-grid caption { text-align: left; padding-block: 0.25rem; }
-.cycle-date-grid th { position: relative; color: var(--ink-soft); font-size: var(--text-s); font-weight: 500; padding-block: 0.25rem; }
-
-.cycle-date-grid td { padding: 1px; }
-.cycle-date {
-  width: 100%; min-height: 2.5rem; padding: 0.125rem 0; border: 1px solid transparent;
-  border-radius: var(--radius-s); background: transparent; color: var(--ink);
-  display: grid; justify-items: center; align-content: center; gap: 0.125rem; cursor: pointer;
-  font-variant-numeric: tabular-nums;
-}
-.cycle-date:hover, .cycle-date.is-shown { background: var(--well); }
-.cycle-date.is-today { border: 2px solid var(--ink); font-weight: 650; }
-.cycle-date.is-shown:not(.is-today) { border: 2px solid var(--edge); }
-.cycle-date:focus-visible { outline-offset: -2px; }
-.cycle-date-month { font-size: 0.625rem; line-height: 1; color: var(--ink-soft); }
 .cycle-date-mark {
   height: 0.5rem; width: min(1.25rem, 75%); border-radius: 2px;
   background: var(--fill, transparent); border: 1px solid var(--rim, transparent);
-}
-.cycle-dates .legend { margin-top: 0.25rem; }
-@media (min-width: 40rem) {
-  .cycle-date-grid { max-width: 30rem; }
-  .cycle-dates { max-width: 34rem; }
 }
 
 .legend {

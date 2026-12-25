@@ -133,25 +133,29 @@ describe('the estimate', () => {
   });
 });
 
-describe('the strip of the current cycle', () => {
-  it('tells every day in words to people who use the keyboard', async () => {
-    const { screen } = await open([period('2026-12-10', null)], RANGE);
-    const grid = screen.find('[role="group"]', 'Days of the current cycle');
-    const selected = () => grid.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')!;
-    expect(selected().getAttribute('aria-label')).toBe('Tuesday 22 December, Cycle day 13, No period recorded');
-    expect(selected().getAttribute('aria-current')).toBe('date');
-    expect(grid.querySelectorAll('button[data-cycle-date][tabindex="0"]')).toHaveLength(1);
-    await screen.key(selected(), 'Home');
-    expect(selected().getAttribute('aria-label')).toBe('Thursday 10 December, Cycle day 1, Period recorded');
-    expect(screen.heading).toBe('Cycle day 1');
-    await screen.key(selected(), 'ArrowRight');
-    expect(selected().getAttribute('aria-label')).toContain('Period assumed, end not recorded');
-    await screen.key(selected(), 'ArrowDown');
-    expect(selected().getAttribute('data-cycle-date')).toBe('2026-12-18');
-    await screen.key(selected(), 'End');
-    expect(selected().getAttribute('aria-label')).toBe('Wednesday 6 January, Cycle day 28, The next period could start here (estimate)');
-    await screen.key(selected(), 'Escape');
+describe('Today is a briefing, not a second calendar or history', () => {
+  it('keeps Today fixed and delegates date selection and editing to Calendar', async () => {
+    const { screen } = await open([period('2026-12-10', '2026-12-14')], RANGE);
     expect(screen.heading).toBe('Cycle day 13');
+    expect(screen.all('.month-days, .cycle-date-grid, .bar-row')).toEqual([]);
+    expect(screen.text).toContain('Estimate');
+    await screen.press('Open calendar');
+    expect(screen.heading).toBe('December 2026');
+    const selection = () => screen.all<HTMLButtonElement>('.day[aria-pressed="true"]')[0]!;
+    expect(selection().dataset.date).toBe(TODAY);
+    await screen.key(selection(), 'ArrowLeft');
+    expect(selection().dataset.date).toBe('2026-12-21');
+    expect(server.periods.get(ALEX.id)).toMatchObject([{ startDate: '2026-12-10', endDate: '2026-12-14' }]);
+    await screen.press('Today');
+    expect(screen.heading).toBe('Cycle day 13');
+    expect(screen.names('main button')).toContain('Period starts today');
+    await screen.press('Period starts today');
+    expect(server.periods.get(ALEX.id)).toEqual(expect.arrayContaining([expect.objectContaining({ startDate: TODAY, endDate: null })]));
+    expect(server.periods.get(ALEX.id)?.some((entry) => entry.startDate === '2026-12-21')).toBe(false);
+    await screen.press('Open history');
+    expect(screen.heading).toBe('History');
+    expect(screen.all('.bar-row')).toHaveLength(2);
+    expect(screen.text).toContain('Select a row to edit its entry.');
   });
 });
 

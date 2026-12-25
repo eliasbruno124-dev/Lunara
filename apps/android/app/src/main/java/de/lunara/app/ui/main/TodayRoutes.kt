@@ -57,6 +57,7 @@ private class OwnTodayActions(private val session: Session, private val account:
     TrackerTodayActions, PeriodActions by account.periods {
     override fun leaveEndOpen(id: String) = session.model.leaveEndOpen(id)
     override fun editLog() = session.writeLog(account, day)
+    override fun openCalendar() = session.navigator.show(Tab.CALENDAR)
     override fun openHistory() = session.navigator.show(Tab.HISTORY)
     override fun openCycleSettings() = session.navigator.show(SettingsSection.CYCLE)
     override fun openImport() = session.navigator.show(session.dataSection)
@@ -95,6 +96,7 @@ private fun SharedToday(session: Session, account: PartnerAccount, day: LocalDat
         tips = account.shared,
         onOpenSource = rememberLinks(session.model.messages),
         onAsk = account.server.questions::ask,
+        onOpenCalendar = { session.navigator.show(Tab.CALENDAR) },
     )
 }
 

@@ -3,6 +3,12 @@
     <!-- App -->
     <string name="today">Heute</string>
     <string name="calendar">Kalender</string>
+    <string name="open_calendar">Zum Kalender</string>
+    <string name="open_history">Zum Verlauf</string>
+    <string name="estimate_label">Schätzung</string>
+    <string name="history_chart">Zyklen im Vergleich</string>
+    <string name="history_chart_help">Die Balkenlänge zeigt die Dauer des Zyklus.</string>
+    <string name="history_edit_hint">Wähle eine Zeile, um den Eintrag zu bearbeiten.</string>
     <string name="history">Verlauf</string>
     <string name="settings">Einstellungen</string>
     <string name="loading">Wird geladen …</string>
@@ -31,13 +37,11 @@
     <string name="period_since">Periode seit %1$s</string>
     <string name="last_period_range">Letzte Periode vom %1$s</string>
     <string name="last_period_start">Letzte Periode ab %1$s</string>
-    <string name="strip_label">Tage des laufenden Zyklus</string>
     <string name="day_recorded">Periode eingetragen</string>
     <string name="day_assumed">Periode angenommen, Ende nicht eingetragen</string>
-    <string name="day_start_possible">Die nächste Periode könnte hier beginnen (Schätzung)</string>
     <string name="day_expected">Erwartete Periode (Schätzung)</string>
     <string name="day_fertile">Fruchtbares Fenster (grobe Schätzung)</string>
-    <string name="day_without_period">Keine Periode eingetragen</string>
+    <string name="day_without_period">An diesem Tag keine Periode erfasst</string>
     <string name="legend_recorded">Eingetragene Periode</string>
     <string name="legend_assumed">Periode, Ende angenommen</string>
     <string name="legend_expected">Erwartete Periode (Schätzung)</string>
@@ -97,8 +101,6 @@
     <string name="open_end_question">Hat deine Periode am %1$s aufgehört? Ohne Eintrag rechnet Lunara mit fünf Tagen.</string>
     <string name="open_end_yes">Ja</string>
     <string name="open_end_leave">Offen lassen</string>
-    <string name="recent_cycles">Letzte Zyklen</string>
-    <string name="show_all">Alle anzeigen</string>
 
     <!-- Tageseintrag -->
     <string name="out_of_ten">%1$d von 10</string>

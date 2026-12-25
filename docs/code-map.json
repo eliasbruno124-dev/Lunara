@@ -6023,9 +6023,9 @@
     {
       "path": "apps/android/app/src/androidTest/java/de/lunara/app/ui/TrackerTodayTest.kt",
       "role": "Android device regression",
-      "bytes": 5262,
-      "sha256": "6612ebb5063c11ebb3345abe4749eef3b4c06231bb568e2c36ae124d45f2572d",
-      "lines": 111,
+      "bytes": 5438,
+      "sha256": "e646fca96f03df0e9f8147b3f1583e3dbd18ef5b2ada360f303406aee5407c15",
+      "lines": 113,
       "symbols": [
         {
           "name": "TrackerTodayTest",
@@ -6084,79 +6084,79 @@
         {
           "name": "largeTextKeepsEverythingInReach",
           "kind": "NamedFunction",
-          "line": 39,
+          "line": 41,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "aPeriodEndsWithOneTapUntilFiveDaysAreOver",
           "kind": "NamedFunction",
-          "line": 49,
+          "line": 51,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "day",
           "kind": "Property",
-          "line": 50,
+          "line": 52,
           "owner": "TrackerTodayTest.aPeriodEndsWithOneTapUntilFiveDaysAreOver"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 51,
+          "line": 53,
           "owner": "TrackerTodayTest.aPeriodEndsWithOneTapUntilFiveDaysAreOver"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 55,
+          "line": 57,
           "owner": "TrackerTodayTest.aPeriodEndsWithOneTapUntilFiveDaysAreOver"
         },
         {
           "name": "aMissingEndCanBeConfirmedCorrectedOrLeftOpen",
           "kind": "NamedFunction",
-          "line": 62,
+          "line": 64,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 64,
+          "line": 66,
           "owner": "TrackerTodayTest.aMissingEndCanBeConfirmedCorrectedOrLeftOpen"
         },
         {
           "name": "answer",
           "kind": "Parameter",
-          "line": 64,
+          "line": 66,
           "owner": "TrackerTodayTest.aMissingEndCanBeConfirmedCorrectedOrLeftOpen.<anonymous>"
         },
         {
           "name": "anEndLeftOpenIsNotAskedForAgain",
           "kind": "NamedFunction",
-          "line": 71,
+          "line": 73,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "anOutdatedForecastSaysSo",
           "kind": "NamedFunction",
-          "line": 77,
+          "line": 79,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "theFirstEntryNeedsNoExplanation",
           "kind": "NamedFunction",
-          "line": 84,
+          "line": 86,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "aQuestionTakesTwoTapsToAnswer",
           "kind": "NamedFunction",
-          "line": 93,
+          "line": 95,
           "owner": "TrackerTodayTest"
         },
         {
           "name": "anAnswerNeedsAConnection",
           "kind": "NamedFunction",
-          "line": 104,
+          "line": 106,
           "owner": "TrackerTodayTest"
         }
       ]
@@ -37533,315 +37533,6 @@
       ]
     },
     {
-      "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt",
-      "role": "Android presentation",
-      "bytes": 6673,
-      "sha256": "fc161d325cdcf649ed90e1ca814f9685b079424aea92ec9c169a6570067e786b",
-      "lines": 128,
-      "symbols": [
-        {
-          "name": "CycleStrip",
-          "kind": "NamedFunction",
-          "line": 46,
-          "owner": ""
-        },
-        {
-          "name": "days",
-          "kind": "Parameter",
-          "line": 47,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "shown",
-          "kind": "Parameter",
-          "line": 48,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "dates",
-          "kind": "Parameter",
-          "line": 49,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "describe",
-          "kind": "Parameter",
-          "line": 50,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "onShow",
-          "kind": "Parameter",
-          "line": 51,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "modifier",
-          "kind": "Parameter",
-          "line": 52,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "colors",
-          "kind": "Property",
-          "line": 54,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "today",
-          "kind": "Property",
-          "line": 55,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 55,
-          "owner": "CycleStrip.today"
-        },
-        {
-          "name": "shape",
-          "kind": "Property",
-          "line": 56,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "label",
-          "kind": "Property",
-          "line": 57,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "todayText",
-          "kind": "Property",
-          "line": 58,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 59,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 60,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 62,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "firstMonth",
-          "kind": "Property",
-          "line": 64,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "lastMonth",
-          "kind": "Property",
-          "line": 65,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "range",
-          "kind": "Property",
-          "line": 66,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 68,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 68,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 69,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "weekday",
-          "kind": "Parameter",
-          "line": 69,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 70,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "offset",
-          "kind": "Property",
-          "line": 75,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "weeks",
-          "kind": "Property",
-          "line": 76,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 77,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "week",
-          "kind": "Parameter",
-          "line": 77,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 78,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 79,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "weekday",
-          "kind": "Parameter",
-          "line": 79,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "index",
-          "kind": "Property",
-          "line": 80,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "day",
-          "kind": "Property",
-          "line": 81,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "isToday",
-          "kind": "Property",
-          "line": 85,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "isShown",
-          "kind": "Property",
-          "line": 86,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "description",
-          "kind": "Property",
-          "line": 87,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 92,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 93,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 98,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 99,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 101,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 103,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 103,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 104,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 111,
-          "owner": "CycleStrip.<anonymous>"
-        },
-        {
-          "name": "mark",
-          "kind": "Parameter",
-          "line": 112,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 113,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "text",
-          "kind": "Property",
-          "line": 114,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 120,
-          "owner": "CycleStrip.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 121,
-          "owner": "CycleStrip.<anonymous>.<anonymous>.<anonymous>"
-        }
-      ]
-    },
-    {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/Forecast.kt",
       "role": "Android presentation",
       "bytes": 3348,
@@ -39551,206 +39242,206 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/history/HistoryScreen.kt",
       "role": "Android presentation",
-      "bytes": 4008,
-      "sha256": "cc7540ce50ea3026f46eba31d85c45f51d006c393c0f189a643dcc8d9ddfb418",
-      "lines": 94,
+      "bytes": 4436,
+      "sha256": "3f6959498953434a370ffbeb8f11b174f1e3645587adc9af7d49b551ed76682d",
+      "lines": 102,
       "symbols": [
         {
           "name": "HistoryState",
           "kind": "Class",
-          "line": 36,
+          "line": 38,
           "owner": ""
         },
         {
           "name": "HistoryState",
           "kind": "PrimaryConstructor",
-          "line": 36,
+          "line": 38,
           "owner": "HistoryState"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 36,
+          "line": 38,
           "owner": "HistoryState.HistoryState"
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 36,
+          "line": 38,
           "owner": "HistoryState.HistoryState"
         },
         {
           "name": "HistoryScreen",
           "kind": "NamedFunction",
-          "line": 40,
+          "line": 42,
           "owner": ""
         },
         {
           "name": "state",
           "kind": "Parameter",
-          "line": 40,
+          "line": 42,
           "owner": "HistoryScreen"
         },
         {
           "name": "onEdit",
           "kind": "Parameter",
-          "line": 40,
+          "line": 42,
           "owner": "HistoryScreen"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 40,
+          "line": 42,
           "owner": "HistoryScreen"
         },
         {
           "name": "today",
           "kind": "DestructuringDeclarationEntry",
-          "line": 41,
+          "line": 43,
           "owner": "HistoryScreen"
         },
         {
           "name": "periods",
           "kind": "DestructuringDeclarationEntry",
-          "line": 41,
+          "line": 43,
           "owner": "HistoryScreen"
         },
         {
           "name": "dates",
           "kind": "Property",
-          "line": 42,
+          "line": 44,
           "owner": "HistoryScreen"
         },
         {
           "name": "cycles",
           "kind": "Property",
-          "line": 43,
+          "line": 45,
           "owner": "HistoryScreen"
         },
         {
           "name": "lengths",
           "kind": "Property",
-          "line": 44,
+          "line": 46,
           "owner": "HistoryScreen"
         },
         {
           "name": "bleeding",
           "kind": "Property",
-          "line": 45,
+          "line": 47,
           "owner": "HistoryScreen"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 46,
+          "line": 48,
           "owner": "HistoryScreen"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 50,
-          "owner": "HistoryScreen.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
           "line": 52,
-          "owner": "HistoryScreen.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 56,
           "owner": "HistoryScreen.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 57,
+          "line": 54,
           "owner": "HistoryScreen.<anonymous>.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
           "line": 58,
+          "owner": "HistoryScreen.<anonymous>"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 59,
           "owner": "HistoryScreen.<anonymous>.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 67,
+          "line": 60,
+          "owner": "HistoryScreen.<anonymous>.<anonymous>"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 69,
           "owner": "HistoryScreen.<anonymous>"
         },
         {
           "name": "Length",
           "kind": "NamedFunction",
-          "line": 75,
+          "line": 83,
           "owner": ""
         },
         {
           "name": "label",
           "kind": "Parameter",
-          "line": 75,
+          "line": 83,
           "owner": "Length"
         },
         {
           "name": "summary",
           "kind": "Parameter",
-          "line": 75,
+          "line": 83,
           "owner": "Length"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 75,
+          "line": 83,
           "owner": "Length"
         },
         {
           "name": "count",
           "kind": "DestructuringDeclarationEntry",
-          "line": 76,
+          "line": 84,
           "owner": "Length"
         },
         {
           "name": "median",
           "kind": "DestructuringDeclarationEntry",
-          "line": 76,
+          "line": 84,
           "owner": "Length"
         },
         {
           "name": "shortest",
           "kind": "DestructuringDeclarationEntry",
-          "line": 76,
+          "line": 84,
           "owner": "Length"
         },
         {
           "name": "longest",
           "kind": "DestructuringDeclarationEntry",
-          "line": 76,
+          "line": 84,
           "owner": "Length"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 77,
+          "line": 85,
           "owner": "Length"
         },
         {
           "name": "typicalDays",
           "kind": "NamedFunction",
-          "line": 92,
+          "line": 100,
           "owner": ""
         },
         {
           "name": "days",
           "kind": "Parameter",
-          "line": 92,
+          "line": 100,
           "owner": "typicalDays"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 92,
+          "line": 100,
           "owner": "typicalDays"
         }
       ]
@@ -46583,9 +46274,9 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/main/TodayRoutes.kt",
       "role": "Android presentation",
-      "bytes": 5912,
-      "sha256": "16824c911a559de15aa81c6d7d0b7e0c3288e38df7ac3a7b8840ecdf10cb21fb",
-      "lines": 141,
+      "bytes": 6050,
+      "sha256": "f1f26981a542443ceb9ee9782e34c41f399127afd81ebb73d9b7b650f9c73227",
+      "lines": 143,
       "symbols": [
         {
           "name": "TodayRoute",
@@ -46714,231 +46405,243 @@
           "owner": "OwnTodayActions"
         },
         {
-          "name": "openHistory",
+          "name": "openCalendar",
           "kind": "NamedFunction",
           "line": 60,
           "owner": "OwnTodayActions"
         },
         {
-          "name": "openCycleSettings",
+          "name": "openHistory",
           "kind": "NamedFunction",
           "line": 61,
           "owner": "OwnTodayActions"
         },
         {
-          "name": "openImport",
+          "name": "openCycleSettings",
           "kind": "NamedFunction",
           "line": 62,
           "owner": "OwnTodayActions"
         },
         {
+          "name": "openImport",
+          "kind": "NamedFunction",
+          "line": 63,
+          "owner": "OwnTodayActions"
+        },
+        {
           "name": "answer",
           "kind": "NamedFunction",
-          "line": 64,
+          "line": 65,
           "owner": "OwnTodayActions"
         },
         {
           "name": "question",
           "kind": "Parameter",
-          "line": 64,
+          "line": 65,
           "owner": "OwnTodayActions.answer"
         },
         {
           "name": "text",
           "kind": "Parameter",
-          "line": 64,
+          "line": 65,
           "owner": "OwnTodayActions.answer"
         },
         {
           "name": "dismiss",
           "kind": "NamedFunction",
-          "line": 68,
+          "line": 69,
           "owner": "OwnTodayActions"
         },
         {
           "name": "question",
           "kind": "Parameter",
-          "line": 68,
+          "line": 69,
           "owner": "OwnTodayActions.dismiss"
         },
         {
           "name": "SharedToday",
           "kind": "NamedFunction",
-          "line": 74,
+          "line": 75,
           "owner": ""
         },
         {
           "name": "session",
           "kind": "Parameter",
-          "line": 74,
+          "line": 75,
           "owner": "SharedToday"
         },
         {
           "name": "account",
           "kind": "Parameter",
-          "line": 74,
+          "line": 75,
           "owner": "SharedToday"
         },
         {
           "name": "day",
           "kind": "Parameter",
-          "line": 74,
-          "owner": "SharedToday"
-        },
-        {
-          "name": "shared",
-          "kind": "Property",
           "line": 75,
           "owner": "SharedToday"
         },
         {
-          "name": "questions",
+          "name": "shared",
           "kind": "Property",
           "line": 76,
           "owner": "SharedToday"
         },
         {
-          "name": "cycle",
+          "name": "questions",
           "kind": "Property",
           "line": 77,
           "owner": "SharedToday"
         },
         {
+          "name": "cycle",
+          "kind": "Property",
+          "line": 78,
+          "owner": "SharedToday"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 99,
+          "owner": "SharedToday"
+        },
+        {
           "name": "CalendarRoute",
           "kind": "NamedFunction",
-          "line": 102,
+          "line": 104,
           "owner": ""
         },
         {
           "name": "session",
           "kind": "Parameter",
-          "line": 102,
+          "line": 104,
           "owner": "CalendarRoute"
         },
         {
           "name": "day",
           "kind": "Parameter",
-          "line": 102,
+          "line": 104,
           "owner": "CalendarRoute"
         },
         {
           "name": "account",
           "kind": "Property",
-          "line": 102,
+          "line": 104,
           "owner": "CalendarRoute"
         },
         {
           "name": "shared",
           "kind": "Property",
-          "line": 105,
+          "line": 107,
           "owner": "CalendarRoute"
         },
         {
           "name": "cycle",
           "kind": "Property",
-          "line": 106,
+          "line": 108,
           "owner": "CalendarRoute"
         },
         {
           "name": "OwnCalendar",
           "kind": "NamedFunction",
-          "line": 112,
+          "line": 114,
           "owner": ""
         },
         {
           "name": "session",
           "kind": "Parameter",
-          "line": 112,
+          "line": 114,
           "owner": "OwnCalendar"
         },
         {
           "name": "account",
           "kind": "Parameter",
-          "line": 112,
+          "line": 114,
           "owner": "OwnCalendar"
         },
         {
           "name": "day",
           "kind": "Parameter",
-          "line": 112,
-          "owner": "OwnCalendar"
-        },
-        {
-          "name": "periods",
-          "kind": "Property",
-          "line": 113,
-          "owner": "OwnCalendar"
-        },
-        {
-          "name": "logs",
-          "kind": "Property",
           "line": 114,
           "owner": "OwnCalendar"
         },
         {
-          "name": "forecast",
+          "name": "periods",
           "kind": "Property",
           "line": 115,
           "owner": "OwnCalendar"
         },
         {
+          "name": "logs",
+          "kind": "Property",
+          "line": 116,
+          "owner": "OwnCalendar"
+        },
+        {
+          "name": "forecast",
+          "kind": "Property",
+          "line": 117,
+          "owner": "OwnCalendar"
+        },
+        {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 121,
+          "line": 123,
           "owner": "OwnCalendar"
         },
         {
           "name": "editLog",
           "kind": "NamedFunction",
-          "line": 125,
+          "line": 127,
           "owner": "OwnCalendar"
         },
         {
           "name": "date",
           "kind": "Parameter",
-          "line": 125,
+          "line": 127,
           "owner": "OwnCalendar.editLog"
         },
         {
           "name": "HistoryRoute",
           "kind": "NamedFunction",
-          "line": 131,
+          "line": 133,
           "owner": ""
         },
         {
           "name": "session",
           "kind": "Parameter",
-          "line": 131,
+          "line": 133,
           "owner": "HistoryRoute"
         },
         {
           "name": "day",
           "kind": "Parameter",
-          "line": 131,
+          "line": 133,
           "owner": "HistoryRoute"
         },
         {
           "name": "account",
           "kind": "Property",
-          "line": 131,
+          "line": 133,
           "owner": "HistoryRoute"
         },
         {
           "name": "periods",
           "kind": "Property",
-          "line": 133,
+          "line": 135,
           "owner": "HistoryRoute"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 134,
+          "line": 136,
           "owner": "HistoryRoute"
         },
         {
           "name": "shared",
           "kind": "Property",
-          "line": 137,
+          "line": 139,
           "owner": "HistoryRoute"
         }
       ]
@@ -58208,267 +57911,159 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt",
       "role": "Android presentation",
-      "bytes": 5385,
-      "sha256": "c91686c6b13575d430f28dbba47e7c1c1744cf913697c7606a384c379df3e9bc",
-      "lines": 129,
+      "bytes": 2623,
+      "sha256": "dc4c13e500a6c1509a8d2c87995e6f0982237a36b61b5927a53d40a8d37800d0",
+      "lines": 64,
       "symbols": [
         {
           "name": "CycleReadout",
           "kind": "NamedFunction",
-          "line": 46,
+          "line": 26,
           "owner": ""
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 47,
+          "line": 27,
           "owner": "CycleReadout"
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 48,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "prediction",
-          "kind": "Parameter",
-          "line": 49,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "expectedStart",
-          "kind": "Parameter",
-          "line": 50,
+          "line": 28,
           "owner": "CycleReadout"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 51,
+          "line": 29,
+          "owner": "CycleReadout"
+        },
+        {
+          "name": "onCalendar",
+          "kind": "Parameter",
+          "line": 30,
           "owner": "CycleReadout"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 52,
+          "line": 31,
           "owner": "CycleReadout"
         },
         {
           "name": "more",
           "kind": "Parameter",
-          "line": 54,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "explored",
-          "kind": "Property",
-          "line": 56,
+          "line": 32,
           "owner": "CycleReadout"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 56,
-          "owner": "CycleReadout.explored"
-        },
-        {
-          "name": "strip",
-          "kind": "Property",
-          "line": 57,
+          "line": 34,
           "owner": "CycleReadout"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 57,
-          "owner": "CycleReadout.strip"
-        },
-        {
-          "name": "chosen",
-          "kind": "Property",
-          "line": 58,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 58,
-          "owner": "CycleReadout.chosen"
-        },
-        {
-          "name": "date",
-          "kind": "Property",
-          "line": 59,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 60,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 61,
+          "line": 38,
           "owner": "CycleReadout.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 66,
-          "owner": "CycleReadout.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 73,
-          "owner": "CycleReadout.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 76,
-          "owner": "CycleReadout.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 84,
-          "owner": "CycleReadout.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 86,
-          "owner": "CycleReadout.<anonymous>"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 86,
-          "owner": "CycleReadout.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 89,
-          "owner": "CycleReadout.<anonymous>"
-        },
-        {
-          "name": "twoLines",
-          "kind": "NamedFunction",
-          "line": 97,
-          "owner": ""
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 97,
-          "owner": "twoLines"
         },
         {
           "name": "headline",
           "kind": "NamedFunction",
-          "line": 100,
+          "line": 44,
           "owner": ""
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 100,
+          "line": 44,
           "owner": "headline"
         },
         {
           "name": "date",
           "kind": "Parameter",
-          "line": 100,
+          "line": 44,
           "owner": "headline"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 100,
+          "line": 44,
           "owner": "headline"
         },
         {
           "name": "day",
           "kind": "Property",
-          "line": 101,
+          "line": 45,
           "owner": "headline"
         },
         {
           "name": "since",
           "kind": "Property",
-          "line": 103,
+          "line": 47,
           "owner": "headline"
         },
         {
           "name": "lastPeriod",
           "kind": "NamedFunction",
-          "line": 108,
+          "line": 52,
           "owner": ""
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 108,
+          "line": 52,
           "owner": "lastPeriod"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 108,
+          "line": 52,
           "owner": "lastPeriod"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 108,
+          "line": 52,
           "owner": "lastPeriod"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 109,
+          "line": 53,
           "owner": "lastPeriod"
         },
         {
           "name": "ongoing",
           "kind": "Parameter",
-          "line": 109,
+          "line": 53,
           "owner": "lastPeriod.<anonymous>"
         },
         {
           "name": "latest",
           "kind": "Property",
-          "line": 116,
+          "line": 60,
           "owner": "lastPeriod"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 116,
+          "line": 60,
           "owner": "lastPeriod.latest"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 116,
+          "line": 60,
           "owner": "lastPeriod.latest"
         },
         {
           "name": "end",
           "kind": "Property",
-          "line": 117,
+          "line": 61,
           "owner": "lastPeriod"
-        },
-        {
-          "name": "text",
-          "kind": "NamedFunction",
-          "line": 122,
-          "owner": ""
         }
       ]
     },
@@ -59636,9 +59231,9 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/today/Estimates.kt",
       "role": "Android presentation",
-      "bytes": 4461,
-      "sha256": "744c668a35890475ec36f2bd3e09ca8ca25db716c234c724b98c0e35e5ef8e5a",
-      "lines": 97,
+      "bytes": 4550,
+      "sha256": "3351a87bbfdeaa540f479b0bf20323408929386e6f60439cdeb0e6bbcb338ab0",
+      "lines": 98,
       "symbols": [
         {
           "name": "ForecastFact",
@@ -59685,133 +59280,133 @@
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 41,
+          "line": 42,
           "owner": "ForecastFact.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 44,
+          "line": 45,
           "owner": "ForecastFact.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 49,
+          "line": 50,
           "owner": "ForecastFact.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 52,
+          "line": 53,
           "owner": "ForecastFact.<anonymous>"
         },
         {
           "name": "whenItStarts",
           "kind": "NamedFunction",
-          "line": 60,
+          "line": 61,
           "owner": ""
         },
         {
           "name": "start",
           "kind": "Parameter",
-          "line": 60,
+          "line": 61,
           "owner": "whenItStarts"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 60,
+          "line": 61,
           "owner": "whenItStarts"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 60,
+          "line": 61,
           "owner": "whenItStarts"
         },
         {
           "name": "from",
           "kind": "Property",
-          "line": 61,
+          "line": 62,
           "owner": "whenItStarts"
         },
         {
           "name": "to",
           "kind": "Property",
-          "line": 62,
+          "line": 63,
           "owner": "whenItStarts"
         },
         {
           "name": "basis",
           "kind": "NamedFunction",
-          "line": 73,
+          "line": 74,
           "owner": ""
         },
         {
           "name": "forecast",
           "kind": "Parameter",
-          "line": 73,
+          "line": 74,
           "owner": "basis"
         },
         {
           "name": "_",
           "kind": "DestructuringDeclarationEntry",
-          "line": 74,
+          "line": 75,
           "owner": "basis"
         },
         {
           "name": "cycles",
           "kind": "DestructuringDeclarationEntry",
-          "line": 74,
+          "line": 75,
           "owner": "basis"
         },
         {
           "name": "lengths",
           "kind": "DestructuringDeclarationEntry",
-          "line": 74,
+          "line": 75,
           "owner": "basis"
         },
         {
           "name": "wide",
           "kind": "DestructuringDeclarationEntry",
-          "line": 74,
+          "line": 75,
           "owner": "basis"
         },
         {
           "name": "sentences",
           "kind": "Property",
-          "line": 75,
+          "line": 76,
           "owner": "basis"
         },
         {
           "name": "FertilityFact",
           "kind": "NamedFunction",
-          "line": 90,
+          "line": 91,
           "owner": ""
         },
         {
           "name": "window",
           "kind": "Parameter",
-          "line": 90,
+          "line": 91,
           "owner": "FertilityFact"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 90,
+          "line": 91,
           "owner": "FertilityFact"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 90,
+          "line": 91,
           "owner": "FertilityFact"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 91,
+          "line": 92,
           "owner": "FertilityFact"
         }
       ]
@@ -59819,260 +59414,266 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/today/PartnerToday.kt",
       "role": "Android presentation",
-      "bytes": 5086,
-      "sha256": "657cca51c72bfcc0ba8792ed00fe8bd583286ad819f77fd7e6631693c5e56053",
-      "lines": 130,
+      "bytes": 5472,
+      "sha256": "67d283a8ff8c3637a6fc58175ef1ccec6bf11f12fe172ec3a7ea87ba6c871bf8",
+      "lines": 137,
       "symbols": [
         {
           "name": "CyclePhase",
           "kind": "Class",
-          "line": 29,
+          "line": 31,
           "owner": ""
         },
         {
           "name": "CyclePhase",
           "kind": "PrimaryConstructor",
-          "line": 29,
+          "line": 31,
           "owner": "CyclePhase"
         },
         {
           "name": "text",
           "kind": "Parameter",
-          "line": 29,
+          "line": 31,
           "owner": "CyclePhase.CyclePhase"
         },
         {
           "name": "MENSTRUATION",
           "kind": "EnumEntry",
-          "line": 30,
+          "line": 32,
           "owner": "CyclePhase"
         },
         {
           "name": "FOLLICULAR_ESTIMATE",
           "kind": "EnumEntry",
-          "line": 31,
+          "line": 33,
           "owner": "CyclePhase"
         },
         {
           "name": "OVULATION_ESTIMATE",
           "kind": "EnumEntry",
-          "line": 32,
+          "line": 34,
           "owner": "CyclePhase"
         },
         {
           "name": "LUTEAL_ESTIMATE",
           "kind": "EnumEntry",
-          "line": 33,
+          "line": 35,
           "owner": "CyclePhase"
         },
         {
           "name": "PREMENSTRUAL_ESTIMATE",
           "kind": "EnumEntry",
-          "line": 34,
+          "line": 36,
           "owner": "CyclePhase"
         },
         {
           "name": "Companion",
           "kind": "ObjectDeclaration",
-          "line": 36,
+          "line": 38,
           "owner": "CyclePhase"
         },
         {
           "name": "of",
           "kind": "NamedFunction",
-          "line": 37,
+          "line": 39,
           "owner": "CyclePhase.Companion"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 37,
+          "line": 39,
           "owner": "CyclePhase.Companion.of"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 37,
+          "line": 39,
           "owner": "CyclePhase.Companion.of"
         },
         {
           "name": "PartnerTodayState",
           "kind": "Class",
-          "line": 43,
+          "line": 45,
           "owner": ""
         },
         {
           "name": "PartnerTodayState",
           "kind": "PrimaryConstructor",
-          "line": 43,
+          "line": 45,
           "owner": "PartnerTodayState"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 44,
+          "line": 46,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
           "name": "name",
-          "kind": "Parameter",
-          "line": 45,
-          "owner": "PartnerTodayState.PartnerTodayState"
-        },
-        {
-          "name": "loaded",
           "kind": "Parameter",
           "line": 47,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "sharingPaused",
-          "kind": "Parameter",
-          "line": 48,
-          "owner": "PartnerTodayState.PartnerTodayState"
-        },
-        {
-          "name": "periods",
+          "name": "loaded",
           "kind": "Parameter",
           "line": 49,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "prediction",
+          "name": "sharingPaused",
           "kind": "Parameter",
           "line": 50,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "phase",
+          "name": "periods",
           "kind": "Parameter",
           "line": 51,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "log",
+          "name": "prediction",
           "kind": "Parameter",
           "line": 52,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "tip",
+          "name": "phase",
           "kind": "Parameter",
           "line": 53,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "canAsk",
+          "name": "log",
           "kind": "Parameter",
           "line": 54,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "lastQuestion",
+          "name": "tip",
           "kind": "Parameter",
           "line": 55,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "online",
+          "name": "canAsk",
           "kind": "Parameter",
           "line": 56,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
-          "name": "reachable",
+          "name": "lastQuestion",
+          "kind": "Parameter",
+          "line": 57,
+          "owner": "PartnerTodayState.PartnerTodayState"
+        },
+        {
+          "name": "online",
           "kind": "Parameter",
           "line": 58,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
+          "name": "reachable",
+          "kind": "Parameter",
+          "line": 60,
+          "owner": "PartnerTodayState.PartnerTodayState"
+        },
+        {
           "name": "busy",
           "kind": "Parameter",
-          "line": 59,
+          "line": 61,
           "owner": "PartnerTodayState.PartnerTodayState"
         },
         {
           "name": "PartnerToday",
           "kind": "NamedFunction",
-          "line": 63,
+          "line": 65,
           "owner": ""
         },
         {
           "name": "state",
           "kind": "Parameter",
-          "line": 64,
+          "line": 66,
           "owner": "PartnerToday"
         },
         {
           "name": "tips",
           "kind": "Parameter",
-          "line": 65,
+          "line": 67,
           "owner": "PartnerToday"
         },
         {
           "name": "onOpenSource",
           "kind": "Parameter",
-          "line": 66,
+          "line": 68,
           "owner": "PartnerToday"
         },
         {
           "name": "onAsk",
           "kind": "Parameter",
-          "line": 67,
+          "line": 69,
           "owner": "PartnerToday"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 68,
+          "line": 70,
           "owner": "PartnerToday"
+        },
+        {
+          "name": "onOpenCalendar",
+          "kind": "Parameter",
+          "line": 71,
+          "owner": "PartnerToday"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 71,
+          "owner": "PartnerToday.onOpenCalendar"
         },
         {
           "name": "dates",
           "kind": "Property",
-          "line": 70,
+          "line": 73,
           "owner": "PartnerToday"
         },
         {
           "name": "name",
           "kind": "Property",
-          "line": 71,
+          "line": 74,
           "owner": "PartnerToday"
         },
         {
           "name": "forecast",
           "kind": "Property",
-          "line": 72,
+          "line": 75,
           "owner": "PartnerToday"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 73,
+          "line": 76,
           "owner": "PartnerToday"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 74,
+          "line": 77,
           "owner": "PartnerToday.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 81,
+          "line": 83,
           "owner": "PartnerToday.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 87,
-          "owner": "PartnerToday.<anonymous>"
-        },
-        {
-          "name": "fertile",
-          "kind": "Property",
-          "line": 92,
+          "line": 86,
           "owner": "PartnerToday.<anonymous>"
         },
         {
@@ -60082,14 +59683,8 @@
           "owner": "PartnerToday.<anonymous>"
         },
         {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 96,
-          "owner": "PartnerToday.<anonymous>.<anonymous>"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
+          "name": "fertile",
+          "kind": "Property",
           "line": 99,
           "owner": "PartnerToday.<anonymous>"
         },
@@ -60100,45 +59695,63 @@
           "owner": "PartnerToday.<anonymous>"
         },
         {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 103,
+          "owner": "PartnerToday.<anonymous>.<anonymous>"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 106,
+          "owner": "PartnerToday.<anonymous>"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 108,
+          "owner": "PartnerToday.<anonymous>"
+        },
+        {
           "name": "WithoutPeriods",
           "kind": "NamedFunction",
-          "line": 110,
+          "line": 117,
           "owner": ""
         },
         {
           "name": "state",
           "kind": "Parameter",
-          "line": 110,
+          "line": 117,
           "owner": "WithoutPeriods"
         },
         {
           "name": "forecast",
           "kind": "Parameter",
-          "line": 110,
+          "line": 117,
           "owner": "WithoutPeriods"
         },
         {
           "name": "name",
           "kind": "Parameter",
-          "line": 110,
+          "line": 117,
           "owner": "WithoutPeriods"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 110,
+          "line": 117,
           "owner": "WithoutPeriods"
         },
         {
           "name": "nothingShared",
           "kind": "Property",
-          "line": 111,
+          "line": 118,
           "owner": "WithoutPeriods"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 128,
+          "line": 135,
           "owner": "WithoutPeriods"
         }
       ]
@@ -60611,495 +60224,507 @@
     {
       "path": "apps/android/app/src/main/java/de/lunara/app/ui/today/TrackerToday.kt",
       "role": "Android presentation",
-      "bytes": 9412,
-      "sha256": "50ee3ed68376cfd0cc448cb27877bea2b5f81b0f0ee2210dda833c631cb94305",
-      "lines": 219,
+      "bytes": 8942,
+      "sha256": "7118b410331e3cdbdaff9564abacaf054bd60a7faad1e5d9954cd43734947a3c",
+      "lines": 208,
       "symbols": [
-        {
-          "name": "RECENT_CYCLES",
-          "kind": "Property",
-          "line": 47,
-          "owner": ""
-        },
         {
           "name": "TrackerTodayState",
           "kind": "Class",
-          "line": 50,
+          "line": 46,
           "owner": ""
         },
         {
           "name": "TrackerTodayState",
           "kind": "PrimaryConstructor",
-          "line": 50,
+          "line": 46,
           "owner": "TrackerTodayState"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 51,
+          "line": 47,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 52,
+          "line": 48,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "prediction",
           "kind": "Parameter",
-          "line": 53,
+          "line": 49,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "lifePhase",
           "kind": "Parameter",
-          "line": 54,
+          "line": 50,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "pendingChanges",
           "kind": "Parameter",
-          "line": 56,
+          "line": 52,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "log",
           "kind": "Parameter",
-          "line": 57,
+          "line": 53,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "question",
           "kind": "Parameter",
-          "line": 58,
+          "line": 54,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "partnerName",
           "kind": "Parameter",
-          "line": 59,
+          "line": 55,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "online",
           "kind": "Parameter",
-          "line": 60,
+          "line": 56,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "busy",
           "kind": "Parameter",
-          "line": 61,
+          "line": 57,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "leftOpen",
           "kind": "Parameter",
-          "line": 63,
+          "line": 59,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "withoutServer",
           "kind": "Parameter",
-          "line": 65,
+          "line": 61,
           "owner": "TrackerTodayState.TrackerTodayState"
         },
         {
           "name": "TrackerTodayActions",
           "kind": "Class",
-          "line": 68,
+          "line": 64,
           "owner": ""
         },
         {
           "name": "leaveEndOpen",
           "kind": "NamedFunction",
-          "line": 69,
+          "line": 65,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "id",
           "kind": "Parameter",
-          "line": 69,
+          "line": 65,
           "owner": "TrackerTodayActions.leaveEndOpen"
         },
         {
           "name": "editLog",
           "kind": "NamedFunction",
-          "line": 70,
+          "line": 66,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "answer",
           "kind": "NamedFunction",
-          "line": 71,
+          "line": 67,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "question",
           "kind": "Parameter",
-          "line": 71,
+          "line": 67,
           "owner": "TrackerTodayActions.answer"
         },
         {
           "name": "text",
           "kind": "Parameter",
-          "line": 71,
+          "line": 67,
           "owner": "TrackerTodayActions.answer"
         },
         {
           "name": "dismiss",
           "kind": "NamedFunction",
-          "line": 72,
+          "line": 68,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "question",
           "kind": "Parameter",
-          "line": 72,
+          "line": 68,
           "owner": "TrackerTodayActions.dismiss"
+        },
+        {
+          "name": "openCalendar",
+          "kind": "NamedFunction",
+          "line": 69,
+          "owner": "TrackerTodayActions"
         },
         {
           "name": "openHistory",
           "kind": "NamedFunction",
-          "line": 73,
+          "line": 70,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "openCycleSettings",
           "kind": "NamedFunction",
-          "line": 74,
+          "line": 71,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "openImport",
           "kind": "NamedFunction",
-          "line": 75,
+          "line": 72,
           "owner": "TrackerTodayActions"
         },
         {
           "name": "TrackerToday",
           "kind": "NamedFunction",
-          "line": 79,
+          "line": 76,
           "owner": ""
         },
         {
           "name": "state",
           "kind": "Parameter",
-          "line": 79,
+          "line": 76,
           "owner": "TrackerToday"
         },
         {
           "name": "actions",
           "kind": "Parameter",
-          "line": 79,
+          "line": 76,
           "owner": "TrackerToday"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 79,
+          "line": 76,
           "owner": "TrackerToday"
         },
         {
           "name": "dates",
           "kind": "Property",
-          "line": 80,
+          "line": 77,
           "owner": "TrackerToday"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 81,
+          "line": 78,
           "owner": "TrackerToday"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 82,
+          "line": 79,
           "owner": "TrackerToday.<anonymous>"
         },
         {
           "name": "question",
           "kind": "Parameter",
-          "line": 82,
+          "line": 79,
           "owner": "TrackerToday.<anonymous>.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 89,
+          "line": 86,
           "owner": "TrackerToday.<anonymous>.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 90,
+          "line": 87,
           "owner": "TrackerToday.<anonymous>.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 94,
+          "line": 91,
           "owner": "TrackerToday.<anonymous>"
         },
         {
           "name": "Cycle",
           "kind": "NamedFunction",
-          "line": 103,
+          "line": 100,
           "owner": ""
         },
         {
           "name": "state",
           "kind": "Parameter",
-          "line": 103,
+          "line": 100,
           "owner": "Cycle"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 103,
+          "line": 100,
           "owner": "Cycle"
         },
         {
           "name": "actions",
           "kind": "Parameter",
-          "line": 103,
+          "line": 100,
           "owner": "Cycle"
         },
         {
           "name": "today",
           "kind": "DestructuringDeclarationEntry",
-          "line": 104,
+          "line": 101,
           "owner": "Cycle"
         },
         {
           "name": "periods",
           "kind": "DestructuringDeclarationEntry",
-          "line": 104,
+          "line": 101,
           "owner": "Cycle"
         },
         {
           "name": "prediction",
           "kind": "DestructuringDeclarationEntry",
-          "line": 104,
+          "line": 101,
           "owner": "Cycle"
         },
         {
           "name": "forecast",
           "kind": "Property",
-          "line": 105,
+          "line": 102,
           "owner": "Cycle"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 107,
+          "line": 104,
           "owner": "Cycle"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 107,
+          "line": 104,
           "owner": "Cycle"
         },
         {
           "name": "period",
           "kind": "Parameter",
-          "line": 107,
+          "line": 104,
           "owner": "Cycle.<anonymous>"
         },
         {
           "name": "fertile",
           "kind": "Property",
-          "line": 111,
+          "line": 108,
           "owner": "Cycle"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 113,
+          "line": 110,
           "owner": "Cycle"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 115,
+          "line": 112,
           "owner": "Cycle.<anonymous>"
         },
         {
           "name": "FirstEntry",
           "kind": "NamedFunction",
-          "line": 124,
+          "line": 121,
           "owner": ""
         },
         {
           "name": "state",
           "kind": "Parameter",
-          "line": 124,
+          "line": 121,
           "owner": "FirstEntry"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 124,
+          "line": 121,
           "owner": "FirstEntry"
         },
         {
           "name": "actions",
           "kind": "Parameter",
-          "line": 124,
+          "line": 121,
           "owner": "FirstEntry"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 128,
+          "line": 122,
           "owner": "FirstEntry"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 131,
+          "line": 127,
+          "owner": "FirstEntry"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
+          "line": 130,
           "owner": "FirstEntry.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 135,
+          "line": 134,
           "owner": "FirstEntry.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 137,
+          "line": 136,
           "owner": "FirstEntry"
         },
         {
           "name": "TodayActions",
           "kind": "NamedFunction",
-          "line": 146,
+          "line": 145,
           "owner": ""
         },
         {
           "name": "periods",
           "kind": "Parameter",
-          "line": 146,
+          "line": 145,
           "owner": "TodayActions"
         },
         {
           "name": "today",
           "kind": "Parameter",
-          "line": 146,
+          "line": 145,
           "owner": "TodayActions"
         },
         {
           "name": "actions",
           "kind": "Parameter",
-          "line": 146,
+          "line": 145,
           "owner": "TodayActions"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 146,
+          "line": 145,
           "owner": "TodayActions"
         },
         {
           "name": "ongoing",
           "kind": "Property",
-          "line": 147,
+          "line": 146,
           "owner": "TodayActions"
         },
         {
           "name": "current",
           "kind": "Property",
+          "line": 147,
+          "owner": "TodayActions"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
           "line": 148,
           "owner": "TodayActions"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 149,
-          "owner": "TodayActions"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 153,
+          "line": 152,
           "owner": "TodayActions.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 158,
+          "line": 157,
           "owner": "TodayActions.<anonymous>"
         },
         {
           "name": "canEnd",
           "kind": "Property",
-          "line": 160,
+          "line": 159,
           "owner": "TodayActions.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 164,
+          "line": 163,
           "owner": "TodayActions.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 171,
+          "line": 170,
           "owner": "TodayActions.<anonymous>"
         },
         {
           "name": "OpenEnd",
           "kind": "NamedFunction",
-          "line": 181,
+          "line": 180,
           "owner": ""
         },
         {
           "name": "period",
           "kind": "Parameter",
-          "line": 181,
+          "line": 180,
           "owner": "OpenEnd"
         },
         {
           "name": "dates",
           "kind": "Parameter",
-          "line": 181,
+          "line": 180,
           "owner": "OpenEnd"
         },
         {
           "name": "actions",
           "kind": "Parameter",
-          "line": 181,
+          "line": 180,
           "owner": "OpenEnd"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 181,
+          "line": 180,
           "owner": "OpenEnd"
         },
         {
           "name": "assumedEnd",
           "kind": "Property",
+          "line": 181,
+          "owner": "OpenEnd"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
           "line": 182,
           "owner": "OpenEnd"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 183,
-          "owner": "OpenEnd"
+          "line": 184,
+          "owner": "OpenEnd.<anonymous>"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
           "line": 185,
-          "owner": "OpenEnd.<anonymous>"
+          "owner": "OpenEnd.<anonymous>.<anonymous>"
         },
         {
           "name": "<anonymous>",
@@ -61114,94 +60739,46 @@
           "owner": "OpenEnd.<anonymous>.<anonymous>"
         },
         {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 188,
-          "owner": "OpenEnd.<anonymous>.<anonymous>"
-        },
-        {
           "name": "DayLogSection",
           "kind": "NamedFunction",
-          "line": 195,
+          "line": 194,
           "owner": ""
         },
         {
           "name": "log",
           "kind": "Parameter",
-          "line": 195,
+          "line": 194,
           "owner": "DayLogSection"
         },
         {
           "name": "onEdit",
           "kind": "Parameter",
-          "line": 195,
+          "line": 194,
           "owner": "DayLogSection"
         },
         {
           "name": "modifier",
           "kind": "Parameter",
-          "line": 195,
+          "line": 194,
           "owner": "DayLogSection"
         },
         {
           "name": "ofToday",
           "kind": "Parameter",
+          "line": 194,
+          "owner": "DayLogSection"
+        },
+        {
+          "name": "<anonymous>",
+          "kind": "FunctionLiteral",
           "line": 195,
           "owner": "DayLogSection"
         },
         {
           "name": "<anonymous>",
           "kind": "FunctionLiteral",
-          "line": 196,
-          "owner": "DayLogSection"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 198,
+          "line": 197,
           "owner": "DayLogSection.<anonymous>"
-        },
-        {
-          "name": "RecentCycles",
-          "kind": "NamedFunction",
-          "line": 211,
-          "owner": ""
-        },
-        {
-          "name": "periods",
-          "kind": "Parameter",
-          "line": 211,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "today",
-          "kind": "Parameter",
-          "line": 211,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "dates",
-          "kind": "Parameter",
-          "line": 211,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "actions",
-          "kind": "Parameter",
-          "line": 211,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "cycles",
-          "kind": "Property",
-          "line": 212,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "<anonymous>",
-          "kind": "FunctionLiteral",
-          "line": 214,
-          "owner": "RecentCycles"
         }
       ]
     },
@@ -61332,9 +60909,9 @@
     {
       "path": "apps/android/app/src/main/res/values-en/strings.xml",
       "role": "Android resource",
-      "bytes": 47044,
-      "sha256": "660f3ab0fcd80eda31602dfb2ab9b57ba608c52aaeac2a33e7141257697e7f54",
-      "lines": 668,
+      "bytes": 47192,
+      "sha256": "d3a5a91cf412a485ef9b1a534b87d0074c42e1b87dc2342e0131143df45389b8",
+      "lines": 670,
       "symbols": []
     },
     {
@@ -61372,9 +60949,9 @@
     {
       "path": "apps/android/app/src/main/res/values/strings.xml",
       "role": "Android resource",
-      "bytes": 50041,
-      "sha256": "90b7ba65d0a1d53e6991d4bb9b2032961794c7f168839c5e3ffe454eb4905e26",
-      "lines": 668,
+      "bytes": 50186,
+      "sha256": "5045e3fc7427c280902d775f7bf0c4e86866120769967937cab175d0e480f00e",
+      "lines": 670,
       "symbols": []
     },
     {
@@ -75393,7 +74970,7 @@
       "path": "apps/web/src/__tests__/catalog.test.ts",
       "role": "Automated regression",
       "bytes": 2608,
-      "sha256": "78e4f8721be687671310cf24fd0b31d64c20ca3c74f48b28c05f8500d720f96c",
+      "sha256": "408542c24261d136b3ac8ea94f270d84661dbe193f01e7c0f773a64638e65062",
       "lines": 53,
       "symbols": [
         {
@@ -81272,8 +80849,8 @@
     {
       "path": "apps/web/src/__tests__/views/calendar.test.tsx",
       "role": "Automated regression",
-      "bytes": 13042,
-      "sha256": "a2ff2640e9c5790e84de1da403a8171434f82243c7472bbe3b3aa22212fafa1b",
+      "bytes": 13054,
+      "sha256": "05633182263ae95ae2b2a2addb1305ba53ccc821a48059628d5b28ced6c69eed",
       "lines": 265,
       "symbols": [
         {
@@ -81983,9 +81560,9 @@
     {
       "path": "apps/web/src/__tests__/views/history.test.tsx",
       "role": "Automated regression",
-      "bytes": 2023,
-      "sha256": "b34a53ce57013a5f0f334b8f9a3a07ee9b5e75e4477382f03273081cf0917267",
-      "lines": 55,
+      "bytes": 2239,
+      "sha256": "92bb03c336d95dc0e75e69d94b3db38fa8fd53c286cd45620ac221553a2ef99a",
+      "lines": 58,
       "symbols": [
         {
           "name": "server",
@@ -82044,13 +81621,13 @@
         {
           "name": "history",
           "kind": "VariableDeclaration",
-          "line": 44,
+          "line": 47,
           "owner": ""
         },
         {
           "name": "[, cycle, gap]",
           "kind": "VariableDeclaration",
-          "line": 47,
+          "line": 50,
           "owner": ""
         }
       ]
@@ -82058,9 +81635,9 @@
     {
       "path": "apps/web/src/__tests__/views/partner.test.tsx",
       "role": "Automated regression",
-      "bytes": 8271,
-      "sha256": "ebe50464e47cc8cdfef47411a30ceb6bece66ea20394e29bf1e5893f7e880df1",
-      "lines": 188,
+      "bytes": 8507,
+      "sha256": "e19eda837d003a410e3183f543d2c80dd14011d3fc0b15a5120e35768586dce8",
+      "lines": 192,
       "symbols": [
         {
           "name": "SHARED",
@@ -82147,87 +81724,93 @@
           "owner": ""
         },
         {
+          "name": "name",
+          "kind": "Parameter",
+          "line": 101,
+          "owner": ""
+        },
+        {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 108,
+          "line": 112,
           "owner": ""
         },
         {
           "name": "link",
           "kind": "VariableDeclaration",
-          "line": 109,
+          "line": 113,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 119,
+          "line": 123,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 126,
+          "line": 130,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 133,
+          "line": 137,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 142,
+          "line": 146,
           "owner": ""
         },
         {
           "name": "field",
           "kind": "VariableDeclaration",
-          "line": 143,
+          "line": 147,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 152,
+          "line": 156,
           "owner": ""
         },
         {
           "name": "openSettings",
           "kind": "FunctionDeclaration",
-          "line": 158,
+          "line": 162,
           "owner": ""
         },
         {
           "name": "{ lunara, screen }",
           "kind": "VariableDeclaration",
-          "line": 159,
+          "line": 163,
           "owner": "openSettings"
         },
         {
           "name": "screen",
           "kind": "VariableDeclaration",
-          "line": 167,
+          "line": 171,
           "owner": ""
         },
         {
           "name": "{ calendarAccess: _access, checkInsEnabled: _questions, ...older }",
           "kind": "VariableDeclaration",
-          "line": 174,
+          "line": 178,
           "owner": ""
         },
         {
           "name": "screen",
           "kind": "VariableDeclaration",
-          "line": 176,
+          "line": 180,
           "owner": ""
         },
         {
           "name": "screen",
           "kind": "VariableDeclaration",
-          "line": 181,
+          "line": 185,
           "owner": ""
         }
       ]
@@ -82508,9 +82091,9 @@
     {
       "path": "apps/web/src/__tests__/views/today.test.tsx",
       "role": "Automated regression",
-      "bytes": 9745,
-      "sha256": "446663c258281bcff2d326263bf5ae8fe6ba5570546cc3e52ab2e4e228dad9fd",
-      "lines": 210,
+      "bytes": 9878,
+      "sha256": "4d2ab4cde4b1f19e0129f7ec8e275b2ebbc156179fa9b9dfe4d651d2910af857",
+      "lines": 214,
       "symbols": [
         {
           "name": "TODAY",
@@ -82663,57 +82246,57 @@
           "owner": ""
         },
         {
-          "name": "grid",
+          "name": "selection",
           "kind": "VariableDeclaration",
-          "line": 139,
+          "line": 144,
           "owner": ""
         },
         {
-          "name": "selected",
-          "kind": "VariableDeclaration",
-          "line": 140,
+          "name": "entry",
+          "kind": "Parameter",
+          "line": 154,
           "owner": ""
         },
         {
           "name": "entry",
           "kind": "VariableDeclaration",
-          "line": 160,
+          "line": 164,
           "owner": ""
         },
         {
           "name": "{ lunara, screen }",
           "kind": "VariableDeclaration",
-          "line": 161,
+          "line": 165,
           "owner": ""
         },
         {
           "name": "[date, heading]",
           "kind": "VariableDeclaration",
-          "line": 162,
+          "line": 166,
           "owner": ""
         },
         {
           "name": "question",
           "kind": "VariableDeclaration",
-          "line": 174,
+          "line": 178,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 181,
+          "line": 185,
           "owner": ""
         },
         {
           "name": "{ screen }",
           "kind": "VariableDeclaration",
-          "line": 193,
+          "line": 197,
           "owner": ""
         },
         {
           "name": "{ lunara, screen }",
           "kind": "VariableDeclaration",
-          "line": 202,
+          "line": 206,
           "owner": ""
         }
       ]
@@ -89858,9 +89441,9 @@
     {
       "path": "apps/web/src/i18n/de.ts",
       "role": "Web application",
-      "bytes": 29163,
-      "sha256": "3c1496ed81390c2d27d0388faac56513d6831a8431a1a78d8ce37288297824b5",
-      "lines": 504,
+      "bytes": 29261,
+      "sha256": "34096999dd548c5fda5c9ba34ed9fe2e8825c2e27c47f3ff3797942dc4ab49d9",
+      "lines": 506,
       "symbols": [
         {
           "name": "de",
@@ -89873,9 +89456,9 @@
     {
       "path": "apps/web/src/i18n/en.ts",
       "role": "Web application",
-      "bytes": 26627,
-      "sha256": "b7a69fa3a33cc02ad9ea450f4c4afba26aa1caea08a7ba9ba478fcf83a34bacd",
-      "lines": 503,
+      "bytes": 26728,
+      "sha256": "7fa8bb42678948011057763f03f94700d039c5c682ece3947b94f0497e5b18dd",
+      "lines": 505,
       "symbols": [
         {
           "name": "en",
@@ -94531,8 +94114,8 @@
     {
       "path": "apps/web/src/styles/cycle.css",
       "role": "Web application",
-      "bytes": 6548,
-      "sha256": "22e3a757230deaae5eeedc259cd4c43b3fe3b7d55472625d085c567e47d7814d",
+      "bytes": 4879,
+      "sha256": "eec0eb52a80fc34a80675142b939a52a5b24563be8b8056d4379ac1fface9b3f",
       "symbols": []
     },
     {
@@ -94559,8 +94142,8 @@
     {
       "path": "apps/web/src/styles/views.css",
       "role": "Web application",
-      "bytes": 8906,
-      "sha256": "448269a7728c69643c855032b86ab5bda2f37a2b5da7ea246866d61b28db80b8",
+      "bytes": 9423,
+      "sha256": "b491bbd0b1c9d8a2709758548aa0bd62210ec1119baaccc77bba67bc3e7293d1",
       "symbols": []
     },
     {
@@ -95428,255 +95011,6 @@
       ]
     },
     {
-      "path": "apps/web/src/ui/cycle-strip.tsx",
-      "role": "Android presentation",
-      "bytes": 4351,
-      "sha256": "b2ca9a312d2f0f3ef4df36488efb363b8d9790eb011d8fed2ae8e16e86c3fc03",
-      "lines": 89,
-      "symbols": [
-        {
-          "name": "CycleStripProps",
-          "kind": "InterfaceDeclaration",
-          "line": 8,
-          "owner": ""
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 11,
-          "owner": "CycleStripProps"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 12,
-          "owner": "CycleStripProps"
-        },
-        {
-          "name": "CycleStrip",
-          "kind": "FunctionDeclaration",
-          "line": 16,
-          "owner": ""
-        },
-        {
-          "name": "{ days, shown, describe, onExplore }",
-          "kind": "Parameter",
-          "line": 16,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "{ language, t }",
-          "kind": "VariableDeclaration",
-          "line": 17,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "grid",
-          "kind": "VariableDeclaration",
-          "line": 18,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "focusNext",
-          "kind": "VariableDeclaration",
-          "line": 19,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "todayIndex",
-          "kind": "VariableDeclaration",
-          "line": 20,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 20,
-          "owner": "CycleStrip.todayIndex"
-        },
-        {
-          "name": "offset",
-          "kind": "VariableDeclaration",
-          "line": 21,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "firstMonth",
-          "kind": "VariableDeclaration",
-          "line": 22,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "lastMonth",
-          "kind": "VariableDeclaration",
-          "line": 23,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "range",
-          "kind": "VariableDeclaration",
-          "line": 24,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "weeks",
-          "kind": "VariableDeclaration",
-          "line": 25,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "move",
-          "kind": "VariableDeclaration",
-          "line": 33,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 33,
-          "owner": "CycleStrip.move"
-        },
-        {
-          "name": "next",
-          "kind": "VariableDeclaration",
-          "line": 34,
-          "owner": "CycleStrip.move"
-        },
-        {
-          "name": "keys",
-          "kind": "VariableDeclaration",
-          "line": 39,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 39,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 40,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 41,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 42,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 43,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 44,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 45,
-          "owner": "CycleStrip.keys"
-        },
-        {
-          "name": "{ short, long }",
-          "kind": "Parameter",
-          "line": 60,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "_",
-          "kind": "Parameter",
-          "line": 61,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "row",
-          "kind": "Parameter",
-          "line": 61,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "_",
-          "kind": "Parameter",
-          "line": 61,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "column",
-          "kind": "Parameter",
-          "line": 61,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "index",
-          "kind": "VariableDeclaration",
-          "line": 62,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "day",
-          "kind": "VariableDeclaration",
-          "line": 63,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "crossedMonth",
-          "kind": "VariableDeclaration",
-          "line": 65,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "event",
-          "kind": "Parameter",
-          "line": 70,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "action",
-          "kind": "VariableDeclaration",
-          "line": 71,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 84,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 84,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 85,
-          "owner": "CycleStrip"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 85,
-          "owner": "CycleStrip"
-        }
-      ]
-    },
-    {
       "path": "apps/web/src/ui/dialog.tsx",
       "role": "Android presentation",
       "bytes": 2679,
@@ -95967,8 +95301,8 @@
     {
       "path": "apps/web/src/ui/legend.tsx",
       "role": "Android presentation",
-      "bytes": 797,
-      "sha256": "15be339dadedebbab881badbad6acc2379a3c318ba5ed9d3b594c0aba07f8a4b",
+      "bytes": 809,
+      "sha256": "4ce97ee52000947a0d736767bd5eabcad5266b34da6264c4eb88c620adc0c213",
       "lines": 16,
       "symbols": [
         {
@@ -96939,141 +96273,75 @@
     {
       "path": "apps/web/src/views/cycle-readout.tsx",
       "role": "Web application",
-      "bytes": 3101,
-      "sha256": "fbab3a58501f912d343159dbcbea19f8d2100125095bb799ab991c8b1c23dd22",
-      "lines": 69,
+      "bytes": 1907,
+      "sha256": "1cc2561916273aedb9ddf021a107a1f5c16f5f6566c8c08450bb97baa170c602",
+      "lines": 41,
       "symbols": [
-        {
-          "name": "MARK_TEXT",
-          "kind": "VariableDeclaration",
-          "line": 12,
-          "owner": ""
-        },
         {
           "name": "CycleReadout",
           "kind": "FunctionDeclaration",
-          "line": 23,
+          "line": 10,
           "owner": ""
         },
         {
-          "name": "{ expectedStart, children }",
+          "name": "{ children }",
           "kind": "Parameter",
-          "line": 23,
+          "line": 10,
           "owner": "CycleReadout"
         },
         {
-          "name": "{ language, state: { periods, prediction, today }, t }",
+          "name": "{ language, lunara, state: { periods, today }, t }",
           "kind": "VariableDeclaration",
-          "line": 28,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "[explored, setExplored]",
-          "kind": "VariableDeclaration",
-          "line": 29,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "strip",
-          "kind": "VariableDeclaration",
-          "line": 30,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "chosen",
-          "kind": "VariableDeclaration",
-          "line": 31,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 31,
-          "owner": "CycleReadout.chosen"
-        },
-        {
-          "name": "date",
-          "kind": "VariableDeclaration",
-          "line": 32,
+          "line": 11,
           "owner": "CycleReadout"
         },
         {
           "name": "cycleDay",
           "kind": "VariableDeclaration",
-          "line": 33,
+          "line": 12,
           "owner": "CycleReadout"
         },
         {
           "name": "since",
           "kind": "VariableDeclaration",
-          "line": 34,
+          "line": 13,
           "owner": "CycleReadout"
-        },
-        {
-          "name": "statusOf",
-          "kind": "VariableDeclaration",
-          "line": 36,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 36,
-          "owner": "CycleReadout.statusOf"
         },
         {
           "name": "lastPeriod",
           "kind": "VariableDeclaration",
-          "line": 37,
+          "line": 15,
           "owner": "CycleReadout"
         },
         {
           "name": "ongoing",
           "kind": "VariableDeclaration",
-          "line": 38,
+          "line": 16,
           "owner": "CycleReadout.lastPeriod"
         },
         {
           "name": "latest",
           "kind": "VariableDeclaration",
-          "line": 44,
+          "line": 22,
           "owner": "CycleReadout.lastPeriod"
         },
         {
           "name": "period",
           "kind": "Parameter",
-          "line": 45,
+          "line": 23,
           "owner": "CycleReadout.lastPeriod.latest"
         },
         {
           "name": "left",
           "kind": "Parameter",
-          "line": 45,
+          "line": 23,
           "owner": "CycleReadout.lastPeriod.latest"
         },
         {
           "name": "right",
           "kind": "Parameter",
-          "line": 45,
+          "line": 23,
           "owner": "CycleReadout.lastPeriod.latest"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 61,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "day",
-          "kind": "Parameter",
-          "line": 62,
-          "owner": "CycleReadout"
-        },
-        {
-          "name": "index",
-          "kind": "Parameter",
-          "line": 63,
-          "owner": "CycleReadout"
         }
       ]
     },
@@ -97614,9 +96882,9 @@
     {
       "path": "apps/web/src/views/forecast-section.tsx",
       "role": "Web application",
-      "bytes": 3898,
-      "sha256": "5cf853e30da4a1a4ea713b1c0cc0f8d5c0e35759ca3a6264e3ce3ec63b5e0edf",
-      "lines": 104,
+      "bytes": 3971,
+      "sha256": "07654f9d84aebe1b4992345f4666a0c27900a483544b0f765ec2ab615157bbdc",
+      "lines": 105,
       "symbols": [
         {
           "name": "Basis",
@@ -97693,25 +96961,25 @@
         {
           "name": "FertilitySection",
           "kind": "FunctionDeclaration",
-          "line": 92,
+          "line": 93,
           "owner": ""
         },
         {
           "name": "{ pendingChanges }",
           "kind": "Parameter",
-          "line": 92,
+          "line": 93,
           "owner": "FertilitySection"
         },
         {
           "name": "{ language, state: { prediction, today }, t }",
           "kind": "VariableDeclaration",
-          "line": 93,
+          "line": 94,
           "owner": "FertilitySection"
         },
         {
           "name": "range",
           "kind": "VariableDeclaration",
-          "line": 94,
+          "line": 95,
           "owner": "FertilitySection"
         }
       ]
@@ -97719,74 +96987,86 @@
     {
       "path": "apps/web/src/views/history-view.tsx",
       "role": "Web application",
-      "bytes": 2186,
-      "sha256": "61ea7ea95d2b78df07f35b0b42c93d6140cab19b1894a1ddf234864ad3ad41c7",
-      "lines": 53,
+      "bytes": 2647,
+      "sha256": "16db08132ee3ad86d8a988e894e9ea8323e9e45240c13587d00e279ae34691a7",
+      "lines": 60,
       "symbols": [
         {
           "name": "HistoryView",
           "kind": "FunctionDeclaration",
-          "line": 7,
+          "line": 8,
           "owner": ""
         },
         {
           "name": "{ lunara, state: { periods, today, user }, t }",
           "kind": "VariableDeclaration",
-          "line": 8,
+          "line": 9,
           "owner": "HistoryView"
         },
         {
           "name": "tracker",
           "kind": "VariableDeclaration",
-          "line": 9,
+          "line": 10,
           "owner": "HistoryView"
         },
         {
           "name": "cycles",
           "kind": "VariableDeclaration",
-          "line": 10,
+          "line": 11,
           "owner": "HistoryView"
         },
         {
           "name": "lengths",
           "kind": "VariableDeclaration",
-          "line": 11,
+          "line": 12,
           "owner": "HistoryView"
         },
         {
           "name": "bleeding",
           "kind": "VariableDeclaration",
-          "line": 12,
+          "line": 13,
+          "owner": "HistoryView"
+        },
+        {
+          "name": "cycle",
+          "kind": "Parameter",
+          "line": 30,
+          "owner": "HistoryView"
+        },
+        {
+          "name": "cycle",
+          "kind": "Parameter",
+          "line": 30,
           "owner": "HistoryView"
         },
         {
           "name": "period",
           "kind": "Parameter",
-          "line": 28,
+          "line": 34,
           "owner": "HistoryView"
         },
         {
           "name": "Length",
           "kind": "FunctionDeclaration",
-          "line": 39,
+          "line": 46,
           "owner": ""
         },
         {
           "name": "{ label, summary }",
           "kind": "Parameter",
-          "line": 39,
+          "line": 46,
           "owner": "Length"
         },
         {
           "name": "{ language, t }",
           "kind": "VariableDeclaration",
-          "line": 40,
+          "line": 47,
           "owner": "Length"
         },
         {
           "name": "{ count, shortest, longest }",
           "kind": "VariableDeclaration",
-          "line": 42,
+          "line": 49,
           "owner": "Length"
         }
       ]
@@ -97869,9 +97149,9 @@
     {
       "path": "apps/web/src/views/partner-today.tsx",
       "role": "Web application",
-      "bytes": 8205,
-      "sha256": "ac5e6bc19599f4919cd069424bcc77c586c424db2737bae1356f87f2c890c88d",
-      "lines": 191,
+      "bytes": 8387,
+      "sha256": "1c3ca69035699e11273373850a20fb78cecb4bb0b1b245f01b816818ff8c2223",
+      "lines": 192,
       "symbols": [
         {
           "name": "ASK_AGAIN_MS",
@@ -97910,7 +97190,7 @@
           "owner": ""
         },
         {
-          "name": "{ language, state: { dashboard, online, periods, prediction, serverReachable, sync, today }, t }",
+          "name": "{ language, lunara, state: { dashboard, online, periods, prediction, serverReachable, sync, today }, t }",
           "kind": "VariableDeclaration",
           "line": 38,
           "owner": "PartnerToday"
@@ -97958,159 +97238,165 @@
           "owner": "PartnerToday"
         },
         {
+          "name": "period",
+          "kind": "Parameter",
+          "line": 49,
+          "owner": "PartnerToday"
+        },
+        {
           "name": "TodayLog",
           "kind": "FunctionDeclaration",
-          "line": 81,
+          "line": 82,
           "owner": ""
         },
         {
           "name": "{ log, name }",
           "kind": "Parameter",
-          "line": 81,
+          "line": 82,
           "owner": "TodayLog"
         },
         {
           "name": "{ language, t }",
           "kind": "VariableDeclaration",
-          "line": 82,
+          "line": 83,
           "owner": "TodayLog"
         },
         {
           "name": "outOfTen",
           "kind": "VariableDeclaration",
-          "line": 83,
+          "line": 84,
           "owner": "TodayLog"
         },
         {
           "name": "value",
           "kind": "Parameter",
-          "line": 83,
+          "line": 84,
           "owner": "TodayLog.outOfTen"
         },
         {
           "name": "rows",
           "kind": "VariableDeclaration",
-          "line": 84,
+          "line": 85,
           "owner": "TodayLog"
         },
         {
           "name": "entry",
           "kind": "Parameter",
-          "line": 90,
+          "line": 91,
           "owner": "TodayLog.rows"
         },
         {
           "name": "filled",
           "kind": "VariableDeclaration",
-          "line": 93,
+          "line": 94,
           "owner": "TodayLog"
         },
         {
           "name": "[, value]",
           "kind": "Parameter",
-          "line": 93,
+          "line": 94,
           "owner": "TodayLog.filled"
         },
         {
           "name": "[label, value]",
           "kind": "Parameter",
-          "line": 99,
+          "line": 100,
           "owner": "TodayLog"
         },
         {
           "name": "Tip",
           "kind": "FunctionDeclaration",
-          "line": 110,
+          "line": 111,
           "owner": ""
         },
         {
           "name": "{ name }",
           "kind": "Parameter",
-          "line": 110,
+          "line": 111,
           "owner": "Tip"
         },
         {
           "name": "{ lunara, state: { online, tip, tipRated }, t }",
           "kind": "VariableDeclaration",
-          "line": 111,
+          "line": 112,
           "owner": "Tip"
         },
         {
           "name": "[busy, run]",
           "kind": "VariableDeclaration",
-          "line": 112,
+          "line": 113,
           "owner": "Tip"
         },
         {
           "name": "link",
           "kind": "VariableDeclaration",
-          "line": 114,
+          "line": 115,
           "owner": "Tip"
         },
         {
           "name": "Ask",
           "kind": "FunctionDeclaration",
-          "line": 147,
+          "line": 148,
           "owner": ""
         },
         {
           "name": "{ name }",
           "kind": "Parameter",
-          "line": 147,
+          "line": 148,
           "owner": "Ask"
         },
         {
           "name": "{ language, lunara, state: { checkIns, online }, t }",
           "kind": "VariableDeclaration",
-          "line": 148,
+          "line": 149,
           "owner": "Ask"
         },
         {
           "name": "[question, setQuestion]",
           "kind": "VariableDeclaration",
-          "line": 149,
+          "line": 150,
           "owner": "Ask"
         },
         {
           "name": "[busy, run]",
           "kind": "VariableDeclaration",
-          "line": 150,
+          "line": 151,
           "owner": "Ask"
         },
         {
           "name": "latest",
           "kind": "VariableDeclaration",
-          "line": 151,
+          "line": 152,
           "owner": "Ask"
         },
         {
           "name": "checkIn",
           "kind": "Parameter",
-          "line": 151,
+          "line": 152,
           "owner": "Ask.latest"
         },
         {
           "name": "askAgainAt",
           "kind": "VariableDeclaration",
-          "line": 152,
+          "line": 153,
           "owner": "Ask"
         },
         {
           "name": "waiting",
           "kind": "VariableDeclaration",
-          "line": 153,
+          "line": 154,
           "owner": "Ask"
         },
         {
           "name": "event",
           "kind": "Parameter",
-          "line": 171,
+          "line": 172,
           "owner": "Ask"
         },
         {
           "name": "event",
           "kind": "Parameter",
-          "line": 181,
+          "line": 182,
           "owner": "Ask"
         }
       ]
@@ -99597,195 +98883,165 @@
     {
       "path": "apps/web/src/views/tracker-today.tsx",
       "role": "Web application",
-      "bytes": 5884,
-      "sha256": "157a80a830228557107d85bf2f1a3fd1c458efe129405549fc7d27e2f49e536f",
-      "lines": 144,
+      "bytes": 5179,
+      "sha256": "9ed8dc01859f1644c8c733b5af35491ed593a76fb75db20880b89ad8e1afffc3",
+      "lines": 124,
       "symbols": [
-        {
-          "name": "RECENT_CYCLES",
-          "kind": "VariableDeclaration",
-          "line": 16,
-          "owner": ""
-        },
         {
           "name": "LEFT_OPEN_KEY",
           "kind": "VariableDeclaration",
-          "line": 18,
+          "line": 15,
           "owner": ""
         },
         {
           "name": "TrackerToday",
           "kind": "FunctionDeclaration",
-          "line": 20,
+          "line": 17,
           "owner": ""
         },
         {
           "name": "{ lunara, state, t }",
           "kind": "VariableDeclaration",
-          "line": 21,
+          "line": 18,
           "owner": "TrackerToday"
         },
         {
           "name": "{ periods, prediction, profile, today }",
           "kind": "VariableDeclaration",
-          "line": 22,
+          "line": 19,
           "owner": "TrackerToday"
         },
         {
           "name": "pendingChanges",
           "kind": "VariableDeclaration",
-          "line": 23,
+          "line": 20,
           "owner": "TrackerToday"
         },
         {
           "name": "forecast",
           "kind": "VariableDeclaration",
-          "line": 24,
+          "line": 21,
           "owner": "TrackerToday"
         },
         {
           "name": "modeUnknown",
           "kind": "VariableDeclaration",
-          "line": 27,
+          "line": 24,
           "owner": "TrackerToday"
         },
         {
           "name": "period",
           "kind": "Parameter",
-          "line": 32,
+          "line": 29,
           "owner": "TrackerToday"
         },
         {
           "name": "FirstEntry",
           "kind": "FunctionDeclaration",
-          "line": 49,
+          "line": 46,
           "owner": ""
         },
         {
-          "name": "{ lunara, state: { localMode }, t }",
+          "name": "{ language, lunara, state: { localMode, today }, t }",
           "kind": "VariableDeclaration",
-          "line": 50,
+          "line": 47,
           "owner": "FirstEntry"
         },
         {
           "name": "[busy, run]",
           "kind": "VariableDeclaration",
-          "line": 51,
+          "line": 48,
           "owner": "FirstEntry"
         },
         {
           "name": "TodayActions",
           "kind": "FunctionDeclaration",
-          "line": 74,
+          "line": 72,
           "owner": ""
         },
         {
           "name": "{ lunara, state: { periods, today }, t }",
           "kind": "VariableDeclaration",
-          "line": 75,
+          "line": 73,
           "owner": "TodayActions"
         },
         {
           "name": "[busy, run]",
           "kind": "VariableDeclaration",
-          "line": 76,
+          "line": 74,
           "owner": "TodayActions"
         },
         {
           "name": "ongoing",
           "kind": "VariableDeclaration",
-          "line": 77,
+          "line": 75,
           "owner": "TodayActions"
         },
         {
           "name": "current",
           "kind": "VariableDeclaration",
-          "line": 78,
+          "line": 76,
           "owner": "TodayActions"
         },
         {
           "name": "canEnd",
           "kind": "VariableDeclaration",
-          "line": 80,
+          "line": 78,
           "owner": "TodayActions"
         },
         {
           "name": "possible",
           "kind": "VariableDeclaration",
-          "line": 92,
+          "line": 90,
           "owner": "TodayActions"
         },
         {
           "name": "OpenEnd",
           "kind": "FunctionDeclaration",
-          "line": 104,
+          "line": 102,
           "owner": ""
         },
         {
           "name": "{ language, lunara, state: { periods, today }, t }",
           "kind": "VariableDeclaration",
-          "line": 105,
+          "line": 103,
           "owner": "OpenEnd"
         },
         {
           "name": "[leftOpen, setLeftOpen]",
           "kind": "VariableDeclaration",
-          "line": 106,
+          "line": 104,
           "owner": "OpenEnd"
         },
         {
           "name": "[busy, run]",
           "kind": "VariableDeclaration",
-          "line": 107,
+          "line": 105,
           "owner": "OpenEnd"
         },
         {
           "name": "period",
           "kind": "VariableDeclaration",
-          "line": 108,
+          "line": 106,
           "owner": "OpenEnd"
         },
         {
           "name": "{ endDate }",
           "kind": "VariableDeclaration",
-          "line": 110,
+          "line": 108,
           "owner": "OpenEnd"
         },
         {
           "name": "leaveOpen",
           "kind": "VariableDeclaration",
-          "line": 111,
+          "line": 109,
           "owner": "OpenEnd"
         },
         {
           "name": "{ id }",
           "kind": "Parameter",
-          "line": 111,
+          "line": 109,
           "owner": "OpenEnd.leaveOpen"
-        },
-        {
-          "name": "RecentCycles",
-          "kind": "FunctionDeclaration",
-          "line": 127,
-          "owner": ""
-        },
-        {
-          "name": "{ lunara, state: { periods, today }, t }",
-          "kind": "VariableDeclaration",
-          "line": 128,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "cycles",
-          "kind": "VariableDeclaration",
-          "line": 129,
-          "owner": "RecentCycles"
-        },
-        {
-          "name": "period",
-          "kind": "Parameter",
-          "line": 139,
-          "owner": "RecentCycles"
         }
       ]
     },
@@ -99983,8 +99239,8 @@
     {
       "path": "docs/DESIGN.md",
       "role": "Documentation or project configuration",
-      "bytes": 6091,
-      "sha256": "80116a5a104995c495f9536a11a8cea1ad6765660be85c9dda89f3b8811136c5",
+      "bytes": 6223,
+      "sha256": "385856afdce15f31b5ac2d2011f67c50d7eb07947a8e890c6e64251c87bdbcd5",
       "lines": 116,
       "symbols": []
     },
@@ -100031,8 +99287,8 @@
     {
       "path": "docs/code-map-flows.json",
       "role": "Documentation or project configuration",
-      "bytes": 16746,
-      "sha256": "0999e5001f728d765a983b0fdeda6e33a28ea5df396a4e3f77a626a7e191ee5e",
+      "bytes": 16864,
+      "sha256": "b293ada741c8d131d656472e230ff3fd97e8abb4155f21fb9d6cd437c92da56c",
       "lines": 430,
       "symbols": []
     },
@@ -100132,57 +99388,57 @@
     {
       "path": "docs/screenshots/warm-dark-calendar.png",
       "role": "Documentation or project configuration",
-      "bytes": 43729,
-      "sha256": "3f0cdb8ab4d60dd47703e05f24dc26a7b0ca06c14116518ebd600eee8db8a28d",
+      "bytes": 44727,
+      "sha256": "9e4a9c66afd5890c9a9cd1dfe736057f684fa2bec0eb544b08e684d9a5ae4723",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-dark-history.png",
       "role": "Documentation or project configuration",
-      "bytes": 46924,
-      "sha256": "ece8a18f3448e463f1ef26820fefb237cc588452ad7098a986ceeb2dc472f357",
+      "bytes": 54226,
+      "sha256": "a6ab24eecfc0b42f3044806f9d548d271ac548eb6b6b2c8365d493ef40f8f107",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-dark-partner-tip.png",
       "role": "Documentation or project configuration",
-      "bytes": 64282,
-      "sha256": "f12b9d8f4ffd5dffb71cd4e76fe9e71a4d9c02dd951d96637017a03194c1c9b5",
+      "bytes": 63572,
+      "sha256": "a4ed39e3cc387c911cc2efeb4cb0922358a70f4c07b30d1035550b89dbafaa50",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-dark-today-recorded.png",
       "role": "Documentation or project configuration",
-      "bytes": 51664,
-      "sha256": "fb0f122c9bac600071e1b94590ef3980f5e4534ec707ff9589c2178868c7620a",
+      "bytes": 53912,
+      "sha256": "e10f3b8cfb6eb794e5cea26249b02a01f87d50d96684213bf7c320a79d2d4d29",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-light-calendar.png",
       "role": "Documentation or project configuration",
-      "bytes": 43659,
-      "sha256": "e489864a12d97e643c333002521d8ad339de55b4a45bd0488d1a57da6ddce455",
+      "bytes": 44661,
+      "sha256": "7cbeece3b7fd2cc3773f2b84767088d1e80b7e3fb5530712b4c34afc1030950f",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-light-history.png",
       "role": "Documentation or project configuration",
-      "bytes": 46244,
-      "sha256": "48cf01df1383151b6d7c102949466902bc7095da7589b3edde2625b1f5ba4da3",
+      "bytes": 53570,
+      "sha256": "d24989e62073a52592491f3cb5f061362c977f42ea47753ba5e37685e639be94",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-light-partner-tip.png",
       "role": "Documentation or project configuration",
-      "bytes": 64407,
-      "sha256": "55c0c95ae6944797964fa74fae09e8381e5c7feb00b6018cb3309b5919a0ee3b",
+      "bytes": 63678,
+      "sha256": "98933b212e4cc16c2c555e604f46ec4eccdb4e2180730a3cfb7c1378d46586bf",
       "symbols": []
     },
     {
       "path": "docs/screenshots/warm-light-today-recorded.png",
       "role": "Documentation or project configuration",
-      "bytes": 50897,
-      "sha256": "98b663556ef3b359767a1e4783915c0f7e16ef3956b93aa6e38bab09be4b19f1",
+      "bytes": 53315,
+      "sha256": "14eba096bf5b6a4fe4bd8ee99a3757fb07c3649f07497afa2d1a4a922f443354",
       "symbols": []
     },
     {
@@ -130381,7 +129637,7 @@
     },
     {
       "title": "Reading and drawing a cycle",
-      "description": "Both apps derive the same marks from periods and forecast: recorded, end assumed, period expected, fertile days estimated. A recorded day wins over an estimate. Strip, calendar, history and legend use the same marks and the same words for screen readers.",
+      "description": "Both apps derive the same marks from periods and forecast: recorded, end assumed, period expected, fertile days estimated. A recorded day wins over an estimate. Today keeps the actual day fixed; Calendar is the sole date-exploration screen. Calendar, history and legend use the same marks and words for screen readers.",
       "anchors": [
         {
           "path": "apps/web/src/cycle/cycle-model.ts",
@@ -130391,15 +129647,15 @@
         },
         {
           "path": "apps/web/src/cycle/cycle-model.ts",
-          "symbol": "currentCycleStrip",
-          "purpose": "The days of the current cycle",
-          "line": 99
+          "symbol": "cycleDayOf",
+          "purpose": "Current day of the cycle",
+          "line": 76
         },
         {
-          "path": "apps/web/src/ui/cycle-strip.tsx",
-          "symbol": "CycleStrip",
-          "purpose": "Strip",
-          "line": 16
+          "path": "apps/web/src/views/cycle-readout.tsx",
+          "symbol": "CycleReadout",
+          "purpose": "Today briefing and Calendar shortcut",
+          "line": 10
         },
         {
           "path": "apps/web/src/ui/month-grid.tsx",
@@ -130415,15 +129671,15 @@
         },
         {
           "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt",
-          "symbol": "currentCycle",
-          "purpose": "The days of the current cycle",
-          "line": 118
+          "symbol": "cycleDayOf",
+          "purpose": "Current day of the cycle",
+          "line": 103
         },
         {
-          "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt",
-          "symbol": "CycleStrip",
-          "purpose": "Strip",
-          "line": 46
+          "path": "apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt",
+          "symbol": "CycleReadout",
+          "purpose": "Today briefing and Calendar shortcut",
+          "line": 26
         },
         {
           "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt",

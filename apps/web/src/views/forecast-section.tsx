@@ -38,6 +38,7 @@ export function ForecastSection({ forecast }: { forecast: Forecast }) {
     case 'range':
       body = (
         <>
+          <p class="estimate-label small muted">{t('estimateLabel')}</p>
           <p class="value">{formatRange(forecast.range.from, forecast.range.to, language, { today })}</p>
           <p class="muted"><When {...forecast} /> <Basis {...forecast} /></p>
         </>

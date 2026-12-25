@@ -34,6 +34,9 @@ async function open(periods: PeriodEvent[]): Promise<Screen> {
 describe('past cycles', () => {
   it('describes every bar in words', async () => {
     const history = await open([period('2026-09-01', '2026-09-04'), period('2026-08-03', null)]);
+    expect(history.text).toContain('The bar length shows the length of each cycle.');
+    expect(history.text).toContain('Select a row to edit its entry.');
+    expect(history.text).toContain('Period, end assumed');
     expect(history.names('.bar-row')).toEqual([
       'Started on 1 September, 4 days of bleeding. Still running, today is day 14. Edit',
       'Started on 3 August, end not recorded, 5 days assumed. The cycle took 29 days. Edit',

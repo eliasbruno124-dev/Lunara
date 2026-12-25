@@ -30,6 +30,7 @@ internal fun ForecastFact(forecast: Forecast, today: LocalDate, dates: DateText,
         Label(stringResource(R.string.next_period))
         when (forecast) {
             is Forecast.Range -> {
+                Muted(stringResource(R.string.estimate_label), style = LunaraType.small)
                 Text(dates.range(forecast.start), style = LunaraType.value)
                 Muted("${whenItStarts(forecast.start, today, dates)} ${basis(forecast)}")
             }

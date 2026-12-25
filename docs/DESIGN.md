@@ -11,10 +11,10 @@ explains it follows below.
 
 | Screen | Question | Order |
 | --- | --- | --- |
-| Today | Where am I in my cycle? | Cycle day, actual dates grouped into weeks, the button for the start or end of a period, the forecast, the last cycles |
-| Today, for a partner | What has been shared with me? | Cycle day, actual dates grouped into weeks, what was shared today, the forecast, the tip, a question |
-| Calendar | On which days? | One month, the selected day, the legend |
-| History | How regular is it? | Usual length of cycle and period, then every cycle as a bar to scale |
+| Today | Where am I in my cycle? | Fixed current date and cycle status, action for today, explicitly labelled estimate, shortcuts to Calendar and History |
+| Today, for a partner | What has been shared with me? | Only the current shared status, estimate, optional tip and question; no edit action |
+| Calendar | On which days? | One month, date exploration, selected day, date-specific status and action, legend |
+| History | How regular is it? | Usual length of cycle and period, chart legend and edit hint for trackers, every cycle as a bar to scale |
 | Settings | Where do I change this? | A list of pages, one topic each |
 
 Sections are separated by space and a thin line. Quiet raised surfaces give Today, the selected calendar day, the history summary, settings groups and tips a clear focal point; the account-free web entry option is another contained choice. Avoid a dashboard of competing cards, shadows and gradients. At most one
@@ -50,7 +50,7 @@ both files. They also check the contrast in both themes: at least 4.5:1 for text
 
 ## Marks for days
 
-A day uses the same mark in the Today date grid, the calendar, the history and the legend. The Today grid aligns with real weekdays, shows month boundaries, frames today and the selected date, and has one keyboard tab stop with arrows and week navigation. The date number is separate from the small mark, not covered by a band. History retains proportional bars because it compares actual durations.
+A day uses the same mark in the calendar, the history and the legend. Calendar is the sole date-exploration screen; it aligns with real weekdays, frames today and the selected date, and has one keyboard tab stop with arrow and week navigation. Today stays anchored to the actual day, so a historical selection cannot redirect its primary action. History retains proportional bars because it compares actual durations; the legend and tracker edit hint explain the chart.
 
 | Mark | Meaning |
 | --- | --- |

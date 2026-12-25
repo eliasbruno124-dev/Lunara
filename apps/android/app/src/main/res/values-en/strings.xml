@@ -3,6 +3,12 @@
     <!-- App -->
     <string name="today">Today</string>
     <string name="calendar">Calendar</string>
+    <string name="open_calendar">Open calendar</string>
+    <string name="open_history">Open history</string>
+    <string name="estimate_label">Estimate</string>
+    <string name="history_chart">Cycles at a glance</string>
+    <string name="history_chart_help">The bar length shows the length of each cycle.</string>
+    <string name="history_edit_hint">Select a row to edit its entry.</string>
     <string name="history">History</string>
     <string name="settings">Settings</string>
     <string name="loading">Loading…</string>
@@ -31,13 +37,11 @@
     <string name="period_since">Period since %1$s</string>
     <string name="last_period_range">Last period %1$s</string>
     <string name="last_period_start">Last period started on %1$s</string>
-    <string name="strip_label">Days of the current cycle</string>
     <string name="day_recorded">Period recorded</string>
     <string name="day_assumed">Period assumed, end not recorded</string>
-    <string name="day_start_possible">The next period could start here (estimate)</string>
     <string name="day_expected">Expected period (estimate)</string>
     <string name="day_fertile">Fertile window (rough estimate)</string>
-    <string name="day_without_period">No period recorded</string>
+    <string name="day_without_period">No period recorded on this day</string>
     <string name="legend_recorded">Recorded period</string>
     <string name="legend_assumed">Period, end assumed</string>
     <string name="legend_expected">Expected period (estimate)</string>
@@ -97,8 +101,6 @@
     <string name="open_end_question">Did your period end on %1$s? Without an entry Lunara assumes five days.</string>
     <string name="open_end_yes">Yes</string>
     <string name="open_end_leave">Leave open</string>
-    <string name="recent_cycles">Recent cycles</string>
-    <string name="show_all">Show all</string>
 
     <!-- Tageseintrag -->
     <string name="out_of_ten">%1$d out of 10</string>

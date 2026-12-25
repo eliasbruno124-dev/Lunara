@@ -35,7 +35,7 @@ function useTrackerName(): string | null {
 
 /** Shows what is shared and nothing about what is not. */
 export function PartnerToday() {
-  const { language, state: { dashboard, online, periods, prediction, serverReachable, sync, today }, t } = useLunara();
+  const { language, lunara, state: { dashboard, online, periods, prediction, serverReachable, sync, today }, t } = useLunara();
   const knownName = useTrackerName();
   const name = knownName ?? t('theOtherPerson');
   const forecast = forecastOf(prediction, periods, today);
@@ -46,8 +46,8 @@ export function PartnerToday() {
   const empty = !periods.length && forecast.kind === 'none' && !phase && !ofToday?.todayLog;
   return (
     <div class="today">
-      {periods.length ? (
-        <CycleReadout expectedStart={forecast.kind === 'range' ? forecast.range : null}>
+      {periods.some((period) => period.startDate <= today) ? (
+        <CycleReadout>
           {phase ? <p class="muted">{phase}</p> : null}
         </CycleReadout>
       ) : (
@@ -62,6 +62,7 @@ export function PartnerToday() {
             </p>
           ) : null}
           {phase ? <p class="muted">{phase}</p> : null}
+          {!paused && forecast.kind === 'range' ? <p class="today-readout-link"><LinkButton onClick={() => lunara.navigation.go('calendar', { date: today })}>{t('openCalendar')}</LinkButton></p> : null}
         </section>
       )}
       {ofToday?.todayLog ? <TodayLog log={ofToday.todayLog} name={name} /> : null}

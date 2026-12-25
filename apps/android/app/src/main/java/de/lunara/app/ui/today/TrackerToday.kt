@@ -21,30 +21,26 @@ import de.lunara.app.ui.components.LunaraButton
 import de.lunara.app.ui.components.Muted
 import de.lunara.app.ui.components.Notice
 import de.lunara.app.ui.components.Page
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.components.Section
 import de.lunara.app.ui.components.SectionHead
 import de.lunara.app.ui.components.TextLink
 import de.lunara.app.ui.components.Title
 import de.lunara.app.ui.components.tighten
-import de.lunara.app.ui.cycle.CycleBars
 import de.lunara.app.ui.cycle.Forecast
 import de.lunara.app.ui.cycle.LifePhase
 import de.lunara.app.ui.cycle.RecordedPeriod
 import de.lunara.app.ui.cycle.currentFertileWindow
-import de.lunara.app.ui.cycle.cycleLengths
 import de.lunara.app.ui.cycle.forecastOf
 import de.lunara.app.ui.cycle.ongoingPeriod
 import de.lunara.app.ui.cycle.periodOn
 import de.lunara.app.ui.cycle.periodProblem
 import de.lunara.app.ui.cycle.periodWithAssumedEnd
-import de.lunara.app.ui.cycle.recordedCycles
 import de.lunara.app.ui.format.DateText
 import de.lunara.app.ui.format.rememberDateText
 import de.lunara.app.ui.period.PeriodActions
 import de.lunara.app.ui.theme.LunaraType
 import java.time.LocalDate
-
-private const val RECENT_CYCLES = 6
 
 @Immutable
 data class TrackerTodayState(
@@ -70,6 +66,7 @@ interface TrackerTodayActions : PeriodActions {
     fun editLog()
     fun answer(question: String, text: String)
     fun dismiss(question: String)
+    fun openCalendar()
     fun openHistory()
     fun openCycleSettings()
     fun openImport()
@@ -103,28 +100,30 @@ internal fun TrackerToday(state: TrackerTodayState, actions: TrackerTodayActions
 private fun Cycle(state: TrackerTodayState, dates: DateText, actions: TrackerTodayActions) {
     val (today, periods, prediction) = state
     val forecast = forecastOf(prediction, periods, today, state.pendingChanges, state.lifePhase)
-    CycleReadout(today, periods, prediction, (forecast as? Forecast.Range)?.start, dates)
+    CycleReadout(today, periods, dates, actions::openCalendar)
     periodWithAssumedEnd(periods, today)?.takeIf { it.id != state.leftOpen }?.let { period ->
         OpenEnd(period, dates, actions, Modifier.padding(top = 24.dp))
     }
     TodayActions(periods, today, actions, Modifier.padding(top = 20.dp))
     val fertile = currentFertileWindow(prediction, today, state.pendingChanges)
     if (forecast != Forecast.None || fertile != null) {
-        Section(spacing = 24.dp) {
+        QuietPanel(spacing = 20.dp) {
             ForecastFact(forecast, today, dates, onSettings = actions::openCycleSettings)
             fertile?.let { FertilityFact(it, dates) }
         }
     }
     DayLogSection(state.log, actions::editLog)
-    RecentCycles(periods, today, dates, actions)
+    TextLink(stringResource(R.string.open_history), actions::openHistory, Modifier.padding(top = 20.dp).testTag("today-open-history"))
     Muted(stringResource(R.string.forecast_limits), Modifier.padding(top = 28.dp), LunaraType.small)
 }
 
 @Composable
 private fun FirstEntry(state: TrackerTodayState, dates: DateText, actions: TrackerTodayActions) {
-    Label(dates.weekday(state.today), heading = false)
-    Title(stringResource(R.string.no_periods), Modifier.padding(top = 2.dp, bottom = 10.dp))
-    Muted(stringResource(R.string.no_periods_help))
+    QuietPanel(topGap = 0.dp, spacing = 0.dp) {
+        Label(dates.weekday(state.today), heading = false)
+        Title(stringResource(R.string.no_periods), Modifier.padding(top = 2.dp, bottom = 10.dp))
+        Muted(stringResource(R.string.no_periods_help))
+    }
     Actions(Modifier.padding(top = 20.dp)) {
         LunaraButton(
             stringResource(R.string.period_starts_today),
@@ -204,15 +203,5 @@ internal fun DayLogSection(log: DayLog, onEdit: () -> Unit, modifier: Modifier =
             SectionHead(stringResource(R.string.day_log), stringResource(R.string.edit), onEdit)
             DayLogRows(log, Modifier.fillMaxWidth())
         }
-    }
-}
-
-@Composable
-private fun RecentCycles(periods: List<RecordedPeriod>, today: LocalDate, dates: DateText, actions: TrackerTodayActions) {
-    val cycles = recordedCycles(periods, today).take(RECENT_CYCLES)
-    if (cycles.size < 2) return
-    Section(spacing = 12.dp) {
-        SectionHead(stringResource(R.string.recent_cycles), stringResource(R.string.show_all), actions::openHistory)
-        CycleBars(cycles, cycleLengths(periods, today)?.median, today, dates, onSelect = actions::editPeriod)
     }
 }

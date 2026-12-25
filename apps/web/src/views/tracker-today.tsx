@@ -1,19 +1,16 @@
 import { useEffect, useState } from 'preact/hooks';
 import { forecastOutdated } from '../app/state';
-import { cycleLengths, daysSinceLastStart, recordedCycles } from '../cycle/cycle-model';
 import { forecastOf } from '../cycle/forecast';
 import { ongoingPeriod, periodWithAssumedEnd } from '../cycle/period-rules';
-import { formatDay } from '../i18n/format';
+import { formatDay, formatWeekday } from '../i18n/format';
 import { periodEndState, periodForDate } from '../period-end';
 import type { PeriodEvent } from '../types';
 import { useLunara } from '../ui/context';
 import { Button, LinkButton, useBusy } from '../ui/controls';
-import { CycleBars } from '../ui/cycle-bars';
 import { CheckInAnswers } from './check-in-answers';
 import { CycleReadout } from './cycle-readout';
 import { FertilitySection, ForecastSection } from './forecast-section';
 
-const RECENT_CYCLES = 6;
 /** Remembers which open end was left open on purpose. Only the random id is stored. */
 const LEFT_OPEN_KEY = 'lunara-end-left-open';
 
@@ -33,26 +30,27 @@ export function TrackerToday() {
   return (
     <div class="today">
       <CheckInAnswers />
-      <CycleReadout expectedStart={forecast.kind === 'range' ? forecast.range : null} />
+      <CycleReadout />
       <OpenEnd />
       <TodayActions />
       <div class="facts">
         <ForecastSection forecast={forecast} />
         <FertilitySection pendingChanges={pendingChanges} />
       </div>
-      <RecentCycles />
+      <p class="today-history-link"><LinkButton onClick={() => lunara.navigation.go('history')}>{t('openHistory')}</LinkButton></p>
       <p class="limits small muted">{t('forecastLimits')}</p>
     </div>
   );
 }
 
 function FirstEntry() {
-  const { lunara, state: { localMode }, t } = useLunara();
+  const { language, lunara, state: { localMode, today }, t } = useLunara();
   const [busy, run] = useBusy();
   return (
     <div class="today">
       <CheckInAnswers />
       <section class="readout">
+        <p class="label">{formatWeekday(today, language)}</p>
         <h1 class="title" tabIndex={-1}>{t('noPeriods')}</h1>
         <p class="muted measure">{t('noPeriodsHelp')}</p>
       </section>
@@ -120,24 +118,6 @@ function OpenEnd() {
         <Button onClick={() => lunara.editPeriod(period)}>{t('anotherDay')}</Button>
         <Button kind="quiet" onClick={() => leaveOpen(period)}>{t('openEndLeave')}</Button>
       </div>
-    </section>
-  );
-}
-
-function RecentCycles() {
-  const { lunara, state: { periods, today }, t } = useLunara();
-  const cycles = recordedCycles(periods, today).slice(0, RECENT_CYCLES);
-  if (cycles.length < 2) return null;
-  return (
-    <section class="block">
-      <div class="block-head">
-        <h2 class="label">{t('recentCycles')}</h2>
-        <LinkButton onClick={() => lunara.navigation.go('history')}>{t('showAll')}</LinkButton>
-      </div>
-      <CycleBars
-        cycles={cycles} runningDays={(daysSinceLastStart(periods, today) ?? 0) + 1}
-        typicalLength={cycleLengths(periods, today)?.median ?? null} onSelect={(period) => lunara.editPeriod(period)}
-      />
     </section>
   );
 }

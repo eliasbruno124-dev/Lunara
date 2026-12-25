@@ -22,6 +22,8 @@ import de.lunara.app.ui.components.Section
 import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.components.Title
 import de.lunara.app.ui.cycle.CycleBars
+import de.lunara.app.ui.cycle.DayReader
+import de.lunara.app.ui.cycle.Legend
 import de.lunara.app.ui.cycle.LengthSummary
 import de.lunara.app.ui.cycle.RecordedPeriod
 import de.lunara.app.ui.cycle.bleedingLengths
@@ -64,7 +66,13 @@ internal fun HistoryScreen(state: HistoryState, onEdit: ((RecordedPeriod?) -> Un
                 Modifier.padding(top = 16.dp),
             )
         } else {
-            Section { CycleBars(cycles, lengths?.median, today, dates, onSelect = onEdit) }
+            Section {
+                Label(stringResource(R.string.history_chart))
+                Muted(stringResource(R.string.history_chart_help), style = LunaraType.small)
+                Legend(DayReader(periods, null, today))
+                if (onEdit != null) Muted(stringResource(R.string.history_edit_hint), style = LunaraType.small)
+                CycleBars(cycles, lengths?.median, today, dates, onSelect = onEdit)
+            }
             Muted(stringResource(R.string.history_help), Modifier.padding(top = 24.dp), LunaraType.small)
         }
     }

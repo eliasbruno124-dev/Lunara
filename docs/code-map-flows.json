@@ -183,7 +183,7 @@
   },
   {
     "title": "Reading and drawing a cycle",
-    "description": "Both apps derive the same marks from periods and forecast: recorded, end assumed, period expected, fertile days estimated. A recorded day wins over an estimate. Strip, calendar, history and legend use the same marks and the same words for screen readers.",
+    "description": "Both apps derive the same marks from periods and forecast: recorded, end assumed, period expected, fertile days estimated. A recorded day wins over an estimate. Today keeps the actual day fixed; Calendar is the sole date-exploration screen. Calendar, history and legend use the same marks and words for screen readers.",
     "anchors": [
       {
         "path": "apps/web/src/cycle/cycle-model.ts",
@@ -192,13 +192,13 @@
       },
       {
         "path": "apps/web/src/cycle/cycle-model.ts",
-        "symbol": "currentCycleStrip",
-        "purpose": "The days of the current cycle"
+        "symbol": "cycleDayOf",
+        "purpose": "Current day of the cycle"
       },
       {
-        "path": "apps/web/src/ui/cycle-strip.tsx",
-        "symbol": "CycleStrip",
-        "purpose": "Strip"
+        "path": "apps/web/src/views/cycle-readout.tsx",
+        "symbol": "CycleReadout",
+        "purpose": "Today briefing and Calendar shortcut"
       },
       {
         "path": "apps/web/src/ui/month-grid.tsx",
@@ -212,13 +212,13 @@
       },
       {
         "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleModel.kt",
-        "symbol": "currentCycle",
-        "purpose": "The days of the current cycle"
+        "symbol": "cycleDayOf",
+        "purpose": "Current day of the cycle"
       },
       {
-        "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/CycleStrip.kt",
-        "symbol": "CycleStrip",
-        "purpose": "Strip"
+        "path": "apps/android/app/src/main/java/de/lunara/app/ui/today/CycleReadout.kt",
+        "symbol": "CycleReadout",
+        "purpose": "Today briefing and Calendar shortcut"
       },
       {
         "path": "apps/android/app/src/main/java/de/lunara/app/ui/cycle/MonthGrid.kt",

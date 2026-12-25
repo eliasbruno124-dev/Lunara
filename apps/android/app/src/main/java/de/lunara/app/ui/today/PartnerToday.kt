@@ -16,6 +16,8 @@ import de.lunara.app.ui.components.Muted
 import de.lunara.app.ui.components.Page
 import de.lunara.app.ui.components.Section
 import de.lunara.app.ui.components.Title
+import de.lunara.app.ui.components.TextLink
+import de.lunara.app.ui.components.QuietPanel
 import de.lunara.app.ui.cycle.Forecast
 import de.lunara.app.ui.cycle.RecordedPeriod
 import de.lunara.app.ui.cycle.currentFertileWindow
@@ -66,6 +68,7 @@ internal fun PartnerToday(
     onOpenSource: (String) -> Unit,
     onAsk: (String?) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenCalendar: () -> Unit = {},
 ) {
     val dates = rememberDateText(state.today)
     val name = state.name ?: stringResource(R.string.the_other_person)
@@ -75,13 +78,17 @@ internal fun PartnerToday(
             CycleReadout(
                 state.today,
                 state.periods,
-                state.prediction,
-                (forecast as? Forecast.Range)?.start,
                 dates,
+                onOpenCalendar,
                 more = state.phase?.let { stringResource(it.text) },
             )
         } else {
-            WithoutPeriods(state, forecast, name, dates)
+            QuietPanel(topGap = 0.dp, spacing = 0.dp) {
+                WithoutPeriods(state, forecast, name, dates)
+                if (!state.sharingPaused && forecast is Forecast.Range) {
+                    TextLink(stringResource(R.string.open_calendar), onOpenCalendar, Modifier.padding(top = 8.dp).testTag("today-open-calendar"))
+                }
+            }
         }
         if (!state.log.isEmpty) {
             Section(spacing = 4.dp) {
@@ -91,7 +98,7 @@ internal fun PartnerToday(
         }
         val fertile = currentFertileWindow(state.prediction, state.today, pendingChanges = false)
         if (forecast != Forecast.None || fertile != null) {
-            Section(spacing = 24.dp) {
+            QuietPanel(spacing = 20.dp) {
                 ForecastFact(forecast, state.today, dates, onSettings = null)
                 fertile?.let { FertilityFact(it, dates) }
             }

@@ -3,6 +3,7 @@ import { formatNumber } from '../i18n/format';
 import { useLunara } from '../ui/context';
 import { Button } from '../ui/controls';
 import { CycleBars } from '../ui/cycle-bars';
+import { Legend } from '../ui/legend';
 
 export function HistoryView() {
   const { lunara, state: { periods, today, user }, t } = useLunara();
@@ -23,10 +24,16 @@ export function HistoryView() {
         </div>
       ) : null}
       {cycles.length ? (
+        <section class="history-chart">
+          <h2 class="label">{t('historyChart')}</h2>
+          <p class="muted small">{t('historyChartHelp')}</p>
+          <Legend recorded={cycles.some((cycle) => !cycle.assumed)} assumed={cycles.some((cycle) => cycle.assumed)} expected={false} fertile={false} />
+          {tracker ? <p class="muted small history-edit-hint">{t('historyEditHint')}</p> : null}
         <CycleBars
           cycles={cycles} runningDays={(daysSinceLastStart(periods, today) ?? 0) + 1} typicalLength={lengths?.median ?? null}
           {...(tracker ? { onSelect: (period) => lunara.editPeriod(period) } : {})}
         />
+        </section>
       ) : (
         <p class="muted measure">{t(tracker ? 'historyEmpty' : 'historyEmptyPartner')}</p>
       )}

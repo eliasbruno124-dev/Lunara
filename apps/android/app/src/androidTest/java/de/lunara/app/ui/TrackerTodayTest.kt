@@ -31,8 +31,10 @@ class TrackerTodayTest : ScreenTest() {
     fun startsAPeriodWithOneTap() {
         today(state)
         compose.onNodeWithTag("forecast").assertIsDisplayed()
+        compose.onNodeWithTag("cycle-strip").assertDoesNotExist()
+        compose.onNodeWithTag("today-open-calendar").assertIsDisplayed().performClick()
         compose.onNodeWithTag("period-start").assertIsDisplayed().performClick()
-        assertEquals(listOf("startPeriod(2026-12-22)"), calls)
+        assertEquals(listOf("openCalendar()", "startPeriod(2026-12-22)"), calls)
     }
 
     @Test
@@ -40,7 +42,7 @@ class TrackerTodayTest : ScreenTest() {
         today(state.copy(log = LOG), textSize = 2f)
         compose.onNodeWithTag("period-start").performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithText(text(R.string.edit)).performScrollTo().assertIsDisplayed().performClick()
-        compose.onNodeWithText(text(R.string.show_all)).performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithText(text(R.string.open_history)).performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithText(text(R.string.forecast_limits)).performScrollTo().assertIsDisplayed()
         assertEquals(listOf("startPeriod(2026-12-22)", "editLog()", "openHistory()"), calls)
     }
